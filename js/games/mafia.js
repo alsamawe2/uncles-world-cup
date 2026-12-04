@@ -35,8 +35,12 @@
     ROLES.forEach((r,i)=>{if(r.t==="m")m+=st.cnt[i];h+=`<div class="mrow ${r.t}"><span><i class="ri">${A.ico(r.ic)}</i>${esc(rn(r.id))}</span>${step(i,st.cnt[i])}</div>`});
     h+=`<div class="mrow c"><span><i class="ri">${A.ico(BASE.ic)}</i>${esc(t("mafia.good"))}</span><b>${Math.max(rest,0)}</b></div>`;
     $("mset").innerHTML=h;
-    $("msum").textContent=rest<0?t("mafia.tooMany"):t("mafia.sum",{m,c:st.n-m});
-    $("deal").disabled=rest<0||(hostMode&&!H.players.length);
+    const waiting=hostMode&&!H.players.length;
+    /* لا لعبة بلا مافيا، ولا لعبة تبدأ والمافيا مساوية للمدينة أو أكثر (فوز فوري) */
+    const bad=waiting?"":m===0?"mafia.noMafia":m>=st.n-m?"mafia.tooManyM":"";
+    $("msum").textContent=rest<0?t("mafia.tooMany"):bad?t(bad):t("mafia.sum",{m,c:st.n-m});
+    $("msum").classList.toggle("err",rest<0||!!bad);
+    $("deal").disabled=rest<0||!!bad||waiting;
     $("deal").textContent=t(hostMode?"mafia.dealRoom":"mafia.deal");
   }
   function voiceRows(){
@@ -108,7 +112,7 @@
   function openAct(step){
     st.cur=null;renderPicks();
     if(!actOn())return;
-    const actors=st.deal.map((p,i)=>({p,i})).filter(({p})=>p.alive&&p.ref&&(step.grp==="m"?p.t==="m":ROLES.find(r=>r.id===p.id).grp===step.grp));
+    const actors=st.deal.map((p,i)=>({p,i})).filter(({p})=>p.alive&&p.ref&&(step.grp==="m"?p.t==="m":(ROLES.find(r=>r.id===p.id)||{}).grp===step.grp));
     st.cur={kind:step.kind,actors:actors.map(a=>a.i)};
     st.picks[step.kind]=st.picks[step.kind]||{};
     actors.forEach(({p,i})=>{
@@ -142,12 +146,17 @@
     b.innerHTML=`<small>${esc(t("picks.h"))}</small>`+st.cur.actors.map(i=>{
       const v=P[i];return `<div class="pk"><span>${esc(st.deal[i].n)}</span><b>${v===undefined||(Array.isArray(v)&&!v.length)?esc(t("picks.wait")):Array.isArray(v)?esc(v.map(j=>st.deal[j].n).join(sepr())):v===null?esc(t("act.skipped")):esc(st.deal[v].n)}</b></div>`}).join("");
   }
+  const mafiaTie=()=>{
+    const votes={};Object.values((st.picks&&st.picks.kill)||{}).forEach(v=>{if(v!=null)votes[v]=(votes[v]||0)+1});
+    const top=Math.max(0,...Object.values(votes));return Object.keys(votes).filter(k=>votes[k]===top).length>1;
+  };
   /* النتيجة المقترحة من الاختيارات: ضحية المافيا (الأكثر أصواتًا) + قنص، مع إنقاذ الطبيب */
   function suggestDead(){
     const out=new Set(),P=st.picks;
     const votes={};Object.values(P.kill||{}).forEach(v=>{if(v!=null)votes[v]=(votes[v]||0)+1});
     const top=Math.max(0,...Object.values(votes)),tied=Object.keys(votes).filter(k=>votes[k]===top);
-    const kill=tied.length?+A.pick(tied):null;
+    /* تعادل أصوات المافيا = لا قتل هذه الليلة، وتستمر الجولة */
+    const kill=tied.length===1?+tied[0]:null;
     const saves=new Set(Object.values(P.save||{}).filter(v=>v!=null));
     if(kill!=null&&!saves.has(kill))out.add(kill);
     return out;
@@ -161,6 +170,13 @@
   const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
   function ensure(my){if(my!==st.run)throw CANCEL}
+  /* أي خطأ غير متوقع: لا تجميد صامت — إيقاف المذيع وعرض «متابعة / إيقاف» */
+  function fail(e,resume){
+    if(e===CANCEL)return;
+    console.error(e);st.run++;V.cancel();closeAct();st.resume=resume;
+    $("mplay").innerHTML=`<div class="pass"><div class="bigicon">${A.ico("mic")}</div><h2>${esc(t("n.err"))}</h2><p>${esc(t("n.errSub"))}</p></div>
+      <div class="row"><button class="main" id="nResume">${esc(t("n.resumeGame"))}</button><button class="main alt" id="nStop">${esc(t("n.stop"))}</button></div>`;
+  }
   function setView(title,sub){
     const a=$("nTitle"),b=$("nSub");
     if(a&&title!=null)a.textContent=title;
@@ -217,14 +233,14 @@
       V.chime("day");setView(t("n.morning"),"");sync("morning");
       await say(t("say.morning"),my);
       dawn();
-    }catch(e){if(e!==CANCEL)throw e}
+    }catch(e){fail(e,dawn)}
   }
   const sel=new Set();
   const chip=(i,attr,pressed)=>`<button class="chip" data-${attr}="${i}"${pressed!=null?` aria-pressed="${pressed}"`:""}>${esc(st.deal[i].n)}</button>`;
   const status=()=>`<div class="meta"><span>${esc(t("n.alive",{n:alive().length}))}</span><span>${esc(t("mafia.team.m"))} ${aliveM()} · ${esc(t("mafia.team.c"))} ${alive().length-aliveM()}</span></div>`;
-  function dayStart(){V.speak(t("say.discuss"));dayView()}
+  function dayStart(){st.vote=null;V.speak(t("say.discuss"));dayView()}
   function nightNext(my){
-    say(t("say.dayEnd"),my).then(()=>runNight()).catch(e=>{if(e!==CANCEL)throw e});
+    say(t("say.dayEnd"),my).then(()=>runNight()).catch(e=>fail(e,()=>runNight()));
   }
   function resolveDawn(idx){
     const dead=idx.map(i=>st.deal[i]);dead.forEach(p=>p.alive=false);
@@ -236,7 +252,8 @@
     if(st.hostPlays){resolveDawn([...suggestDead()]);return}
     let pre=false;
     if(actOn()&&Object.keys(st.picks).length){suggestDead().forEach(i=>sel.add(i));pre=true}
-    $("mplay").innerHTML=`<div class="pass"><div class="bigicon">${A.ico("sun")}</div><h2>${esc(t("n.morning"))}</h2><p>${esc(t("n.pickDead"))}</p>${pre?`<p class="note">${esc(t("picks.fill"))}</p>`:""}</div>${status()}
+    const tie=pre&&mafiaTie();
+    $("mplay").innerHTML=`<div class="pass"><div class="bigicon">${A.ico("sun")}</div><h2>${esc(t("n.morning"))}</h2><p>${esc(t("n.pickDead"))}</p>${pre?`<p class="note">${esc(t(tie?"picks.tie":"picks.fill"))}</p>`:""}</div>${status()}
       <div class="chips wrap" id="dChips">${alive().map(p=>chip(st.deal.indexOf(p),"p",sel.has(st.deal.indexOf(p)))).join("")}</div>
       <div class="row"><button class="main" id="dGo">${esc(t("n.announce"))}</button></div>`;
   }
@@ -262,7 +279,7 @@
       const w=winner();
       if(w)return end(w,my);
       next(my);
-    }catch(e){if(e!==CANCEL)throw e}
+    }catch(e){fail(e,()=>{const w=winner(),m2=++st.run;if(w)end(w,m2);else next(m2)})}
   }
   async function end(w,my){
     V.chime(w==="city"?"day":"alert");V.keepAwake(false);sync("end",w);
@@ -271,10 +288,13 @@
       <div class="row"><button class="main" id="again">${esc(t("n.newGame"))}</button></div>`;
     try{await say(msg,my)}catch(e){if(e!==CANCEL)throw e}
   }
-  function dayView(){
-    sync("day");
+  /* التصويت: لمسة للاختيار ثم زر تأكيد — لا إقصاء بلمسة خاطئة */
+  function dayView(noSync){
+    if(!noSync)sync("day");
+    const v=st.vote;
+    const ok=v==null?"":`<div class="row"><button class="main" id="vOk">${esc(v==="x"?t("n.confirmTie"):t("n.confirmOut",{n:st.deal[v].n}))}</button></div>`;
     $("mplay").innerHTML=`<div class="pass"><div class="bigicon">${A.ico("chat")}</div><h2>${esc(t("n.discuss"))}</h2><p>${esc(t("n.pickOut"))}</p></div>${status()}
-      <div class="chips wrap" id="vChips">${alive().map(p=>chip(st.deal.indexOf(p),"v")).join("")}<button class="chip" data-v="x">${esc(t("n.tie"))}</button></div>`;
+      <div class="chips wrap" id="vChips">${alive().map(p=>{const i=st.deal.indexOf(p);return chip(i,"v",v===i)}).join("")}<button class="chip" data-v="x" aria-pressed="${v==="x"}">${esc(t("n.tie"))}</button></div>${ok}`;
   }
   function stop(){
     st.run++;V.cancel();V.keepAwake(false);closeAct();
@@ -296,7 +316,7 @@
       b.innerHTML=`<p class="note">${esc(t("room.note"))}</p>${lob.state==="err"?`<p class="note err">${esc(t("room.err"))}</p>`:""}<button class="main" id="lcreate" style="width:100%">${esc(t("room.create"))}</button>`;
     else if(lob.state==="opening")b.innerHTML=`<p class="note">${esc(t("room.opening"))}</p>`;
     else b.innerHTML=`<div class="roomcode"><small>${esc(t("room.code"))}</small><b>${esc(H.code)}</b></div>
-      <div class="row"><button class="main alt" id="lcopy">${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" id="lshare">${esc(t("room.share"))}</button>`:""}<button class="main alt" id="lclose">✖ ${esc(t("room.close"))}</button></div>
+      <div class="row"><button class="main alt" id="lcopy">${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" id="lshare">${esc(t("room.share"))}</button>`:""}<button class="main alt" id="lclose">${A.ico("close")} ${esc(t("room.close"))}</button></div>
       <label class="mrow"><span>${esc(t("room.hostPlays"))}</span><input type="checkbox" id="lplay"${st.hostPlays?" checked":""}></label>
       <label class="mrow"><span>${esc(t("picks.opt"))}</span><input type="checkbox" id="lpick"${st.pickOn||st.hostPlays?" checked":""}${st.hostPlays?" disabled":""}></label>
       <h3 class="lh">${esc(t("room.lobby",{n:H.players.length}))}</h3>
@@ -343,7 +363,7 @@
       }else{
         const ph=js.alive?(js.phase==="night"?`<div class="phase night">${esc(t("join.night"))}</div>`:js.phase==="day"?`<div class="phase day">${esc(t("join.day"))}</div>`:js.phase==="morning"?`<div class="phase day">${esc(t("n.morning"))}</div>`:""):`<div class="phase dead">${esc(t("join.dead"))}</div>`;
         const A2=js.act&&js.act.max===2,sel2=js.sel||[];
-        const actPanel=js.alive&&js.act?`<div class="actbox"><h3>${esc(t("act."+js.act.kind))}</h3><div class="chips wrap" id="jtargets">${js.act.targets.map(x=>`<button class="chip" data-tg="${x.i}" aria-pressed="${A2?sel2.includes(x.i):js.pick===x.i}">${esc(x.n)}</button>`).join("")}${A2?"":`<button class="chip" data-tg="x" aria-pressed="${js.pick===null}">${esc(t("act.skip"))}</button>`}</div>${A2?(sel2.length?`<p class="note">${esc(t("act.sent",{n:sel2.map(k=>(js.act.targets.find(x=>x.i===k)||{}).n).join(", ")}))}</p>`:""):js.pick!==undefined?`<p class="note">${esc(t("act.sent",{n:js.pick===null?t("act.skipped"):(js.act.targets.find(x=>x.i===js.pick)||{}).n}))}</p>`:""}</div>`:"";
+        const actPanel=js.alive&&js.act?`<div class="actbox"><h3>${esc(t("act."+js.act.kind))}</h3><div class="chips wrap" id="jtargets">${js.act.targets.map(x=>`<button class="chip" data-tg="${x.i}" aria-pressed="${A2?sel2.includes(x.i):js.pick===x.i}">${esc(x.n)}</button>`).join("")}${A2?"":`<button class="chip" data-tg="x" aria-pressed="${js.pick===null}">${esc(t("act.skip"))}</button>`}</div>${A2?(sel2.length?`<p class="note">${esc(t("act.sent",{n:sel2.map(k=>(js.act.targets.find(x=>x.i===k)||{}).n).join(sepr())}))}</p>`:""):js.pick!==undefined?`<p class="note">${esc(t("act.sent",{n:js.pick===null?t("act.skipped"):(js.act.targets.find(x=>x.i===js.pick)||{}).n}))}</p>`:""}</div>`:"";
         const res=js.alive&&js.result?`<div class="phase day">${esc(js.result)}</div>`:"";
         body=`${ph}${actPanel}${res}<button class="cardbtn ${js.open?"":"closed"}" id="jcard">${js.open?roleCard(js.role,js.team)+`<small>${esc(t("join.tapHide"))}</small>`:`<div class="role back"><div class="bigicon">${A.ico("mafia")}</div><h2>${esc(t("join.tap"))}</h2></div>`}</button>`;
       }
@@ -458,12 +478,19 @@
         const i=+b.dataset.p;sel.has(i)?sel.delete(i):sel.add(i);b.setAttribute("aria-pressed",sel.has(i));
       }
       else if(b.dataset.v!==undefined){
-        if(b.dataset.v==="x")announce([t("say.tie")],t("say.voteDone"),nightNext);
+        const v=b.dataset.v==="x"?"x":+b.dataset.v;
+        st.vote=st.vote===v?null:v;dayView(true);
+      }
+      else if(id==="vOk"&&st.vote!=null){
+        const v=st.vote;st.vote=null;
+        /* تعادل = لا يخرج أحد وتستمر الجولة إلى الليل */
+        if(v==="x")announce([t("say.tie")],t("say.voteDone"),nightNext);
         else{
-          const p=st.deal[+b.dataset.v];p.alive=false;
+          const p=st.deal[v];p.alive=false;
           announce([V.cfg.reveal?t("say.outRole",{n:p.n,r:rn(p.id)}):t("say.out",{n:p.n})],t("say.voteDone"),nightNext);
         }
       }
+      else if(id==="nResume"&&st.resume){const f=st.resume;st.resume=null;f()}
     };
     document.addEventListener("langchange",()=>{V.refresh();cfgRows();voiceRows();lobby();Join.render()});
     // رابط دعوة: ?room=ABCD
