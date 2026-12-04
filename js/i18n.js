@@ -5,6 +5,14 @@ window.App=window.App||{};
   const LANGS=["ar","en","es"],DIR={ar:"rtl",en:"ltr",es:"ltr"};
   const T={
     "title":["كأس العالم للعمام","Uncles World Cup","Copa Mundial de los Tíos"],
+    "home.tag":["اختر لعبتك","Choose your game","Elige tu juego"],
+    "home.back":["الرئيسية","Home","Inicio"],
+    "home.quiz":["أسئلة ونقاط","Questions & points","Preguntas y puntos"],
+    "home.guess":["شخصيات وتلميحات","Characters & clues","Personajes y pistas"],
+    "home.said":["اقتباسات وأبيات","Quotes & verses","Citas y versos"],
+    "home.pic":["خمّن من الصورة","Guess from photos","Adivina por foto"],
+    "home.salfa":["اكتشف برّه السالفة","Spot the outsider","Descubre al impostor"],
+    "home.mafia":["ليل ونهار ومذيع صوتي","Night, day & voice host","Noche, día y voz"],
     "tab.quiz":["المسابقة","Quiz","Trivia"],
     "tab.guess":["خمّن","Guess Who","Adivina"],
     "tab.said":["من القائل","Who Said It","¿Quién lo dijo?"],
