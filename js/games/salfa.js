@@ -60,6 +60,10 @@
         }else{st.confirm=0;b.textContent=A.t("salfa.revealAll");$("fallbox").innerHTML=""}
       }
     };
+    A.backHooks.salfa=()=>{
+      if(!st.deck.length)return false;
+      st.deck=[];st.i=0;A.show("fplay",false);A.show("fcfg",true);return true;
+    };
     document.addEventListener("langchange",()=>{
       cats();cfg();
       if(st.deck.length){

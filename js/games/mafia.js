@@ -497,5 +497,14 @@
     const q=new URLSearchParams(location.search).get("room");
     if(q){js.code=A.roomNorm(q).slice(0,6);js.name=A.store.get("joinName","");setMode("join");Join.render()}
   };
+  /* رجوع خطوة: لعبة جارية ← ملخّص التوزيع ← الإعداد ← (الرئيسية) */
+  A.backHooks.mafia=()=>{
+    if(js.on&&!js.local&&st.mode==="join"){return false}
+    if(!st.deal.length)return false;
+    if($("mstart"))resetAll();        // شاشة ملخّص التوزيع ← الإعداد
+    else if(st.ix<st.deal.length)resetAll();   // أثناء تمرير البطاقات
+    else stop();                      // أثناء إدارة الليل/النهار ← الملخّص
+    return true;
+  };
   A.mafiaJoinFromLink=()=>!!new URLSearchParams(location.search).get("room");
 })(window.App);

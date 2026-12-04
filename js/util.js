@@ -1,6 +1,7 @@
 /* أدوات مشتركة */
 window.App=window.App||{};
 (function(A){
+  A.backHooks={};   // رجوع خطوة لكل لعبة (يملؤها كل ملف لعبة)
   A.$=id=>document.getElementById(id);
   A.esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   /* رقم عشوائي آمن بدون انحياز */
