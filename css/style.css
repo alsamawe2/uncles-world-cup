@@ -141,3 +141,9 @@ textarea{min-height:84px}
 details summary{cursor:pointer;padding:6px 0;color:var(--mute)}
 @media (min-width:700px){.tab .tl{font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Skeleton loading + المزيد ===== */
+.skel{background:linear-gradient(100deg,var(--line) 30%,var(--card) 50%,var(--line) 70%);background-size:200% 100%;animation:shimmer 1.1s linear infinite;min-height:120px}
+@keyframes shimmer{to{background-position:-200% 0}}
+.morebtn{display:inline-block;list-style:none;text-align:center;cursor:pointer;margin:4px 0}
+li.morebtn{display:block;width:100%}

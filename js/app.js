@@ -30,5 +30,10 @@
   theme();
   const h=location.hash.slice(1);
   go(A.mafiaJoinFromLink()?"mafia":TABS.includes(h)?h:"quiz");
-  if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  if("serviceWorker" in navigator){
+    /* إذا كانت هناك نسخة قديمة مثبّتة، حدّث الصفحة مرة واحدة عند استلام النسخة الجديدة */
+    const had=!!navigator.serviceWorker.controller;let reloaded=false;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
+    window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  }
 })(window.App);

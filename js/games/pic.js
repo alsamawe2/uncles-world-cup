@@ -10,12 +10,17 @@
   const mkU=()=>uq=A.Seq(null,up.length);
   const saveU=()=>A.store.set("picsV1",up);
   const listUp=()=>{
-    $("plst").innerHTML=up.map((p,i)=>`<li><img alt="" src="${p.d}"><span>${esc(p.n)}</span><button data-r="${i}" aria-label="${esc(A.t("pic.del"))}">×</button></li>`).join("")
-      ||`<li class="empty">${esc(A.t("pic.none"))}</li>`;
+    A.paged($("plst"),up.map((p,i)=>({p,i})),({p,i})=>`<li><img alt="" loading="lazy" decoding="async" width="44" height="44" src="${p.d}"><span>${esc(p.n)}</span><button data-r="${i}" aria-label="${esc(A.t("pic.del"))}">×</button></li>`,20);
+    if(!up.length)$("plst").innerHTML=`<li class="empty">${esc(A.t("pic.none"))}</li>`;
   };
   function reset(msg){
     A.Score.off();A.show("pa",false);A.show("pshow",false);cur=null;
     $("pimg").textContent=msg||A.t("pic.press");
+  }
+  /* تحميل مسبق للصورة التالية كي تظهر فورًا */
+  function preload(){
+    const peek=fq.peek&&fq.peek();if(peek==null||peek<0)return;
+    const im=new Image();im.decoding="async";im.src=A.figSrc(F[peek]);
   }
   function cats(){
     $("pcats").innerHTML=["*",...A.FIG_CATS].map(k=>
@@ -39,8 +44,8 @@
   }
   function build(){
     cats();
-    $("psug").innerHTML=(A.lang==="ar"?Data.names.split("،"):F.map(A.figName)).map(x=>`<button class="chip" data-n="${esc(x)}">${esc(x)}</button>`).join("");
-    $("credits").innerHTML=F.map(f=>`<li>${esc(A.figName(f))} — ${esc(f.a||"Wikimedia")} (${esc(f.l)})</li>`).join("");
+    A.paged($("psug"),A.lang==="ar"?Data.names.split("،"):F.map(A.figName),x=>`<button class="chip" data-n="${esc(x)}">${esc(x)}</button>`,20);
+    A.paged($("credits"),F,f=>`<li>${esc(A.figName(f))} — ${esc(f.a||"Wikimedia")} (${esc(f.l)})</li>`,20);
     listUp();
     if(cur&&mode==="world")$("pa").textContent=A.figName(cur);
     else if(!cur)$("pimg").textContent=A.t("pic.press");
@@ -59,8 +64,9 @@
       if(mode==="world"){
         const i=fq.next();if(i<0){reset(A.t("pic.empty"));return}
         cur=F[i];
-        $("pimg").innerHTML=`<img alt="" src="${A.figSrc(cur)}">`;
+        $("pimg").innerHTML=A.img(A.figSrc(cur),"");
         $("pimg").querySelector("img").onerror=function(){this.replaceWith(document.createTextNode(A.t("pic.fail")))};
+        preload();
         $("pa").textContent=A.figName(cur);A.show("pshow",true);return;
       }
       if(!up.length){$("pimg").textContent=A.t("pic.addfirst");return}

@@ -7,7 +7,7 @@
 
   function showPhoto(el,name,prefix){
     const f=A.figureByName(name);
-    el.innerHTML=esc((prefix||"")+name)+(f?`<img class="gphoto" alt="" src="${A.figSrc(f)}">`:"");
+    el.innerHTML=esc((prefix||"")+name)+(f?A.img(A.figSrc(f),"gphoto"):"");
   }
   const charLine=n=>A.t("g20.is",{n});
   function renderClues(){

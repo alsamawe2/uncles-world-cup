@@ -263,13 +263,15 @@ window.App=window.App||{};
   };
   /* محتوى كل لغة: تصنيفات وأسئلة ومواضيع واقتراحات */
   const ICON=["📜","✍️","🎨","🎬","🎵","🌍","⚽","🔬"],COLS=["#a16207","#7c3aed","#be185d","#b91c1c","#0369a1","#0e7490","#15803d","#475569"];
+  const CACHE={};   // كاش: يُبنى المحتوى مرة واحدة لكل لغة
   A.content=function(){
+    if(CACHE[A.lang])return CACHE[A.lang];
     const L=Data.lang&&Data.lang[A.lang];
     const ar=A.lines(Data.questions);
     const cats=(L?L.cats:Data.cats.map(c=>c.n)).map((n,i)=>({n,c:COLS[i],i:ICON[i]}));
     const rows=L?L.q.trim().split("\n").map(l=>l.split("|")):ar;
     const sep=L?",":"،";
-    return{
+    return CACHE[A.lang]={
       cats,
       questions:rows.map((p,i)=>({c:+p[0],q:p[1],a:p[2],k:ar[i][1]})),   // k: مفتاح ثابت (السؤال العربي)
       topics:(L?L.topics:Data.topics).trim().split("\n").map(l=>{const p=l.split("|");return{n:p[0],items:p[1].split(sep)}}),
