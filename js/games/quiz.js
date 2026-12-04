@@ -41,8 +41,8 @@
   function build(){
     const c=A.content();C=c.cats;Q=c.questions;
     st.order=shuf(Q.map((_,i)=>i));
-    $("chips").innerHTML=[{n:A.t("quiz.all"),i:"✨"},...C].map((x,i)=>
-      `<button class="chip" aria-pressed="${i-1===st.filter}" data-i="${i-1}"${i?` style="--c:${x.c}"`:""}>${x.i} ${esc(x.n)}</button>`).join("");
+    $("chips").innerHTML=[{n:A.t("quiz.all")},...C].map((x,i)=>
+      `<button class="chip" aria-pressed="${i-1===st.filter}" data-i="${i-1}"${i?` style="--c:${x.c}"`:""}>${esc(x.n)}</button>`).join("");
     if(st.cur==null){$("tag").textContent=A.t("quiz.ready");$("q").textContent=A.t("quiz.pick")}
     else{st.cur=null;$("tag").textContent=A.t("quiz.ready");$("q").textContent=A.t("quiz.pick");A.show("a",false)}
     $("next").textContent=A.t("quiz.new");counter();

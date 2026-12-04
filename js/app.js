@@ -14,11 +14,11 @@
     window.scrollTo({top:0});
   }
   /* الوضع الليلي: تلقائي ← فاتح ← داكن */
-  const THEMES=["auto","light","dark"],ICONS={auto:"🌗",light:"☀️",dark:"🌙"};
+  const THEMES=["auto","light","dark"],ICONS={auto:"auto",light:"sun",dark:"moon"};
   function theme(set){
     let m=A.store.get("theme","auto");if(set)m=set;
     document.documentElement.dataset.theme=m==="auto"?"":m;
-    $("themeBtn").textContent=ICONS[m];
+    $("themeBtn").innerHTML=A.ico(ICONS[m]);
     A.store.set("theme",m);
   }
   A.Score.init();

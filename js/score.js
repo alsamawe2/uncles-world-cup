@@ -16,7 +16,7 @@
   };
   function render(){
     const o=S.players.map((_,i)=>i).sort((a,b)=>S.players[b].s-S.players[a].s);
-    $("plist").innerHTML=o.map((i,r)=>`<li><span class="rank">${r===0&&S.players[i].s>0?"🥇":r===1&&S.players[i].s>0?"🥈":r===2&&S.players[i].s>0?"🥉":""}</span><span>${esc(S.players[i].n)}</span><b>${S.players[i].s}</b><button data-r="${i}" aria-label="${esc(A.t("players.del"))}">×</button></li>`).join("")
+    $("plist").innerHTML=o.map((i,r)=>`<li><span class="rank">${S.players[i].s>0?r+1:""}</span><span>${esc(S.players[i].n)}</span><b>${S.players[i].s}</b><button data-r="${i}" aria-label="${esc(A.t("players.del"))}">×</button></li>`).join("")
       ||`<li class="empty">${esc(A.t("players.empty"))}</li>`;
     $("who").innerHTML=S.players.map((p,i)=>`<button class="chip" data-w="${i}">${esc(p.n)}</button>`).join("")+`<button class="chip" data-w="x">${esc(A.t("award.none"))}</button>`;
     if(S.open&&!S.awarded&&S.players.length)A.show("award",true);

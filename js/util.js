@@ -44,4 +44,5 @@ window.App=window.App||{};
   };
   /* صورة بتحميل كسول + هيكل عظمي (skeleton) حتى تكتمل */
   A.img=(src,cls="",alt="")=>`<img class="${cls} skel" loading="lazy" decoding="async" width="256" height="256" alt="${A.esc(alt)}" src="${A.esc(src)}" onload="this.classList.remove('skel')">`;
+  A.ico=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 })(window.App);
