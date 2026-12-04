@@ -18,7 +18,7 @@
   const BASE={id:"good",t:"c",ic:"🏘️"};
   const ICON=Object.fromEntries([...ROLES,BASE].map(r=>[r.id,r.ic]));
   A.roleIcon=id=>ICON[id]||"🙂";
-  const st={mode:"local",n:8,cnt:ROLES.map(r=>r.def),deal:[],ix:0,confirm:0,run:0,night:0,paused:false,skip:false};
+  const st={picks:{},cur:null,pickOn:A.store.get("pickOn",true),mode:"local",n:8,cnt:ROLES.map(r=>r.def),deal:[],ix:0,confirm:0,run:0,night:0,paused:false,skip:false};
   const CANCEL={};
   const H=A.RoomHost;
   const rn=id=>t("role."+id);
@@ -95,6 +95,53 @@
     st.deal.forEach(p=>p.ref&&H.send(p.ref,{t:"state",phase,alive:p.alive,winner:winner||null}));
   }
 
+  /* ---------- اختيار الهدف من أجهزة اللاعبين (وضع الغرفة) ---------- */
+  const actOn=()=>st.mode==="host"&&st.pickOn;
+  function openAct(step){
+    st.cur=null;renderPicks();
+    if(!actOn())return;
+    const actors=st.deal.map((p,i)=>({p,i})).filter(({p})=>p.alive&&p.ref&&(step.grp==="m"?p.t==="m":ROLES.find(r=>r.id===p.id).grp===step.grp));
+    st.cur={kind:step.kind,actors:actors.map(a=>a.i)};
+    st.picks[step.kind]=st.picks[step.kind]||{};
+    actors.forEach(({p,i})=>{
+      const targets=st.deal.map((q,j)=>({i:j,n:q.n})).filter(x=>st.deal[x.i].alive&&(step.kind==="save"||x.i!==i));
+      H.send(p.ref,{t:"act",kind:step.kind,targets});
+    });
+    renderPicks();
+  }
+  function closeAct(){
+    if(st.cur)st.cur.actors.forEach(i=>{const r=st.deal[i].ref;r&&H.send(r,{t:"actEnd"})});
+    st.cur=null;
+  }
+  function onPick(ref,m){
+    if(!st.cur)return;
+    const i=st.deal.findIndex(p=>p.ref===ref);
+    if(i<0||!st.cur.actors.includes(i))return;
+    const tgt=m.target===null?null:Number.isInteger(m.target)&&st.deal[m.target]&&st.deal[m.target].alive?m.target:undefined;
+    if(tgt===undefined)return;
+    st.picks[st.cur.kind][i]=tgt;
+    if(st.cur.kind==="check"&&tgt!=null)H.send(ref,{t:"result",target:st.deal[tgt].n,mafia:st.deal[tgt].t==="m"});
+    renderPicks();
+  }
+  function renderPicks(){
+    const b=$("nPicks");if(!b)return;
+    if(!st.cur){b.innerHTML="";return}
+    const P=st.picks[st.cur.kind]||{};
+    b.innerHTML=`<small>${esc(t("picks.h"))}</small>`+st.cur.actors.map(i=>{
+      const v=P[i];return `<div class="pk"><span>${esc(st.deal[i].n)}</span><b>${v===undefined?esc(t("picks.wait")):v===null?esc(t("act.skipped")):esc(st.deal[v].n)}</b></div>`}).join("");
+  }
+  /* النتيجة المقترحة من الاختيارات: ضحية المافيا (الأكثر أصواتًا) + قنص، مع إنقاذ الطبيب */
+  function suggestDead(){
+    const out=new Set(),P=st.picks;
+    const votes={};Object.values(P.kill||{}).forEach(v=>{if(v!=null)votes[v]=(votes[v]||0)+1});
+    const top=Math.max(0,...Object.values(votes)),tied=Object.keys(votes).filter(k=>votes[k]===top);
+    const kill=tied.length?+A.pick(tied):null;
+    const saves=new Set(Object.values(P.save||{}).filter(v=>v!=null));
+    if(kill!=null&&!saves.has(kill))out.add(kill);
+    Object.values(P.shoot||{}).forEach(v=>{if(v!=null&&!saves.has(v))out.add(v)});
+    return out;
+  }
+
   /* ---------- المذيع ---------- */
   const alive=()=>st.deal.filter(p=>p.alive);
   const aliveM=()=>alive().filter(p=>p.t==="m").length;
@@ -131,15 +178,17 @@
     const present=id=>st.deal.some(p=>p.id===id);
     const steps=[];
     const mm=ROLES.filter(r=>r.grp==="m"&&present(r.id)).map(r=>t("who."+r.id));
-    if(mm.length)steps.push({t:"🕴️ "+t("role.mafia"),wake:cap(t("say.wakeMafia",{who:names(mm)})),sleep:t("say.sleepMafia")});
+    const KIND={m:"kill",doctor:"save",sniper:"shoot",sheikh:"check"};
+    if(mm.length)steps.push({grp:"m",kind:"kill",t:"🕴️ "+t("role.mafia"),wake:cap(t("say.wakeMafia",{who:names(mm)})),sleep:t("say.sleepMafia")});
     ROLES.filter(r=>r.wake>1&&present(r.id)).sort((a,b)=>a.wake-b.wake).forEach(r=>
-      steps.push({t:r.ic+" "+rn(r.id),wake:t("say.wake."+r.id),sleep:t("say.sleep."+r.id)}));
+      steps.push({grp:r.grp,kind:KIND[r.grp],t:r.ic+" "+rn(r.id),wake:t("say.wake."+r.id),sleep:t("say.sleep."+r.id)}));
     return steps;
   }
   async function runNight(){
     const my=++st.run;st.night++;st.paused=false;st.skip=false;
-    A.show("mcfg",false);sync("night");
+    A.show("mcfg",false);sync("night");st.picks={};st.cur=null;
     $("mplay").innerHTML=`<div class="pass nightbox"><p>🌙 ${esc(t("n.night",{n:st.night}))}</p><h2 id="nTitle">${esc(t("n.sleepAll"))}</h2><p id="nSub"></p><div class="clk" id="nClock"></div></div>
+      <div class="picks" id="nPicks"></div>
       <div class="row"><button class="main alt" id="nSkip">⏭ ${esc(t("n.skip"))}</button><button class="main alt" id="nPause">⏸ ${esc(t("n.pause"))}</button><button class="main alt" id="nStop">${esc(t("n.stop"))}</button></div>`;
     V.keepAwake(true);
     try{
@@ -147,9 +196,10 @@
       await say(t("say.night"),my);
       await wait(2,my,true);
       for(const s of nightSteps()){
-        setView(s.t,"");V.chime("alert");
+        setView(s.t,"");V.chime("alert");openAct(s);
         await say(s.wake,my);
         await wait(V.cfg.wait,my);
+        closeAct();
         await say(s.sleep,my);
         await wait(1.5,my,true);
       }
@@ -163,8 +213,10 @@
   const status=()=>`<div class="meta"><span>${esc(t("n.alive",{n:alive().length}))}</span><span>🔫 ${aliveM()} · 🏘️ ${alive().length-aliveM()}</span></div>`;
   function dawn(){
     sel.clear();
-    $("mplay").innerHTML=`<div class="pass"><div class="bigicon">☀️</div><h2>${esc(t("n.morning"))}</h2><p>${esc(t("n.pickDead"))}</p></div>${status()}
-      <div class="chips wrap" id="dChips">${alive().map(p=>chip(st.deal.indexOf(p),"p",false)).join("")}</div>
+    let pre=false;
+    if(actOn()&&Object.keys(st.picks).length){suggestDead().forEach(i=>sel.add(i));pre=true}
+    $("mplay").innerHTML=`<div class="pass"><div class="bigicon">☀️</div><h2>${esc(t("n.morning"))}</h2><p>${esc(t("n.pickDead"))}</p>${pre?`<p class="note">${esc(t("picks.fill"))}</p>`:""}</div>${status()}
+      <div class="chips wrap" id="dChips">${alive().map(p=>chip(st.deal.indexOf(p),"p",sel.has(st.deal.indexOf(p)))).join("")}</div>
       <div class="row"><button class="main" id="dGo">🎙️ ${esc(t("n.announce"))}</button></div>`;
   }
   const deathLines=ps=>ps.map(p=>V.cfg.reveal?t("say.wasRole",{n:p.n,r:rn(p.id)}):p.n);
@@ -196,11 +248,11 @@
       <div class="chips wrap" id="vChips">${alive().map(p=>chip(st.deal.indexOf(p),"v")).join("")}<button class="chip" data-v="x">${esc(t("n.tie"))}</button></div>`;
   }
   function stop(){
-    st.run++;V.cancel();V.keepAwake(false);
+    st.run++;V.cancel();V.keepAwake(false);closeAct();
     st.ix=st.deal.length;card(false);
   }
   function resetAll(){
-    st.run++;V.cancel();V.keepAwake(false);
+    st.run++;V.cancel();V.keepAwake(false);closeAct();st.picks={};
     if(st.mode==="host"){H.started=false;H.players.forEach(p=>{p.last={};H.send(p,{t:"state",phase:"lobby",alive:true})})}
     st.deal=[];st.ix=0;A.show("mplay",false);A.show("mcfg",true);lobby();cfgRows();
   }
@@ -215,6 +267,7 @@
     else if(lob.state==="opening")b.innerHTML=`<p class="note">${esc(t("room.opening"))}</p>`;
     else b.innerHTML=`<div class="roomcode"><small>${esc(t("room.code"))}</small><b>${esc(H.code)}</b></div>
       <div class="row"><button class="main alt" id="lcopy">🔗 ${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" id="lshare">📤 ${esc(t("room.share"))}</button>`:""}<button class="main alt" id="lclose">✖ ${esc(t("room.close"))}</button></div>
+      <label class="mrow"><span>🎯 ${esc(t("picks.opt"))}</span><input type="checkbox" id="lpick"${st.pickOn?" checked":""}></label>
       <h3 class="lh">${esc(t("room.lobby",{n:H.players.length}))}</h3>
       ${H.players.length?`<ol class="mall">${H.players.map((p,i)=>`<li class="mrow"><span>📱 ${esc(p.name)}</span><button class="chip" data-kick="${i}">${esc(t("room.kick"))}</button></li>`).join("")}</ol>`:`<p class="note">${esc(t("room.waiting"))}</p>`}`;
   }
@@ -223,7 +276,8 @@
     H.open({
       open:()=>{lob.state="open";lobby();cfgRows()},
       change:()=>{if(lob.state==="open"){lobby();if(!H.started)cfgRows()}},
-      error:e=>{lob.state="err";lobby()}
+      error:e=>{lob.state="err";lobby()},
+      pick:onPick
     });
   }
   function setMode(m){
@@ -237,7 +291,7 @@
   }
 
   /* ---------- جهاز اللاعب (الانضمام لغرفة) ---------- */
-  const js={code:"",name:"",on:false,role:null,team:null,phase:"wait",alive:true,winner:null,open:false,err:""};
+  const js={act:null,pick:undefined,result:"",code:"",name:"",on:false,role:null,team:null,phase:"wait",alive:true,winner:null,open:false,err:""};
   const Join={
     leave(){A.RoomJoin.leave();js.on=false;js.role=null;js.phase="wait";js.alive=true;js.winner=null;js.open=false;js.err="";Join.render()},
     render(){
@@ -256,7 +310,9 @@
         body=`<div class="pass"><div class="bigicon">⏳</div><p>${esc(t("join.wait"))}</p></div>`;
       }else{
         const ph=js.alive?(js.phase==="night"?`<div class="phase night">🌙 ${esc(t("join.night"))}</div>`:js.phase==="day"?`<div class="phase day">🗣️ ${esc(t("join.day"))}</div>`:js.phase==="morning"?`<div class="phase day">☀️ ${esc(t("n.morning"))}</div>`:""):`<div class="phase dead">${esc(t("join.dead"))}</div>`;
-        body=`${ph}<button class="cardbtn ${js.open?"":"closed"}" id="jcard">${js.open?roleCard(js.role,js.team)+`<small>${esc(t("join.tapHide"))}</small>`:`<div class="role back"><div class="bigicon">🎭</div><h2>${esc(t("join.tap"))}</h2></div>`}</button>`;
+        const actPanel=js.alive&&js.act?`<div class="actbox"><h3>${esc(t("act.".concat(js.act.kind)))}</h3><div class="chips wrap" id="jtargets">${js.act.targets.map(x=>`<button class="chip" data-tg="${x.i}" aria-pressed="${js.pick===x.i}">${esc(x.n)}</button>`).join("")}<button class="chip" data-tg="x" aria-pressed="${js.pick===null}">${esc(t("act.skip"))}</button></div>${js.pick!==undefined?`<p class="note">✔ ${esc(t("act.sent",{n:js.pick===null?t("act.skipped"):(js.act.targets.find(x=>x.i===js.pick)||{}).n}))}</p>`:""}</div>`:"";
+        const res=js.alive&&js.result?`<div class="phase day">${esc(js.result)}</div>`:"";
+        body=`${ph}${actPanel}${res}<button class="cardbtn ${js.open?"":"closed"}" id="jcard">${js.open?roleCard(js.role,js.team)+`<small>${esc(t("join.tapHide"))}</small>`:`<div class="role back"><div class="bigicon">🎭</div><h2>${esc(t("join.tap"))}</h2></div>`}</button>`;
       }
       b.innerHTML=`<div class="meta"><span>${esc(t("join.in",{c:js.code,n:js.name}))}</span><button class="chip" id="jleave">${esc(t("join.leave"))}</button></div>${body}`;
     },
@@ -269,7 +325,11 @@
         msg(m){
           if(m.t==="ok"){js.on=true;js.name=m.name;A.store.set("joinName",m.name);Join.render()}
           else if(m.t==="deal"){js.role=m.role;js.team=m.team;js.open=false;if(navigator.vibrate)navigator.vibrate(80);Join.render()}
+          else if(m.t==="act"){js.act={kind:m.kind,targets:m.targets};js.pick=undefined;js.result="";if(navigator.vibrate)navigator.vibrate([80,40,80]);Join.render()}
+          else if(m.t==="actEnd"){js.act=null;Join.render()}
+          else if(m.t==="result"){js.result=t(m.mafia?"act.isMafia":"act.notMafia",{n:m.target});Join.render()}
           else if(m.t==="state"){
+            if(m.phase!=="night"){js.act=null;js.result=""}
             const was=js.phase;js.phase=m.phase;js.alive=m.alive;js.winner=m.winner;
             if(m.phase==="lobby"){js.role=null}
             if(was!==m.phase&&navigator.vibrate)navigator.vibrate(m.phase==="night"?[60,40,60]:40);
@@ -300,10 +360,15 @@
       else if(b.id==="lshare")navigator.share({title:t("title"),url:H.link()}).catch(()=>{});
       else if(b.dataset.kick!==undefined)H.kick(H.players[+b.dataset.kick]);
     };
+    $("mlobby").onchange=e=>{if(e.target.id==="lpick"){st.pickOn=e.target.checked;A.store.set("pickOn",st.pickOn)}};
     $("mjoin").onclick=e=>{
       const b=e.target.closest("button");if(!b)return;
       if(b.id==="jgo")Join.go();else if(b.id==="jleave")Join.leave();
       else if(b.id==="jcard"){js.open=!js.open;Join.render()}
+      else if(b.dataset.tg!==undefined){
+        js.pick=b.dataset.tg==="x"?null:+b.dataset.tg;
+        A.RoomJoin.send({t:"pick",target:js.pick});Join.render();
+      }
     };
     $("mjoin").oninput=e=>{if(e.target.id==="jcode")js.code=e.target.value.toUpperCase();if(e.target.id==="jname")js.name=e.target.value};
     $("mset").onclick=e=>{

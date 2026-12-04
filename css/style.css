@@ -147,3 +147,11 @@ details summary{cursor:pointer;padding:6px 0;color:var(--mute)}
 @keyframes shimmer{to{background-position:-200% 0}}
 .morebtn{display:inline-block;list-style:none;text-align:center;cursor:pointer;margin:4px 0}
 li.morebtn{display:block;width:100%}
+
+/* ===== اختيار الهدف ليلًا ===== */
+.actbox{background:#0f1426;color:#eef1fa;border-radius:var(--r);padding:14px;margin:10px 0;box-shadow:var(--shadow)}
+.actbox h3{margin:0 0 8px;color:#fbbf24}
+.actbox .chip{background:#1a2140;color:#eef1fa;border-color:#2c3560}
+.actbox .chip[aria-pressed="true"]{background:#fbbf24;color:#0f1426;border-color:#fbbf24}
+.picks{margin:10px 0;color:var(--mute);font-size:.9rem}
+.picks .pk{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin-top:4px;color:var(--ink)}
