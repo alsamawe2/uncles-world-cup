@@ -41,7 +41,8 @@
     $("fdeal").onclick=()=>{
       const names=$("fnames").value.split("\n").map(t=>t.trim()).filter(Boolean);
       let c=$("fcat").value;c=(c==="*"||!T[+c])?A.rnd(T.length):+c;
-      st.cat=T[c].n;st.topic=A.pick(T[c].items);
+      const ii=A.rnd(T[c].items.length);
+      st.ci=c;st.ii=ii;st.len=T[c].items.length;st.cat=T[c].n;st.topic=T[c].items[ii];
       const out=new Set(shuf([...Array(st.n).keys()]).slice(0,st.o));
       st.deck=[...Array(st.n).keys()].map(k=>({n:names[k]||A.t("player",{n:k+1}),o:out.has(k)}));
       st.i=0;st.confirm=0;A.show("fcfg",false);A.show("fplay",true);card(false);
@@ -59,6 +60,14 @@
         }else{st.confirm=0;b.textContent=A.t("salfa.revealAll");$("fallbox").innerHTML=""}
       }
     };
-    document.addEventListener("langchange",()=>{cats();cfg();if(st.deck.length)card(false)});
+    document.addEventListener("langchange",()=>{
+      cats();cfg();
+      if(st.deck.length){
+        /* إعادة ترجمة الموضوع عند تغيير اللغة إن كانت القائمتان متطابقتين (نفس الترتيب والعدد) */
+        const L=T[st.ci];
+        if(L){st.cat=L.n;if(L.items.length===st.len)st.topic=L.items[st.ii]}
+        card(false);
+      }
+    });
   };
 })(window.App);

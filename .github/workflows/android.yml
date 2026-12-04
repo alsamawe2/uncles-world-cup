@@ -49,6 +49,7 @@ jobs:
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's/android:allowBackup="true"/android:allowBackup="false"/' "$M"
           grep -q usesCleartextTraffic "$M" || sed -i 's/<application/<application android:usesCleartextTraffic="false"/' "$M"
+          grep -q android.permission.VIBRATE "$M" || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' "$M"
           cat "$M"
           B=android/app/build.gradle
           sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" "$B"
@@ -59,6 +60,7 @@ jobs:
         run: ./gradlew --no-daemon assembleDebug
 
       - name: Build release AAB (Google Play)
+        if: env.HAS_KEYSTORE == 'true'
         working-directory: android
         run: ./gradlew --no-daemon bundleRelease
 
@@ -81,7 +83,8 @@ jobs:
         run: |
           mkdir out
           cp android/app/build/outputs/apk/debug/app-debug.apk out/uncles-world-cup.apk
-          cp android/app/build/outputs/bundle/release/app-release.aab out/uncles-world-cup.aab
+          # AAB يُنشر فقط إذا كان موقّعًا بمفتاح الرفع (غير الموقّع لا يقبله Google Play)
+          if [ "$HAS_KEYSTORE" = "true" ]; then cp android/app/build/outputs/bundle/release/app-release.aab out/uncles-world-cup.aab; fi
           ls -la out
 
       - uses: actions/upload-artifact@v4
@@ -95,4 +98,4 @@ jobs:
         run: |
           gh release delete android-latest --yes --cleanup-tag || true
           gh release create android-latest out/* --title "Android build ${{ github.run_number }}" \
-            --notes "APK for direct install; AAB for Google Play (signed only if keystore secrets are set)." --prerelease
+            --notes "APK for direct install. The Google Play AAB is attached only when the upload-key secrets are configured." --prerelease

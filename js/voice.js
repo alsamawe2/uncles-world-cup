@@ -10,7 +10,7 @@
     voices:[],
     save(){A.store.set("voiceCfg",V.cfg)}
   };
-  let token=0;
+  let token=0,pend=null;   // pend: إنهاء النطق الجاري (يُستدعى عند الإلغاء/التخطي)
   function loadVoices(){
     if(!V.supported||NT)return;
     V.all=synth.getVoices();
@@ -26,11 +26,17 @@
   };
   /* ينطق النص ويعيد وعدًا ينتهي عند انتهاء النطق (أو إلغائه) */
   V.speak=function(text){
+    /* إزالة علامات عزل الاتجاه (FSI/PDI) قبل النطق */
+    text=String(text).replace(/[\u2066-\u2069]/g,"");
     return new Promise(res=>{
       if(!V.cfg.on||!V.supported){res();return}
       if(NT){
         const my=++token;if(A.Sfx)A.Sfx.duck(true);
-        const fin=()=>{if(A.Sfx&&my===token)A.Sfx.duck(false);res()};
+        let done=false;
+        const fin=()=>{if(done)return;done=true;clearTimeout(tm);if(pend===fin)pend=null;if(A.Sfx&&my===token)A.Sfx.duck(false);res()};
+        /* مهلة احتياطية: لا يتعلّق الليل إن لم تُرجع إضافة النطق نتيجة */
+        const tm=setTimeout(fin,4000+text.length*160/V.cfg.rate);
+        pend=fin;
         Promise.resolve(NT.stop()).catch(()=>{}).then(()=>NT.speak({text,lang:LOC[A.lang],rate:V.cfg.rate,pitch:V.cfg.pitch,volume:1,category:"ambient"})).then(fin,fin);
         return;
       }
@@ -38,14 +44,20 @@
       const u=new SpeechSynthesisUtterance(text),v=V.pickVoice();
       u.lang=v?v.lang:LOC[A.lang];if(v)u.voice=v;
       u.rate=V.cfg.rate;u.pitch=V.cfg.pitch;
-      let done=false;const fin=()=>{if(!done){done=true;clearTimeout(t);if(A.Sfx&&my===token)A.Sfx.duck(false);res()}};
+      let done=false;const fin=()=>{if(!done){done=true;clearTimeout(t);if(pend===fin)pend=null;if(A.Sfx&&my===token)A.Sfx.duck(false);res()}};
+      pend=fin;
       /* بعض المتصفحات لا تُطلق onend؛ مهلة احتياطية بحسب طول الجملة */
       const t=setTimeout(fin,3000+text.length*140/V.cfg.rate);
       u.onend=u.onerror=fin;
       synth.speak(u);
     });
   };
-  V.cancel=function(){token++;if(NT){try{NT.stop()}catch(e){}}else if(V.supported)synth.cancel();if(A.Sfx)A.Sfx.duck(false)};
+  V.cancel=function(){
+    token++;const p=pend;pend=null;
+    if(NT){try{Promise.resolve(NT.stop()).catch(()=>{})}catch(e){}}else if(V.supported)synth.cancel();
+    if(A.Sfx)A.Sfx.duck(false);
+    if(p)p();   // إنهاء الانتظار فورًا (يعمل «تخطٍّ» و«إيقاف» حتى لو لم يُرجع محرك النطق شيئًا)
+  };
   /* مؤثرات: night | day | tick | alert */
   let ac;
   V.chime=function(kind){
@@ -63,11 +75,14 @@
     }catch(e){}
   };
   /* إبقاء الشاشة مضاءة أثناء إدارة اللعبة */
-  let lock=null;
+  let lock=null,want=false;
   V.keepAwake=async function(on){
+    want=!!on;
     try{
-      if(on&&"wakeLock" in navigator)lock=await navigator.wakeLock.request("screen");
-      else if(lock){await lock.release();lock=null}
-    }catch(e){}
+      if(on&&"wakeLock" in navigator){if(!lock){lock=await navigator.wakeLock.request("screen");lock.addEventListener&&lock.addEventListener("release",()=>{lock=null})}}
+      else if(!on&&lock){const l=lock;lock=null;await l.release()}
+    }catch(e){lock=null}
   };
+  /* المتصفح يُسقط القفل عند الخروج من التطبيق: يُعاد طلبه عند العودة إن كانت اللعبة جارية */
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&want&&!lock)V.keepAwake(true)});
 })(window.App);

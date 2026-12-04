@@ -24,7 +24,6 @@ window.App=window.App||{};
     "tab.salfa":["برّه السالفة","Out of the Loop","El impostor"],
     "tab.mafia":["المافيا","Mafia","Mafia"],
     "theme":["الوضع الليلي/النهاري","Light / dark mode","Modo claro / oscuro"],
-    "lang":["اللغة","Language","Idioma"],
     "common.yes":["نعم","Yes","Sí"],"common.no":["لا","No","No"],"common.maybe":["تقريبًا","Sort of","Más o menos"],
     "common.confirm":["اضغط مرة ثانية للتأكيد","Tap again to confirm","Toca otra vez para confirmar"],
     "common.hide":["إخفاء","Hide","Ocultar"],
@@ -88,7 +87,6 @@ window.App=window.App||{};
     "said.start":["اضغط الزر لبدء السؤال","Press the button to start","Pulsa el botón para empezar"],
     "said.award.who":["من عرف القائل؟","Who knew the author?","¿Quién conocía al autor?"],
     "said.award.verse":["من أكمل البيت؟","Who completed the verse?","¿Quién completó el verso?"],
-    "arabicOnly":["هذا القسم محتواه عربي فقط.","This section is Arabic-only content.","Esta sección solo tiene contenido en árabe."],
     /* الصورة */
     "pic.world":["شخصيات عالمية","World figures","Personajes del mundo"],
     "pic.mine":["صوري أنا","My photos","Mis fotos"],
@@ -119,8 +117,6 @@ window.App=window.App||{};
     "pic.addedBad":[" (تعذّر {b})"," ({b} failed)"," ({b} fallaron)"],
     "pic.none":["لا توجد صور بعد.","No photos yet.","Aún no hay fotos."],
     "pic.del":["حذف","Delete","Eliminar"],
-    "credits.h":["حقوق الصور","Photo credits","Créditos de las fotos"],
-    "credits.sub":["صور الشخصيات من ويكيميديا كومنز بتراخيص حرة.","Portraits from Wikimedia Commons under free licenses.","Retratos de Wikimedia Commons con licencias libres."],
     /* برّه السالفة */
     "salfa.sub":["الكل يعرف الموضوع إلا برّه السالفة. لمّحوا ثم صوّتوا عليه.","Everyone knows the topic except the outsider. Hint, then vote.","Todos conocen el tema menos el impostor. Den pistas y voten."],
     "salfa.players":["عدد اللاعبين","Players","Jugadores"],
@@ -155,6 +151,14 @@ window.App=window.App||{};
     "mafia.players":["عدد اللاعبين","Players","Jugadores"],
     "mafia.good":["مواطن (الباقي)","Citizen (the rest)","Ciudadano (el resto)"],
     "mafia.sum":["المافيا: {m} · المدينة: {c}","Mafia: {m} · Town: {c}","Mafia: {m} · Pueblo: {c}"],
+    "mafia.noMafia":["أضف دور مافيا واحدًا على الأقل","Add at least one mafia role","Añade al menos un rol de mafia"],
+    "mafia.tooManyM":["المافيا يجب أن تكون أقل من بقية اللاعبين","The mafia must be fewer than the rest of the players","La mafia debe ser menos que el resto de jugadores"],
+    "n.err":["توقّف المذيع","The moderator stopped","El moderador se detuvo"],
+    "n.errSub":["حدث خطأ غير متوقع. تابع اللعب أو أوقف الجولة.","Something went wrong. Continue the game or stop the round.","Algo salió mal. Continúa la partida o detén la ronda."],
+    "n.resumeGame":["متابعة","Continue","Continuar"],
+    "n.confirmOut":["تأكيد خروج {n}","Confirm: {n} is out","Confirmar: {n} queda fuera"],
+    "n.confirmTie":["تأكيد: لا أحد يخرج (تعادل)","Confirm: nobody is out (tie)","Confirmar: nadie sale (empate)"],
+    "picks.tie":["تعادلت أصوات المافيا: لا أحد يموت هذه الليلة.","The mafia vote is tied: nobody dies tonight.","Empate en el voto de la mafia: nadie muere esta noche."],
     "mafia.tooMany":["عدد الأدوار أكبر من عدد اللاعبين","More roles than players","Hay más roles que jugadores"],
     "mafia.names":["أسماء اللاعبين (اختياري)، اسم لكل سطر","Names (optional), one per line","Nombres (opcional), uno por línea"],
     "mafia.deal":["وزّع البطاقات عشوائيًا","Deal cards randomly","Repartir cartas al azar"],
@@ -278,17 +282,16 @@ window.App=window.App||{};
     "join.night":["الليل — أغمض عينيك","Night — close your eyes","Noche: cierra los ojos"],
     "join.day":["النهار — ناقشوا وصوّتوا","Day — discuss and vote","Día: debatan y voten"],
     "join.dead":["تم إقصاؤك","You've been eliminated","Has sido eliminado"],
-    "join.alive":["أنت حيّ","You're alive","Sigues vivo"],
     "join.lost":["انقطع الاتصال بالمنظّم.","Lost connection to the host.","Se perdió la conexión con el anfitrión."],
     "join.leave":["مغادرة","Leave","Salir"],
     /* حول */
-    "about.dev":["Developed by Yousef Mansour","Developed by Yousef Mansour","Developed by Yousef Mansour"]
   };
   A.lang=A.store.get("lang",null)||"ar";
   if(!LANGS.includes(A.lang))A.lang="ar";
   A.t=(k,v)=>{
     const e=T[k];let s=e?(e[LANGS.indexOf(A.lang)]??e[0]):k;
-    if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);
+    /* القيم النصية (أسماء اللاعبين…) معزولة الاتجاه FSI…PDI كي لا ينقلب ترتيبها داخل جملة عربية */
+    if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]==null?m:typeof v[x]==="string"?"\u2068"+v[x]+"\u2069":v[x]);
     return s;
   };
   /* محتوى كل لغة: تصنيفات وأسئلة ومواضيع واقتراحات */
