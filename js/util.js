@@ -43,6 +43,7 @@ window.App=window.App||{};
     draw();
   };
   /* صورة بتحميل كسول + هيكل عظمي (skeleton) حتى تكتمل */
-  A.img=(src,cls="",alt="")=>`<img class="${cls} skel" loading="lazy" decoding="async" width="256" height="256" alt="${A.esc(alt)}" src="${A.esc(src)}" onload="this.classList.remove('skel')">`;
+  A.img=(src,cls="",alt="")=>`<img class="${cls} skel" loading="lazy" decoding="async" width="256" height="256" alt="${A.esc(alt)}" src="${A.esc(src)}">`;
+  document.addEventListener("load",e=>{const i=e.target;if(i&&i.tagName==="IMG")i.classList.remove("skel")},true);   // بدون onload مضمّن (متوافق مع CSP)
   A.ico=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 })(window.App);

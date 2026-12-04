@@ -261,6 +261,7 @@ window.App=window.App||{};
     "join.go":["انضمام","Join","Unirse"],
     "join.connecting":["جارٍ الاتصال…","Connecting…","Conectando…"],
     "join.fail":["تعذّر الانضمام: تحقق من الرمز.","Couldn't join — check the code.","No se pudo unir: revisa el código."],
+    "join.full":["الغرفة ممتلئة.","The room is full.","La sala está llena."],
     "join.started":["اللعبة بدأت بالفعل.","The game already started.","La partida ya empezó."],
     "join.in":["أنت في الغرفة {c} باسم {n}","You're in room {c} as {n}","Estás en la sala {c} como {n}"],
     "join.wait":["بانتظار المنظّم ليوزّع الأدوار…","Waiting for the host to deal roles…","Esperando a que el anfitrión reparta…"],

@@ -19,6 +19,7 @@
   A.roleIcon=id=>A.ico(ICON[id]||"citizen");
   const st={picks:{},cur:null,pickOn:A.store.get("pickOn",true),mode:"local",n:8,cnt:ROLES.map(r=>r.def),deal:[],ix:0,confirm:0,run:0,night:0,paused:false,skip:false};
   const CANCEL={};
+  const ROLE_IDS=[...ROLES.map(r=>r.id),"good"],KINDS=["kill","save","suspect","check"],PHASES=["lobby","dealt","night","morning","day","end"];
   const H=A.RoomHost;
   const rn=id=>t("role."+id);
 
@@ -307,7 +308,7 @@
     render(){
       const b=$("jbox");if(!b)return;
       if(!js.on){
-        b.innerHTML=`<label class="mrow"><span>${esc(t("join.code"))}</span><input id="jcode" class="qin code" maxlength="4" autocapitalize="characters" autocomplete="off" value="${esc(js.code)}"></label>
+        b.innerHTML=`<label class="mrow"><span>${esc(t("join.code"))}</span><input id="jcode" class="qin code" maxlength="6" autocapitalize="characters" autocomplete="off" value="${esc(js.code)}"></label>
           <label class="mrow"><span>${esc(t("join.name"))}</span><input id="jname" class="qin" maxlength="24" value="${esc(js.name)}"></label>
           ${js.err?`<p class="note err">${esc(js.err)}</p>`:""}
           <button class="main" id="jgo" style="width:100%">${esc(t("join.go"))}</button>`;
@@ -317,38 +318,38 @@
       if(js.phase==="end"){
         body=`<div class="role ${js.winner==="city"?"c":"m"} flip"><div class="bigicon">${A.ico(js.winner==="city"?"trophy":"mafia")}</div><h2>${esc(t(js.winner==="city"?"n.winCity":"n.winMafia"))}</h2></div>`;
       }else if(!js.role){
-        body=`<div class="pass"><div class="bigicon">⏳</div><p>${esc(t("join.wait"))}</p></div>`;
+        body=`<div class="pass"><div class="bigicon">${A.ico("mafia")}</div><p>${esc(t("join.wait"))}</p></div>`;
       }else{
-        const ph=js.alive?(js.phase==="night"?`<div class="phase night">${esc(t("join.night"))}</div>`:js.phase==="day"?`<div class="phase day">${esc(t("join.day"))}</div>`:js.phase==="morning"?`<div class="phase day">☀️ ${esc(t("n.morning"))}</div>`:""):`<div class="phase dead">${esc(t("join.dead"))}</div>`;
+        const ph=js.alive?(js.phase==="night"?`<div class="phase night">${esc(t("join.night"))}</div>`:js.phase==="day"?`<div class="phase day">${esc(t("join.day"))}</div>`:js.phase==="morning"?`<div class="phase day">${esc(t("n.morning"))}</div>`:""):`<div class="phase dead">${esc(t("join.dead"))}</div>`;
         const A2=js.act&&js.act.max===2,sel2=js.sel||[];
         const actPanel=js.alive&&js.act?`<div class="actbox"><h3>${esc(t("act."+js.act.kind))}</h3><div class="chips wrap" id="jtargets">${js.act.targets.map(x=>`<button class="chip" data-tg="${x.i}" aria-pressed="${A2?sel2.includes(x.i):js.pick===x.i}">${esc(x.n)}</button>`).join("")}${A2?"":`<button class="chip" data-tg="x" aria-pressed="${js.pick===null}">${esc(t("act.skip"))}</button>`}</div>${A2?(sel2.length?`<p class="note">${esc(t("act.sent",{n:sel2.map(k=>(js.act.targets.find(x=>x.i===k)||{}).n).join(", ")}))}</p>`:""):js.pick!==undefined?`<p class="note">${esc(t("act.sent",{n:js.pick===null?t("act.skipped"):(js.act.targets.find(x=>x.i===js.pick)||{}).n}))}</p>`:""}</div>`:"";
         const res=js.alive&&js.result?`<div class="phase day">${esc(js.result)}</div>`:"";
-        body=`${ph}${actPanel}${res}<button class="cardbtn ${js.open?"":"closed"}" id="jcard">${js.open?roleCard(js.role,js.team)+`<small>${esc(t("join.tapHide"))}</small>`:`<div class="role back"><div class="bigicon">🎭</div><h2>${esc(t("join.tap"))}</h2></div>`}</button>`;
+        body=`${ph}${actPanel}${res}<button class="cardbtn ${js.open?"":"closed"}" id="jcard">${js.open?roleCard(js.role,js.team)+`<small>${esc(t("join.tapHide"))}</small>`:`<div class="role back"><div class="bigicon">${A.ico("mafia")}</div><h2>${esc(t("join.tap"))}</h2></div>`}</button>`;
       }
       b.innerHTML=`<div class="meta"><span>${esc(t("join.in",{c:js.code,n:js.name}))}</span><button class="chip" id="jleave">${esc(t("join.leave"))}</button></div>${body}`;
     },
     go(){
       const code=A.roomNorm($("jcode").value),name=$("jname").value.trim();
       js.code=code;js.name=name;js.err="";
-      if(code.length<4||!name){js.err=t("join.fail");Join.render();return}
+      if(code.length<6||!name){js.err=t("join.fail");Join.render();return}
       $("jgo").disabled=true;$("jgo").textContent=t("join.connecting");
       A.RoomJoin.connect(code,name,{
         msg(m){
           if(m.t==="ok"){js.on=true;js.name=m.name;A.store.set("joinName",m.name);Join.render()}
-          else if(m.t==="deal"){js.role=m.role;js.team=m.team;js.open=false;if(navigator.vibrate)navigator.vibrate(80);Join.render()}
-          else if(m.t==="act"){js.act={kind:m.kind,targets:m.targets,max:m.max||1};js.pick=undefined;js.sel=[];js.result="";if(navigator.vibrate)navigator.vibrate([80,40,80]);Join.render()}
+          else if(m.t==="deal"){js.role=ROLE_IDS.includes(m.role)?m.role:"good";js.team=m.team==="m"?"m":"c";js.open=false;if(navigator.vibrate)navigator.vibrate(80);Join.render()}
+          else if(m.t==="act"){if(!KINDS.includes(m.kind)||!Array.isArray(m.targets))return;js.act={kind:m.kind,targets:m.targets.slice(0,40).map(x=>({i:Math.trunc(+x.i)||0,n:String(x.n).slice(0,24)})),max:m.max===2?2:1};js.pick=undefined;js.sel=[];js.result="";if(navigator.vibrate)navigator.vibrate([80,40,80]);Join.render()}
           else if(m.t==="actEnd"){js.act=null;Join.render()}
-          else if(m.t==="result"){js.result=t(m.mafia?"act.isMafia":"act.notMafia",{n:m.target});Join.render()}
+          else if(m.t==="result"){js.result=t(m.mafia?"act.isMafia":"act.notMafia",{n:String(m.target).slice(0,24)});Join.render()}
           else if(m.t==="state"){
             if(m.phase!=="night"){js.act=null;js.result=""}
-            const was=js.phase;js.phase=m.phase;js.alive=m.alive;js.winner=m.winner;
+            const was=js.phase;js.phase=PHASES.includes(m.phase)?m.phase:"lobby";js.alive=!!m.alive;js.winner=m.winner==="city"?"city":m.winner==="mafia"?"mafia":null;
             if(m.phase==="lobby"){js.role=null}
             if(was!==m.phase&&navigator.vibrate)navigator.vibrate(m.phase==="night"?[60,40,60]:40);
             Join.render();
           }else if(m.t==="bye"){Join.leave();js.err=t("join.lost");Join.render()}
         },
         error(why){
-          js.on=false;js.err=why==="started"?t("join.started"):why==="nocode"?t("join.fail"):t("room.err");
+          js.on=false;js.err=why==="started"?t("join.started"):why==="full"?t("join.full"):why==="nocode"?t("join.fail"):t("room.err");
           A.RoomJoin.leave();Join.render();
         },
         close(){if(js.on){js.on=false;js.err=t("join.lost");Join.render()}}
@@ -448,7 +449,7 @@
     document.addEventListener("langchange",()=>{V.refresh();cfgRows();voiceRows();lobby();Join.render()});
     // رابط دعوة: ?room=ABCD
     const q=new URLSearchParams(location.search).get("room");
-    if(q){js.code=A.roomNorm(q).slice(0,4);js.name=A.store.get("joinName","");setMode("join");Join.render()}
+    if(q){js.code=A.roomNorm(q).slice(0,6);js.name=A.store.get("joinName","");setMode("join");Join.render()}
   };
   A.mafiaJoinFromLink=()=>!!new URLSearchParams(location.search).get("room");
 })(window.App);

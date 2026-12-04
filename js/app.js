@@ -1,5 +1,7 @@
 /* التشغيل: التبويبات + اللغة + الوضع الليلي + تسجيل الـ Service Worker */
 (function(A){
+  /* منع تضمين الصفحة داخل إطار (clickjacking) */
+  if(window.top!==window.self){document.documentElement.hidden=true;try{window.top.location=window.location.href}catch(e){}return}
   const {$}=A;
   const TABS=["quiz","guess","said","pic","salfa","mafia"];
   let cur="home";
@@ -14,9 +16,8 @@
     else{try{history.replaceState(null,"",location.pathname+location.search+(home?"":"#"+t))}catch(e){}}
     cur=t;
     TABS.forEach(x=>A.show(x,x===t));
-    A.show("home",home);A.show("tabs",!home);A.show("homeBtn",!home);
+    A.show("home",home);A.show("homeBtn",!home);
     document.body.classList.toggle("is-home",home);
-    [].forEach.call($("tabs").children,c=>c.setAttribute("aria-pressed",c.dataset.t===t));
     A.show("players",!(home||t==="salfa"||t==="mafia"));
     if(home)layoutHome();else A.Score.place(t);
     window.scrollTo({top:0});
@@ -35,7 +36,6 @@
   $("tiles").onclick=e=>{const b=e.target.closest(".tile");if(b)go(b.dataset.t)};
   $("homeBtn").onclick=()=>go("home");
   window.addEventListener("popstate",()=>{const h=location.hash.slice(1);go(TABS.includes(h)?h:"home",true)});
-  $("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)go(b.dataset.t)};
   $("langSel").onchange=e=>{A.setLang(e.target.value);go(cur)};
   $("themeBtn").onclick=()=>{const m=A.store.get("theme","auto");theme(THEMES[(THEMES.indexOf(m)+1)%3])};
   theme();

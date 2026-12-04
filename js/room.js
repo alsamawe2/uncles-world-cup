@@ -18,8 +18,16 @@
     o.config={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]};
     return o;
   }
-  const code=()=>[...Array(4)].map(()=>ALPHA[A.rnd(ALPHA.length)]).join("");
-  const norm=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  const CODE_LEN=6,MAX_PLAYERS=30;
+  const code=()=>[...Array(CODE_LEN)].map(()=>ALPHA[A.rnd(ALPHA.length)]).join("");
+  const norm=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,CODE_LEN);
+  const clean=s=>String(s==null?"":s).replace(/[\u0000-\u001f\u007f<>"'`]/g,"").trim();
+  /* رمز سرّي لكل جهاز: يمنع شخصًا آخر من انتحال مقعد لاعب منقطع */
+  function token(){
+    try{let t=sessionStorage.getItem("uwcTok");if(!t){t=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");sessionStorage.setItem("uwcTok",t)}return t}catch(e){return "t"+Math.random()}
+  }
+  /* حدّ معدل الرسائل لكل اتصال */
+  const limiter=()=>{let n=0,t0=Date.now();return()=>{const now=Date.now();if(now-t0>1000){t0=now;n=0}return ++n<=15}};
 
   /* ===== المنظّم ===== */
   const H=A.RoomHost={peer:null,code:"",players:[],started:false,cb:{}};
@@ -36,17 +44,20 @@
         else cb.error&&cb.error(e.type||"err");
       });
       peer.on("connection",conn=>{
-        let me=null;
+        let me=null;const ok=limiter();
         conn.on("data",m=>{
-          if(m&&m.t==="pick"){const who=H.players.find(p=>p.conn===conn);if(who)cb.pick&&cb.pick(who,m);return}
-          if(!m||m.t!=="join")return;
-          const nm=String(m.name||"").trim().slice(0,24)||"?";
+          if(!ok()||!m||typeof m!=="object")return;
+          if(m.t==="pick"){const who=H.players.find(p=>p.conn===conn);if(who)cb.pick&&cb.pick(who,m);return}
+          if(m.t!=="join")return;
+          const nm=clean(m.name).slice(0,24)||"?",tok=String(m.tok||"").slice(0,64);
           const old=H.players.find(p=>p.name===nm);
-          if(old&&!old.conn.open||old&&old.conn===conn){old.conn=conn;me=old}              // إعادة اتصال
+          if(old&&old.tok===tok&&(old.conn===conn||!old.conn.open)){old.conn=conn;me=old}   // إعادة اتصال بنفس الرمز السري فقط
           else if(H.started){conn.send({t:"err",why:"started"});return}
+          else if(H.players.length>=MAX_PLAYERS){conn.send({t:"err",why:"full"});return}
+          else if(me){return}
           else{
             let name=nm,k=2;while(H.players.some(p=>p.name===name))name=nm+" "+k++;
-            me={name,conn,last:{}};H.players.push(me);
+            me={name,conn,tok,last:{}};H.players.push(me);
           }
           conn.send({t:"ok",name:me.name});
           ["deal","state"].forEach(k=>me.last[k]&&conn.send(me.last[k]));   // أعد آخر حالة
@@ -74,8 +85,8 @@
     peer.on("open",()=>{
       const conn=peer.connect(PREFIX+c,{reliable:true});J.conn=conn;
       const to=setTimeout(()=>cb.error("nocode"),12000);
-      conn.on("open",()=>conn.send({t:"join",name}));
-      conn.on("data",m=>{clearTimeout(to);if(m.t==="err")cb.error(m.why);else cb.msg(m)});
+      conn.on("open",()=>conn.send({t:"join",name,tok:token()}));
+      conn.on("data",m=>{clearTimeout(to);if(!m||typeof m!=="object")return;if(m.t==="err")cb.error(m.why);else cb.msg(m)});
       conn.on("close",()=>{clearTimeout(to);cb.close&&cb.close()});
       conn.on("error",()=>cb.error("net"));
     });
