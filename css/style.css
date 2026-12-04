@@ -183,3 +183,8 @@ s{opacity:.55}
 .snd[open] summary{margin-bottom:6px}
 .snd .mrow input[type=range]{width:50%}
 .tools{align-items:center}
+
+/* ===== شاشة الخصوصية والحقوق ===== */
+#privacy h2{font-size:1.05rem;margin:1.2em 0 .3em}
+#privacy p{margin:.3em 0;line-height:1.7}
+.credits{text-align:start;font-size:.78rem;padding-inline-start:18px;max-height:340px;overflow:auto;color:var(--mute)}

@@ -1,6 +1,7 @@
 /* مولَّد آليًا: مفتاح|الاسم|التصنيف|الترخيص|المصوّر */
 window.Data=window.Data||{};
-Data.figures=`napoleon|نابليون بونابرت|history|Public domain|Jacques-Louis David|Napoleon
+Data.figures=`
+napoleon|نابليون بونابرت|history|Public domain|Jacques-Louis David|Napoleon
 alexanderthegreat|الإسكندر الأكبر|history|Public domain|Unknown authorUnknown author|Alexander the Great
 cleopatra|كليوباترا|history|Public domain|Louis le Grand|Cleopatra
 saladin|صلاح الدين الأيوبي|history|CC BY-SA 2.5|Classical Numismatic Group (CNG)|Saladin
