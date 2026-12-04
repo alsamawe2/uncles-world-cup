@@ -38,6 +38,7 @@
       peer.on("connection",conn=>{
         let me=null;
         conn.on("data",m=>{
+          if(m&&m.t==="pick"){const who=H.players.find(p=>p.conn===conn);if(who)cb.pick&&cb.pick(who,m);return}
           if(!m||m.t!=="join")return;
           const nm=String(m.name||"").trim().slice(0,24)||"?";
           const old=H.players.find(p=>p.name===nm);
@@ -79,6 +80,7 @@
       conn.on("error",()=>cb.error("net"));
     });
   };
+  J.send=m=>{try{J.conn&&J.conn.open&&J.conn.send(m)}catch(e){}};
   J.leave=function(){try{J.conn&&J.conn.close()}catch(e){}try{J.peer&&J.peer.destroy()}catch(e){}J.peer=J.conn=null};
   A.roomNorm=norm;
 })(window.App);

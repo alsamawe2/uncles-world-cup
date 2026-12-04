@@ -7,18 +7,17 @@
      wake: ترتيب الاستدعاء ليلًا (0 = لا يُستدعى) | grp: المجموعة التي تُستدعى معًا
      جمل الاستدعاء والنوم موجودة في js/i18n.js (say.wake.* / say.sleep.*) */
   const ROLES=[
-    {id:"mafia", t:"m",def:1,wake:1,grp:"m",ic:"🔫"},
-    {id:"boss",  t:"m",def:1,wake:1,grp:"m",ic:"🕴️"},
-    {id:"joker", t:"m",def:0,wake:1,grp:"m",ic:"🃏"},
-    {id:"doctor",t:"c",def:1,wake:2,grp:"doctor",ic:"🩺"},
-    {id:"sniper",t:"c",def:0,wake:3,grp:"sniper",ic:"🎯"},
-    {id:"sheikh",t:"c",def:1,wake:4,grp:"sheikh",ic:"📿"},
-    {id:"citizen",t:"c",def:0,wake:0,grp:"citizen",ic:"🙂"}
+    {id:"mafia", t:"m",def:1,wake:1,grp:"m",ic:"mafia"},
+    {id:"boss",  t:"m",def:1,wake:1,grp:"m",ic:"boss"},
+    {id:"joker", t:"m",def:0,wake:1,grp:"m",ic:"joker"},
+    {id:"doctor",t:"c",def:1,wake:2,grp:"doctor",ic:"doctor"},
+    {id:"victim",t:"c",def:0,wake:3,grp:"victim",ic:"victim"},
+    {id:"sheikh",t:"c",def:1,wake:4,grp:"sheikh",ic:"sheikh"}
   ];
-  const BASE={id:"good",t:"c",ic:"🏘️"};
+  const BASE={id:"good",t:"c",ic:"citizen"};
   const ICON=Object.fromEntries([...ROLES,BASE].map(r=>[r.id,r.ic]));
-  A.roleIcon=id=>ICON[id]||"🙂";
-  const st={mode:"local",n:8,cnt:ROLES.map(r=>r.def),deal:[],ix:0,confirm:0,run:0,night:0,paused:false,skip:false};
+  A.roleIcon=id=>A.ico(ICON[id]||"citizen");
+  const st={picks:{},cur:null,pickOn:A.store.get("pickOn",true),mode:"local",n:8,cnt:ROLES.map(r=>r.def),deal:[],ix:0,confirm:0,run:0,night:0,paused:false,skip:false};
   const CANCEL={};
   const H=A.RoomHost;
   const rn=id=>t("role."+id);
@@ -30,9 +29,9 @@
     const sum=st.cnt.reduce((a,b)=>a+b,0),rest=st.n-sum;
     let m=0;
     const step=(i,v,dis)=>`<span class="step"><button data-i="${i}" data-d="-1" aria-label="-"${dis?" disabled":""}>−</button><b>${v}</b><button data-i="${i}" data-d="1" aria-label="+"${dis?" disabled":""}>+</button></span>`;
-    let h=`<div class="mrow"><span>👥 ${esc(t("mafia.players"))}</span>${step(-1,st.n,hostMode)}</div>`;
-    ROLES.forEach((r,i)=>{if(r.t==="m")m+=st.cnt[i];h+=`<div class="mrow ${r.t}"><span><i class="ri">${r.ic}</i>${esc(rn(r.id))}</span>${step(i,st.cnt[i])}</div>`});
-    h+=`<div class="mrow c"><span><i class="ri">${BASE.ic}</i>${esc(t("mafia.good"))}</span><b>${Math.max(rest,0)}</b></div>`;
+    let h=`<div class="mrow"><span>${esc(t("mafia.players"))}</span>${step(-1,st.n,hostMode)}</div>`;
+    ROLES.forEach((r,i)=>{if(r.t==="m")m+=st.cnt[i];h+=`<div class="mrow ${r.t}"><span><i class="ri">${A.ico(r.ic)}</i>${esc(rn(r.id))}</span>${step(i,st.cnt[i])}</div>`});
+    h+=`<div class="mrow c"><span><i class="ri">${A.ico(BASE.ic)}</i>${esc(t("mafia.good"))}</span><b>${Math.max(rest,0)}</b></div>`;
     $("mset").innerHTML=h;
     $("msum").textContent=rest<0?t("mafia.tooMany"):t("mafia.sum",{m,c:st.n-m});
     $("deal").disabled=rest<0||(hostMode&&!H.players.length);
@@ -44,12 +43,12 @@
     const cur=V.pickVoice();
     const opts=V.voices.map(v=>`<option value="${esc(v.voiceURI)}"${cur&&v.voiceURI===cur.voiceURI?" selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("");
     $("mvoice").innerHTML=
-     `<label class="mrow"><span>🎙️ ${esc(t("voice.on"))}</span><input type="checkbox" id="vOn"${c.on?" checked":""}></label>
+     `<label class="mrow"><span>${esc(t("voice.on"))}</span><input type="checkbox" id="vOn"${c.on?" checked":""}></label>
       <label class="mrow"><span>${esc(t("voice.sel"))}</span><select id="vSel">${opts||`<option value="">${esc(t("voice.none"))}</option>`}</select></label>
       <label class="mrow"><span>${esc(t("voice.rate"))}</span><input type="range" id="vRate" min="0.6" max="1.3" step="0.05" value="${c.rate}"></label>
       <label class="mrow"><span id="vWaitL">${esc(t("voice.wait",{n:c.wait}))}</span><input type="range" id="vWait" min="4" max="30" step="1" value="${c.wait}"></label>
       <label class="mrow"><span>${esc(t("voice.reveal"))}</span><input type="checkbox" id="vRev"${c.reveal?" checked":""}></label>
-      <button class="main alt" id="vTest" style="width:100%">🔊 ${esc(t("voice.test"))}</button>`;
+      <button class="main alt" id="vTest" style="width:100%">${esc(t("voice.test"))}</button>`;
   }
   V.onVoices=voiceRows;
 
@@ -76,8 +75,8 @@
     const box=$("mplay"),p=st.deal[st.ix];
     if(st.ix>=st.deal.length){
       const host=st.mode==="host";
-      box.innerHTML=`<div class="pass"><div class="bigicon">🎭</div><h2>${esc(t("mafia.dealt"))}</h2><p>${esc(t(host?"room.note":"mafia.keep"))}</p></div>
-       <div class="row"><button class="main" id="mstart">🎙️ ${esc(t("mafia.moderate"))}</button></div>
+      box.innerHTML=`<div class="pass"><div class="bigicon">${A.ico("mafia")}</div><h2>${esc(t("mafia.dealt"))}</h2><p>${esc(t(host?"room.note":"mafia.keep"))}</p></div>
+       <div class="row"><button class="main" id="mstart">${esc(t("mafia.moderate"))}</button></div>
        <div class="row" style="margin-top:10px">${host?"":`<button class="main alt" id="all">${esc(t("mafia.revealAll"))}</button>`}<button class="main alt" id="again">${esc(t("mafia.newDeal"))}</button></div>
        <div id="allbox">${host?rolesList():""}</div>`;
       return;
@@ -86,13 +85,63 @@
       ?`${roleCard(p.id,p.t)}<button class="main" id="hid">${esc(t(st.ix+1<st.deal.length?"pass.next":"pass.finish"))}</button>`
       :`<div class="pass"><p>${esc(t("pass.to"))}</p><h2>${esc(p.n)}</h2><p>${esc(t("pass.of",{i:st.ix+1,n:st.deal.length}))}</p></div><button class="main" id="go">${esc(t("pass.show"))}</button>`;
   }
-  const rolesList=()=>`<ol class="mall">${st.deal.map(p=>`<li class="mrow ${p.t}"><span>${esc(p.n)}${p.alive?"":" ☠"}</span><b><i class="ri">${A.roleIcon(p.id)}</i>${esc(rn(p.id))}</b></li>`).join("")}</ol>`;
+  const rolesList=()=>`<ol class="mall">${st.deal.map(p=>`<li class="mrow ${p.t}"><span>${p.alive?esc(p.n):`<s>${esc(p.n)}</s>`}</span><b><i class="ri">${A.roleIcon(p.id)}</i>${esc(rn(p.id))}</b></li>`).join("")}</ol>`;
 
   /* ---------- مزامنة أجهزة اللاعبين (وضع الغرفة) ---------- */
   function sync(phase,winner){
     st.phase=phase;
     if(st.mode!=="host")return;
     st.deal.forEach(p=>p.ref&&H.send(p.ref,{t:"state",phase,alive:p.alive,winner:winner||null}));
+  }
+
+  /* ---------- اختيار الهدف من أجهزة اللاعبين (وضع الغرفة) ---------- */
+  const actOn=()=>st.mode==="host"&&st.pickOn;
+  function openAct(step){
+    st.cur=null;renderPicks();
+    if(!actOn())return;
+    const actors=st.deal.map((p,i)=>({p,i})).filter(({p})=>p.alive&&p.ref&&(step.grp==="m"?p.t==="m":ROLES.find(r=>r.id===p.id).grp===step.grp));
+    st.cur={kind:step.kind,actors:actors.map(a=>a.i)};
+    st.picks[step.kind]=st.picks[step.kind]||{};
+    actors.forEach(({p,i})=>{
+      const targets=st.deal.map((q,j)=>({i:j,n:q.n})).filter(x=>st.deal[x.i].alive&&(step.kind==="save"||x.i!==i));
+      H.send(p.ref,{t:"act",kind:step.kind,targets,max:step.kind==="suspect"?2:1});
+    });
+    renderPicks();
+  }
+  function closeAct(){
+    if(st.cur)st.cur.actors.forEach(i=>{const r=st.deal[i].ref;r&&H.send(r,{t:"actEnd"})});
+    st.cur=null;
+  }
+  function onPick(ref,m){
+    if(!st.cur)return;
+    const i=st.deal.findIndex(p=>p.ref===ref);
+    if(i<0||!st.cur.actors.includes(i))return;
+    if(st.cur.kind==="suspect"){
+      const L=Array.isArray(m.targets)?[...new Set(m.targets)].filter(j=>Number.isInteger(j)&&j!==i&&st.deal[j]&&st.deal[j].alive).slice(0,2):[];
+      st.picks.suspect[i]=L;renderPicks();return;
+    }
+    const tgt=m.target===null?null:Number.isInteger(m.target)&&st.deal[m.target]&&st.deal[m.target].alive?m.target:undefined;
+    if(tgt===undefined)return;
+    st.picks[st.cur.kind][i]=tgt;
+    if(st.cur.kind==="check"&&tgt!=null)H.send(ref,{t:"result",target:st.deal[tgt].n,mafia:st.deal[tgt].t==="m"});
+    renderPicks();
+  }
+  function renderPicks(){
+    const b=$("nPicks");if(!b)return;
+    if(!st.cur){b.innerHTML="";return}
+    const P=st.picks[st.cur.kind]||{};
+    b.innerHTML=`<small>${esc(t("picks.h"))}</small>`+st.cur.actors.map(i=>{
+      const v=P[i];return `<div class="pk"><span>${esc(st.deal[i].n)}</span><b>${v===undefined||(Array.isArray(v)&&!v.length)?esc(t("picks.wait")):Array.isArray(v)?esc(v.map(j=>st.deal[j].n).join(sepr())):v===null?esc(t("act.skipped")):esc(st.deal[v].n)}</b></div>`}).join("");
+  }
+  /* النتيجة المقترحة من الاختيارات: ضحية المافيا (الأكثر أصواتًا) + قنص، مع إنقاذ الطبيب */
+  function suggestDead(){
+    const out=new Set(),P=st.picks;
+    const votes={};Object.values(P.kill||{}).forEach(v=>{if(v!=null)votes[v]=(votes[v]||0)+1});
+    const top=Math.max(0,...Object.values(votes)),tied=Object.keys(votes).filter(k=>votes[k]===top);
+    const kill=tied.length?+A.pick(tied):null;
+    const saves=new Set(Object.values(P.save||{}).filter(v=>v!=null));
+    if(kill!=null&&!saves.has(kill))out.add(kill);
+    return out;
   }
 
   /* ---------- المذيع ---------- */
@@ -131,42 +180,55 @@
     const present=id=>st.deal.some(p=>p.id===id);
     const steps=[];
     const mm=ROLES.filter(r=>r.grp==="m"&&present(r.id)).map(r=>t("who."+r.id));
-    if(mm.length)steps.push({t:"🕴️ "+t("role.mafia"),wake:cap(t("say.wakeMafia",{who:names(mm)})),sleep:t("say.sleepMafia")});
+    const KIND={m:"kill",doctor:"save",victim:"suspect",sheikh:"check"};
+    if(mm.length)steps.push({grp:"m",kind:"kill",t:t("role.mafia"),wake:cap(t("say.wakeMafia",{who:names(mm)})),sleep:t("say.sleepMafia")});
     ROLES.filter(r=>r.wake>1&&present(r.id)).sort((a,b)=>a.wake-b.wake).forEach(r=>
-      steps.push({t:r.ic+" "+rn(r.id),wake:t("say.wake."+r.id),sleep:t("say.sleep."+r.id)}));
+      steps.push({grp:r.grp,kind:KIND[r.grp],t:rn(r.id),wake:t("say.wake."+r.id),sleep:t("say.sleep."+r.id)}));
     return steps;
   }
   async function runNight(){
     const my=++st.run;st.night++;st.paused=false;st.skip=false;
-    A.show("mcfg",false);sync("night");
-    $("mplay").innerHTML=`<div class="pass nightbox"><p>🌙 ${esc(t("n.night",{n:st.night}))}</p><h2 id="nTitle">${esc(t("n.sleepAll"))}</h2><p id="nSub"></p><div class="clk" id="nClock"></div></div>
-      <div class="row"><button class="main alt" id="nSkip">⏭ ${esc(t("n.skip"))}</button><button class="main alt" id="nPause">⏸ ${esc(t("n.pause"))}</button><button class="main alt" id="nStop">${esc(t("n.stop"))}</button></div>`;
+    A.show("mcfg",false);sync("night");st.picks={};st.cur=null;
+    $("mplay").innerHTML=`<div class="pass nightbox"><p>${esc(t("n.night",{n:st.night}))}</p><h2 id="nTitle">${esc(t("n.sleepAll"))}</h2><p id="nSub"></p><div class="clk" id="nClock"></div></div>
+      <div class="picks" id="nPicks"></div>
+      <div class="row"><button class="main alt" id="nSkip">${esc(t("n.skip"))}</button><button class="main alt" id="nPause">${esc(t("n.pause"))}</button><button class="main alt" id="nStop">${esc(t("n.stop"))}</button></div>`;
     V.keepAwake(true);
     try{
       V.chime("night");
       await say(t("say.night"),my);
       await wait(2,my,true);
       for(const s of nightSteps()){
-        setView(s.t,"");V.chime("alert");
+        setView(s.t,"");V.chime("alert");openAct(s);
         await say(s.wake,my);
         await wait(V.cfg.wait,my);
+        closeAct();
         await say(s.sleep,my);
         await wait(1.5,my,true);
       }
-      V.chime("day");setView("☀️ "+t("n.morning"),"");sync("morning");
+      V.chime("day");setView(t("n.morning"),"");sync("morning");
       await say(t("say.morning"),my);
       dawn();
     }catch(e){if(e!==CANCEL)throw e}
   }
   const sel=new Set();
   const chip=(i,attr,pressed)=>`<button class="chip" data-${attr}="${i}"${pressed!=null?` aria-pressed="${pressed}"`:""}>${esc(st.deal[i].n)}</button>`;
-  const status=()=>`<div class="meta"><span>${esc(t("n.alive",{n:alive().length}))}</span><span>🔫 ${aliveM()} · 🏘️ ${alive().length-aliveM()}</span></div>`;
+  const status=()=>`<div class="meta"><span>${esc(t("n.alive",{n:alive().length}))}</span><span>${esc(t("mafia.team.m"))} ${aliveM()} · ${esc(t("mafia.team.c"))} ${alive().length-aliveM()}</span></div>`;
   function dawn(){
     sel.clear();
-    $("mplay").innerHTML=`<div class="pass"><div class="bigicon">☀️</div><h2>${esc(t("n.morning"))}</h2><p>${esc(t("n.pickDead"))}</p></div>${status()}
-      <div class="chips wrap" id="dChips">${alive().map(p=>chip(st.deal.indexOf(p),"p",false)).join("")}</div>
-      <div class="row"><button class="main" id="dGo">🎙️ ${esc(t("n.announce"))}</button></div>`;
+    let pre=false;
+    if(actOn()&&Object.keys(st.picks).length){suggestDead().forEach(i=>sel.add(i));pre=true}
+    $("mplay").innerHTML=`<div class="pass"><div class="bigicon">${A.ico("sun")}</div><h2>${esc(t("n.morning"))}</h2><p>${esc(t("n.pickDead"))}</p>${pre?`<p class="note">${esc(t("picks.fill"))}</p>`:""}</div>${status()}
+      <div class="chips wrap" id="dChips">${alive().map(p=>chip(st.deal.indexOf(p),"p",sel.has(st.deal.indexOf(p)))).join("")}</div>
+      <div class="row"><button class="main" id="dGo">${esc(t("n.announce"))}</button></div>`;
   }
+  const suspectLine=dead=>{
+    const S=(st.picks&&st.picks.suspect)||{};
+    for(const k of Object.keys(S)){
+      const v=st.deal[k],L=S[k];
+      if(v&&v.alive&&!dead.includes(v)&&L.length===2)return t("say.suspects",{a:st.deal[L[0]].n,b:st.deal[L[1]].n});
+    }
+    return null;
+  };
   const deathLines=ps=>ps.map(p=>V.cfg.reveal?t("say.wasRole",{n:p.n,r:rn(p.id)}):p.n);
   function winner(){
     const m=aliveM(),c=alive().length-m;
@@ -174,7 +236,7 @@
   }
   async function announce(lines,intro,next){
     const my=++st.run;sync("morning");
-    $("mplay").innerHTML=`<div class="pass nightbox"><div class="bigicon">📢</div><h2 id="nTitle"></h2><p id="nSub"></p></div>`;
+    $("mplay").innerHTML=`<div class="pass nightbox"><div class="bigicon">${A.ico("mic")}</div><h2 id="nTitle"></h2><p id="nSub"></p></div>`;
     try{
       await say(intro,my);
       for(const l of lines)await say(l,my);
@@ -186,21 +248,21 @@
   async function end(w,my){
     V.chime(w==="city"?"day":"alert");V.keepAwake(false);sync("end",w);
     const msg=t(w==="city"?"say.winCity":"say.winMafia");
-    $("mplay").innerHTML=`<div class="role ${w==="city"?"c":"m"} flip"><div class="bigicon">${w==="city"?"🏆":"🔫"}</div><h2>${esc(t(w==="city"?"n.winCity":"n.winMafia"))}</h2><p>${esc(msg)}</p></div>${rolesList()}
+    $("mplay").innerHTML=`<div class="role ${w==="city"?"c":"m"} flip"><div class="bigicon">${A.ico(w==="city"?"trophy":"mafia")}</div><h2>${esc(t(w==="city"?"n.winCity":"n.winMafia"))}</h2><p>${esc(msg)}</p></div>${rolesList()}
       <div class="row"><button class="main" id="again">${esc(t("n.newGame"))}</button></div>`;
     try{await say(msg,my)}catch(e){if(e!==CANCEL)throw e}
   }
   function dayView(){
     sync("day");
-    $("mplay").innerHTML=`<div class="pass"><div class="bigicon">🗣️</div><h2>${esc(t("n.discuss"))}</h2><p>${esc(t("n.pickOut"))}</p></div>${status()}
+    $("mplay").innerHTML=`<div class="pass"><div class="bigicon">${A.ico("chat")}</div><h2>${esc(t("n.discuss"))}</h2><p>${esc(t("n.pickOut"))}</p></div>${status()}
       <div class="chips wrap" id="vChips">${alive().map(p=>chip(st.deal.indexOf(p),"v")).join("")}<button class="chip" data-v="x">${esc(t("n.tie"))}</button></div>`;
   }
   function stop(){
-    st.run++;V.cancel();V.keepAwake(false);
+    st.run++;V.cancel();V.keepAwake(false);closeAct();
     st.ix=st.deal.length;card(false);
   }
   function resetAll(){
-    st.run++;V.cancel();V.keepAwake(false);
+    st.run++;V.cancel();V.keepAwake(false);closeAct();st.picks={};
     if(st.mode==="host"){H.started=false;H.players.forEach(p=>{p.last={};H.send(p,{t:"state",phase:"lobby",alive:true})})}
     st.deal=[];st.ix=0;A.show("mplay",false);A.show("mcfg",true);lobby();cfgRows();
   }
@@ -211,19 +273,21 @@
     const b=$("mlobby");if(!b)return;
     if(st.mode!=="host"){b.innerHTML="";return}
     if(lob.state==="idle"||lob.state==="err")
-      b.innerHTML=`<p class="note">${esc(t("room.note"))}</p>${lob.state==="err"?`<p class="note err">${esc(t("room.err"))}</p>`:""}<button class="main" id="lcreate" style="width:100%">🌐 ${esc(t("room.create"))}</button>`;
+      b.innerHTML=`<p class="note">${esc(t("room.note"))}</p>${lob.state==="err"?`<p class="note err">${esc(t("room.err"))}</p>`:""}<button class="main" id="lcreate" style="width:100%">${esc(t("room.create"))}</button>`;
     else if(lob.state==="opening")b.innerHTML=`<p class="note">${esc(t("room.opening"))}</p>`;
     else b.innerHTML=`<div class="roomcode"><small>${esc(t("room.code"))}</small><b>${esc(H.code)}</b></div>
-      <div class="row"><button class="main alt" id="lcopy">🔗 ${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" id="lshare">📤 ${esc(t("room.share"))}</button>`:""}<button class="main alt" id="lclose">✖ ${esc(t("room.close"))}</button></div>
+      <div class="row"><button class="main alt" id="lcopy">${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" id="lshare">${esc(t("room.share"))}</button>`:""}<button class="main alt" id="lclose">✖ ${esc(t("room.close"))}</button></div>
+      <label class="mrow"><span>${esc(t("picks.opt"))}</span><input type="checkbox" id="lpick"${st.pickOn?" checked":""}></label>
       <h3 class="lh">${esc(t("room.lobby",{n:H.players.length}))}</h3>
-      ${H.players.length?`<ol class="mall">${H.players.map((p,i)=>`<li class="mrow"><span>📱 ${esc(p.name)}</span><button class="chip" data-kick="${i}">${esc(t("room.kick"))}</button></li>`).join("")}</ol>`:`<p class="note">${esc(t("room.waiting"))}</p>`}`;
+      ${H.players.length?`<ol class="mall">${H.players.map((p,i)=>`<li class="mrow"><span>${esc(p.name)}</span><button class="chip" data-kick="${i}">${esc(t("room.kick"))}</button></li>`).join("")}</ol>`:`<p class="note">${esc(t("room.waiting"))}</p>`}`;
   }
   function openRoom(){
     lob.state="opening";lobby();
     H.open({
       open:()=>{lob.state="open";lobby();cfgRows()},
       change:()=>{if(lob.state==="open"){lobby();if(!H.started)cfgRows()}},
-      error:e=>{lob.state="err";lobby()}
+      error:e=>{lob.state="err";lobby()},
+      pick:onPick
     });
   }
   function setMode(m){
@@ -237,26 +301,29 @@
   }
 
   /* ---------- جهاز اللاعب (الانضمام لغرفة) ---------- */
-  const js={code:"",name:"",on:false,role:null,team:null,phase:"wait",alive:true,winner:null,open:false,err:""};
+  const js={act:null,pick:undefined,result:"",code:"",name:"",on:false,role:null,team:null,phase:"wait",alive:true,winner:null,open:false,err:""};
   const Join={
     leave(){A.RoomJoin.leave();js.on=false;js.role=null;js.phase="wait";js.alive=true;js.winner=null;js.open=false;js.err="";Join.render()},
     render(){
       const b=$("jbox");if(!b)return;
       if(!js.on){
-        b.innerHTML=`<label class="mrow"><span>🔑 ${esc(t("join.code"))}</span><input id="jcode" class="qin code" maxlength="4" autocapitalize="characters" autocomplete="off" value="${esc(js.code)}"></label>
-          <label class="mrow"><span>🙂 ${esc(t("join.name"))}</span><input id="jname" class="qin" maxlength="24" value="${esc(js.name)}"></label>
+        b.innerHTML=`<label class="mrow"><span>${esc(t("join.code"))}</span><input id="jcode" class="qin code" maxlength="4" autocapitalize="characters" autocomplete="off" value="${esc(js.code)}"></label>
+          <label class="mrow"><span>${esc(t("join.name"))}</span><input id="jname" class="qin" maxlength="24" value="${esc(js.name)}"></label>
           ${js.err?`<p class="note err">${esc(js.err)}</p>`:""}
           <button class="main" id="jgo" style="width:100%">${esc(t("join.go"))}</button>`;
         return;
       }
       let body;
       if(js.phase==="end"){
-        body=`<div class="role ${js.winner==="city"?"c":"m"} flip"><div class="bigicon">${js.winner==="city"?"🏆":"🔫"}</div><h2>${esc(t(js.winner==="city"?"n.winCity":"n.winMafia"))}</h2></div>`;
+        body=`<div class="role ${js.winner==="city"?"c":"m"} flip"><div class="bigicon">${A.ico(js.winner==="city"?"trophy":"mafia")}</div><h2>${esc(t(js.winner==="city"?"n.winCity":"n.winMafia"))}</h2></div>`;
       }else if(!js.role){
         body=`<div class="pass"><div class="bigicon">⏳</div><p>${esc(t("join.wait"))}</p></div>`;
       }else{
-        const ph=js.alive?(js.phase==="night"?`<div class="phase night">🌙 ${esc(t("join.night"))}</div>`:js.phase==="day"?`<div class="phase day">🗣️ ${esc(t("join.day"))}</div>`:js.phase==="morning"?`<div class="phase day">☀️ ${esc(t("n.morning"))}</div>`:""):`<div class="phase dead">${esc(t("join.dead"))}</div>`;
-        body=`${ph}<button class="cardbtn ${js.open?"":"closed"}" id="jcard">${js.open?roleCard(js.role,js.team)+`<small>${esc(t("join.tapHide"))}</small>`:`<div class="role back"><div class="bigicon">🎭</div><h2>${esc(t("join.tap"))}</h2></div>`}</button>`;
+        const ph=js.alive?(js.phase==="night"?`<div class="phase night">${esc(t("join.night"))}</div>`:js.phase==="day"?`<div class="phase day">${esc(t("join.day"))}</div>`:js.phase==="morning"?`<div class="phase day">☀️ ${esc(t("n.morning"))}</div>`:""):`<div class="phase dead">${esc(t("join.dead"))}</div>`;
+        const A2=js.act&&js.act.max===2,sel2=js.sel||[];
+        const actPanel=js.alive&&js.act?`<div class="actbox"><h3>${esc(t("act."+js.act.kind))}</h3><div class="chips wrap" id="jtargets">${js.act.targets.map(x=>`<button class="chip" data-tg="${x.i}" aria-pressed="${A2?sel2.includes(x.i):js.pick===x.i}">${esc(x.n)}</button>`).join("")}${A2?"":`<button class="chip" data-tg="x" aria-pressed="${js.pick===null}">${esc(t("act.skip"))}</button>`}</div>${A2?(sel2.length?`<p class="note">${esc(t("act.sent",{n:sel2.map(k=>(js.act.targets.find(x=>x.i===k)||{}).n).join(", ")}))}</p>`:""):js.pick!==undefined?`<p class="note">${esc(t("act.sent",{n:js.pick===null?t("act.skipped"):(js.act.targets.find(x=>x.i===js.pick)||{}).n}))}</p>`:""}</div>`:"";
+        const res=js.alive&&js.result?`<div class="phase day">${esc(js.result)}</div>`:"";
+        body=`${ph}${actPanel}${res}<button class="cardbtn ${js.open?"":"closed"}" id="jcard">${js.open?roleCard(js.role,js.team)+`<small>${esc(t("join.tapHide"))}</small>`:`<div class="role back"><div class="bigicon">🎭</div><h2>${esc(t("join.tap"))}</h2></div>`}</button>`;
       }
       b.innerHTML=`<div class="meta"><span>${esc(t("join.in",{c:js.code,n:js.name}))}</span><button class="chip" id="jleave">${esc(t("join.leave"))}</button></div>${body}`;
     },
@@ -269,7 +336,11 @@
         msg(m){
           if(m.t==="ok"){js.on=true;js.name=m.name;A.store.set("joinName",m.name);Join.render()}
           else if(m.t==="deal"){js.role=m.role;js.team=m.team;js.open=false;if(navigator.vibrate)navigator.vibrate(80);Join.render()}
+          else if(m.t==="act"){js.act={kind:m.kind,targets:m.targets,max:m.max||1};js.pick=undefined;js.sel=[];js.result="";if(navigator.vibrate)navigator.vibrate([80,40,80]);Join.render()}
+          else if(m.t==="actEnd"){js.act=null;Join.render()}
+          else if(m.t==="result"){js.result=t(m.mafia?"act.isMafia":"act.notMafia",{n:m.target});Join.render()}
           else if(m.t==="state"){
+            if(m.phase!=="night"){js.act=null;js.result=""}
             const was=js.phase;js.phase=m.phase;js.alive=m.alive;js.winner=m.winner;
             if(m.phase==="lobby"){js.role=null}
             if(was!==m.phase&&navigator.vibrate)navigator.vibrate(m.phase==="night"?[60,40,60]:40);
@@ -294,16 +365,28 @@
       if(b.id==="lcreate")openRoom();
       else if(b.id==="lclose"){H.close();lob.state="idle";lobby();cfgRows()}
       else if(b.id==="lcopy"){
-        const done=()=>{b.textContent="✔ "+t("room.copied");setTimeout(lobby,1500)};
+        const done=()=>{b.textContent=t("room.copied");setTimeout(lobby,1500)};
         (navigator.clipboard?navigator.clipboard.writeText(H.link()):Promise.reject()).then(done).catch(()=>prompt("",H.link()));
       }
       else if(b.id==="lshare")navigator.share({title:t("title"),url:H.link()}).catch(()=>{});
       else if(b.dataset.kick!==undefined)H.kick(H.players[+b.dataset.kick]);
     };
+    $("mlobby").onchange=e=>{if(e.target.id==="lpick"){st.pickOn=e.target.checked;A.store.set("pickOn",st.pickOn)}};
     $("mjoin").onclick=e=>{
       const b=e.target.closest("button");if(!b)return;
       if(b.id==="jgo")Join.go();else if(b.id==="jleave")Join.leave();
       else if(b.id==="jcard"){js.open=!js.open;Join.render()}
+      else if(b.dataset.tg!==undefined){
+        if(js.act&&js.act.max===2){
+          const k=+b.dataset.tg,s=js.sel||(js.sel=[]),p=s.indexOf(k);
+          if(p>=0)s.splice(p,1);else{if(s.length>=2)s.shift();s.push(k)}
+          A.RoomJoin.send({t:"pick",targets:s.slice()});
+        }else{
+          js.pick=b.dataset.tg==="x"?null:+b.dataset.tg;
+          A.RoomJoin.send({t:"pick",target:js.pick});
+        }
+        Join.render();
+      }
     };
     $("mjoin").oninput=e=>{if(e.target.id==="jcode")js.code=e.target.value.toUpperCase();if(e.target.id==="jname")js.name=e.target.value};
     $("mset").onclick=e=>{
@@ -338,13 +421,13 @@
       }
       else if(id==="nSkip"){st.skip=true;V.cancel()}
       else if(id==="nPause"){
-        st.paused=!st.paused;b.textContent=st.paused?"▶ "+t("n.resume"):"⏸ "+t("n.pause");
+        st.paused=!st.paused;b.textContent=st.paused?t("n.resume"):t("n.pause");
         if(V.supported)st.paused?speechSynthesis.pause():speechSynthesis.resume();
       }
       else if(id==="nStop")stop();
       else if(id==="dGo"){
         const dead=[...sel].map(i=>st.deal[i]);dead.forEach(p=>p.alive=false);
-        announce(dead.length?[t("say.died",{names:names(deathLines(dead))})]:[t("say.nobody")],
+        announce([...(dead.length?[t("say.died",{names:names(deathLines(dead))})]:[t("say.nobody")]),...(actOn()&&suspectLine(dead)?[suspectLine(dead)]:[])],
           t(dead.length?"say.news":"say.goodMorning"),dayStart);
       }
       else if(b.dataset.p!==undefined){

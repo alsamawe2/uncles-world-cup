@@ -18,7 +18,7 @@
   function card(rev){
     const box=$("fplay"),p=st.deck[st.i];
     if(st.i>=st.deck.length){
-      box.innerHTML=`<div class="pass"><div class="bigicon">✅</div><h2>${esc(A.t("salfa.done"))}</h2><p>${esc(A.t("salfa.start"))}</p></div><div class="row"><button class="main alt" id="fall">${esc(A.t("salfa.revealAll"))}</button><button class="main" id="fagain">${esc(A.t("salfa.again"))}</button></div><div id="fallbox"></div>`;
+      box.innerHTML=`<div class="pass"><div class="bigicon">${A.ico("check")}</div><h2>${esc(A.t("salfa.done"))}</h2><p>${esc(A.t("salfa.start"))}</p></div><div class="row"><button class="main alt" id="fall">${esc(A.t("salfa.revealAll"))}</button><button class="main" id="fagain">${esc(A.t("salfa.again"))}</button></div><div id="fallbox"></div>`;
       return;
     }
     if(!rev){
@@ -26,8 +26,8 @@
       return;
     }
     const body=p.o
-      ?`<div class="role m flip"><div class="bigicon">🤐</div><h2>${esc(A.t("salfa.you"))}</h2><p>${$("fhint").checked?esc(A.t("salfa.catIs",{c:st.cat})):esc(A.t("salfa.guess"))}</p></div>`
-      :`<div class="role c flip"><div class="bigicon">🔑</div><p>${esc(A.t("salfa.topic"))}</p><h2>${esc(st.topic)}</h2></div>`;
+      ?`<div class="role m flip"><div class="bigicon">${A.ico("salfa")}</div><h2>${esc(A.t("salfa.you"))}</h2><p>${$("fhint").checked?esc(A.t("salfa.catIs",{c:st.cat})):esc(A.t("salfa.guess"))}</p></div>`
+      :`<div class="role c flip"><div class="bigicon">${A.ico("key")}</div><p>${esc(A.t("salfa.topic"))}</p><h2>${esc(st.topic)}</h2></div>`;
     box.innerHTML=body+`<button class="main" id="fhid">${esc(nextBtn())}</button>`;
   }
   A.initSalfa=function(){
@@ -55,7 +55,7 @@
         if(st.confirm===0){st.confirm=1;b.textContent=A.t("common.confirm")}
         else if(st.confirm===1){
           st.confirm=2;b.textContent=A.t("common.hide");
-          $("fallbox").innerHTML=`<div class="pass"><p>${esc(A.t("salfa.topicC",{c:st.cat}))}</p><h2>${esc(st.topic)}</h2></div><ol class="mall">${st.deck.filter(p=>p.o).map(p=>`<li class="mrow m"><span>🤐 ${esc(A.t("salfa.outLabel"))}</span><b>${esc(p.n)}</b></li>`).join("")}</ol>`;
+          $("fallbox").innerHTML=`<div class="pass"><p>${esc(A.t("salfa.topicC",{c:st.cat}))}</p><h2>${esc(st.topic)}</h2></div><ol class="mall">${st.deck.filter(p=>p.o).map(p=>`<li class="mrow m"><span>${esc(A.t("salfa.outLabel"))}</span><b>${esc(p.n)}</b></li>`).join("")}</ol>`;
         }else{st.confirm=0;b.textContent=A.t("salfa.revealAll");$("fallbox").innerHTML=""}
       }
     };
