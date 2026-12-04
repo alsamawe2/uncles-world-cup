@@ -1,8 +1,8 @@
 /* موسيقى خلفية هادئة (تُولَّد بالكود، بلا ملفات) + أصوات الأزرار */
 (function(A){
   const S=A.Sfx={
-    cfg:Object.assign({music:true,fx:true,vol:.5},A.store.get("sfx",{})),
-    save(){A.store.set("sfx",S.cfg)}
+    cfg:Object.assign({music:false,fx:true,vol:.3},A.store.get("sfx2",{})),
+    save(){A.store.set("sfx2",S.cfg)}
   };
   let ac=null,master=null,music=null,delay=null,timer=null,nextAt=0,step=0,ducked=false,started=false;
   const AC=window.AudioContext||window.webkitAudioContext;
@@ -22,7 +22,7 @@
     if(ac.state==="suspended")ac.resume();
     return ac;
   }
-  const level=()=>S.cfg.music?(.05+.13*S.cfg.vol)*(ducked?.3:1):0;
+  const level=()=>S.cfg.music?(.012+.045*S.cfg.vol)*(ducked?.3:1):0;
   function applyVol(){
     if(!ac)return;
     music.gain.cancelScheduledValues(ac.currentTime);

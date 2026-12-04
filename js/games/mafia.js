@@ -18,7 +18,7 @@
   const ICON=Object.fromEntries([...ROLES,BASE].map(r=>[r.id,r.ic]));
   A.roleIcon=id=>A.ico(ICON[id]||"citizen");
   const LOCAL={local:true};
-  const st={hostPlays:A.store.get("hostPlays",false),picks:{},cur:null,pickOn:A.store.get("pickOn",true),mode:"local",n:8,cnt:ROLES.map(r=>r.def),deal:[],ix:0,confirm:0,run:0,night:0,paused:false,skip:false};
+  const st={rndRoles:A.store.get("rndRoles",false),hostPlays:A.store.get("hostPlays",false),picks:{},cur:null,pickOn:A.store.get("pickOn",true),mode:"local",n:8,cnt:ROLES.map(r=>r.def),deal:[],ix:0,confirm:0,run:0,night:0,paused:false,skip:false};
   const CANCEL={};
   const ROLE_IDS=[...ROLES.map(r=>r.id),"good"],KINDS=["kill","save","suspect","check"],PHASES=["lobby","dealt","night","morning","day","end"];
   const H=A.RoomHost;
@@ -28,10 +28,12 @@
   function cfgRows(){
     const hostMode=st.mode==="host";
     if(hostMode)st.n=Math.max(1,H.players.length+(st.hostPlays?1:0));
-    const sum=st.cnt.reduce((a,b)=>a+b,0),rest=st.n-sum;
+    const sum=st.cnt.reduce((a,b)=>a+b,0),rest=st.rndRoles?0:st.n-sum;
     let m=0;
     const step=(i,v,dis)=>`<span class="step"><button data-i="${i}" data-d="-1" aria-label="-"${dis?" disabled":""}>−</button><b>${v}</b><button data-i="${i}" data-d="1" aria-label="+"${dis?" disabled":""}>+</button></span>`;
     let h=`<div class="mrow"><span>${esc(t("mafia.players"))}</span>${step(-1,st.n,hostMode)}</div>`;
+    h+=`<label class="mrow"><span>${esc(t("mafia.rnd"))}</span><input type="checkbox" id="rndr"${st.rndRoles?" checked":""}></label>`;
+    if(st.rndRoles){$("mset").innerHTML=h;$("msum").textContent=t("mafia.rndNote");$("deal").disabled=hostMode&&!H.players.length;$("deal").textContent=t(hostMode?"mafia.dealRoom":"mafia.deal");return}
     ROLES.forEach((r,i)=>{if(r.t==="m")m+=st.cnt[i];h+=`<div class="mrow ${r.t}"><span><i class="ri">${A.ico(r.ic)}</i>${esc(rn(r.id))}</span>${step(i,st.cnt[i])}</div>`});
     h+=`<div class="mrow c"><span><i class="ri">${A.ico(BASE.ic)}</i>${esc(t("mafia.good"))}</span><b>${Math.max(rest,0)}</b></div>`;
     $("mset").innerHTML=h;
@@ -55,14 +57,25 @@
   V.onVoices=voiceRows;
 
   /* ---------- التوزيع وتمرير البطاقات ---------- */
+  /* أعداد أدوار عشوائية كليًا ضمن حدود معقولة (الأشرار أقل من الثلث تقريبًا) */
+  function rndCounts(n){
+    const c=ROLES.map(()=>0),bad=Math.max(1,Math.floor((n-1)/3)+(n>=9?A.rnd(2):0));
+    const boss=bad>1&&A.rnd(2)?1:0;c[0]=bad-boss;c[1]=boss;
+    let left=Math.max(0,n-bad-1);
+    shuf([2,3,4,5]).forEach(i=>{if(left>0&&A.rnd(3)>0){c[i]=1;left--}});
+    return c;
+  }
   function dealCards(){
     const hostMode=st.mode==="host";
     const mem=hostMode?[...H.players,...(st.hostPlays?[LOCAL]:[])]:null;
     const names=hostMode?mem.map(p=>p===LOCAL?hostName():p.name):$("mnames").value.split("\n").map(x=>x.trim()).filter(Boolean),roles=[];
-    ROLES.forEach((r,i)=>{for(let k=0;k<st.cnt[i];k++)roles.push(r)});
+    const cnt=st.rndRoles?rndCounts(st.n):st.cnt;
+    ROLES.forEach((r,i)=>{for(let k=0;k<cnt[i];k++)roles.push(r)});
     while(roles.length<st.n)roles.push(BASE);
     shuf(roles);
-    st.deal=roles.map((r,k)=>({n:names[k]||t("player",{n:k+1}),id:r.id,t:r.t,alive:true,ref:hostMode?mem[k]:null}));
+    /* ترتيب اللاعبين أيضًا عشوائي: لا يُعرف مسبقًا من يستلم أي بطاقة أو متى */
+    const ord=shuf([...Array(st.n).keys()]);
+    st.deal=ord.map((k,j)=>({n:names[k]||t("player",{n:k+1}),id:roles[j].id,t:roles[j].t,alive:true,ref:hostMode?mem[k]:null}));
     st.ix=0;st.confirm=0;st.night=0;
     A.show("mcfg",false);A.show("mplay",true);
     if(hostMode){
@@ -413,6 +426,7 @@
       }
     };
     $("mjoin").oninput=e=>{if(e.target.id==="jcode")js.code=e.target.value.toUpperCase();if(e.target.id==="jname")js.name=e.target.value};
+    $("mset").onchange=e=>{if(e.target.id==="rndr"){st.rndRoles=e.target.checked;A.store.set("rndRoles",st.rndRoles);cfgRows()}};
     $("mset").onclick=e=>{
       const b=e.target.closest("button");if(!b||b.disabled)return;
       const i=+b.dataset.i,d=+b.dataset.d;
@@ -446,7 +460,7 @@
       else if(id==="nSkip"){st.skip=true;V.cancel()}
       else if(id==="nPause"){
         st.paused=!st.paused;b.textContent=st.paused?t("n.resume"):t("n.pause");
-        if(V.supported)st.paused?speechSynthesis.pause():speechSynthesis.resume();
+        if(V.supported&&!V.native)st.paused?speechSynthesis.pause():speechSynthesis.resume();
       }
       else if(id==="nStop")stop();
       else if(id==="dGo"){

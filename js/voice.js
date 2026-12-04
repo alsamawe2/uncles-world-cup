@@ -1,20 +1,23 @@
 /* الصوت: مذيع المافيا (نطق عربي عبر المتصفح) + مؤثرات صوتية بدون ملفات */
 (function(A){
   const synth=window.speechSynthesis;
+  /* تطبيق أندرويد (Capacitor): نطق أصلي عبر إضافة TextToSpeech لأن WebView لا يدعم speechSynthesis */
+  const C=window.Capacitor,NT=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.TextToSpeech||null;
   const V=A.Voice={
-    supported:!!synth&&"SpeechSynthesisUtterance" in window,
+    native:!!NT,
+    supported:!!NT||(!!synth&&"SpeechSynthesisUtterance" in window),
     cfg:Object.assign({on:true,voices:{},rate:0.9,pitch:1,wait:10,reveal:true},A.store.get("voiceCfg",{})),
     voices:[],
     save(){A.store.set("voiceCfg",V.cfg)}
   };
   let token=0;
   function loadVoices(){
-    if(!V.supported)return;
+    if(!V.supported||NT)return;
     V.all=synth.getVoices();
     V.voices=V.all.filter(v=>v.lang.toLowerCase().startsWith(A.lang));
     if(A.Voice.onVoices)A.Voice.onVoices();
   }
-  if(V.supported){loadVoices();synth.addEventListener&&synth.addEventListener("voiceschanged",loadVoices)}
+  if(V.supported&&!NT){loadVoices();synth.addEventListener&&synth.addEventListener("voiceschanged",loadVoices)}
   const LOC={ar:"ar-SA",en:"en-US",es:"es-ES"};
   V.refresh=()=>{if(V.supported)loadVoices()};
   V.pickVoice=function(){
@@ -25,6 +28,12 @@
   V.speak=function(text){
     return new Promise(res=>{
       if(!V.cfg.on||!V.supported){res();return}
+      if(NT){
+        const my=++token;if(A.Sfx)A.Sfx.duck(true);
+        const fin=()=>{if(A.Sfx&&my===token)A.Sfx.duck(false);res()};
+        Promise.resolve(NT.stop()).catch(()=>{}).then(()=>NT.speak({text,lang:LOC[A.lang],rate:V.cfg.rate,pitch:V.cfg.pitch,volume:1,category:"ambient"})).then(fin,fin);
+        return;
+      }
       const my=++token;synth.cancel();if(A.Sfx)A.Sfx.duck(true);
       const u=new SpeechSynthesisUtterance(text),v=V.pickVoice();
       u.lang=v?v.lang:LOC[A.lang];if(v)u.voice=v;
@@ -36,7 +45,7 @@
       synth.speak(u);
     });
   };
-  V.cancel=function(){token++;if(V.supported)synth.cancel();if(A.Sfx)A.Sfx.duck(false)};
+  V.cancel=function(){token++;if(NT){try{NT.stop()}catch(e){}}else if(V.supported)synth.cancel();if(A.Sfx)A.Sfx.duck(false)};
   /* مؤثرات: night | day | tick | alert */
   let ac;
   V.chime=function(kind){
