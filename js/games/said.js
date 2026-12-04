@@ -1,4 +1,4 @@
-/* من القائل + أكمل البيت */
+/* من القائل + أكمل البيت (محتوى عربي) */
 (function(A){
   const {$}=A;
   const S=A.lines(Data.quotes).map(p=>({q:p[0],a:p[1]}));
@@ -6,16 +6,17 @@
   const SW=S.concat(V.map(v=>({q:`«${v.a} … ${v.b}»`,a:v.w})));
   const sq=A.Seq("saidV2",SW.length),vq=A.Seq("verseV1",V.length);
   let mode="who",si=-1;
-  const TXT={
-    who:{tag:"من القائل؟",next:"اقتباس جديد",show:"اكشف القائل",sub:"يُعرض اقتباس أو بيت شعر، ومن يعرف قائله يجاوب."},
-    verse:{tag:"أكمل البيت",next:"بيت جديد",show:"اكشف تكملة البيت",sub:"يُعرض صدر البيت، ومن يكمل عجزه يجاوب."}
-  };
-  function labels(){const t=TXT[mode];$("stag").textContent=t.tag;$("snext").textContent=t.next;$("sshow").textContent=t.show;$("ssub").textContent=t.sub}
+  function labels(){
+    $("stag").textContent=A.t("said.tag."+mode);$("snext").textContent=A.t("said.new."+mode);
+    $("sshow").textContent=A.t("said.show."+mode);$("ssub").textContent=A.t("said.sub."+mode);
+    $("sw").textContent=A.t("said.who");$("sv").textContent=A.t("said.verse");
+    if(si<0)$("sq").textContent=A.t("said.press");
+  }
   A.initSaid=function(){
     $("smodes").onclick=e=>{
       const b=e.target.closest(".chip");if(!b)return;
       mode=b.dataset.m;A.pressOnly($("smodes"),b);A.Score.off();si=-1;
-      $("sq").textContent="اضغط الزر لبدء السؤال";A.show("sa",false);A.show("sshow",false);labels();
+      $("sq").textContent=A.t("said.start");A.show("sa",false);A.show("sshow",false);labels();
     };
     $("snext").onclick=()=>{
       A.Score.off();A.show("sa",false);A.show("sshow",true);
@@ -26,7 +27,9 @@
       if(si<0)return;
       $("sa").textContent=mode==="who"?SW[si].a:`«${V[si].b}» — ${V[si].w}`;
       A.show("sa",true);A.show("sshow",false);
-      A.Score.on(mode==="who"?"من عرف القائل؟":"من أكمل البيت؟",1);
+      A.Score.on("said.award."+mode,1);
     };
+    document.addEventListener("langchange",labels);
+    labels();
   };
 })(window.App);

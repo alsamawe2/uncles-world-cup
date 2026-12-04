@@ -20,7 +20,7 @@ window.App=window.App||{};
     if(key)(A.store.get(key,[])).forEach(i=>used[i]=1);
     const mk=()=>{ord=[...Array(n).keys()];A.shuf(ord)};
     mk();
-    return{next(){
+    return{peek(){const p=ord.filter(i=>!used[i]);return p.length?p[0]:ord[0]},next(){
       if(!n)return -1;
       let p=ord.filter(i=>!used[i]);
       if(!p.length){used={};mk();p=ord.slice()}
@@ -32,4 +32,16 @@ window.App=window.App||{};
   A.pressOnly=(box,btn)=>[].forEach.call(box.children,c=>c.setAttribute("aria-pressed",c===btn));
   A.show=(id,on=true)=>A.$(id).classList.toggle("hide",!on);
   A.sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  /* Pagination: يعرض أول 20 عنصرًا فقط مع زر «المزيد» (LIMIT 20) */
+  A.paged=function(el,items,render,size=20,more="＋"){
+    let n=size;const li=/^(UL|OL)$/.test(el.tagName),tag=li?"li":"button";
+    const draw=()=>{
+      el.innerHTML=items.slice(0,n).map(render).join("")+
+        (items.length>n?`<${tag} class="chip morebtn" data-more="1">${more} (${items.length-n})</${tag}>`:"");
+    };
+    if(!el._pg){el._pg=1;el.addEventListener("click",e=>{if(e.target.closest("[data-more]")){e.stopPropagation();n+=size;draw()}},true)}
+    draw();
+  };
+  /* صورة بتحميل كسول + هيكل عظمي (skeleton) حتى تكتمل */
+  A.img=(src,cls="",alt="")=>`<img class="${cls} skel" loading="lazy" decoding="async" width="256" height="256" alt="${A.esc(alt)}" src="${A.esc(src)}" onload="this.classList.remove('skel')">`;
 })(window.App);
