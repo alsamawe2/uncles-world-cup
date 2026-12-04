@@ -1,0 +1,96 @@
+name: Build Android (APK + AAB)
+
+on:
+  push:
+    branches: ["main"]
+    paths-ignore: ["**.md", "CREDITS.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Prepare web assets
+        run: npm run www
+
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Generate icons
+        run: npx @capacitor/assets generate --android --assetPath assets
+
+      - name: Sync and harden manifest
+        run: |
+          npx cap sync android
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's/<application/<application android:allowBackup="false" android:usesCleartextTraffic="false"/' "$M"
+          B=android/app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" "$B"
+          sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" "$B"
+
+      - name: Build debug APK (installable directly)
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Build release AAB (Google Play)
+        working-directory: android
+        run: ./gradlew --no-daemon bundleRelease
+
+      - name: Sign AAB with the upload key
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore "$RUNNER_TEMP/upload.jks" -storepass "$KS_PASS" -keypass "${KEY_PASS:-$KS_PASS}" \
+            "$AAB" "$KS_ALIAS"
+          rm -f "$RUNNER_TEMP/upload.jks"
+
+      - name: Collect outputs
+        run: |
+          mkdir out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/uncles-world-cup.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab out/uncles-world-cup.aab
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-build
+          path: out/*
+
+      - name: Publish to the "android-latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android-latest --yes --cleanup-tag || true
+          gh release create android-latest out/* --title "Android build ${{ github.run_number }}" \
+            --notes "APK for direct install; AAB for Google Play (signed only if keystore secrets are set)." --prerelease

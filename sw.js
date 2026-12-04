@@ -1,4 +1,4 @@
-const V="uncles-v16",IMG="uncles-img-v1";
+const V="uncles-v17",IMG="uncles-img-v1";
 const CORE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","css/style.css",
  "data/questions.js","data/texts.js","data/figures.js","data/lang/en.js","data/lang/es.js",
  "js/util.js","js/i18n.js","js/figures.js","js/score.js","js/voice.js","js/room.js","js/app.js",

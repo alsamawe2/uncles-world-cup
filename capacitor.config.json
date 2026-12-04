@@ -1,0 +1,14 @@
+{
+  "appId": "com.unclesworldcup.app",
+  "appName": "كأس العالم للعمام",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#1b2442"
+  },
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+www/
+android/
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+local.properties
