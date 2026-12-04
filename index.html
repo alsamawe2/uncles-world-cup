@@ -36,15 +36,28 @@
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></symbol>
 <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
 <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h4v-6h4v6h4V10"/></symbol>
 </defs></svg>
 <header class="top">
-  <div class="brand"><span class="logo"><svg class="i"><use href="#i-trophy"/></svg></span><h1 data-i="title">كأس العالم للعمام</h1></div>
+  <div class="brand"><button id="homeBtn" class="icon hide" data-aria="home.back" aria-label="Home"><svg class="i"><use href="#i-home"/></svg></button><span class="logo"><svg class="i"><use href="#i-trophy"/></svg></span><h1 data-i="title">كأس العالم للعمام</h1></div>
   <div class="tools">
     <select id="langSel" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="es">Español</option></select>
     <button id="themeBtn" class="icon" data-aria="theme" aria-label="Theme"><svg class="i"><use href="#i-auto"/></svg></button>
   </div>
 </header>
 <main>
+
+<section id="home">
+  <div class="hero"><div class="mark"><svg class="i"><use href="#i-trophy"/></svg></div><h2 data-i="title"></h2><p data-i="home.tag"></p></div>
+  <div class="tiles" id="tiles">
+    <button class="tile" data-t="quiz" style="--c:#4b5fd6"><svg class="i bg"><use href="#i-quiz"/></svg><span class="tic"><svg class="i"><use href="#i-quiz"/></svg></span><b data-i="tab.quiz"></b><small data-i="home.quiz"></small></button>
+    <button class="tile" data-t="guess" style="--c:#0e8a8f"><svg class="i bg"><use href="#i-guess"/></svg><span class="tic"><svg class="i"><use href="#i-guess"/></svg></span><b data-i="tab.guess"></b><small data-i="home.guess"></small></button>
+    <button class="tile" data-t="said" data-only="ar" style="--c:#8a4fc0"><svg class="i bg"><use href="#i-said"/></svg><span class="tic"><svg class="i"><use href="#i-said"/></svg></span><b data-i="tab.said"></b><small data-i="home.said"></small></button>
+    <button class="tile" data-t="pic" style="--c:#c4572b"><svg class="i bg"><use href="#i-pic"/></svg><span class="tic"><svg class="i"><use href="#i-pic"/></svg></span><b data-i="tab.pic"></b><small data-i="home.pic"></small></button>
+    <button class="tile" data-t="salfa" style="--c:#2f7f5a"><svg class="i bg"><use href="#i-salfa"/></svg><span class="tic"><svg class="i"><use href="#i-salfa"/></svg></span><b data-i="tab.salfa"></b><small data-i="home.salfa"></small></button>
+    <button class="tile" data-t="mafia" style="--c:#a8404a"><svg class="i bg"><use href="#i-mafia"/></svg><span class="tic"><svg class="i"><use href="#i-mafia"/></svg></span><b data-i="tab.mafia"></b><small data-i="home.mafia"></small></button>
+  </div>
+</section>
 
 <div id="quiz">
   <p class="sub" data-i="quiz.sub"></p>
@@ -129,12 +142,12 @@
 </main>
 
 <nav class="tabbar" id="tabs">
-  <button class="tab" data-t="quiz" aria-pressed="true"><span class="ti"><svg class="i"><use href="#i-quiz"/></svg></span><span class="tl" data-i="tab.quiz"></span></button>
-  <button class="tab" data-t="guess" aria-pressed="false"><span class="ti"><svg class="i"><use href="#i-guess"/></svg></span><span class="tl" data-i="tab.guess"></span></button>
-  <button class="tab" data-t="said" data-only="ar" aria-pressed="false"><span class="ti"><svg class="i"><use href="#i-said"/></svg></span><span class="tl" data-i="tab.said"></span></button>
-  <button class="tab" data-t="pic" aria-pressed="false"><span class="ti"><svg class="i"><use href="#i-pic"/></svg></span><span class="tl" data-i="tab.pic"></span></button>
-  <button class="tab" data-t="salfa" aria-pressed="false"><span class="ti"><svg class="i"><use href="#i-salfa"/></svg></span><span class="tl" data-i="tab.salfa"></span></button>
-  <button class="tab" data-t="mafia" aria-pressed="false"><span class="ti"><svg class="i"><use href="#i-mafia"/></svg></span><span class="tl" data-i="tab.mafia"></span></button>
+  <button class="tab" data-t="quiz" style="--c:#4b5fd6" aria-pressed="true"><span class="ti"><svg class="i"><use href="#i-quiz"/></svg></span><span class="tl" data-i="tab.quiz"></span></button>
+  <button class="tab" data-t="guess" style="--c:#0e8a8f" aria-pressed="false"><span class="ti"><svg class="i"><use href="#i-guess"/></svg></span><span class="tl" data-i="tab.guess"></span></button>
+  <button class="tab" data-t="said" style="--c:#8a4fc0" data-only="ar" aria-pressed="false"><span class="ti"><svg class="i"><use href="#i-said"/></svg></span><span class="tl" data-i="tab.said"></span></button>
+  <button class="tab" data-t="pic" style="--c:#c4572b" aria-pressed="false"><span class="ti"><svg class="i"><use href="#i-pic"/></svg></span><span class="tl" data-i="tab.pic"></span></button>
+  <button class="tab" data-t="salfa" style="--c:#2f7f5a" aria-pressed="false"><span class="ti"><svg class="i"><use href="#i-salfa"/></svg></span><span class="tl" data-i="tab.salfa"></span></button>
+  <button class="tab" data-t="mafia" style="--c:#a8404a" aria-pressed="false"><span class="ti"><svg class="i"><use href="#i-mafia"/></svg></span><span class="tl" data-i="tab.mafia"></span></button>
 </nav>
 
 <script src="data/questions.js"></script>
