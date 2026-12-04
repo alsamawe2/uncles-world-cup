@@ -47,7 +47,9 @@ jobs:
         run: |
           npx cap sync android
           M=android/app/src/main/AndroidManifest.xml
-          sed -i 's/<application/<application android:allowBackup="false" android:usesCleartextTraffic="false"/' "$M"
+          sed -i 's/android:allowBackup="true"/android:allowBackup="false"/' "$M"
+          grep -q usesCleartextTraffic "$M" || sed -i 's/<application/<application android:usesCleartextTraffic="false"/' "$M"
+          cat "$M"
           B=android/app/build.gradle
           sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" "$B"
           sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" "$B"
