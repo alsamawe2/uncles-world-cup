@@ -2,214 +2,244 @@
 window.Data=window.Data||{};Data.lang=Data.lang||{};
 Data.lang.es={
 cats:["Historia","Literatura","Arte","Cine","Música","Geografía","Deportes","Ciencia"],
-q:`0|¿Qué general cartaginés cruzó los Alpes con elefantes para combatir a Roma?|Aníbal
-0|¿En qué año conquistaron los mongoles Bagdad?|1258
-0|¿Qué califa abasí fundó la ciudad de Bagdad?|Al-Mansur
-0|¿Qué comandante dirigió la conquista de Hispania (al-Ándalus) en 711?|Tariq ibn Ziyad
-0|¿En qué año conquistaron los otomanos Constantinopla?|1453
-0|¿Quién fue el primer presidente de Estados Unidos?|George Washington
-0|¿En qué año comenzó la Primera Guerra Mundial?|1914
-0|¿Qué barco se hundió en 1912 en su viaje inaugural?|El Titanic
-0|¿Quién dirigió al ejército musulmán en la batalla de al-Qadisiyya?|Sa'd ibn Abi Waqqas
-0|¿Qué comandante derrotó a los cruzados en la batalla de Hattin?|Saladino
-0|¿Qué civilización antigua construyó las pirámides?|El Antiguo Egipto
-0|¿Qué rey de Babilonia es famoso por un código de leyes grabado en una estela?|Hammurabi
+q:`0|¿Quién fue el primer presidente de Estados Unidos?|George Washington
+0|¿En qué año empezó la Primera Guerra Mundial?|1914
+0|¿En qué año terminó la Segunda Guerra Mundial?|1945
+0|¿Qué faraón construyó la Gran Pirámide de Guiza?|Keops
+0|¿Qué ciudad fue la capital del Imperio bizantino?|Constantinopla
+0|¿Qué sultán conquistó Constantinopla en 1453?|Mehmed el Conquistador
+0|¿Qué líder francés fue derrotado en Waterloo?|Napoleón Bonaparte
+0|¿Qué civilización es famosa por los Jardines Colgantes?|Babilónica
+0|¿Qué comandante musulmán ganó la batalla de Hattin?|Saladino
+0|¿Quién fue el primero de los califas Rashidun?|Abu Bakr al-Siddiq
+0|¿En qué año cayó Granada, el último bastión musulmán de Al-Ándalus?|1492
+0|¿Qué viajero marroquí escribió la famosa Rihla?|Ibn Battuta
+0|¿Qué ciudad japonesa sufrió la primera bomba atómica?|Hiroshima
+0|¿Quién lideró la resistencia pacífica en la India?|Mahatma Gandhi
 0|¿En qué año cayó el Muro de Berlín?|1989
-0|¿Quién fue la primera persona en pisar la Luna?|Neil Armstrong
-0|¿En qué año llegó por primera vez el ser humano a la Luna?|1969
-0|¿Qué califa abasí fue famoso por patrocinar la Casa de la Sabiduría?|Al-Ma'mun
-0|¿Quién fue el primero de los califas Rashidun?|Abu Bakr
-0|¿Qué líder francés se convirtió en emperador y fue derrotado en Waterloo?|Napoleón Bonaparte
-0|¿En qué año se fundó el moderno Reino de Irak?|1921
+0|¿Qué reina egipcia estuvo unida a Julio César y luego a Marco Antonio?|Cleopatra
+0|¿En qué año comenzó la Revolución francesa?|1789
+0|¿Quién fundó el mayor imperio terrestre continuo de la historia?|Gengis Kan
+0|¿Cómo se llamaba el barco que llevó a los peregrinos ingleses a América en 1620?|El Mayflower
+0|¿Qué califa abasí aparece en los cuentos de Las mil y una noches?|Harún al-Rashid
+0|¿Cuál era la capital del antiguo Imperio romano?|Roma
+0|¿Cuál es el nombre antiguo de Irán?|Persia
 0|¿Qué explorador llegó a América en 1492?|Cristóbal Colón
+0|¿Quién fundó el califato omeya?|Muawiya ibn Abi Sufyan
+0|¿Quién fue el primer rey del Irak moderno?|El rey Faisal I
+0|¿Qué presidente egipcio nacionalizó el canal de Suez en 1956?|Gamal Abdel Nasser
 0|¿Qué tratado puso fin a la Primera Guerra Mundial con Alemania?|El Tratado de Versalles
-0|¿Quién fue el tutor de Alejandro Magno?|Aristóteles
-0|¿Qué ciudad iraquí convirtió al-Mu'tasim en capital abasí?|Samarra
-0|¿Qué líder unió a las tribus mongolas y fundó su imperio?|Gengis Kan
-0|¿En qué año comenzó la Revolución Francesa?|1789
-0|¿Quién fundó la dinastía omeya?|Mu'awiya ibn Abi Sufyan
+0|¿Quién lideró la Gran Revuelta Árabe de 1916?|El sharif Hussein ibn Ali
+0|¿De qué joven faraón se descubrió la tumba casi intacta en 1922?|Tutankamón
+0|¿Qué imperio gobernó la mayor parte del mundo árabe hasta la Primera Guerra Mundial?|El Imperio otomano
+0|¿Quién construyó la Ciudad Redonda de Bagdad en el año 762?|El califa Al-Mansur
 1|¿Quién escribió «El Principito»?|Antoine de Saint-Exupéry
-1|¿Quién escribió «El viejo y el mar»?|Ernest Hemingway
-1|¿Quién escribió «Crimen y castigo»?|Fiódor Dostoyevski
-1|¿Quién escribió «Los miserables»?|Victor Hugo
-1|¿Quién escribió «Don Quijote de la Mancha»?|Miguel de Cervantes
-1|¿Qué poeta fue llamado el «Príncipe de los poetas» en la literatura árabe?|Ahmed Shawqi
-1|¿Qué escritor árabe ganó el Premio Nobel de Literatura en 1988?|Naguib Mahfuz
-1|¿Qué poeta iraquí escribió «La canción de la lluvia»?|Badr Shakir al-Sayyab
-1|¿Qué poeta iraquí escribió el poema «Oh Tigris de bondad»?|Muhammad Mahdi al-Jawahiri
-1|¿Cuál es el libro más famoso de Ibn Jaldún?|La Muqaddima
-1|¿Quién escribió «Romeo y Julieta»?|William Shakespeare
+1|¿Qué escritor árabe ganó el Nobel de Literatura en 1988?|Naguib Mahfouz
+1|¿Quién es la narradora de «Las mil y una noches»?|Sherezade
 1|¿Quién escribió la saga «Harry Potter»?|J. K. Rowling
+1|¿Qué poeta abre una famosa oda con «Deténganse, lloremos el recuerdo de una amada»?|Imru' al-Qais
+1|¿Quién escribió «Los miserables»?|Victor Hugo
+1|¿Quién escribió «El viejo y el mar»?|Ernest Hemingway
+1|¿Qué poeta iraquí escribió «Canción de la lluvia»?|Badr Shakir al-Sayyab
+1|¿Quién tradujo «Kalila y Dimna» al árabe?|Ibn al-Muqaffa'
+1|¿Quién escribió «Don Quijote»?|Miguel de Cervantes
+1|¿Quién escribió «Romeo y Julieta»?|William Shakespeare
+1|¿Quién escribió «1984»?|George Orwell
+1|¿Quién escribió «Crimen y castigo»?|Fiódor Dostoyevski
+1|¿Qué animal persigue el capitán Ahab en «Moby Dick»?|Una ballena blanca
+1|¿Qué poeta es conocido como el «Príncipe de los Poetas»?|Ahmed Shawqi
+1|¿Quién escribió la «Trilogía de El Cairo»?|Naguib Mahfouz
 1|¿Quién escribió «Cien años de soledad»?|Gabriel García Márquez
-1|¿Qué autora británica es llamada la «Reina del crimen»?|Agatha Christie
-1|¿Quién tradujo «Calila y Dimna» al árabe?|Ibn al-Muqaffa'
-1|¿Qué poeta preislámico escribió la oda que empieza «Qifa nabki»?|Imru' al-Qais
-1|¿Qué poetisa es famosa por sus elegías a su hermano Sajr?|Al-Khansa'
-1|¿Quién escribió la autobiografía «Los días» (Al-Ayyam)?|Taha Hussein
-1|¿Quién escribió el poema «La lectora de la taza de café»?|Nizar Qabbani
-1|¿Quién escribió la novela «1984»?|George Orwell
-1|¿Quién escribió «La Divina Comedia»?|Dante Alighieri
-1|¿Quién escribió «Guerra y paz»?|Lev Tolstói
-1|¿Qué autor iraquí escribió «Frankenstein en Bagdad»?|Ahmed Saadawi
-1|¿Qué poeta fue llamado «el que llena el mundo y ocupa a la gente»?|Al-Mutanabbi
-1|¿Qué poetisa iraquí fue pionera del verso libre?|Nazik al-Malaika
-1|¿Quién escribió el tratado político «El Príncipe»?|Nicolás Maquiavelo
+1|¿Qué poeta italiano escribió «La divina comedia»?|Dante Alighieri
+1|¿Quién escribió «Alicia en el país de las maravillas»?|Lewis Carroll
+1|¿Quién escribió «Risalat al-Ghufran»?|Abu al-Ala al-Ma'arri
+1|¿Quién escribió «El libro de los avaros»?|Al-Yahiz
+1|¿Quién escribió la autobiografía «Al-Ayyam»?|Taha Hussein
+1|¿Quién escribió «El alquimista»?|Paulo Coelho
+1|¿Quién escribió «Guerra y paz»?|León Tolstói
+1|¿Qué poeta es llamado el «Poeta del Nilo»?|Hafez Ibrahim
+1|¿Quién creó al detective Sherlock Holmes?|Arthur Conan Doyle
+1|¿Quién escribió «El collar de la paloma» sobre el amor?|Ibn Hazm
+1|¿Qué poeta tunecino escribió «Si un día el pueblo quiere vivir»?|Abu al-Qasim al-Shabbi
+1|¿Quién escribió «El extranjero»?|Albert Camus
+1|¿Qué poeta escribió «La grandeza llega según la resolución de los hombres»?|Al-Mutanabbi
+1|¿Quién escribió «El príncipe» sobre política?|Nicolás Maquiavelo
 2|¿Quién pintó la «Mona Lisa»?|Leonardo da Vinci
 2|¿Quién pintó «La noche estrellada»?|Vincent van Gogh
 2|¿Quién pintó el «Guernica»?|Pablo Picasso
-2|¿Qué pintor holandés se cortó parte de su oreja?|Van Gogh
-2|¿Quién esculpió el «David»?|Miguel Ángel
-2|¿Quién pintó el techo de la Capilla Sixtina?|Miguel Ángel
-2|¿Quién pintó «La persistencia de la memoria» con los relojes blandos?|Salvador Dalí
-2|¿Qué pintora mexicana es famosa por sus cejas unidas?|Frida Kahlo
-2|¿Cómo se llama el arte japonés de doblar papel?|Origami
-2|¿Quién pintó «La última cena»?|Leonardo da Vinci
-2|¿Quién pintó «La joven de la perla»?|Johannes Vermeer
-2|¿Qué pintor impresionista pintó «Los nenúfares»?|Claude Monet
-2|¿En memoria de quién se construyó el Taj Mahal?|Mumtaz Mahal, esposa de Shah Jahan
-2|¿Qué escultor iraquí creó el Monumento a la Libertad de Bagdad?|Jawad Salim
-2|¿Qué ingeniero dio nombre a la famosa torre de París?|Gustave Eiffel
-2|¿Cuáles son los tres colores primarios en la pintura?|Rojo, amarillo y azul
+2|¿De qué país es el arte del origami?|Japón
+2|¿Qué escultor hizo la famosa estatua de «David»?|Miguel Ángel
+2|¿Cómo se llama el arte de la escritura hermosa?|Caligrafía
+2|¿Qué ingeniero da nombre a la famosa torre de París?|Gustave Eiffel
+2|¿En qué ciudad está el Museo del Louvre?|París
+2|¿Qué color resulta de mezclar azul y amarillo?|Verde
 2|¿Quién pintó «El grito»?|Edvard Munch
-2|¿Cómo se llama la pintura sobre yeso húmedo?|Fresco
-2|¿Qué movimiento artístico fundaron Picasso y Braque?|El cubismo
-2|¿Qué arquitecta de origen iraquí ganó el Premio Pritzker?|Zaha Hadid
-2|¿En qué ciudad está la Estatua de la Libertad?|Nueva York
-2|¿Cuál es la mayor de las pirámides de Guiza?|La Gran Pirámide de Keops
-2|¿Bajo qué califa se construyó el minarete en espiral de Samarra?|Al-Mutawakkil
-2|¿Cómo se llama el arte de la escritura bella?|Caligrafía
+2|¿Qué escultor iraquí hizo el Monumento a la Libertad de Bagdad?|Jawad Saleem
+2|¿Qué artista mexicana es famosa por sus autorretratos?|Frida Kahlo
+2|¿Cómo se llama el arte hecho con pequeñas piezas de piedra o vidrio de colores?|Mosaico
+2|¿Qué instrumento se asocia al flamenco español?|La guitarra
+2|¿Quién pintó «La joven de la perla»?|Johannes Vermeer
+2|¿En qué país está el Taj Mahal?|India
+2|¿A qué movimiento artístico pertenecía Salvador Dalí?|Surrealismo
+2|¿En qué país nació la ópera?|Italia
+2|¿Cómo se llama la decoración árabe repetitiva inspirada en ramas y hojas?|Arabesco
+2|¿Qué diseñadora francesa fundó la casa Chanel?|Coco Chanel
+2|¿En qué ciudad está el reloj del «Big Ben»?|Londres
+2|¿Cómo se llama el arte de actuar con marionetas y sombras tras una pantalla?|Teatro de sombras
+2|¿Qué instrumento tiene 88 teclas?|El piano
+2|¿Cuál es otro nombre de la «Mona Lisa»?|La Gioconda
+2|¿En qué ciudad está el antiguo Coliseo?|Roma
+2|¿En qué ciudad iraquí está el minarete en espiral (Malwiya)?|Samarra
+2|¿Cuántos colores tiene el arcoíris?|Siete
+2|¿Quién pintó «La libertad guiando al pueblo»?|Eugène Delacroix
+2|¿De qué país era Pablo Picasso?|España
+3|¿Qué actor interpretó a Jack en «Titanic»?|Leonardo DiCaprio
+3|¿Quién dirigió la película japonesa «El viaje de Chihiro»?|Hayao Miyazaki
+3|¿Cómo se llama el joven león de «El rey león»?|Simba
 3|¿Quién dirigió «Titanic»?|James Cameron
-3|¿Qué actor ganó el Óscar por interpretar al «Joker» en 2020?|Joaquin Phoenix
-3|¿Quién dirigió «El Padrino»?|Francis Ford Coppola
-3|¿Quién dirigió «Origen» y «Oppenheimer»?|Christopher Nolan
-3|¿Cuál es la película más taquillera de la historia según las cifras más citadas?|Avatar (2009)
-3|¿Quién dirigió «Tiburón» y «Parque Jurásico»?|Steven Spielberg
-3|¿Qué actriz fue llamada la «Cenicienta del cine árabe»?|Soad Hosny
-3|¿Qué actor egipcio es apodado «El Líder» (Al-Za'im)?|Adel Emam
-3|¿Qué estudio produjo «Toy Story»?|Pixar
-3|¿Qué actor interpretó a Tony Stark en las películas de Marvel?|Robert Downey Jr.
-3|¿Quién protagonizó el personaje del «Vagabundo» en el cine mudo?|Charles Chaplin
-3|¿En qué película aparece el león Simba?|El Rey León
-3|¿En qué película se dice «Mi tesoro» (My precious)?|El Señor de los Anillos
-3|¿Cómo se llama la escuela de magia de «Harry Potter»?|Hogwarts
-3|¿Qué actor interpretó a Jack Sparrow?|Johnny Depp
-3|¿Qué director coreano hizo «Parásitos»?|Bong Joon-ho
-3|¿Qué actriz interpretó a Viuda Negra?|Scarlett Johansson
-3|¿Quién dirigió la película «El mensaje» de 1976?|Moustapha Akkad
-3|¿Qué actor interpretó a Neo en «Matrix»?|Keanu Reeves
-3|¿Qué ciudad francesa acoge un famoso festival de cine que lleva su nombre?|Cannes
-3|¿Quién dirigió la serie original de «Star Wars»?|George Lucas
-3|¿Qué película animada tiene a la princesa Elsa?|Frozen
-3|¿Cuál es el premio de cine estadounidense más famoso?|Los Óscar
-4|¿Qué cantante es llamada «Kawkab al-Sharq» (Estrella de Oriente)?|Umm Kulthum
-4|¿Qué cantante libanesa es conocida como «nuestra embajadora a las estrellas»?|Fairuz
-4|¿Qué cantante iraquí es apodado «El César»?|Kadim Al Sahir
-4|¿Qué cantante fue apodado «El Ruiseñor Moreno»?|Abdel Halim Hafez
+3|¿Qué actor egipcio es apodado «El Líder» (El-Zaeem)?|Adel Emam
+3|¿Qué estudio hizo «Toy Story»?|Pixar
+3|¿Qué conejo de dibujos dice «¿Qué hay de nuevo, viejo?»|Bugs Bunny
+3|¿Quién creó la serie original de «La guerra de las galaxias»?|George Lucas
+3|¿Cómo se llama el pececito payaso que se pierde en la película de Pixar?|Nemo
+3|¿Qué actor interpretó a «Iron Man»?|Robert Downey Jr.
+3|¿Quién dirigió «El padrino»?|Francis Ford Coppola
+3|¿Cómo se llama la princesa de pelo larguísimo en «Enredados»?|Rapunzel
+3|¿Quién protagoniza «Matrix»?|Keanu Reeves
+3|¿En qué película queda el niño Kevin solo en casa?|Solo en casa
+3|¿De qué país es «Parásitos», ganadora del Óscar a mejor película en 2020?|Corea del Sur
+3|¿Cómo se llama el ogro verde de la famosa película animada?|Shrek
+3|¿Qué cadena produjo «Juego de tronos»?|HBO
+3|¿Cómo se llama el gato de «Tom y Jerry»?|Tom
+3|¿Cómo se llama el osito amante de la miel de Disney?|Winnie the Pooh
+3|¿De qué país es el anime «Campeones» (Captain Tsubasa)?|Japón
+3|¿Cómo se llama el colegio de magia de «Harry Potter»?|Hogwarts
+3|¿Quién es la reina de las nieves en «Frozen»?|Elsa
+3|¿En qué ciudad está Hollywood?|Los Ángeles
+3|¿Cómo se llama el muñeco asesino de la famosa saga de terror?|Chucky
+3|¿Qué gigante verde y furioso aparece en «Los Vengadores»?|Hulk
+3|¿Cómo se llama la famosa criatura amarilla de «Pokémon»?|Pikachu
+3|¿Cómo se llama la ciudad de Batman?|Gotham
+3|¿Quién es la heroína de «Los juegos del hambre»?|Katniss Everdeen
+3|¿Qué barco se hunde en la famosa película de 1997?|Titanic
+3|¿Cómo se llama el agente secreto 007?|James Bond
+4|¿Cuál es el apodo de la cantante Fairuz?|La vecina de la luna
+4|¿Cuál es el apodo de la cantante Umm Kulthum?|La estrella de Oriente
+4|¿De qué ciudad británica procedían The Beatles?|Liverpool
 4|¿Quién es conocido como el «Rey del Pop»?|Michael Jackson
-4|¿Quién es conocido como el «Rey del Rock and Roll»?|Elvis Presley
-4|¿Qué banda cantó «Bohemian Rhapsody»?|Queen
-4|¿Qué banda británica de Liverpool tenía cuatro miembros?|Los Beatles
-4|¿Quién cantó «Rolling in the Deep»?|Adele
-4|¿Qué cantante colombiana cantó «Hips Don't Lie»?|Shakira
-4|¿Quién es el cantante original de «Despacito»?|Luis Fonsi
-4|¿Quién cantó «Gangnam Style»?|PSY
-4|¿Qué banda coreana cantó «Dynamite»?|BTS
-4|¿Qué cantante iraquí interpretó «Zidini Eshqan»?|Kadim Al Sahir
-4|¿Cómo se llama el arte vocal clásico iraquí?|El maqam iraquí
-4|¿Cuántas cuerdas tiene una guitarra clásica?|Seis
-4|¿Qué instrumento de cuerda oriental tiene forma de pera?|El laúd (oud)
-4|¿Cuál era la nacionalidad de Mozart?|Austriaca
-4|¿Quién compuso la famosa Quinta Sinfonía «del Destino»?|Beethoven
-4|¿Quién cantó «Halo»?|Beyoncé
-4|¿Qué rapero interpretó «Lose Yourself»?|Eminem
-4|¿Quién es el artista de reggae jamaicano más famoso?|Bob Marley
-4|¿Qué cantante egipcio interpretó «Nour El Ain»?|Amr Diab
+4|¿Quién canta «Shape of You»?|Ed Sheeran
+4|¿Quién canta «Someone Like You»?|Adele
+4|¿Quién cantó el «Despacito» original?|Luis Fonsi
+4|¿Quién es el «Rey del Rock and Roll»?|Elvis Presley
+4|¿Qué cantante iraquí es llamado el «César de la canción árabe»?|Kadim Al Sahir
+4|¿Quién es llamado el «Artista del Pueblo» en la música árabe?|Sayed Darwish
+4|¿Qué compositor alemán perdió el oído?|Beethoven
+4|¿Quién compuso «Las cuatro estaciones»?|Antonio Vivaldi
+4|¿Quién canta «Shake It Off»?|Taylor Swift
+4|¿Cuántas cuerdas tiene una guitarra estándar?|Seis
+4|¿Quién cantó «Waka Waka», la canción del Mundial 2010?|Shakira
+4|¿De qué país es el cantante de «Gangnam Style»?|Corea del Sur
+4|¿Qué cantante egipcio es apodado «El-Hadaba»?|Amr Diab
+4|¿Quién dirige una orquesta?|El director
+4|¿Cuál es el instrumento de cuerda frotada más grande de la orquesta?|El contrabajo
+4|¿Quién es llamada la «Reina del Pop»?|Madonna
+4|¿Quién escribió y cantó «Imagine»?|John Lennon
 4|¿De qué país es el grupo ABBA?|Suecia
-4|¿Quién fue el cantante principal de Queen?|Freddie Mercury
-5|¿Cuál es la capital de Australia?|Canberra
-5|¿Cuál es la capital de Canadá?|Ottawa
-5|¿Cuál es la capital de Brasil?|Brasilia
-5|¿Cuál es la capital de Marruecos?|Rabat
-5|¿Cuál es la capital de Suiza?|Berna
-5|¿Cuál es el río más largo de África?|El Nilo
-5|¿Cuál es el país más grande por superficie?|Rusia
+4|¿Qué grupo grabó «Hotel California»?|The Eagles
+4|¿Quién canta «Umbrella»?|Rihanna
+4|¿Quién es un famoso cantante iraquí de maqam?|Mohammed al-Qubanchi
+4|¿De qué película de Disney es «Let It Go»?|Frozen
+4|¿Qué tipo de instrumento es el laúd árabe (oud)?|Instrumento de cuerda
+4|¿Quién canta «Rolling in the Deep»?|Adele
+4|¿Qué diva libanesa es apodada «Al-Shahrura»?|Sabah
+5|¿Cuál es la capital de Japón?|Tokio
+5|¿Qué dos ríos rodean Mesopotamia?|El Tigris y el Éufrates
+5|¿Cuál es el continente más grande?|Asia
+5|¿Cuál es la capital de Egipto?|El Cairo
+5|¿Cuál es la capital de Arabia Saudita?|Riad
+5|¿Cuál es la montaña más alta del mundo?|El Everest
 5|¿Cuál es el océano más grande?|El océano Pacífico
-5|¿Cuál es la montaña más alta del mundo?|El monte Everest
-5|¿Cuál es el desierto cálido más grande del mundo?|El Sáhara
-5|¿Qué dos ríos riegan Irak?|El Tigris y el Éufrates
-5|¿Cuál es el continente más grande por superficie?|Asia
-5|¿Cuál es la capital de Argentina?|Buenos Aires
-5|¿Cuál es la capital de Corea del Sur?|Seúl
-5|¿Cuál es el país más pequeño del mundo por superficie?|El Vaticano
-5|¿Qué canal une el Mediterráneo con el mar Rojo?|El canal de Suez
+5|¿Cuál es la capital de Turquía?|Ankara
+5|¿Cuál es la capital de Francia?|París
+5|¿Qué país árabe es llamado la «Tierra del millón de mártires»?|Argelia
+5|¿Cuál es la capital de Jordania?|Amán
+5|¿Qué mar separa Arabia Saudita de Egipto?|El mar Rojo
+5|¿Cuál es el país más pequeño del mundo?|Ciudad del Vaticano
+5|¿Cuál es el país más grande del mundo?|Rusia
+5|¿Cómo se llama el famoso volcán de Japón?|El monte Fuji
+5|¿Cuál es la capital de Marruecos?|Rabat
+5|¿Cuál es la capital de los Emiratos Árabes Unidos?|Abu Dabi
+5|¿Cuál es la capital de Sudán?|Jartum
+5|¿Qué país es famoso por el tango?|Argentina
 5|¿Cuál es la isla más grande del mundo?|Groenlandia
 5|¿En qué país está la Torre inclinada de Pisa?|Italia
-5|¿Qué río se forma donde se unen el Tigris y el Éufrates en al-Qurna?|El Shatt al-Arab
-5|¿Cuál es el lago más profundo del mundo?|El lago Baikal
-5|¿Qué país es conocido como la «Tierra del Sol Naciente»?|Japón
-5|¿Cuál es la cordillera más larga en tierra firme?|Los Andes
 5|¿Cuál es la capital de España?|Madrid
-5|¿Cuál es la capital de Austria?|Viena
-5|¿Cuál es la capital de los Emiratos Árabes Unidos?|Abu Dabi
-5|¿Qué estrecho separa Europa de África?|El estrecho de Gibraltar
-5|¿Qué país árabe es llamado «la tierra del millón de mártires»?|Argelia
-5|¿Cuál es el país árabe más grande por superficie?|Argelia
-5|¿En qué país está el monte Fuji?|Japón
-6|¿Qué selección ganó el primer Mundial en 1930?|Uruguay
+5|¿Cómo se llaman las famosas cataratas entre EE. UU. y Canadá?|Las cataratas del Niágara
+5|¿Cuál es la capital de Brasil?|Brasilia
+5|¿En qué parte de Irak está la ciudad de Basora?|El sur
+5|¿Cuál es el mayor desierto cálido del mundo?|El Sáhara
+5|¿Cuál es la capital de Canadá?|Ottawa
+5|¿En qué país están las pirámides de Guiza?|Egipto
+5|¿Cuál es la capital de Australia?|Canberra
+5|¿Cuál es la capital de Irak?|Bagdad
+6|¿Quién ganó el Mundial 2022 en Catar?|Argentina
+6|¿Cuántos jugadores tiene cada equipo de fútbol en el campo?|11
+6|¿Qué país ganó la Copa Asiática 2007?|Irak
+6|¿De qué color es la tarjeta que expulsa a un jugador?|Roja
+6|¿Cuánto dura un partido de fútbol (sin prórroga)?|90 minutos
+6|¿Cuál era el famoso apodo del boxeador Muhammad Ali?|El más grande
+6|¿Qué deporte se juega en Wimbledon?|Tenis
+6|¿Quién es el hombre más rápido en 100 metros?|Usain Bolt
+6|¿Cuántos aros tiene el logotipo olímpico?|Cinco
+6|¿De qué país es el judo?|Japón
+6|¿Qué club juega en el Santiago Bernabéu?|Real Madrid
+6|¿Qué club juega en el Camp Nou?|Barcelona
+6|¿A qué club fichó Mohamed Salah en 2017?|Liverpool
+6|¿Cuántos jugadores por equipo hay en pista en baloncesto?|Cinco
+6|¿Qué país organizó el Mundial 2010?|Sudáfrica
+6|¿Qué país organizó el Mundial 2014?|Brasil
+6|¿Quién ganó el Mundial 2014?|Alemania
 6|¿Qué selección ha ganado más Mundiales?|Brasil (5 veces)
-6|¿Cuántos jugadores de cada equipo hay en el campo en el fútbol?|11
-6|¿Quién es el máximo goleador de la historia de los Mundiales?|Miroslav Klose
-6|¿Qué país fue sede del Mundial 2022?|Catar
-6|¿Qué selección ganó el Mundial 2022?|Argentina
-6|¿En qué año ganó Irak la Copa Asiática?|2007
-6|¿Quién fue el capitán de Irak en la Copa Asiática 2007?|Younis Mahmoud
-6|¿Qué país fue sede del Mundial 2018?|Rusia
-6|¿Cuántos minutos dura el tiempo reglamentario de un partido de fútbol?|90 minutos
-6|¿En qué deporte se juega el torneo de Wimbledon?|Tenis
-6|¿Cuántos jugadores de cada equipo hay en la cancha en baloncesto?|5
-6|¿Qué país fue sede de los Juegos Olímpicos de 2008?|China
-6|¿Qué boxeador fue apodado «El más grande»?|Muhammad Ali
-6|¿Quién tiene el récord mundial de 100 m con 9,58 segundos?|Usain Bolt
-6|¿Quién ha ganado más Balones de Oro?|Lionel Messi
-6|¿Cuál es la principal competición de clubes de Europa?|La Liga de Campeones de la UEFA
-6|¿Qué club español es apodado «Los Blancos / los Merengues»?|Real Madrid
-6|¿Cuántos puntos vale un tiro desde detrás de la línea en baloncesto?|3
-6|¿Cuántos anillos tiene el logotipo olímpico?|5
-6|¿De qué país es originario el judo?|Japón
-6|¿De qué color es el maillot del líder del Tour de Francia?|Amarillo
-6|¿Quién marcó el gol de la «Mano de Dios» en 1986?|Diego Maradona
-6|¿Cuántas veces ha ganado Alemania el Mundial masculino?|4
-6|¿Cuál es el apodo de la selección italiana?|La Azzurra
-6|¿En qué juego es famoso Garry Kaspárov?|Ajedrez
-6|¿Qué países organizan el Mundial 2026?|EE. UU., Canadá y México
+6|¿Qué deporte usa raqueta y volante?|Bádminton
+6|¿Cuánto mide aproximadamente un maratón?|42 kilómetros
+6|¿Qué país organizó los Juegos Olímpicos celebrados en 2021 (Tokio 2020)?|Japón
+6|¿Cuál es la carrera ciclista más famosa de Francia?|El Tour de Francia
+6|¿Quién ha ganado más Balones de Oro de la historia (hasta 2025)?|Lionel Messi
+6|¿Qué cinturón indica el nivel más alto en kárate y judo?|El cinturón negro
+6|¿Cuál es el apodo de la selección de fútbol de Irak?|Los Leones de Mesopotamia
+6|¿Quién es el máximo goleador en la historia de los Mundiales?|Miroslav Klose
+6|¿Qué país ganó el Mundial 2018 en Rusia?|Francia
 7|¿Qué planeta es conocido como el Planeta Rojo?|Marte
-7|¿Cuál es el planeta más grande del sistema solar?|Júpiter
-7|¿Cuál es la fórmula química del agua?|H₂O
-7|¿Cuántos huesos tiene un ser humano adulto?|206
-7|¿Cuál es el animal terrestre más rápido?|El guepardo
-7|¿Qué gas respiramos para vivir?|Oxígeno
-7|¿Quién desarrolló la teoría de la relatividad?|Albert Einstein
-7|¿Quién descubrió la famosa ley de la gravedad?|Isaac Newton
-7|¿Cuál es el material natural más duro?|El diamante
-7|¿Qué científico árabe es conocido como el padre de la óptica?|Ibn al-Haytham
-7|¿A qué sabio se le atribuye la fundación del álgebra?|Al-Juarismi
-7|¿Cuántos planetas hay en el sistema solar?|8
-7|¿Qué elemento tiene el símbolo Au?|Oro
-7|¿Cuál es el órgano más grande del cuerpo humano?|La piel
-7|¿Aproximadamente a qué velocidad viaja la luz?|300 000 km por segundo
-7|¿Quién inventó la bombilla eléctrica práctica?|Thomas Edison
-7|¿Quién descubrió la penicilina?|Alexander Fleming
-7|¿Qué planeta es famoso por sus anillos?|Saturno
-7|¿Cuál es la estrella más cercana a la Tierra?|El Sol
-7|¿A cuántos °C hierve el agua al nivel del mar?|100
-7|¿Cuál es el animal más grande del mundo?|La ballena azul
-7|¿Qué mujer ganó dos veces el Premio Nobel?|Marie Curie
-7|¿Qué vitamina produce el cuerpo con la luz del sol?|Vitamina D
-7|¿Cómo se llama nuestra galaxia?|La Vía Láctea
-7|¿Quién fue el primer ser humano en el espacio?|Yuri Gagarin
 7|¿Qué planeta está más cerca del Sol?|Mercurio
-7|¿Cuántos corazones tiene un pulpo?|3
-7|¿Qué elemento tiene el símbolo Fe?|Hierro`,
+7|¿Qué gas respiramos para vivir?|Oxígeno
+7|¿Cuál es la fórmula química del agua?|H2O
+7|¿Cuál es el planeta más grande del Sistema Solar?|Júpiter
+7|¿Cuántos huesos tiene un adulto?|206
+7|¿Qué científico formuló la ley de la gravedad?|Isaac Newton
+7|¿Cuál es el animal terrestre más rápido?|El guepardo
+7|¿Qué órgano bombea la sangre por el cuerpo?|El corazón
+7|¿Cuál es la unidad de fuerza?|El newton
+7|¿Quién inventó la bombilla eléctrica práctica?|Thomas Edison
+7|¿Cuál es el órgano más grande del cuerpo humano?|La piel
+7|¿Cuántos planetas tiene el Sistema Solar?|Ocho
+7|¿Qué gas absorben las plantas para fabricar su alimento?|Dióxido de carbono
+7|¿A qué temperatura hierve el agua a nivel del mar?|100 °C
+7|¿Quién fue la primera persona en caminar sobre la Luna?|Neil Armstrong
+7|¿Qué capa de gas rodea la Tierra?|La atmósfera
+7|¿Qué metal es líquido a temperatura ambiente?|Mercurio
+7|¿Qué vitamina produce el cuerpo con la luz solar?|Vitamina D
+7|¿Qué ciencia estudia las estrellas y los planetas?|Astronomía
+7|¿Cuál es la unidad estructural más pequeña de un ser vivo?|La célula
+7|¿Quién descubrió la penicilina?|Alexander Fleming
+7|¿Cuántas patas tiene una araña?|Ocho
+7|¿Qué es lo más rápido del universo?|La luz
+7|¿Quién desarrolló la primera vacuna (contra la viruela)?|Edward Jenner
+7|¿Qué planeta es famoso por sus anillos?|Saturno
+7|¿Cuál es el mamífero más grande del mundo?|La ballena azul
+7|¿Qué elemento tiene el símbolo químico Fe?|Hierro
+7|¿Qué elemento tiene el símbolo químico Au?|Oro
+7|¿Cuál es el gas más ligero?|Hidrógeno
+7|¿Qué aparato mide la temperatura?|Un termómetro`,
 topics:`Lugares|aeropuerto,hospital,escuela,mercado,restaurante,estadio de fútbol,cine,universidad,mezquita,puente,parque,cafetería
 Comidas|biryani,kebab,pescado a la parrilla,pizza,shawarma,baklava,hummus,falafel,sopa,hamburguesa,pasta,sushi
 Animales|león,camello,caballo,elefante,delfín,águila,gato,zorro,jirafa,pingüino,cocodrilo,paloma

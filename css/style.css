@@ -188,3 +188,10 @@ s{opacity:.55}
 .tab[aria-pressed="true"] .ti{color:var(--c,var(--accent))}
 .tab[aria-pressed="true"]::before{background:var(--c,var(--accent))}
 @media (min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}.tile.wide{grid-column:auto}}
+
+/* ===== الصوت ===== */
+.snd{margin:6px 0 0;color:var(--mute)}
+.snd summary{text-align:center;list-style:none;font-size:.85rem;padding:6px}
+.snd[open] summary{margin-bottom:6px}
+.snd .mrow input[type=range]{width:50%}
+.tools{align-items:center}
