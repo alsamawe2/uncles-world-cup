@@ -3,21 +3,23 @@
   const synth=window.speechSynthesis;
   const V=A.Voice={
     supported:!!synth&&"SpeechSynthesisUtterance" in window,
-    cfg:Object.assign({on:true,voice:"",rate:0.9,pitch:0.8,wait:10,reveal:true},A.store.get("voiceCfg",{})),
+    cfg:Object.assign({on:true,voices:{},rate:0.9,pitch:1,wait:10,reveal:true},A.store.get("voiceCfg",{})),
     voices:[],
     save(){A.store.set("voiceCfg",V.cfg)}
   };
   let token=0;
   function loadVoices(){
     if(!V.supported)return;
-    V.voices=synth.getVoices().filter(v=>/^ar/i.test(v.lang));
+    V.all=synth.getVoices();
+    V.voices=V.all.filter(v=>v.lang.toLowerCase().startsWith(A.lang));
     if(A.Voice.onVoices)A.Voice.onVoices();
   }
   if(V.supported){loadVoices();synth.addEventListener&&synth.addEventListener("voiceschanged",loadVoices)}
+  const LOC={ar:"ar-SA",en:"en-US",es:"es-ES"};
+  V.refresh=()=>{if(V.supported)loadVoices()};
   V.pickVoice=function(){
-    const all=V.voices;
-    return all.find(v=>v.voiceURI===V.cfg.voice||v.name===V.cfg.voice)
-      ||all.find(v=>/ar-IQ/i.test(v.lang))||all.find(v=>/ar-SA/i.test(v.lang))||all[0]||null;
+    const all=V.voices,want=V.cfg.voices[A.lang];
+    return all.find(v=>v.voiceURI===want)||all.find(v=>/ar-IQ/i.test(v.lang))||all[0]||null;
   };
   /* ينطق النص ويعيد وعدًا ينتهي عند انتهاء النطق (أو إلغائه) */
   V.speak=function(text){
@@ -25,7 +27,7 @@
       if(!V.cfg.on||!V.supported){res();return}
       const my=++token;synth.cancel();
       const u=new SpeechSynthesisUtterance(text),v=V.pickVoice();
-      u.lang=v?v.lang:"ar-SA";if(v)u.voice=v;
+      u.lang=v?v.lang:LOC[A.lang];if(v)u.voice=v;
       u.rate=V.cfg.rate;u.pitch=V.cfg.pitch;
       let done=false;const fin=()=>{if(!done){done=true;clearTimeout(t);res()}};
       /* بعض المتصفحات لا تُطلق onend؛ مهلة احتياطية بحسب طول الجملة */

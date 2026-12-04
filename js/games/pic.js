@@ -2,45 +2,52 @@
 (function(A){
   const {$,esc}=A;
   const F=A.figures;
-  let up=A.store.get("picsV1",[]),mode="world",cat="*",fq=null,uq=null;
+  let up=A.store.get("picsV1",[]),mode="world",cat="*",fq=null,uq=null,cur=null;
   const newSeq=()=>{
     const idx=F.map((f,i)=>i).filter(i=>cat==="*"||F[i].c===cat);
-    const s=A.Seq(null,idx.length);return{next:()=>idx[s.next()]};
+    const s=A.Seq(null,idx.length);return{next:()=>idx.length?idx[s.next()]:-1};
   };
   const mkU=()=>uq=A.Seq(null,up.length);
   const saveU=()=>A.store.set("picsV1",up);
-  function listUp(){
-    $("plst").innerHTML=up.map((p,i)=>`<li><img alt="" src="${p.d}"><span>${esc(p.n)}</span><button data-r="${i}" aria-label="حذف">×</button></li>`).join("")
-      ||'<li class="empty">لا توجد صور بعد.</li>';
-  }
+  const listUp=()=>{
+    $("plst").innerHTML=up.map((p,i)=>`<li><img alt="" src="${p.d}"><span>${esc(p.n)}</span><button data-r="${i}" aria-label="${esc(A.t("pic.del"))}">×</button></li>`).join("")
+      ||`<li class="empty">${esc(A.t("pic.none"))}</li>`;
+  };
   function reset(msg){
-    A.Score.off();A.show("pa",false);A.show("pshow",false);
-    $("pimg").textContent=msg||"اضغط «صورة جديدة»";
+    A.Score.off();A.show("pa",false);A.show("pshow",false);cur=null;
+    $("pimg").textContent=msg||A.t("pic.press");
   }
-  /* تصغير صورة المستخدم وضغطها قبل حفظها */
+  function cats(){
+    $("pcats").innerHTML=["*",...A.FIG_CATS].map(k=>
+      `<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${esc(A.t("pic.cat."+k))}</button>`).join("");
+  }
   function compress(file){
     return new Promise((res,rej)=>{
-      const r=new FileReader();
-      r.onerror=rej;
+      const r=new FileReader();r.onerror=rej;
       r.onload=()=>{
         const im=new Image();im.onerror=rej;
         im.onload=()=>{
           const k=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement("canvas");
           c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
           c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-          res(c.toDataURL("image/webp",.72).startsWith("data:image/webp")?c.toDataURL("image/webp",.72):c.toDataURL("image/jpeg",.7));
+          const w=c.toDataURL("image/webp",.72);res(w.startsWith("data:image/webp")?w:c.toDataURL("image/jpeg",.7));
         };
         im.src=r.result;
       };
       r.readAsDataURL(file);
     });
   }
+  function build(){
+    cats();
+    $("psug").innerHTML=(A.lang==="ar"?Data.names.split("،"):F.map(A.figName)).map(x=>`<button class="chip" data-n="${esc(x)}">${esc(x)}</button>`).join("");
+    $("credits").innerHTML=F.map(f=>`<li>${esc(A.figName(f))} — ${esc(f.a||"Wikimedia")} (${esc(f.l)})</li>`).join("");
+    listUp();
+    if(cur&&mode==="world")$("pa").textContent=A.figName(cur);
+    else if(!cur)$("pimg").textContent=A.t("pic.press");
+  }
   A.initPic=function(){
-    fq=newSeq();mkU();listUp();
-    $("pcats").innerHTML=[["*","الكل"],...Object.entries(A.FIG_CATS)].map(([k,n],i)=>
-      `<button class="chip" data-c="${k}" aria-pressed="${i===0}">${n}</button>`).join("");
+    fq=newSeq();mkU();build();
     $("pcats").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;A.pressOnly($("pcats"),b);fq=newSeq();reset()};
-    $("psug").innerHTML=Data.names.split("،").map(x=>`<button class="chip" data-n="${esc(x)}">${esc(x)}</button>`).join("");
     $("psug").onclick=e=>{const b=e.target.closest(".chip");if(b)$("pname").value=b.dataset.n};
     $("pmodes").onclick=e=>{
       const b=e.target.closest(".chip");if(!b)return;
@@ -50,31 +57,31 @@
     $("pnext").onclick=()=>{
       reset();
       if(mode==="world"){
-        const i=fq.next();if(i<0||i==null){reset("لا توجد صور في هذا التصنيف");return}
-        const f=F[i];
-        $("pimg").innerHTML=`<img alt="" src="${A.figSrc(f)}" onerror="this.replaceWith(document.createTextNode('تعذّر تحميل الصورة'))">`;
-        $("pa").textContent=f.n;A.show("pshow",true);return;
+        const i=fq.next();if(i<0){reset(A.t("pic.empty"));return}
+        cur=F[i];
+        $("pimg").innerHTML=`<img alt="" src="${A.figSrc(cur)}">`;
+        $("pimg").querySelector("img").onerror=function(){this.replaceWith(document.createTextNode(A.t("pic.fail")))};
+        $("pa").textContent=A.figName(cur);A.show("pshow",true);return;
       }
-      if(!up.length){$("pimg").textContent="أضف صورك أولًا من الأسفل";return}
+      if(!up.length){$("pimg").textContent=A.t("pic.addfirst");return}
       const k=uq.next();$("pimg").innerHTML=`<img alt="" src="${up[k].d}">`;
       $("pa").textContent=up[k].n;A.show("pshow",true);
     };
-    $("pshow").onclick=()=>{A.show("pa",true);A.show("pshow",false);A.Score.on("من عرف صاحب الصورة؟",1)};
+    $("pshow").onclick=()=>{A.show("pa",true);A.show("pshow",false);A.Score.on("pic.award",1)};
     $("pfile").onchange=async function(){
       const fs=[...(this.files||[])];if(!fs.length)return;
-      const nm=$("pname").value.trim();let ok=0,bad=0;$("pwarn").textContent="جارٍ المعالجة...";
+      const nm=$("pname").value.trim();let ok=0,bad=0;$("pwarn").textContent=A.t("pic.proc");
       for(const f of fs){
         try{
           const d=await compress(f);
-          const n=(fs.length===1&&nm)?nm:(f.name.replace(/\.[^.]+$/,"").replace(/[_\-]+/g," ").trim()||"بدون اسم");
+          const n=(fs.length===1&&nm)?nm:(f.name.replace(/\.[^.]+$/,"").replace(/[_\-]+/g," ").trim()||"?");
           up.push({n,d});if(saveU())ok++;else{up.pop();bad++}
         }catch(e){bad++}
       }
       this.value="";$("pname").value="";mkU();listUp();
-      $("pwarn").textContent=`تمت إضافة ${ok} صورة`+(bad?` (تعذّر ${bad})`:"");
+      $("pwarn").textContent=A.t("pic.added",{n:ok})+(bad?A.t("pic.addedBad",{b:bad}):"");
     };
     $("plst").onclick=e=>{const b=e.target.closest("button");if(!b)return;up.splice(+b.dataset.r,1);saveU();mkU();listUp()};
-    // حقوق الصور
-    $("credits").innerHTML=F.map(f=>`<li>${esc(f.n)} — ${esc(f.a||"ويكيميديا")} (${esc(f.l)})</li>`).join("");
+    document.addEventListener("langchange",build);
   };
 })(window.App);

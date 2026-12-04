@@ -1,9 +1,10 @@
 /* صور الشخصيات المضغوطة (WebP) المحفوظة محليًا — تعمل بدون إنترنت */
 (function(A){
-  const CATS={history:"تاريخ وسياسة",science:"علوم",tech:"تقنية",sport:"رياضة",art:"فن وسينما",lit:"أدب",world:"شخصيات عالمية"};
-  A.FIG_CATS=CATS;
-  A.figures=A.lines(Data.figures||"").filter(p=>p.length>=3).map(p=>({k:p[0],n:p[1],c:p[2],l:p[3]||"",a:p[4]||"",f:p[5]||""}));
-  const by={};A.figures.forEach(f=>by[f.n]=f);
-  A.figureByName=n=>by[String(n).trim()]||null;
+  A.FIG_CATS=["history","science","tech","sport","art","lit","world"];
+  A.figures=A.lines(Data.figures||"").filter(p=>p.length>=3).map(p=>({k:p[0],ar:p[1],c:p[2],l:p[3]||"",a:p[4]||"",en:p[5]||p[1]}));
+  /* أسماء إسبانية مختلفة عن الإنجليزية */
+  const ES={"Napoleon":"Napoleón Bonaparte","Alexander the Great":"Alejandro Magno","Saladin":"Saladino","Harun al-Rashid":"Harún al-Rashid","Mehmed the Conqueror":"Mehmed II el Conquistador","Abraham Lincoln":"Abraham Lincoln","Mahatma Gandhi":"Mahatma Gandhi","Queen Victoria":"Reina Victoria","Julius Caesar":"Julio César","Vladimir Lenin":"Lenin","Faisal I of Iraq":"Faisal I de Irak","Isaac Newton":"Isaac Newton","Charles Darwin":"Charles Darwin","Galileo Galilei":"Galileo Galilei","Thomas Edison":"Thomas Edison","Louis Pasteur":"Louis Pasteur","Pelé":"Pelé","Diego Maradona":"Diego Maradona","Pope Francis":"Papa Francisco","Elizabeth II":"Isabel II","Diana, Princess of Wales":"Diana de Gales","Leonardo da Vinci":"Leonardo da Vinci","Pablo Picasso":"Pablo Picasso","Vincent van Gogh":"Vincent van Gogh","William Shakespeare":"William Shakespeare","Leo Tolstoy":"León Tolstói","Victor Hugo":"Victor Hugo","Agatha Christie":"Agatha Christie","Charlie Chaplin":"Charles Chaplin","Marilyn Monroe":"Marilyn Monroe","Angela Merkel":"Angela Merkel","Vladimir Putin":"Vladímir Putin","Johan Cruyff":"Johan Cruyff","Zlatan Ibrahimović":"Zlatan Ibrahimović","Muhammad Ali":"Muhammad Ali","Michael Phelps":"Michael Phelps","Stephen Hawking":"Stephen Hawking"};
+  A.figName=f=>A.lang==="ar"?f.ar:A.lang==="es"?(ES[f.en]||f.en):f.en;
+  A.figureByName=n=>{n=String(n).trim();return A.figures.find(f=>f.ar===n||f.en===n||ES[f.en]===n)||null};
   A.figSrc=f=>`img/figs/${f.k}.webp`;
 })(window.App);

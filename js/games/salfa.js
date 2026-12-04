@@ -1,31 +1,37 @@
 /* برّه السالفة */
 (function(A){
-  const {$,esc,rnd,shuf}=A;
-  const T={};A.lines(Data.topics).forEach(p=>T[p[0]]=p[1].split("،"));
+  const {$,esc,shuf}=A;
+  let T=[];
   const st={n:8,o:1,deck:[],i:0,confirm:0,topic:"",cat:""};
 
   function cfg(){
-    $("fset").innerHTML=[["n","عدد اللاعبين",""],["o","عدد من هم برّه السالفة","m"]].map(([k,t,cls])=>
-      `<div class="mrow ${cls}"><span>${t}</span><span class="step"><button data-k="${k}" data-d="-1" aria-label="نقص">−</button><b>${st[k]}</b><button data-k="${k}" data-d="1" aria-label="زد">+</button></span></div>`).join("");
+    $("fset").innerHTML=[["n","salfa.players",""],["o","salfa.outs","m"]].map(([k,t,cls])=>
+      `<div class="mrow ${cls}"><span>${esc(A.t(t))}</span><span class="step"><button data-k="${k}" data-d="-1" aria-label="-">−</button><b>${st[k]}</b><button data-k="${k}" data-d="1" aria-label="+">+</button></span></div>`).join("");
   }
+  function cats(){
+    const cur=$("fcat").value;
+    T=A.content().topics;
+    $("fcat").innerHTML=`<option value="*">${esc(A.t("salfa.random"))}</option>`+T.map((x,i)=>`<option value="${i}">${esc(x.n)}</option>`).join("");
+    if(cur)$("fcat").value=cur;
+  }
+  const nextBtn=()=>A.t(st.i+1<st.deck.length?"pass.next":"pass.finish");
   function card(rev){
     const box=$("fplay"),p=st.deck[st.i];
     if(st.i>=st.deck.length){
-      box.innerHTML='<div class="pass"><h2>تم التوزيع</h2><p>ابدأوا النقاش: كل واحد يلمّح للموضوع ثم يصوّتون على برّه السالفة.</p></div><div class="row"><button class="main alt" id="fall">كشف الموضوع ومن برّه السالفة (للمنظّم)</button><button class="main" id="fagain">لعبة جديدة</button></div><div id="fallbox"></div>';
+      box.innerHTML=`<div class="pass"><div class="bigicon">✅</div><h2>${esc(A.t("salfa.done"))}</h2><p>${esc(A.t("salfa.start"))}</p></div><div class="row"><button class="main alt" id="fall">${esc(A.t("salfa.revealAll"))}</button><button class="main" id="fagain">${esc(A.t("salfa.again"))}</button></div><div id="fallbox"></div>`;
       return;
     }
     if(!rev){
-      box.innerHTML=`<div class="pass"><p>مرّر الجهاز إلى</p><h2>${esc(p.n)}</h2><p>${st.i+1} من ${st.deck.length}</p></div><button class="main" id="fgo">اكشف بطاقتي</button>`;
+      box.innerHTML=`<div class="pass"><p>${esc(A.t("pass.to"))}</p><h2>${esc(p.n)}</h2><p>${esc(A.t("pass.of",{i:st.i+1,n:st.deck.length}))}</p></div><button class="main" id="fgo">${esc(A.t("pass.show"))}</button>`;
       return;
     }
     const body=p.o
-      ?`<div class="role m"><h2>أنت برّه السالفة</h2><p>${$("fhint").checked?"نوع الموضوع: "+esc(st.cat):"حاول تعرف الموضوع من كلامهم"}</p></div>`
-      :`<div class="role c"><p>الموضوع</p><h2>${esc(st.topic)}</h2></div>`;
-    box.innerHTML=body+`<button class="main" id="fhid">${st.i+1<st.deck.length?"أخفِ البطاقة والتالي":"أخفِ البطاقة وأنهِ"}</button>`;
+      ?`<div class="role m flip"><div class="bigicon">🤐</div><h2>${esc(A.t("salfa.you"))}</h2><p>${$("fhint").checked?esc(A.t("salfa.catIs",{c:st.cat})):esc(A.t("salfa.guess"))}</p></div>`
+      :`<div class="role c flip"><div class="bigicon">🔑</div><p>${esc(A.t("salfa.topic"))}</p><h2>${esc(st.topic)}</h2></div>`;
+    box.innerHTML=body+`<button class="main" id="fhid">${esc(nextBtn())}</button>`;
   }
   A.initSalfa=function(){
-    $("fcat").innerHTML='<option value="*">عشوائي</option>'+Object.keys(T).map(k=>`<option>${esc(k)}</option>`).join("");
-    cfg();
+    cats();cfg();
     $("fset").onclick=e=>{
       const b=e.target.closest("button");if(!b)return;
       const d=+b.dataset.d;
@@ -33,25 +39,26 @@
       st.o=Math.max(1,Math.min(st.n-1,st.o));cfg();
     };
     $("fdeal").onclick=()=>{
-      const names=$("fnames").value.split("\n").map(t=>t.trim()).filter(Boolean),ks=Object.keys(T);
-      let c=$("fcat").value;if(c==="*"||!T[c])c=A.pick(ks);
-      st.cat=c;st.topic=A.pick(T[c]);
+      const names=$("fnames").value.split("\n").map(t=>t.trim()).filter(Boolean);
+      let c=$("fcat").value;c=(c==="*"||!T[+c])?A.rnd(T.length):+c;
+      st.cat=T[c].n;st.topic=A.pick(T[c].items);
       const out=new Set(shuf([...Array(st.n).keys()]).slice(0,st.o));
-      st.deck=[...Array(st.n).keys()].map(k=>({n:names[k]||"لاعب "+(k+1),o:out.has(k)}));
+      st.deck=[...Array(st.n).keys()].map(k=>({n:names[k]||A.t("player",{n:k+1}),o:out.has(k)}));
       st.i=0;st.confirm=0;A.show("fcfg",false);A.show("fplay",true);card(false);
     };
     $("fplay").onclick=e=>{
       const b=e.target.closest("button");if(!b)return;
       if(b.id==="fgo")card(true);
-      else if(b.id==="fhid"){st.i++;card(false)}
+      else if(b.id==="fhid"){st.i++;card(false);if(navigator.vibrate)navigator.vibrate(30)}
       else if(b.id==="fagain"){st.deck=[];st.i=0;A.show("fplay",false);A.show("fcfg",true)}
       else if(b.id==="fall"){
-        if(st.confirm===0){st.confirm=1;b.textContent="اضغط مرة ثانية للتأكيد"}
+        if(st.confirm===0){st.confirm=1;b.textContent=A.t("common.confirm")}
         else if(st.confirm===1){
-          st.confirm=2;b.textContent="إخفاء";
-          $("fallbox").innerHTML=`<div class="pass"><p>الموضوع (${esc(st.cat)})</p><h2>${esc(st.topic)}</h2></div><ol class="mall">${st.deck.filter(p=>p.o).map(p=>`<li class="mrow m"><span>برّه السالفة</span><b>${esc(p.n)}</b></li>`).join("")}</ol>`;
-        }else{st.confirm=0;b.textContent="كشف الموضوع ومن برّه السالفة (للمنظّم)";$("fallbox").innerHTML=""}
+          st.confirm=2;b.textContent=A.t("common.hide");
+          $("fallbox").innerHTML=`<div class="pass"><p>${esc(A.t("salfa.topicC",{c:st.cat}))}</p><h2>${esc(st.topic)}</h2></div><ol class="mall">${st.deck.filter(p=>p.o).map(p=>`<li class="mrow m"><span>🤐 ${esc(A.t("salfa.outLabel"))}</span><b>${esc(p.n)}</b></li>`).join("")}</ol>`;
+        }else{st.confirm=0;b.textContent=A.t("salfa.revealAll");$("fallbox").innerHTML=""}
       }
     };
+    document.addEventListener("langchange",()=>{cats();cfg();if(st.deck.length)card(false)});
   };
 })(window.App);

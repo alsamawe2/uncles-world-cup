@@ -14,84 +14,117 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<header class="top">
+  <div class="brand"><span class="logo">🏆</span><h1 data-i="title">كأس العالم للعمام</h1></div>
+  <div class="tools">
+    <select id="langSel" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="es">Español</option></select>
+    <button id="themeBtn" class="icon" data-aria="theme" aria-label="Theme">🌗</button>
+  </div>
+</header>
 <main>
-<h1>كأس العالم للعمام</h1>
-<nav class="tabs" id="tabs"><button class="tab" data-t="quiz" aria-pressed="true">المسابقة</button><button class="tab" data-t="guess" aria-pressed="false">خمن الشخصية</button><button class="tab" data-t="said" aria-pressed="false">من القائل</button><button class="tab" data-t="pic" aria-pressed="false">من الصورة</button><button class="tab" data-t="salfa" aria-pressed="false">برّه السالفة</button><button class="tab" data-t="mafia" aria-pressed="false">المافيا 🎙️</button></nav>
+
 <div id="quiz">
-<p class="sub">الليدر يسأل والبقية يجيبون، اختر من أجاب بشكل صحيح لتُحتسب النقطة.</p>
-<div class="chips" id="chips"></div>
-<section class="card" id="card" aria-live="polite">
-  <div class="tag" id="tag">جاهز؟</div>
-  <div class="q" id="q">اختر تصنيفًا أو اترك «الكل» ثم اضغط «سؤال جديد».</div>
-  <div class="a hide" id="a"></div>
+  <p class="sub" data-i="quiz.sub"></p>
+  <div class="chips" id="chips"></div>
+  <section class="card" id="card" aria-live="polite">
+    <div class="tag" id="tag"></div>
+    <div class="q" id="q"></div>
+    <div class="a hide" id="a"></div>
   </section>
-<div class="slot"><section class="award hide" id="award"><div class="tag">من أجاب بشكل صحيح؟</div><div class="who" id="who"></div></section>
-<div class="note" id="note"></div></div>
-<div class="row">
-  <button class="main" id="next">سؤال جديد</button>
+  <div class="slot"><section class="award hide" id="award"><div class="tag"></div><div class="who" id="who"></div></section>
+  <div class="note" id="note"></div></div>
+  <div class="row"><button class="main" id="next" data-i="quiz.new"></button></div>
+  <div class="meta"><span id="left"></span><button class="chip" id="reset" data-i="quiz.reset"></button></div>
 </div>
-<div class="meta"><span id="left"></span><button class="chip" id="reset">إعادة الأسئلة</button></div>
-</div>
+
 <div id="guess" class="hide">
-<div class="chips" id="gmodes"><button class="chip" data-m="clue" aria-pressed="true">تلميحات</button><button class="chip" data-m="q20" aria-pressed="false">20 سؤال: كل شخص يختار شخصية</button></div>
-<div id="gm1">
-<p class="sub">تلميح بعد تلميح، وكلما خمّنوا بدري زادت النقاط (3 ثم 2 ثم 1).</p>
-<section class="card" id="gcard"><div class="tag">خمن الشخصية</div><ol class="clues" id="gclues"><li>اضغط «شخصية جديدة»</li></ol><div class="a hide" id="ga"></div></section>
-<div class="slot"></div>
-<div class="row"><button class="main alt hide" id="gclue">تلميح آخر</button><button class="main alt hide" id="gshow">اكشف الاسم</button><button class="main" id="gnext">شخصية جديدة</button></div>
+  <div class="chips" id="gmodes"><button class="chip" data-m="clue" data-only="ar" aria-pressed="true" data-i="guess.clue"></button><button class="chip" data-m="q20" aria-pressed="false" data-i="guess.q20"></button></div>
+  <div id="gm1">
+    <p class="sub" data-i="guess.sub1"></p>
+    <section class="card" id="gcard"><div class="tag" data-i="guess.tag"></div><ol class="clues" id="gclues"></ol><div class="a hide" id="ga"></div></section>
+    <div class="slot"></div>
+    <div class="row"><button class="main alt hide" id="gclue" data-i="guess.more"></button><button class="main alt hide" id="gshow" data-i="guess.reveal"></button><button class="main" id="gnext" data-i="guess.new"></button></div>
+  </div>
+  <div id="gm2" class="hide">
+    <p class="sub" data-i="guess.sub2"></p>
+    <div id="g20set"><input id="g20name" class="qin" data-ph="g20.name" maxlength="40"><div class="row"><button class="main alt" id="g20rand" data-i="g20.rand"></button><button class="main" id="g20start" data-i="g20.start"></button></div><div class="note" id="g20warn"></div></div>
+    <div id="g20play" class="hide">
+      <div class="meta"><span id="g20cnt"></span><button class="chip" id="g20peek"></button></div>
+      <div class="note" id="g20pk"></div>
+      <div class="chips wrap" id="g20sug"></div>
+      <input id="g20q" class="qin" data-ph="g20.q" maxlength="80">
+      <div class="row" id="g20ans"><button class="main" data-a="y" data-i="common.yes"></button><button class="main" data-a="n" data-i="common.no"></button><button class="main alt" data-a="x" data-i="common.maybe"></button></div>
+      <ol id="g20log"></ol>
+      <div class="slot"></div>
+      <div class="row" id="g20end"><button class="main" id="g20win" data-i="g20.win"></button><button class="main alt" id="g20fail" data-i="g20.fail"></button></div>
+      <div class="row hide" id="g20new"><button class="main" id="g20again" data-i="g20.again"></button></div>
+    </div>
+  </div>
 </div>
-<div id="gm2" class="hide">
-<p class="sub">المفكّر يختار شخصية معروفة بسر، والبقية يسألون أسئلة جوابها نعم أو لا أو تقريبًا، ويخمّنون خلال 20 سؤالًا.</p>
-<div id="g20set"><input id="g20name" class="qin" placeholder="اكتب الشخصية (يراها المفكّر فقط)" maxlength="40"><div class="row"><button class="main alt" id="g20rand">اختر لي شخصية عشوائية</button><button class="main" id="g20start">ابدأ الأسئلة</button></div><div class="note" id="g20warn"></div></div>
-<div id="g20play" class="hide">
-<div class="meta"><span id="g20cnt"></span><button class="chip" id="g20peek">إظهار الشخصية (للمفكّر)</button></div>
-<div class="note" id="g20pk"></div>
-<div class="chips wrap" id="g20sug"></div>
-<input id="g20q" class="qin" placeholder="اكتب السؤال أو اختر من الاقتراحات" maxlength="80">
-<div class="row" id="g20ans"><button class="main" data-a="نعم">نعم</button><button class="main" data-a="لا">لا</button><button class="main alt" data-a="تقريبًا">تقريبًا</button></div>
-<ol id="g20log"></ol>
-<div class="slot"></div>
-<div class="row" id="g20end"><button class="main" id="g20win">خمّنوا الشخصية صح</button><button class="main alt" id="g20fail">ما عرفوها</button></div>
-<div class="row hide" id="g20new"><button class="main" id="g20again">شخصية جديدة</button></div>
-</div>
-</div>
-</div>
+
 <div id="said" class="hide">
-<div class="chips" id="smodes"><button class="chip" data-m="who" aria-pressed="true">من القائل</button><button class="chip" data-m="verse" aria-pressed="false">أكمل البيت</button></div>
-<p class="sub" id="ssub">يُعرض اقتباس أو بيت شعر، ومن يعرف قائله يجاوب.</p>
-<section class="card"><div class="tag" id="stag">من القائل؟</div><div class="q" id="sq">اضغط «اقتباس جديد»</div><div class="a hide" id="sa"></div></section>
-<div class="slot"></div>
-<div class="row"><button class="main alt hide" id="sshow">اكشف القائل</button><button class="main" id="snext">اقتباس جديد</button></div>
+  <div class="chips" id="smodes"><button class="chip" id="sw" data-m="who" aria-pressed="true"></button><button class="chip" id="sv" data-m="verse" aria-pressed="false"></button></div>
+  <p class="sub" id="ssub"></p>
+  <section class="card"><div class="tag" id="stag"></div><div class="q" id="sq"></div><div class="a hide" id="sa"></div></section>
+  <div class="slot"></div>
+  <div class="row"><button class="main alt hide" id="sshow"></button><button class="main" id="snext"></button></div>
 </div>
+
 <div id="pic" class="hide">
-<div class="chips" id="pmodes"><button class="chip" data-m="world" aria-pressed="true">شخصيات عالمية</button><button class="chip" data-m="mine" aria-pressed="false">صوري أنا</button></div>
-<div class="chips" id="pcats"></div>
-<section class="card"><div class="tag">خمن الشخصية من الصورة</div><div class="pimg" id="pimg">اضغط «صورة جديدة»</div><div class="a hide" id="pa"></div></section>
-<div class="slot"></div>
-<div class="row"><button class="main alt hide" id="pshow">اكشف الاسم</button><button class="main" id="pnext">صورة جديدة</button></div>
-<section class="players hide" id="pmine"><h2>أضف صورك</h2><p class="sub">اختر صورة أو عدة صور من جهازك؛ اسم الملف يصير اسم الشخصية (مثال: ميسي.jpg). الصور تُحفظ على جهازك فقط.</p><input type="file" id="pfile" accept="image/*" multiple><input id="pname" class="qin" placeholder="اسم الشخصية (اختياري عند رفع صورة واحدة)" maxlength="40"><div class="note" id="pwarn"></div><details><summary>أسماء مقترحة للبحث عن صورها</summary><div class="chips wrap" id="psug"></div></details><ol id="plst"></ol></section>
+  <div class="chips" id="pmodes"><button class="chip" data-m="world" aria-pressed="true" data-i="pic.world"></button><button class="chip" data-m="mine" aria-pressed="false" data-i="pic.mine"></button></div>
+  <div class="chips" id="pcats"></div>
+  <section class="card"><div class="tag" data-i="pic.tag"></div><div class="pimg" id="pimg"></div><div class="a hide" id="pa"></div></section>
+  <div class="slot"></div>
+  <div class="row"><button class="main alt hide" id="pshow" data-i="pic.show"></button><button class="main" id="pnext" data-i="pic.new"></button></div>
+  <section class="players hide" id="pmine"><h2 data-i="pic.addh"></h2><p class="sub" data-i="pic.addsub"></p><input type="file" id="pfile" accept="image/*" multiple><input id="pname" class="qin" data-ph="pic.nameph" maxlength="40"><div class="note" id="pwarn"></div><details><summary data-i="pic.sugg"></summary><div class="chips wrap" id="psug"></div></details><ol id="plst"></ol></section>
 </div>
+
 <div id="salfa" class="hide">
-<p class="sub">الكل يعرف الموضوع إلا اللي برّه السالفة. كل واحد يلمّح بدون ما يسمّي الموضوع، وبعدها يصوّتون على برّه السالفة.</p>
-<div id="fcfg"><div id="fset"></div><label class="mrow"><span>نوع الموضوع</span><select id="fcat"></select></label><label class="mrow"><span>يعرف برّه السالفة نوع الموضوع</span><input type="checkbox" id="fhint"></label><textarea id="fnames" placeholder="أسماء اللاعبين (اختياري): اسم في كل سطر"></textarea><button class="main" id="fdeal" style="width:100%">وزّع</button></div>
-<div id="fplay" class="hide"></div>
+  <p class="sub" data-i="salfa.sub"></p>
+  <div id="fcfg"><div id="fset"></div><label class="mrow"><span data-i="salfa.cat"></span><select id="fcat"></select></label><label class="mrow"><span data-i="salfa.hint"></span><input type="checkbox" id="fhint"></label><textarea id="fnames" data-ph="salfa.names"></textarea><button class="main" id="fdeal" style="width:100%" data-i="salfa.deal"></button></div>
+  <div id="fplay" class="hide"></div>
 </div>
+
 <div id="mafia" class="hide">
-<p class="sub">حدّد عدد اللاعبين والأدوار، والباقي صالحون. بعد توزيع البطاقات يدير المذيع الصوتي الليل والنهار.</p>
-<div id="mcfg"><div id="mset"></div><details class="vbox" open><summary>🎙️ المذيع الصوتي</summary><div id="mvoice"></div></details><div class="note" id="msum"></div><textarea id="mnames" placeholder="أسماء اللاعبين (اختياري): اسم في كل سطر"></textarea><button class="main" id="deal" style="width:100%">وزّع البطاقات عشوائيًا</button></div>
-<div id="mplay" class="hide"></div>
+  <p class="sub" data-i="mafia.sub"></p>
+  <div class="chips wrap" id="mmodes"><button class="chip" data-m="local" aria-pressed="true">📱 <span data-i="mode.local"></span></button><button class="chip" data-m="host" aria-pressed="false">🌐 <span data-i="mode.host"></span></button><button class="chip" data-m="join" aria-pressed="false">🔑 <span data-i="mode.join"></span></button></div>
+  <div id="mcfg">
+    <div id="mlobby" class="hide lobby"></div>
+    <div id="mset"></div><div class="note" id="msum"></div>
+    <details class="vbox" open><summary>🎙️ <span data-i="voice.h"></span></summary><div id="mvoice"></div></details>
+    <div id="mnamesBox"><textarea id="mnames" data-ph="mafia.names"></textarea></div>
+    <button class="main" id="deal" style="width:100%"></button>
+  </div>
+  <div id="mplay" class="hide"></div>
+  <div id="mjoin" class="hide"><div id="jbox"></div></div>
 </div>
-<section class="players" id="players"><h2>اللاعبون</h2><div class="add"><input id="pn" placeholder="اسم اللاعب" maxlength="24"><button class="main" id="addp">إضافة</button></div><ol id="plist"></ol></section>
+
+<section class="players" id="players"><h2 data-i="players.h"></h2><div class="add"><input id="pn" data-ph="players.ph" maxlength="24"><button class="main" id="addp" data-i="players.add"></button></div><ol id="plist"></ol></section>
+
 <footer class="about" dir="ltr"><p><b>Developed by Yousef Mansour</b></p><p><a href="mailto:kkbb.iraq@gmail.com">kkbb.iraq@gmail.com</a> · <a href="tel:+9647746826442">07746826442</a></p>
-<details dir="rtl"><summary>حقوق الصور</summary><p>صور الشخصيات من ويكيميديا كومنز بتراخيص حرة.</p><ul class="credits" id="credits"></ul></details></footer>
+<details><summary data-i="credits.h"></summary><p data-i="credits.sub"></p><ul class="credits" id="credits"></ul></details></footer>
 </main>
+
+<nav class="tabbar" id="tabs">
+  <button class="tab" data-t="quiz" aria-pressed="true"><span class="ti">🧠</span><span class="tl" data-i="tab.quiz"></span></button>
+  <button class="tab" data-t="guess" aria-pressed="false"><span class="ti">🕵️</span><span class="tl" data-i="tab.guess"></span></button>
+  <button class="tab" data-t="said" data-only="ar" aria-pressed="false"><span class="ti">📜</span><span class="tl" data-i="tab.said"></span></button>
+  <button class="tab" data-t="pic" aria-pressed="false"><span class="ti">🖼️</span><span class="tl" data-i="tab.pic"></span></button>
+  <button class="tab" data-t="salfa" aria-pressed="false"><span class="ti">🤫</span><span class="tl" data-i="tab.salfa"></span></button>
+  <button class="tab" data-t="mafia" aria-pressed="false"><span class="ti">🎭</span><span class="tl" data-i="tab.mafia"></span></button>
+</nav>
+
 <script src="data/questions.js"></script>
 <script src="data/texts.js"></script>
+<script src="data/lang/en.js"></script>
+<script src="data/lang/es.js"></script>
 <script src="data/figures.js"></script>
 <script src="js/util.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/figures.js"></script>
 <script src="js/score.js"></script>
 <script src="js/voice.js"></script>
+<script src="js/room.js"></script>
 <script src="js/games/quiz.js"></script>
 <script src="js/games/guess.js"></script>
 <script src="js/games/said.js"></script>
