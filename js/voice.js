@@ -1,0 +1,62 @@
+/* الصوت: مذيع المافيا (نطق عربي عبر المتصفح) + مؤثرات صوتية بدون ملفات */
+(function(A){
+  const synth=window.speechSynthesis;
+  const V=A.Voice={
+    supported:!!synth&&"SpeechSynthesisUtterance" in window,
+    cfg:Object.assign({on:true,voice:"",rate:0.9,pitch:0.8,wait:10,reveal:true},A.store.get("voiceCfg",{})),
+    voices:[],
+    save(){A.store.set("voiceCfg",V.cfg)}
+  };
+  let token=0;
+  function loadVoices(){
+    if(!V.supported)return;
+    V.voices=synth.getVoices().filter(v=>/^ar/i.test(v.lang));
+    if(A.Voice.onVoices)A.Voice.onVoices();
+  }
+  if(V.supported){loadVoices();synth.addEventListener&&synth.addEventListener("voiceschanged",loadVoices)}
+  V.pickVoice=function(){
+    const all=V.voices;
+    return all.find(v=>v.voiceURI===V.cfg.voice||v.name===V.cfg.voice)
+      ||all.find(v=>/ar-IQ/i.test(v.lang))||all.find(v=>/ar-SA/i.test(v.lang))||all[0]||null;
+  };
+  /* ينطق النص ويعيد وعدًا ينتهي عند انتهاء النطق (أو إلغائه) */
+  V.speak=function(text){
+    return new Promise(res=>{
+      if(!V.cfg.on||!V.supported){res();return}
+      const my=++token;synth.cancel();
+      const u=new SpeechSynthesisUtterance(text),v=V.pickVoice();
+      u.lang=v?v.lang:"ar-SA";if(v)u.voice=v;
+      u.rate=V.cfg.rate;u.pitch=V.cfg.pitch;
+      let done=false;const fin=()=>{if(!done){done=true;clearTimeout(t);res()}};
+      /* بعض المتصفحات لا تُطلق onend؛ مهلة احتياطية بحسب طول الجملة */
+      const t=setTimeout(fin,3000+text.length*140/V.cfg.rate);
+      u.onend=u.onerror=fin;
+      synth.speak(u);
+    });
+  };
+  V.cancel=function(){token++;if(V.supported)synth.cancel()};
+  /* مؤثرات: night | day | tick | alert */
+  let ac;
+  V.chime=function(kind){
+    if(!V.cfg.on)return;
+    try{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+      if(ac.state==="suspended")ac.resume();
+      const seq={night:[[392,0,.35],[330,.3,.35],[262,.6,.6]],day:[[262,0,.3],[330,.25,.3],[392,.5,.3],[523,.75,.6]],
+        tick:[[880,0,.08]],alert:[[220,0,.25],[220,.3,.25],[165,.6,.5]]}[kind]||[];
+      seq.forEach(([f,t,d])=>{
+        const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;
+        o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.25,n+.03);
+        g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d+.05);
+      });
+    }catch(e){}
+  };
+  /* إبقاء الشاشة مضاءة أثناء إدارة اللعبة */
+  let lock=null;
+  V.keepAwake=async function(on){
+    try{
+      if(on&&"wakeLock" in navigator)lock=await navigator.wakeLock.request("screen");
+      else if(lock){await lock.release();lock=null}
+    }catch(e){}
+  };
+})(window.App);
