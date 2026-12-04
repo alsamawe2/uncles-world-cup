@@ -1,3 +1,12 @@
+# حقوق الموسيقى
+
+تسجيلات من ويكيميديا كومنز، أعيد ترميزها إلى Opus أحادي (WebM) مع توحيد مستوى الصوت:
+
+|المقطوعة|الملف|الترخيص|العازف/المصدر|
+|---|---|---|---|
+|إريك ساتي — Gymnopédie No. 1|audio/satie-gymnopedie-1.webm|Public domain|Robin Alciatore — commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg|
+|شوبان — Nocturne Op. 9 No. 2|audio/chopin-nocturne-op9-2.webm|CC0|Peter Johnston — commons.wikimedia.org/wiki/File:Chopin_Nocturne_No._2_in_E_Flat_Major,_Op._9.ogg|
+
 # حقوق الصور
 
 صور الشخصيات من ويكيميديا كومنز (عبر ويكيبيديا)، مضغوطة إلى 256×256 WebP. الترخيص والمصوّر لكل صورة (موثّقة هنا ولا تُعرض داخل التطبيق):

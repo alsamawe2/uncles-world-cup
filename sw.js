@@ -1,4 +1,4 @@
-const V="uncles-v19",IMG="uncles-img-v2";
+const V="uncles-v20",IMG="uncles-img-v2";
 const CORE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","css/style.css",
  "data/questions.js","data/texts.js","data/figures.js","data/lang/en.js","data/lang/es.js",
  "js/util.js","js/i18n.js","js/figures.js","js/score.js","js/voice.js","js/sfx.js","js/room.js","js/app.js",
@@ -19,6 +19,8 @@ self.addEventListener("activate",e=>{
 self.addEventListener("fetch",e=>{
   const r=e.request,u=new URL(r.url);
   if(r.method!=="GET"||u.origin!==location.origin)return;
+  /* الموسيقى: يتولاها المتصفح مباشرة (طلبات Range) دون كاش الـ SW */
+  if(u.pathname.includes("/audio/"))return;
   if(u.pathname.includes("/img/figs/")){
     e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(n=>{
       if(n.ok){const c=n.clone();caches.open(IMG).then(x=>x.put(r,c))}

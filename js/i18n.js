@@ -157,8 +157,6 @@ window.App=window.App||{};
     "mafia.sum":["المافيا: {m} · المدينة: {c}","Mafia: {m} · Town: {c}","Mafia: {m} · Pueblo: {c}"],
     "mafia.tooMany":["عدد الأدوار أكبر من عدد اللاعبين","More roles than players","Hay más roles que jugadores"],
     "mafia.names":["أسماء اللاعبين (اختياري)، اسم لكل سطر","Names (optional), one per line","Nombres (opcional), uno por línea"],
-    "mafia.rnd":["أدوار عشوائية كليًا","Fully random roles","Roles totalmente al azar"],
-    "mafia.rndNote":["تُحدَّد أعداد الأدوار وتوزيعها وترتيب اللاعبين عشوائيًا عند التوزيع.","Role counts, assignment and player order are drawn randomly on deal.","Cantidad de roles, reparto y orden de jugadores se sortean al repartir."],
     "mafia.deal":["وزّع البطاقات عشوائيًا","Deal cards randomly","Repartir cartas al azar"],
     "mafia.dealRoom":["وزّع على المتصلين","Deal to connected players","Repartir a los conectados"],
     "mafia.dealt":["تم التوزيع","Cards dealt","Cartas repartidas"],
