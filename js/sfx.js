@@ -1,76 +1,63 @@
-/* موسيقى خلفية هادئة (تُولَّد بالكود، بلا ملفات) + أصوات الأزرار */
+/* موسيقى خلفية: مقطوعات بيانو هادئة (ملكية عامة/CC0) تُشغَّل بترتيب عشوائي + أصوات الأزرار */
 (function(A){
   const S=A.Sfx={
-    cfg:Object.assign({music:false,fx:true,vol:.3},A.store.get("sfx2",{})),
-    save(){A.store.set("sfx2",S.cfg)}
+    cfg:Object.assign({music:true,fx:true,vol:.35},A.store.get("sfx3",{})),
+    save(){A.store.set("sfx3",S.cfg)}
   };
-  let ac=null,master=null,music=null,delay=null,timer=null,nextAt=0,step=0,ducked=false,started=false;
+  /* قائمة التشغيل — راجع CREDITS.md */
+  const TRACKS=["audio/satie-gymnopedie-1.webm","audio/chopin-nocturne-op9-2.webm"];
+  let au=null,list=[],li=0,fadeT=null,gapT=null,ducked=false,started=false;
+  const target=()=>S.cfg.music?(.06+.5*S.cfg.vol)*(ducked?.25:1):0;
+  /* تدرّج ناعم لمستوى الصوت بدل القفز المفاجئ */
+  function fadeTo(v,ms,done){
+    clearInterval(fadeT);
+    if(!au){done&&done();return}
+    const from=au.volume,steps=Math.max(1,Math.round(ms/50));let i=0;
+    fadeT=setInterval(()=>{
+      i++;au.volume=Math.min(1,Math.max(0,from+(v-from)*i/steps));
+      if(i>=steps){clearInterval(fadeT);done&&done()}
+    },50);
+  }
+  function load(){
+    if(!list.length||li>=list.length){
+      const last=list[list.length-1];list=A.shuf(TRACKS.slice());li=0;
+      if(list.length>1&&list[0]===last)list.push(list.shift());   // لا تتكرر المقطوعة نفسها مباشرة
+    }
+    au.src=list[li++];au.volume=0;
+    const p=au.play();if(p&&p.catch)p.catch(()=>{started=false});
+    fadeTo(target(),2500);
+  }
+  function player(){
+    if(au)return au;
+    const a=document.createElement("audio");
+    if(!a.canPlayType||!a.canPlayType('audio/webm; codecs="opus"'))return null;
+    au=a;au.preload="none";
+    /* فاصل هادئ قصير بين المقطوعات */
+    au.addEventListener("ended",()=>{clearTimeout(gapT);gapT=setTimeout(()=>{if(S.cfg.music&&!document.hidden)load()},3500)});
+    au.addEventListener("error",()=>{clearTimeout(gapT);gapT=setTimeout(()=>{if(S.cfg.music)load()},1000)});
+    return au;
+  }
+  S.startMusic=function(){
+    if(started||!S.cfg.music||!player())return;
+    started=true;load();
+  };
+  function stopMusic(){if(au&&started)fadeTo(0,800,()=>au.pause());started=false;clearTimeout(gapT)}
+  S.refresh=function(){
+    if(S.cfg.music){if(!started)S.startMusic();else fadeTo(target(),400)}
+    else stopMusic();
+  };
+  S.state=()=>au?{src:au.currentSrc.split("/").pop(),paused:au.paused,vol:+au.volume.toFixed(2),t:+au.currentTime.toFixed(1)}:null;
+  S.duck=function(on){ducked=!!on;if(au&&started)fadeTo(target(),on?300:1200)};
+
+  /* نقرة ناعمة للأزرار (WebAudio، بلا ملفات) */
+  let ac=null;
   const AC=window.AudioContext||window.webkitAudioContext;
   function ctx(){
     if(!AC)return null;
-    if(!ac){
-      ac=new AC();
-      master=ac.createGain();master.connect(ac.destination);
-      music=ac.createGain();music.gain.value=0;
-      const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1100;lp.Q.value=.3;
-      delay=ac.createDelay(1.5);delay.delayTime.value=.55;
-      const fb=ac.createGain();fb.gain.value=.38;const wet=ac.createGain();wet.gain.value=.5;
-      music.connect(lp);lp.connect(master);                     // جاف
-      lp.connect(delay);delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(master);   // صدى ناعم
-      applyVol();
-    }
+    if(!ac)ac=new AC();
     if(ac.state==="suspended")ac.resume();
     return ac;
   }
-  const level=()=>S.cfg.music?(.012+.045*S.cfg.vol)*(ducked?.3:1):0;
-  function applyVol(){
-    if(!ac)return;
-    music.gain.cancelScheduledValues(ac.currentTime);
-    music.gain.setTargetAtTime(level(),ac.currentTime,.6);
-  }
-  const hz=n=>440*Math.pow(2,(n-69)/12);
-  /* تتابع هادئ: Cmaj7 · Am7 · Fmaj7 · G6 — أنغام بنتاتونية ناعمة */
-  const CH=[[48,55,59,64],[45,52,55,60],[41,48,52,57],[43,50,55,59]];
-  const PENTA=[72,74,76,79,81,84];
-  function pad(t,notes,len){
-    notes.forEach((m,i)=>{
-      [["sine",0],["triangle",6]].forEach(([type,det])=>{
-        const o=ac.createOscillator(),g=ac.createGain();
-        o.type=type;o.frequency.value=hz(m);o.detune.value=det+(i-1.5)*2;
-        g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(type==="sine"?.16:.05,t+len*.4);
-        g.gain.linearRampToValueAtTime(.0001,t+len+2);
-        o.connect(g);g.connect(music);o.start(t);o.stop(t+len+2.2);
-      });
-    });
-  }
-  function pluck(t,m){
-    const o=ac.createOscillator(),g=ac.createGain();
-    o.type="sine";o.frequency.value=hz(m);
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.1,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+2.6);
-    o.connect(g);g.connect(music);o.start(t);o.stop(t+2.8);
-  }
-  function schedule(){
-    if(!ac||ac.state!=="running")return;
-    while(nextAt<ac.currentTime+4){
-      if(nextAt<ac.currentTime)nextAt=ac.currentTime+.1;
-      const len=8,ch=CH[step%CH.length];
-      pad(nextAt,ch,len);
-      for(let k=0;k<2;k++)if(A.rnd(3))pluck(nextAt+1+k*3.2+A.rnd(100)/100,PENTA[A.rnd(PENTA.length)]);
-      nextAt+=len;step++;
-    }
-  }
-  S.startMusic=function(){
-    if(started||!S.cfg.music)return;
-    if(!ctx())return;
-    started=true;nextAt=ac.currentTime+.2;schedule();
-    timer=setInterval(schedule,1000);applyVol();
-  };
-  S.refresh=function(){
-    if(S.cfg.music){if(!started)S.startMusic();else{ctx();applyVol()}}
-    else if(ac)applyVol();
-  };
-  S.duck=function(on){ducked=!!on;applyVol()};
-  /* نقرة ناعمة للأزرار */
   S.click=function(kind){
     if(!S.cfg.fx||!ctx())return;
     const t=ac.currentTime,v=.04+.12*S.cfg.vol;
@@ -79,18 +66,20 @@
       const o=ac.createOscillator(),g=ac.createGain();
       o.type="sine";o.frequency.setValueAtTime(f,t+d);o.frequency.exponentialRampToValueAtTime(f*.82,t+d+.09);
       g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(v,t+d+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+.14);
-      o.connect(g);g.connect(master);o.start(t+d);o.stop(t+d+.16);
+      o.connect(g);g.connect(ac.destination);o.start(t+d);o.stop(t+d+.16);
     });
   };
+  /* المتصفح يمنع التشغيل التلقائي: تبدأ الموسيقى مع أول لمسة */
   document.addEventListener("pointerdown",e=>{
     if(S.cfg.music&&!started)S.startMusic();
     const b=e.target.closest&&e.target.closest("button,summary,.chip,.tile,label.mrow input");
     if(!b||b.disabled)return;
     S.click(b.classList.contains("tile")?"tile":b.classList.contains("chip")?"soft":"");
   },true);
+  /* إيقاف مؤقت عند الخروج من التطبيق/التبويب واستئناف عند العودة */
   document.addEventListener("visibilitychange",()=>{
-    if(!ac)return;
-    if(document.hidden)ac.suspend();else if(S.cfg.music||S.cfg.fx)ac.resume();
+    if(document.hidden){if(au)au.pause();if(ac)ac.suspend()}
+    else{if(au&&started&&S.cfg.music){const p=au.play();p&&p.catch&&p.catch(()=>{})}if(ac&&S.cfg.fx)ac.resume()}
   });
   /* واجهة التحكم: زر الرأس + إعدادات الشاشة الرئيسية */
   A.initSfx=function(){
@@ -103,6 +92,6 @@
     if(btn)btn.onclick=()=>{const on=!(S.cfg.music||S.cfg.fx);S.cfg.music=S.cfg.fx=on;S.save();sync();S.refresh()};
     if(mu)mu.onchange=()=>{S.cfg.music=mu.checked;S.save();sync();S.refresh()};
     if(fx)fx.onchange=()=>{S.cfg.fx=fx.checked;S.save();sync()};
-    if(vol)vol.oninput=()=>{S.cfg.vol=+vol.value;S.save();applyVol()};
+    if(vol)vol.oninput=()=>{S.cfg.vol=+vol.value;S.save();if(au&&started)fadeTo(target(),150)};
   };
 })(window.App);
