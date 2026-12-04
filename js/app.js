@@ -30,7 +30,7 @@
     $("themeBtn").innerHTML=A.ico(ICONS[m]);
     A.store.set("theme",m);
   }
-  A.Score.init();
+  A.Score.init();A.initSfx();
   A.applyI18n();
   A.initQuiz();A.initGuess();A.initSaid();A.initPic();A.initSalfa();A.initMafia();
   $("tiles").onclick=e=>{const b=e.target.closest(".tile");if(b)go(b.dataset.t)};

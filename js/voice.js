@@ -25,18 +25,18 @@
   V.speak=function(text){
     return new Promise(res=>{
       if(!V.cfg.on||!V.supported){res();return}
-      const my=++token;synth.cancel();
+      const my=++token;synth.cancel();if(A.Sfx)A.Sfx.duck(true);
       const u=new SpeechSynthesisUtterance(text),v=V.pickVoice();
       u.lang=v?v.lang:LOC[A.lang];if(v)u.voice=v;
       u.rate=V.cfg.rate;u.pitch=V.cfg.pitch;
-      let done=false;const fin=()=>{if(!done){done=true;clearTimeout(t);res()}};
+      let done=false;const fin=()=>{if(!done){done=true;clearTimeout(t);if(A.Sfx&&my===token)A.Sfx.duck(false);res()}};
       /* بعض المتصفحات لا تُطلق onend؛ مهلة احتياطية بحسب طول الجملة */
       const t=setTimeout(fin,3000+text.length*140/V.cfg.rate);
       u.onend=u.onerror=fin;
       synth.speak(u);
     });
   };
-  V.cancel=function(){token++;if(V.supported)synth.cancel()};
+  V.cancel=function(){token++;if(V.supported)synth.cancel();if(A.Sfx)A.Sfx.duck(false)};
   /* مؤثرات: night | day | tick | alert */
   let ac;
   V.chime=function(kind){

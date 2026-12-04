@@ -44,8 +44,7 @@
   }
   function build(){
     cats();
-    A.paged($("psug"),A.lang==="ar"?Data.names.split("،"):F.map(A.figName),x=>`<button class="chip" data-n="${esc(x)}">${esc(x)}</button>`,20);
-    A.paged($("credits"),F,f=>`<li>${esc(A.figName(f))} — ${esc(f.a||"Wikimedia")} (${esc(f.l)})</li>`,20);
+    A.paged($("psug"),F.map(A.figName),x=>`<button class="chip" data-n="${esc(x)}">${esc(x)}</button>`,20);
     listUp();
     if(cur&&mode==="world")$("pa").textContent=A.figName(cur);
     else if(!cur)$("pimg").textContent=A.t("pic.press");

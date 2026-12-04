@@ -5,6 +5,10 @@ window.App=window.App||{};
   const LANGS=["ar","en","es"],DIR={ar:"rtl",en:"ltr",es:"ltr"};
   const T={
     "title":["كأس العالم للعمام","Uncles World Cup","Copa Mundial de los Tíos"],
+    "snd.h":["الصوت","Sound","Sonido"],
+    "snd.music":["موسيقى هادئة","Calm music","Música tranquila"],
+    "snd.fx":["أصوات الأزرار","Button sounds","Sonidos de botones"],
+    "snd.vol":["مستوى الصوت","Volume","Volumen"],
     "home.tag":["اختر لعبتك","Choose your game","Elige tu juego"],
     "home.back":["الرئيسية","Home","Inicio"],
     "home.quiz":["أسئلة ونقاط","Questions & points","Preguntas y puntos"],
@@ -93,7 +97,9 @@ window.App=window.App||{};
     "pic.cat.science":["علوم","Science","Ciencia"],
     "pic.cat.tech":["تقنية","Tech","Tecnología"],
     "pic.cat.sport":["رياضة","Sports","Deportes"],
-    "pic.cat.art":["فن وسينما","Arts & film","Arte y cine"],
+    "pic.cat.cinema":["سينما وتلفزيون","Film & TV","Cine y TV"],
+    "pic.cat.music":["موسيقى وغناء","Music","Música"],
+    "pic.cat.art":["فنون","Arts","Arte"],
     "pic.cat.lit":["أدب","Literature","Literatura"],
     "pic.cat.world":["شخصيات عالمية","World figures","Personajes del mundo"],
     "pic.tag":["خمّن الشخصية من الصورة","Who is in the photo?","¿Quién sale en la foto?"],
@@ -242,6 +248,8 @@ window.App=window.App||{};
     "picks.h":["اختيارات اللاعبين","Player picks","Elecciones"],
     "picks.wait":["بانتظار الاختيار…","waiting…","esperando…"],
     "picks.fill":["عُبّئت الضحايا من اختيارات اللاعبين؛ يمكنك التعديل.","Pre-filled from player picks — you can edit.","Rellenado con las elecciones; puedes editar."],
+    "room.hostPlays":["أنا ألعب أيضًا من جهازي","I also play on this device","Yo también juego en este dispositivo"],
+    "room.hostName":["المنظّم","Host","Anfitrión"],
     "picks.opt":["الاختيار من أجهزة اللاعبين","Players choose on their devices","Los jugadores eligen en su dispositivo"],
     /* الغرفة */
     "room.note":["تعمل عبر اتصال مباشر بين الأجهزة (تحتاج إنترنت). المنظّم يدير ولا يلعب.","Direct device-to-device link (needs internet). The host moderates and doesn't play.","Conexión directa entre dispositivos (requiere internet). El anfitrión modera y no juega."],

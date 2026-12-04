@@ -17,7 +17,8 @@
   const BASE={id:"good",t:"c",ic:"citizen"};
   const ICON=Object.fromEntries([...ROLES,BASE].map(r=>[r.id,r.ic]));
   A.roleIcon=id=>A.ico(ICON[id]||"citizen");
-  const st={picks:{},cur:null,pickOn:A.store.get("pickOn",true),mode:"local",n:8,cnt:ROLES.map(r=>r.def),deal:[],ix:0,confirm:0,run:0,night:0,paused:false,skip:false};
+  const LOCAL={local:true};
+  const st={hostPlays:A.store.get("hostPlays",false),picks:{},cur:null,pickOn:A.store.get("pickOn",true),mode:"local",n:8,cnt:ROLES.map(r=>r.def),deal:[],ix:0,confirm:0,run:0,night:0,paused:false,skip:false};
   const CANCEL={};
   const ROLE_IDS=[...ROLES.map(r=>r.id),"good"],KINDS=["kill","save","suspect","check"],PHASES=["lobby","dealt","night","morning","day","end"];
   const H=A.RoomHost;
@@ -26,7 +27,7 @@
   /* ---------- الإعداد ---------- */
   function cfgRows(){
     const hostMode=st.mode==="host";
-    if(hostMode)st.n=Math.max(1,H.players.length);
+    if(hostMode)st.n=Math.max(1,H.players.length+(st.hostPlays?1:0));
     const sum=st.cnt.reduce((a,b)=>a+b,0),rest=st.n-sum;
     let m=0;
     const step=(i,v,dis)=>`<span class="step"><button data-i="${i}" data-d="-1" aria-label="-"${dis?" disabled":""}>−</button><b>${v}</b><button data-i="${i}" data-d="1" aria-label="+"${dis?" disabled":""}>+</button></span>`;
@@ -56,16 +57,18 @@
   /* ---------- التوزيع وتمرير البطاقات ---------- */
   function dealCards(){
     const hostMode=st.mode==="host";
-    const names=hostMode?H.players.map(p=>p.name):$("mnames").value.split("\n").map(x=>x.trim()).filter(Boolean),roles=[];
+    const mem=hostMode?[...H.players,...(st.hostPlays?[LOCAL]:[])]:null;
+    const names=hostMode?mem.map(p=>p===LOCAL?hostName():p.name):$("mnames").value.split("\n").map(x=>x.trim()).filter(Boolean),roles=[];
     ROLES.forEach((r,i)=>{for(let k=0;k<st.cnt[i];k++)roles.push(r)});
     while(roles.length<st.n)roles.push(BASE);
     shuf(roles);
-    st.deal=roles.map((r,k)=>({n:names[k]||t("player",{n:k+1}),id:r.id,t:r.t,alive:true,ref:hostMode?H.players[k]:null}));
+    st.deal=roles.map((r,k)=>({n:names[k]||t("player",{n:k+1}),id:r.id,t:r.t,alive:true,ref:hostMode?mem[k]:null}));
     st.ix=0;st.confirm=0;st.night=0;
     A.show("mcfg",false);A.show("mplay",true);
     if(hostMode){
       H.started=true;
-      st.deal.forEach(p=>H.send(p.ref,{t:"deal",role:p.id,team:p.t}));
+      if(st.hostPlays){js.on=true;js.local=true;js.name=hostName();js.role=null;js.open=false;A.show("mjoin",true)}
+      st.deal.forEach(p=>tx(p,{t:"deal",role:p.id,team:p.t}));
       sync("dealt");
       st.ix=st.deal.length;
     }
@@ -79,7 +82,7 @@
       box.innerHTML=`<div class="pass"><div class="bigicon">${A.ico("mafia")}</div><h2>${esc(t("mafia.dealt"))}</h2><p>${esc(t(host?"room.note":"mafia.keep"))}</p></div>
        <div class="row"><button class="main" id="mstart">${esc(t("mafia.moderate"))}</button></div>
        <div class="row" style="margin-top:10px">${host?"":`<button class="main alt" id="all">${esc(t("mafia.revealAll"))}</button>`}<button class="main alt" id="again">${esc(t("mafia.newDeal"))}</button></div>
-       <div id="allbox">${host?rolesList():""}</div>`;
+       <div id="allbox">${host&&!st.hostPlays?rolesList():""}</div>`;
       return;
     }
     box.innerHTML=rev
@@ -92,11 +95,14 @@
   function sync(phase,winner){
     st.phase=phase;
     if(st.mode!=="host")return;
-    st.deal.forEach(p=>p.ref&&H.send(p.ref,{t:"state",phase,alive:p.alive,winner:winner||null}));
+    st.deal.forEach(p=>tx(p,{t:"state",phase,alive:p.alive,winner:winner||null}));
   }
 
   /* ---------- اختيار الهدف من أجهزة اللاعبين (وضع الغرفة) ---------- */
-  const actOn=()=>st.mode==="host"&&st.pickOn;
+  const actOn=()=>st.mode==="host"&&(st.pickOn||st.hostPlays);
+  const hostName=()=>A.store.get("joinName","")||t("room.hostName");
+  /* إرسال رسالة للاعب: جهاز بعيد عبر الغرفة، أو جهاز المنظّم نفسه إن كان يلعب */
+  const tx=(p,msg)=>{if(!p)return;if(p.ref===LOCAL)Join.msg(msg);else if(p.ref)H.send(p.ref,msg)};
   function openAct(step){
     st.cur=null;renderPicks();
     if(!actOn())return;
@@ -105,12 +111,12 @@
     st.picks[step.kind]=st.picks[step.kind]||{};
     actors.forEach(({p,i})=>{
       const targets=st.deal.map((q,j)=>({i:j,n:q.n})).filter(x=>st.deal[x.i].alive&&(step.kind==="save"||x.i!==i));
-      H.send(p.ref,{t:"act",kind:step.kind,targets,max:step.kind==="suspect"?2:1});
+      tx(p,{t:"act",kind:step.kind,targets,max:step.kind==="suspect"?2:1});
     });
     renderPicks();
   }
   function closeAct(){
-    if(st.cur)st.cur.actors.forEach(i=>{const r=st.deal[i].ref;r&&H.send(r,{t:"actEnd"})});
+    if(st.cur)st.cur.actors.forEach(i=>tx(st.deal[i],{t:"actEnd"}));
     st.cur=null;
   }
   function onPick(ref,m){
@@ -124,11 +130,11 @@
     const tgt=m.target===null?null:Number.isInteger(m.target)&&st.deal[m.target]&&st.deal[m.target].alive?m.target:undefined;
     if(tgt===undefined)return;
     st.picks[st.cur.kind][i]=tgt;
-    if(st.cur.kind==="check"&&tgt!=null)H.send(ref,{t:"result",target:st.deal[tgt].n,mafia:st.deal[tgt].t==="m"});
+    if(st.cur.kind==="check"&&tgt!=null)tx(st.deal[i],{t:"result",target:st.deal[tgt].n,mafia:st.deal[tgt].t==="m"});
     renderPicks();
   }
   function renderPicks(){
-    const b=$("nPicks");if(!b)return;
+    const b=$("nPicks");if(!b)return;if(st.hostPlays){b.innerHTML="";return}
     if(!st.cur){b.innerHTML="";return}
     const P=st.picks[st.cur.kind]||{};
     b.innerHTML=`<small>${esc(t("picks.h"))}</small>`+st.cur.actors.map(i=>{
@@ -214,8 +220,18 @@
   const sel=new Set();
   const chip=(i,attr,pressed)=>`<button class="chip" data-${attr}="${i}"${pressed!=null?` aria-pressed="${pressed}"`:""}>${esc(st.deal[i].n)}</button>`;
   const status=()=>`<div class="meta"><span>${esc(t("n.alive",{n:alive().length}))}</span><span>${esc(t("mafia.team.m"))} ${aliveM()} · ${esc(t("mafia.team.c"))} ${alive().length-aliveM()}</span></div>`;
+  function dayStart(){V.speak(t("say.discuss"));dayView()}
+  function nightNext(my){
+    say(t("say.dayEnd"),my).then(()=>runNight()).catch(e=>{if(e!==CANCEL)throw e});
+  }
+  function resolveDawn(idx){
+    const dead=idx.map(i=>st.deal[i]);dead.forEach(p=>p.alive=false);
+    announce([...(dead.length?[t("say.died",{names:names(deathLines(dead))})]:[t("say.nobody")]),...(actOn()&&suspectLine(dead)?[suspectLine(dead)]:[])],
+      t(dead.length?"say.news":"say.goodMorning"),dayStart);
+  }
   function dawn(){
     sel.clear();
+    if(st.hostPlays){resolveDawn([...suggestDead()]);return}
     let pre=false;
     if(actOn()&&Object.keys(st.picks).length){suggestDead().forEach(i=>sel.add(i));pre=true}
     $("mplay").innerHTML=`<div class="pass"><div class="bigicon">${A.ico("sun")}</div><h2>${esc(t("n.morning"))}</h2><p>${esc(t("n.pickDead"))}</p>${pre?`<p class="note">${esc(t("picks.fill"))}</p>`:""}</div>${status()}
@@ -265,7 +281,8 @@
   function resetAll(){
     st.run++;V.cancel();V.keepAwake(false);closeAct();st.picks={};
     if(st.mode==="host"){H.started=false;H.players.forEach(p=>{p.last={};H.send(p,{t:"state",phase:"lobby",alive:true})})}
-    st.deal=[];st.ix=0;A.show("mplay",false);A.show("mcfg",true);lobby();cfgRows();
+    st.deal=[];st.ix=0;js.local=false;js.on=false;js.role=null;js.phase="wait";js.alive=true;js.winner=null;js.act=null;js.result="";
+    A.show("mjoin",false);A.show("mplay",false);A.show("mcfg",true);lobby();cfgRows();
   }
 
   /* ---------- لوبي المنظّم ---------- */
@@ -278,7 +295,8 @@
     else if(lob.state==="opening")b.innerHTML=`<p class="note">${esc(t("room.opening"))}</p>`;
     else b.innerHTML=`<div class="roomcode"><small>${esc(t("room.code"))}</small><b>${esc(H.code)}</b></div>
       <div class="row"><button class="main alt" id="lcopy">${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" id="lshare">${esc(t("room.share"))}</button>`:""}<button class="main alt" id="lclose">✖ ${esc(t("room.close"))}</button></div>
-      <label class="mrow"><span>${esc(t("picks.opt"))}</span><input type="checkbox" id="lpick"${st.pickOn?" checked":""}></label>
+      <label class="mrow"><span>${esc(t("room.hostPlays"))}</span><input type="checkbox" id="lplay"${st.hostPlays?" checked":""}></label>
+      <label class="mrow"><span>${esc(t("picks.opt"))}</span><input type="checkbox" id="lpick"${st.pickOn||st.hostPlays?" checked":""}${st.hostPlays?" disabled":""}></label>
       <h3 class="lh">${esc(t("room.lobby",{n:H.players.length}))}</h3>
       ${H.players.length?`<ol class="mall">${H.players.map((p,i)=>`<li class="mrow"><span>${esc(p.name)}</span><button class="chip" data-kick="${i}">${esc(t("room.kick"))}</button></li>`).join("")}</ol>`:`<p class="note">${esc(t("room.waiting"))}</p>`}`;
   }
@@ -292,17 +310,18 @@
     });
   }
   function setMode(m){
-    if(st.mode==="host"&&m!=="host"){H.close();lob.state="idle"}
+    if(st.mode==="host"&&m!=="host"){H.close();lob.state="idle";js.local=false;js.on=false;js.role=null}
     st.mode=m;
     A.pressOnly($("mmodes"),[].find.call($("mmodes").children,c=>c.dataset.m===m));
     A.show("mcfg",m!=="join"&&!st.deal.length);A.show("mplay",m!=="join"&&st.deal.length>0);
-    A.show("mjoin",m==="join");A.show("mnamesBox",m==="local");A.show("mlobby",m==="host");
-    if(m!=="join")Join.leave();
+    A.show("mjoin",m==="join"||(m==="host"&&js.local));A.show("mnamesBox",m==="local");A.show("mlobby",m==="host");
+    if(m!=="join"&&!js.local)Join.leave();
     lobby();cfgRows();
   }
 
   /* ---------- جهاز اللاعب (الانضمام لغرفة) ---------- */
-  const js={act:null,pick:undefined,result:"",code:"",name:"",on:false,role:null,team:null,phase:"wait",alive:true,winner:null,open:false,err:""};
+  const jsend=m=>js.local?onPick(LOCAL,m):A.RoomJoin.send(m);
+  const js={local:false,act:null,pick:undefined,result:"",code:"",name:"",on:false,role:null,team:null,phase:"wait",alive:true,winner:null,open:false,err:""};
   const Join={
     leave(){A.RoomJoin.leave();js.on=false;js.role=null;js.phase="wait";js.alive=true;js.winner=null;js.open=false;js.err="";Join.render()},
     render(){
@@ -326,15 +345,9 @@
         const res=js.alive&&js.result?`<div class="phase day">${esc(js.result)}</div>`:"";
         body=`${ph}${actPanel}${res}<button class="cardbtn ${js.open?"":"closed"}" id="jcard">${js.open?roleCard(js.role,js.team)+`<small>${esc(t("join.tapHide"))}</small>`:`<div class="role back"><div class="bigicon">${A.ico("mafia")}</div><h2>${esc(t("join.tap"))}</h2></div>`}</button>`;
       }
-      b.innerHTML=`<div class="meta"><span>${esc(t("join.in",{c:js.code,n:js.name}))}</span><button class="chip" id="jleave">${esc(t("join.leave"))}</button></div>${body}`;
+      b.innerHTML=`${js.local?"":`<div class="meta"><span>${esc(t("join.in",{c:js.code,n:js.name}))}</span><button class="chip" id="jleave">${esc(t("join.leave"))}</button></div>`}${body}`;
     },
-    go(){
-      const code=A.roomNorm($("jcode").value),name=$("jname").value.trim();
-      js.code=code;js.name=name;js.err="";
-      if(code.length<6||!name){js.err=t("join.fail");Join.render();return}
-      $("jgo").disabled=true;$("jgo").textContent=t("join.connecting");
-      A.RoomJoin.connect(code,name,{
-        msg(m){
+    msg(m){
           if(m.t==="ok"){js.on=true;js.name=m.name;A.store.set("joinName",m.name);Join.render()}
           else if(m.t==="deal"){js.role=ROLE_IDS.includes(m.role)?m.role:"good";js.team=m.team==="m"?"m":"c";js.open=false;if(navigator.vibrate)navigator.vibrate(80);Join.render()}
           else if(m.t==="act"){if(!KINDS.includes(m.kind)||!Array.isArray(m.targets))return;js.act={kind:m.kind,targets:m.targets.slice(0,40).map(x=>({i:Math.trunc(+x.i)||0,n:String(x.n).slice(0,24)})),max:m.max===2?2:1};js.pick=undefined;js.sel=[];js.result="";if(navigator.vibrate)navigator.vibrate([80,40,80]);Join.render()}
@@ -348,6 +361,13 @@
             Join.render();
           }else if(m.t==="bye"){Join.leave();js.err=t("join.lost");Join.render()}
         },
+    go(){
+      const code=A.roomNorm($("jcode").value),name=$("jname").value.trim();
+      js.code=code;js.name=name;js.err="";
+      if(code.length<6||!name){js.err=t("join.fail");Join.render();return}
+      $("jgo").disabled=true;$("jgo").textContent=t("join.connecting");
+      A.RoomJoin.connect(code,name,{
+        msg:Join.msg,
         error(why){
           js.on=false;js.err=why==="started"?t("join.started"):why==="full"?t("join.full"):why==="nocode"?t("join.fail"):t("room.err");
           A.RoomJoin.leave();Join.render();
@@ -372,7 +392,10 @@
       else if(b.id==="lshare")navigator.share({title:t("title"),url:H.link()}).catch(()=>{});
       else if(b.dataset.kick!==undefined)H.kick(H.players[+b.dataset.kick]);
     };
-    $("mlobby").onchange=e=>{if(e.target.id==="lpick"){st.pickOn=e.target.checked;A.store.set("pickOn",st.pickOn)}};
+    $("mlobby").onchange=e=>{
+      if(e.target.id==="lpick"){st.pickOn=e.target.checked;A.store.set("pickOn",st.pickOn)}
+      else if(e.target.id==="lplay"){st.hostPlays=e.target.checked;A.store.set("hostPlays",st.hostPlays);lobby();cfgRows()}
+    };
     $("mjoin").onclick=e=>{
       const b=e.target.closest("button");if(!b)return;
       if(b.id==="jgo")Join.go();else if(b.id==="jleave")Join.leave();
@@ -381,10 +404,10 @@
         if(js.act&&js.act.max===2){
           const k=+b.dataset.tg,s=js.sel||(js.sel=[]),p=s.indexOf(k);
           if(p>=0)s.splice(p,1);else{if(s.length>=2)s.shift();s.push(k)}
-          A.RoomJoin.send({t:"pick",targets:s.slice()});
+          jsend({t:"pick",targets:s.slice()});
         }else{
           js.pick=b.dataset.tg==="x"?null:+b.dataset.tg;
-          A.RoomJoin.send({t:"pick",target:js.pick});
+          jsend({t:"pick",target:js.pick});
         }
         Join.render();
       }
@@ -427,9 +450,7 @@
       }
       else if(id==="nStop")stop();
       else if(id==="dGo"){
-        const dead=[...sel].map(i=>st.deal[i]);dead.forEach(p=>p.alive=false);
-        announce([...(dead.length?[t("say.died",{names:names(deathLines(dead))})]:[t("say.nobody")]),...(actOn()&&suspectLine(dead)?[suspectLine(dead)]:[])],
-          t(dead.length?"say.news":"say.goodMorning"),dayStart);
+        resolveDawn([...sel]);
       }
       else if(b.dataset.p!==undefined){
         const i=+b.dataset.p;sel.has(i)?sel.delete(i):sel.add(i);b.setAttribute("aria-pressed",sel.has(i));
@@ -442,10 +463,6 @@
         }
       }
     };
-    function dayStart(){V.speak(t("say.discuss"));dayView()}
-    function nightNext(my){
-      say(t("say.dayEnd"),my).then(()=>runNight()).catch(e=>{if(e!==CANCEL)throw e});
-    }
     document.addEventListener("langchange",()=>{V.refresh();cfgRows();voiceRows();lobby();Join.render()});
     // رابط دعوة: ?room=ABCD
     const q=new URLSearchParams(location.search).get("room");
