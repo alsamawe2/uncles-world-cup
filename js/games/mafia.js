@@ -18,7 +18,7 @@
   const ICON=Object.fromEntries([...ROLES,BASE].map(r=>[r.id,r.ic]));
   A.roleIcon=id=>A.ico(ICON[id]||"citizen");
   const LOCAL={local:true};
-  const st={hostPlays:A.store.get("hostPlays",false),picks:{},cur:null,pickOn:A.store.get("pickOn",true),mode:"local",n:8,cnt:ROLES.map(r=>r.def),deal:[],ix:0,confirm:0,run:0,night:0,paused:false,skip:false};
+  const st={hostPlays:A.store.get("hostPlays",false),picks:{},cur:null,pickOn:A.store.get("pickOn",true),devLead:A.store.get("devLead",true),mode:"local",n:8,cnt:ROLES.map(r=>r.def),deal:[],ix:0,confirm:0,run:0,night:0,paused:false,skip:false};
   const CANCEL={};
   const ROLE_IDS=[...ROLES.map(r=>r.id),"good"],KINDS=["kill","save","suspect","check"],PHASES=["lobby","dealt","night","morning","day","end"];
   const H=A.RoomHost;
@@ -51,6 +51,7 @@
     $("mvoice").innerHTML=
      `<label class="mrow"><span>${esc(t("voice.on"))}</span><input type="checkbox" id="vOn"${c.on?" checked":""}></label>
       <label class="mrow"><span>${esc(t("voice.sel"))}</span><select id="vSel">${opts||`<option value="">${esc(t("voice.none"))}</option>`}</select></label>
+      <label class="mrow"><span>${esc(t("voice.pitch"))}</span><input type="range" id="vPitch" min="0.4" max="1.2" step="0.05" value="${c.pitch}"></label>
       <label class="mrow"><span>${esc(t("voice.rate"))}</span><input type="range" id="vRate" min="0.6" max="1.3" step="0.05" value="${c.rate}"></label>
       <label class="mrow"><span id="vWaitL">${esc(t("voice.wait",{n:c.wait}))}</span><input type="range" id="vWait" min="4" max="30" step="1" value="${c.wait}"></label>
       <label class="mrow"><span>${esc(t("voice.reveal"))}</span><input type="checkbox" id="vRev"${c.reveal?" checked":""}></label>
@@ -105,13 +106,48 @@
   }
 
   /* ---------- اختيار الهدف من أجهزة اللاعبين (وضع الغرفة) ---------- */
-  const actOn=()=>st.mode==="host"&&(st.pickOn||st.hostPlays);
+  /* الجهاز يدير بنفسه: وضع الغرفة والمنظّم يلعب، أو جهاز واحد مع «الجهاز هو الليدر» */
+  const devOn=()=>st.mode==="local"&&st.devLead;
+  const auto=()=>(st.mode==="host"&&st.hostPlays)||devOn();
+  const actOn=()=>devOn()||(st.mode==="host"&&(st.pickOn||st.hostPlays));
   const hostName=()=>A.store.get("joinName","")||t("room.hostName");
   /* إرسال رسالة للاعب: جهاز بعيد عبر الغرفة، أو جهاز المنظّم نفسه إن كان يلعب */
   const tx=(p,msg)=>{if(!p)return;if(p.ref===LOCAL)Join.msg(msg);else if(p.ref)H.send(p.ref,msg)};
+  /* جهاز واحد: الموقَظ يختار الهدف على نفس الجهاز ثم يؤكّد */
+  function renderDev(){
+    const b=$("nPicks"),c=st.cur;if(!b||!c||!c.dev)return;
+    if(c.res){
+      b.innerHTML=`<div class="pk"><span>${esc(t(c.res.m?"act.isMafia":"act.notMafia",{n:c.res.n}))}</span></div><div class="row"><button class="main" id="dOk">${esc(t("dev.ok"))}</button></div>`;return;
+    }
+    const tg=st.deal.map((q,j)=>({q,j})).filter(({q,j})=>q.alive&&(c.kind==="save"||!c.actors.includes(j)));
+    b.innerHTML=`<small>${esc(t("act."+c.kind))}</small><div class="chips wrap">${tg.map(({q,j})=>`<button class="chip" data-dp="${j}" aria-pressed="${c.sel.includes(j)}">${esc(q.n)}</button>`).join("")}</div>
+      <div class="row"><button class="main" id="dConf"${c.sel.length===c.max?"":" disabled"}>${esc(t("dev.conf"))}</button></div>`;
+  }
+  function devPick(j){
+    const c=st.cur;if(!c||!c.dev||c.res)return;
+    const p=c.sel.indexOf(j);
+    if(p>=0)c.sel.splice(p,1);else{if(c.sel.length>=c.max)c.sel.shift();c.sel.push(j)}
+    renderDev();
+  }
+  function devConfirm(){
+    const c=st.cur;if(!c||!c.dev||c.res||c.sel.length!==c.max)return;
+    const P=st.picks[c.kind]=st.picks[c.kind]||{},a=c.actors[0];
+    if(c.kind==="suspect"){P[a]=c.sel.slice()}
+    else P[a]=c.sel[0];
+    if(c.kind==="check"){const q=st.deal[c.sel[0]];c.res={n:q.n,m:q.t==="m"};renderDev();return}
+    c.sel=[];c.res=null;st.skip=true;V.cancel();
+    const b=$("nPicks");if(b)b.innerHTML="";
+  }
   function openAct(step){
     st.cur=null;renderPicks();
     if(!actOn())return;
+    if(devOn()){
+      const ai=st.deal.map((p,i)=>i).filter(i=>st.deal[i].alive&&(step.grp==="m"?st.deal[i].t==="m":(ROLES.find(r=>r.id===st.deal[i].id)||{}).grp===step.grp));
+      if(!ai.length)return;
+      st.cur={kind:step.kind,actors:ai,dev:true,sel:[],max:step.kind==="suspect"?2:1,res:null};
+      st.picks[step.kind]=st.picks[step.kind]||{};
+      renderDev();return;
+    }
     const actors=st.deal.map((p,i)=>({p,i})).filter(({p})=>p.alive&&p.ref&&(step.grp==="m"?p.t==="m":(ROLES.find(r=>r.id===p.id)||{}).grp===step.grp));
     st.cur={kind:step.kind,actors:actors.map(a=>a.i)};
     st.picks[step.kind]=st.picks[step.kind]||{};
@@ -122,6 +158,7 @@
     renderPicks();
   }
   function closeAct(){
+    if(st.cur&&st.cur.dev){const b=$("nPicks");if(b)b.innerHTML=""}
     if(st.cur)st.cur.actors.forEach(i=>tx(st.deal[i],{t:"actEnd"}));
     st.cur=null;
   }
@@ -140,7 +177,7 @@
     renderPicks();
   }
   function renderPicks(){
-    const b=$("nPicks");if(!b)return;if(st.hostPlays){b.innerHTML="";return}
+    const b=$("nPicks");if(!b)return;if(st.hostPlays||devOn()){if(!(st.cur&&st.cur.dev))b.innerHTML="";return}
     if(!st.cur){b.innerHTML="";return}
     const P=st.picks[st.cur.kind]||{};
     b.innerHTML=`<small>${esc(t("picks.h"))}</small>`+st.cur.actors.map(i=>{
@@ -249,7 +286,7 @@
   }
   function dawn(){
     sel.clear();
-    if(st.hostPlays){resolveDawn([...suggestDead()]);return}
+    if(auto()){resolveDawn([...suggestDead()]);return}
     let pre=false;
     if(actOn()&&Object.keys(st.picks).length){suggestDead().forEach(i=>sel.add(i));pre=true}
     const tie=pre&&mafiaTie();
@@ -336,7 +373,7 @@
     st.mode=m;
     A.pressOnly($("mmodes"),[].find.call($("mmodes").children,c=>c.dataset.m===m));
     A.show("mcfg",m!=="join"&&!st.deal.length);A.show("mplay",m!=="join"&&st.deal.length>0);
-    A.show("mjoin",m==="join"||(m==="host"&&js.local));A.show("mnamesBox",m==="local");A.show("mlobby",m==="host");
+    A.show("mjoin",m==="join"||(m==="host"&&js.local));A.show("mnamesBox",m==="local");A.show("mleadBox",m==="local");A.show("mlobby",m==="host");
     if(m!=="join"&&!js.local)Join.leave();
     lobby();cfgRows();
   }
@@ -446,12 +483,15 @@
       if(x.id==="vOn")c.on=x.checked;
       else if(x.id==="vSel")c.voices[A.lang]=x.value;
       else if(x.id==="vRate")c.rate=+x.value;
+      else if(x.id==="vPitch")c.pitch=+x.value;
       else if(x.id==="vWait")c.wait=+x.value;
       else if(x.id==="vRev")c.reveal=x.checked;
       V.save();
     };
     $("mvoice").oninput=e=>{if(e.target.id==="vWait")$("vWaitL").textContent=t("voice.wait",{n:e.target.value})};
     $("mvoice").onclick=e=>{if(e.target.closest("#vTest")){V.chime("night");V.speak(t("voice.testText"))}};
+    $("mlead").onchange=e=>{st.devLead=e.target.checked;A.store.set("devLead",st.devLead)};
+    $("mlead").checked=st.devLead;
     $("deal").onclick=dealCards;
     $("mplay").onclick=e=>{
       const b=e.target.closest("button");if(!b)return;
@@ -466,6 +506,9 @@
         else{st.confirm=0;b.textContent=t("mafia.revealAll");$("allbox").innerHTML=""}
       }
       else if(id==="nSkip"){st.skip=true;V.cancel()}
+      else if(b.dataset.dp!==undefined)devPick(+b.dataset.dp);
+      else if(id==="dConf")devConfirm();
+      else if(id==="dOk"){st.skip=true;V.cancel();closeAct()}
       else if(id==="nPause"){
         st.paused=!st.paused;b.textContent=st.paused?t("n.resume"):t("n.pause");
         if(V.supported&&!V.native)st.paused?speechSynthesis.pause():speechSynthesis.resume();

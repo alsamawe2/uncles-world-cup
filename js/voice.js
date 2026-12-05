@@ -6,10 +6,12 @@
   const V=A.Voice={
     native:!!NT,
     supported:!!NT||(!!synth&&"SpeechSynthesisUtterance" in window),
-    cfg:Object.assign({on:true,voices:{},rate:0.9,pitch:1,wait:10,reveal:true},A.store.get("voiceCfg",{})),
+    cfg:Object.assign({on:true,voices:{},rate:0.88,pitch:0.7,wait:10,reveal:true},A.store.get("voiceCfg",{})),
     voices:[],
     save(){A.store.set("voiceCfg",V.cfg)}
   };
+  /* ترحيل الإعداد القديم: صوت رجولي أعمق وأوضح افتراضيًا */
+  if(V.cfg.v!==2){V.cfg.v=2;V.cfg.pitch=0.7;V.cfg.rate=Math.min(V.cfg.rate,0.9);V.cfg.voices={};V.save()}
   let token=0,pend=null;   // pend: إنهاء النطق الجاري (يُستدعى عند الإلغاء/التخطي)
   function loadVoices(){
     if(!V.supported||NT)return;
@@ -20,9 +22,13 @@
   if(V.supported&&!NT){loadVoices();synth.addEventListener&&synth.addEventListener("voiceschanged",loadVoices)}
   const LOC={ar:"ar-SA",en:"en-US",es:"es-ES"};
   V.refresh=()=>{if(V.supported)loadVoices()};
+  /* أسماء الأصوات الرجالية المعروفة (ويندوز/أبل/جوجل) مقابل الأنثوية */
+  const MALE=/\b(male|naayf|hamed|maged|majed|tarik|tariq|ahmed|mehdi|david|daniel|alex|mark|guy|george|fred|arthur|jorge|diego|pablo|raul|enrique|juan|carlos|miguel)\b|-x-(ard|arc|ara|are)-|-x-(eed|eec|eeb)-|-x-(esd|esc)-/i;
+  const FEMALE=/\b(female|hoda|laila|zariyah|salma|mariam|amira|zira|samantha|karen|susan|hazel|helena|monica|paulina|lucia|elena|sabina|laura|paloma)\b/i;
+  const rank=v=>(MALE.test(v.name+" "+v.voiceURI)?2:0)+(FEMALE.test(v.name+" "+v.voiceURI)?-3:0)+(/ar-IQ/i.test(v.lang)?1:0);
   V.pickVoice=function(){
     const all=V.voices,want=V.cfg.voices[A.lang];
-    return all.find(v=>v.voiceURI===want)||all.find(v=>/ar-IQ/i.test(v.lang))||all[0]||null;
+    return all.find(v=>v.voiceURI===want)||[...all].sort((a,b)=>rank(b)-rank(a))[0]||null;
   };
   /* ينطق النص ويعيد وعدًا ينتهي عند انتهاء النطق (أو إلغائه) */
   V.speak=function(text){
