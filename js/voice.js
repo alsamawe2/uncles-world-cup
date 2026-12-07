@@ -6,19 +6,31 @@
   const V=A.Voice={
     native:!!NT,
     supported:!!NT||(!!synth&&"SpeechSynthesisUtterance" in window),
-    cfg:Object.assign({on:true,voices:{},rate:0.88,pitch:0.7,wait:10,reveal:true},A.store.get("voiceCfg",{})),
+    cfg:Object.assign({on:true,voices:{},rate:0.95,pitch:0.8,wait:10,reveal:true},A.store.get("voiceCfg",{})),
     voices:[],
     save(){A.store.set("voiceCfg",V.cfg)}
   };
   /* ترحيل الإعداد القديم: صوت رجولي أعمق وأوضح افتراضيًا */
-  if(V.cfg.v!==2){V.cfg.v=2;V.cfg.pitch=0.7;V.cfg.rate=Math.min(V.cfg.rate,0.9);V.cfg.voices={};V.save()}
+  /* v3: نبرة مقدّم برامج — رجولية واثقة بإيقاع طبيعي */
+  if(V.cfg.v!==3){V.cfg.v=3;V.cfg.pitch=0.8;V.cfg.rate=0.95;V.cfg.voices={};V.save()}
   let token=0,pend=null;   // pend: إنهاء النطق الجاري (يُستدعى عند الإلغاء/التخطي)
   function loadVoices(){
-    if(!V.supported||NT)return;
+    if(!V.supported)return;
+    /* أندرويد: قائمة أصوات النظام (يُختار الصوت برقمه) */
+    if(NT){
+      if(!NT.getSupportedVoices)return;
+      Promise.resolve(NT.getSupportedVoices()).then(r=>{
+        V.all=((r&&r.voices)||[]).map((v,i)=>Object.assign({},v,{idx:i,voiceURI:v.voiceURI||v.name||String(i)}));
+        V.voices=V.all.filter(v=>String(v.lang||"").toLowerCase().replace("_","-").startsWith(A.lang));
+        if(A.Voice.onVoices)A.Voice.onVoices();
+      }).catch(()=>{});
+      return;
+    }
     V.all=synth.getVoices();
     V.voices=V.all.filter(v=>v.lang.toLowerCase().startsWith(A.lang));
     if(A.Voice.onVoices)A.Voice.onVoices();
   }
+  if(NT)loadVoices();
   if(V.supported&&!NT){loadVoices();synth.addEventListener&&synth.addEventListener("voiceschanged",loadVoices)}
   const LOC={ar:"ar-SA",en:"en-US",es:"es-ES"};
   V.refresh=()=>{if(V.supported)loadVoices()};
@@ -43,7 +55,7 @@
         /* مهلة احتياطية: لا يتعلّق الليل إن لم تُرجع إضافة النطق نتيجة */
         const tm=setTimeout(fin,4000+text.length*160/V.cfg.rate);
         pend=fin;
-        Promise.resolve(NT.stop()).catch(()=>{}).then(()=>NT.speak({text,lang:LOC[A.lang],rate:V.cfg.rate,pitch:V.cfg.pitch,volume:1,category:"ambient"})).then(fin,fin);
+        Promise.resolve(NT.stop()).catch(()=>{}).then(()=>NT.speak(Object.assign({text,lang:LOC[A.lang],rate:V.cfg.rate,pitch:V.cfg.pitch,volume:1,category:"ambient"},(()=>{const v=V.pickVoice();return v&&v.idx!=null?{voice:v.idx}:{}})()))).then(fin,fin);
         return;
       }
       const my=++token;synth.cancel();if(A.Sfx)A.Sfx.duck(true);
