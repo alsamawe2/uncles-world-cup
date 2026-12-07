@@ -11,8 +11,9 @@
     {id:"boss",  t:"m",def:1,wake:1,grp:"m",ic:"boss"},
     {id:"joker", t:"m",def:0,wake:1,grp:"m",ic:"joker"},
     {id:"doctor",t:"c",def:1,wake:2,grp:"doctor",ic:"doctor"},
-    {id:"victim",t:"c",def:0,wake:3,grp:"victim",ic:"victim"},
-    {id:"sheikh",t:"c",def:1,wake:4,grp:"sheikh",ic:"sheikh"}
+    {id:"sniper",t:"c",def:0,wake:3,grp:"sniper",ic:"sniper"},
+    {id:"victim",t:"c",def:0,wake:4,grp:"victim",ic:"victim"},
+    {id:"sheikh",t:"c",def:1,wake:5,grp:"sheikh",ic:"sheikh"}
   ];
   const BASE={id:"good",t:"c",ic:"citizen"};
   const ICON=Object.fromEntries([...ROLES,BASE].map(r=>[r.id,r.ic]));
@@ -196,6 +197,8 @@
     const kill=tied.length===1?+tied[0]:null;
     const saves=new Set(Object.values(P.save||{}).filter(v=>v!=null));
     if(kill!=null&&!saves.has(kill))out.add(kill);
+    /* القنّاص: يُقتل هدفه إلا إن أنقذه الطبيب */
+    Object.values(P.shoot||{}).forEach(v=>{if(v!=null&&!saves.has(v))out.add(v)});
     return out;
   }
 
@@ -242,7 +245,7 @@
     const present=id=>st.deal.some(p=>p.id===id);
     const steps=[];
     const mm=ROLES.filter(r=>r.grp==="m"&&present(r.id)).map(r=>t("who."+r.id));
-    const KIND={m:"kill",doctor:"save",victim:"suspect",sheikh:"check"};
+    const KIND={m:"kill",doctor:"save",sniper:"shoot",victim:"suspect",sheikh:"check"};
     if(mm.length)steps.push({grp:"m",kind:"kill",t:t("role.mafia"),wake:cap(t("say.wakeMafia",{who:names(mm)})),sleep:t("say.sleepMafia")});
     ROLES.filter(r=>r.wake>1&&present(r.id)).sort((a,b)=>a.wake-b.wake).forEach(r=>
       steps.push({grp:r.grp,kind:KIND[r.grp],t:rn(r.id),wake:t("say.wake."+r.id),sleep:t("say.sleep."+r.id)}));
