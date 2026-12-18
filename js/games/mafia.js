@@ -540,7 +540,7 @@
     };
     document.addEventListener("langchange",()=>{V.refresh();cfgRows();voiceRows();lobby();Join.render()});
     // رابط دعوة: ?room=ABCD
-    const q=new URLSearchParams(location.search).get("room");
+    const qs=new URLSearchParams(location.search),q=qs.get("g")?null:qs.get("room");
     if(q){js.code=A.roomNorm(q).slice(0,6);js.name=A.store.get("joinName","");setMode("join");Join.render()}
   };
   /* رجوع خطوة: لعبة جارية ← ملخّص التوزيع ← الإعداد ← (الرئيسية) */
@@ -552,5 +552,5 @@
     else stop();                      // أثناء إدارة الليل/النهار ← الملخّص
     return true;
   };
-  A.mafiaJoinFromLink=()=>!!new URLSearchParams(location.search).get("room");
+  A.mafiaJoinFromLink=()=>{const q=new URLSearchParams(location.search);return !q.get("g")&&!!q.get("room")};
 })(window.App);
