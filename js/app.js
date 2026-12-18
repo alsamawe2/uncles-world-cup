@@ -3,7 +3,8 @@
   /* منع تضمين الصفحة داخل إطار (clickjacking) */
   if(window.top!==window.self){document.documentElement.hidden=true;try{window.top.location=window.location.href}catch(e){}return}
   const {$}=A;
-  const TABS=["quiz","guess","said","pic","salfa","mafia","privacy"];
+  const TABS=["quiz","guess","said","pic","salfa","mafia","amg","dom","kon","privacy"];
+  const NET=["amg","dom","kon"];
   /* زر/إيماءة الرجوع: كل لعبة تسجّل دالة تتراجع خطوة وتعيد true إن عالجتها */
   A.backHooks=A.backHooks||{};
   let cur="home";
@@ -30,9 +31,9 @@
     TABS.forEach(x=>A.show(x,x===t));
     A.show("home",home);A.show("homeBtn",!home);
     document.body.classList.toggle("is-home",home);
-    A.show("players",!(home||t==="salfa"||t==="mafia"||t==="privacy"));
+    A.show("players",!(home||t==="salfa"||t==="mafia"||t==="privacy"||NET.includes(t)));
     if(t==="privacy")renderPrivacy();
-    if(home)layoutHome();else if(t!=="privacy")A.Score.place(t);
+    if(home)layoutHome();else if(t!=="privacy"&&!NET.includes(t))A.Score.place(t);
     window.scrollTo({top:0});
   }
   /* الوضع الليلي: تلقائي ← فاتح ← داكن */
@@ -45,7 +46,7 @@
   }
   A.Score.init();A.initSfx();
   A.applyI18n();
-  A.initQuiz();A.initGuess();A.initSaid();A.initPic();A.initSalfa();A.initMafia();
+  A.initQuiz();A.initGuess();A.initSaid();A.initPic();A.initSalfa();A.initMafia();A.initAmong();A.initDomino();A.initKonkan();
   $("tiles").onclick=e=>{const b=e.target.closest(".tile");if(b)go(b.dataset.t)};
   $("privLink").onclick=e=>{e.preventDefault();go("privacy")};
   let viaBtn=false;
@@ -67,7 +68,10 @@
   $("themeBtn").onclick=()=>{const m=A.store.get("theme","auto");theme(THEMES[(THEMES.indexOf(m)+1)%3])};
   theme();
   const h=location.hash.slice(1);
-  go(A.mafiaJoinFromLink()?"mafia":"home",true);
+  /* رابط دعوة: ?g=dom&room=CODE (دومينو/كونكان/أمونغ) أو ?room=CODE (المافيا) */
+  const lg=new URLSearchParams(location.search).get("g");
+  const fl={amg:A.amgFromLink,dom:A.domFromLink,kon:A.konFromLink}[lg];
+  go(fl&&fl()?lg:A.mafiaJoinFromLink()?"mafia":"home",true);
   if("serviceWorker" in navigator){
     /* إذا كانت هناك نسخة قديمة مثبّتة، حدّث الصفحة مرة واحدة عند استلام النسخة الجديدة */
     const had=!!navigator.serviceWorker.controller;let reloaded=false;

@@ -27,7 +27,7 @@
     try{let t=sessionStorage.getItem("uwcTok");if(!t){t=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");sessionStorage.setItem("uwcTok",t)}return t}catch(e){return "t"+Math.random()}
   }
   /* حدّ معدل الرسائل لكل اتصال */
-  const limiter=()=>{let n=0,t0=Date.now();return()=>{const now=Date.now();if(now-t0>1000){t0=now;n=0}return ++n<=15}};
+  const limiter=(max=15)=>{let n=0,t0=Date.now();return()=>{const now=Date.now();if(now-t0>1000){t0=now;n=0}return ++n<=max}};
 
   /* ===== المنظّم ===== */
   const H=A.RoomHost={peer:null,code:"",players:[],started:false,cb:{}};
@@ -94,4 +94,6 @@
   J.send=m=>{try{J.conn&&J.conn.open&&J.conn.send(m)}catch(e){}};
   J.leave=function(){try{J.conn&&J.conn.close()}catch(e){}try{J.peer&&J.peer.destroy()}catch(e){}J.peer=J.conn=null};
   A.roomNorm=norm;
+  /* أدوات مشتركة لغرف الألعاب الأخرى (js/net.js) */
+  A.RoomUtil={lib,opts,code,norm,clean,token,limiter};
 })(window.App);

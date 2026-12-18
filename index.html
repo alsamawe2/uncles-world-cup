@@ -32,6 +32,9 @@
 <symbol id="i-victim" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-sheikh" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
 <symbol id="i-citizen" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></symbol>
+<symbol id="i-among" viewBox="0 0 24 24"><path d="M7 20V10a5 5 0 0 1 10 0v10h-3.5v-3h-3v3z"/><path d="M10 9.5h6.5a1.5 1.5 0 0 1 0 3H10a1.5 1.5 0 0 1 0-3zM17 13h2.5v5H17"/></symbol>
+<symbol id="i-domino" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M7 12h10"/><circle cx="12" cy="7.2" r="1" fill="currentColor"/><circle cx="10" cy="15" r="1" fill="currentColor"/><circle cx="14" cy="18" r="1" fill="currentColor"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2" transform="rotate(-10 8.5 12.5)"/><rect x="10" y="4" width="11" height="15" rx="2"/><path d="M15.5 8.5c-1.5 1.5-2.5 2.5-2.5 3.5a1.5 1.5 0 0 0 2.5 1.1A1.5 1.5 0 0 0 18 12c0-1-1-2-2.5-3.5z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
 <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
@@ -63,6 +66,9 @@
     <button class="tile" data-t="pic" style="--c:#c4572b"><svg class="i bg"><use href="#i-pic"/></svg><span class="tic"><svg class="i"><use href="#i-pic"/></svg></span><b data-i="tab.pic"></b><small data-i="home.pic"></small></button>
     <button class="tile" data-t="salfa" style="--c:#2f7f5a"><svg class="i bg"><use href="#i-salfa"/></svg><span class="tic"><svg class="i"><use href="#i-salfa"/></svg></span><b data-i="tab.salfa"></b><small data-i="home.salfa"></small></button>
     <button class="tile" data-t="mafia" style="--c:#a8404a"><svg class="i bg"><use href="#i-mafia"/></svg><span class="tic"><svg class="i"><use href="#i-mafia"/></svg></span><b data-i="tab.mafia"></b><small data-i="home.mafia"></small></button>
+    <button class="tile" data-t="amg" style="--c:#2a6f9e"><svg class="i bg"><use href="#i-among"/></svg><span class="tic"><svg class="i"><use href="#i-among"/></svg></span><b data-i="tab.amg"></b><small data-i="home.amg"></small></button>
+    <button class="tile" data-t="dom" style="--c:#6a5a3a"><svg class="i bg"><use href="#i-domino"/></svg><span class="tic"><svg class="i"><use href="#i-domino"/></svg></span><b data-i="tab.dom"></b><small data-i="home.dom"></small></button>
+    <button class="tile" data-t="kon" style="--c:#2f7f45"><svg class="i bg"><use href="#i-cards"/></svg><span class="tic"><svg class="i"><use href="#i-cards"/></svg></span><b data-i="tab.kon"></b><small data-i="home.kon"></small></button>
   </div>
   <details class="snd"><summary data-i="snd.h"></summary>
     <label class="mrow"><span data-i="snd.music"></span><input type="checkbox" id="sndMusic"></label>
@@ -148,6 +154,10 @@
   <div id="mjoin" class="hide"><div id="jbox"></div></div>
 </div>
 
+<div id="amg" class="hide"><p class="sub" data-i="amg.sub"></p></div>
+<div id="dom" class="hide"><p class="sub" data-i="dom.sub"></p></div>
+<div id="kon" class="hide"><p class="sub" data-i="kon.sub"></p></div>
+
 <div id="privacy" class="hide"></div>
 
 <section class="players" id="players"><h2 data-i="players.h"></h2><div class="add"><input id="pn" data-ph="players.ph" maxlength="24"><button class="main" id="addp" data-i="players.add"></button></div><ol id="plist"></ol></section>
@@ -175,6 +185,10 @@
 <script src="js/games/pic.js"></script>
 <script src="js/games/salfa.js"></script>
 <script src="js/games/mafia.js"></script>
+<script src="js/net.js"></script>
+<script src="js/games/among.js"></script>
+<script src="js/games/domino.js"></script>
+<script src="js/games/konkan.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
