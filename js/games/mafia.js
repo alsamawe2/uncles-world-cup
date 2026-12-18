@@ -13,7 +13,10 @@
     {id:"doctor",t:"c",def:1,wake:2,grp:"doctor",ic:"doctor"},
     {id:"sniper",t:"c",def:0,wake:3,grp:"sniper",ic:"sniper"},
     {id:"victim",t:"c",def:0,wake:4,grp:"victim",ic:"victim"},
-    {id:"sheikh",t:"c",def:1,wake:5,grp:"sheikh",ic:"sheikh"}
+    {id:"sheikh",t:"c",def:1,wake:5,grp:"sheikh",ic:"sheikh"},
+    {id:"detective",t:"c",def:0,wake:6,grp:"detective",ic:"detective"},
+    {id:"mayor", t:"c",def:0,wake:0,grp:"mayor",ic:"mayor"},
+    {id:"jester",t:"j",def:0,wake:0,grp:"jester",ic:"jester"}
   ];
   const BASE={id:"good",t:"c",ic:"citizen"};
   const ICON=Object.fromEntries([...ROLES,BASE].map(r=>[r.id,r.ic]));
@@ -21,7 +24,7 @@
   const LOCAL={local:true};
   const st={hostPlays:A.store.get("hostPlays",false),picks:{},cur:null,pickOn:A.store.get("pickOn",true),devLead:A.store.get("devLead",true),mode:"local",n:8,cnt:ROLES.map(r=>r.def),deal:[],ix:0,confirm:0,run:0,night:0,paused:false,skip:false};
   const CANCEL={};
-  const ROLE_IDS=[...ROLES.map(r=>r.id),"good"],KINDS=["kill","save","suspect","check"],PHASES=["lobby","dealt","night","morning","day","end"];
+  const ROLE_IDS=[...ROLES.map(r=>r.id),"good"],KINDS=["kill","save","suspect","check","inspect"],PHASES=["lobby","dealt","night","morning","day","end"];
   const H=A.RoomHost;
   const rn=id=>t("role."+id);
 
@@ -67,9 +70,9 @@
     const names=hostMode?mem.map(p=>p===LOCAL?hostName():p.name):$("mnames").value.split("\n").map(x=>x.trim()).filter(Boolean),roles=[];
     ROLES.forEach((r,i)=>{for(let k=0;k<st.cnt[i];k++)roles.push(r)});
     while(roles.length<st.n)roles.push(BASE);
+    /* البطاقات (الأدوار) عشوائية، أما تسليمها فبترتيب الأسماء كما كُتبت: الأول ثم الثاني… */
     shuf(roles);
-    /* ترتيب اللاعبين أيضًا عشوائي: لا يُعرف مسبقًا من يستلم أي بطاقة أو متى */
-    const ord=shuf([...Array(st.n).keys()]);
+    const ord=[...Array(st.n).keys()];
     st.deal=ord.map((k,j)=>({n:names[k]||t("player",{n:k+1}),id:roles[j].id,t:roles[j].t,alive:true,ref:hostMode?mem[k]:null}));
     st.ix=0;st.confirm=0;st.night=0;
     A.show("mcfg",false);A.show("mplay",true);
@@ -118,7 +121,7 @@
   function renderDev(){
     const b=$("nPicks"),c=st.cur;if(!b||!c||!c.dev)return;
     if(c.res){
-      b.innerHTML=`<div class="pk"><span>${esc(t(c.res.m?"act.isMafia":"act.notMafia",{n:c.res.n}))}</span></div><div class="row"><button class="main" id="dOk">${esc(t("dev.ok"))}</button></div>`;return;
+      b.innerHTML=`<div class="pk"><span>${esc(c.res.r?t("act.roleIs",{n:c.res.n,r:c.res.r}):t(c.res.m?"act.isMafia":"act.notMafia",{n:c.res.n}))}</span></div><div class="row"><button class="main" id="dOk">${esc(t("dev.ok"))}</button></div>`;return;
     }
     const tg=st.deal.map((q,j)=>({q,j})).filter(({q,j})=>q.alive&&(c.kind==="save"||!c.actors.includes(j)));
     b.innerHTML=`<small>${esc(t("act."+c.kind))}</small><div class="chips wrap">${tg.map(({q,j})=>`<button class="chip" data-dp="${j}" aria-pressed="${c.sel.includes(j)}">${esc(q.n)}</button>`).join("")}</div>
@@ -135,7 +138,7 @@
     const P=st.picks[c.kind]=st.picks[c.kind]||{},a=c.actors[0];
     if(c.kind==="suspect"){P[a]=c.sel.slice()}
     else P[a]=c.sel[0];
-    if(c.kind==="check"){const q=st.deal[c.sel[0]];c.res={n:q.n,m:q.t==="m"};renderDev();return}
+    if(c.kind==="check"||c.kind==="inspect"){const q=st.deal[c.sel[0]];c.res={n:q.n,m:q.t==="m",r:c.kind==="inspect"?rn(q.id):null};renderDev();return}
     c.sel=[];c.res=null;st.skip=true;V.cancel();
     const b=$("nPicks");if(b)b.innerHTML="";
   }
@@ -174,7 +177,7 @@
     const tgt=m.target===null?null:Number.isInteger(m.target)&&st.deal[m.target]&&st.deal[m.target].alive?m.target:undefined;
     if(tgt===undefined)return;
     st.picks[st.cur.kind][i]=tgt;
-    if(st.cur.kind==="check"&&tgt!=null)tx(st.deal[i],{t:"result",target:st.deal[tgt].n,mafia:st.deal[tgt].t==="m"});
+    if((st.cur.kind==="check"||st.cur.kind==="inspect")&&tgt!=null)tx(st.deal[i],{t:"result",target:st.deal[tgt].n,mafia:st.deal[tgt].t==="m",role:st.cur.kind==="inspect"?st.deal[tgt].id:null});
     renderPicks();
   }
   function renderPicks(){
@@ -245,7 +248,7 @@
     const present=id=>st.deal.some(p=>p.id===id);
     const steps=[];
     const mm=ROLES.filter(r=>r.grp==="m"&&present(r.id)).map(r=>t("who."+r.id));
-    const KIND={m:"kill",doctor:"save",sniper:"shoot",victim:"suspect",sheikh:"check"};
+    const KIND={m:"kill",doctor:"save",sniper:"shoot",victim:"suspect",sheikh:"check",detective:"inspect"};
     if(mm.length)steps.push({grp:"m",kind:"kill",t:t("role.mafia"),wake:cap(t("say.wakeMafia",{who:names(mm)})),sleep:t("say.sleepMafia")});
     ROLES.filter(r=>r.wake>1&&present(r.id)).sort((a,b)=>a.wake-b.wake).forEach(r=>
       steps.push({grp:r.grp,kind:KIND[r.grp],t:rn(r.id),wake:t("say.wake."+r.id),sleep:t("say.sleep."+r.id)}));
@@ -323,18 +326,20 @@
   }
   async function end(w,my){
     V.chime(w==="city"?"day":"alert");V.keepAwake(false);sync("end",w);
-    const msg=t(w==="city"?"say.winCity":"say.winMafia");
-    $("mplay").innerHTML=`<div class="role ${w==="city"?"c":"m"} flip"><div class="bigicon">${A.ico(w==="city"?"trophy":"mafia")}</div><h2>${esc(t(w==="city"?"n.winCity":"n.winMafia"))}</h2><p>${esc(msg)}</p></div>${rolesList()}
+    const msg=w==="jester"?t("say.winJester",{n:st.jesterN||""}):t(w==="city"?"say.winCity":"say.winMafia");
+    $("mplay").innerHTML=`<div class="role ${w==="city"?"c":w==="jester"?"j":"m"} flip"><div class="bigicon">${A.ico(w==="city"?"trophy":w==="jester"?"jester":"mafia")}</div><h2>${esc(t(w==="city"?"n.winCity":w==="jester"?"n.winJester":"n.winMafia"))}</h2><p>${esc(msg)}</p></div>${rolesList()}
       <div class="row"><button class="main" id="again">${esc(t("n.newGame"))}</button></div>`;
     try{await say(msg,my)}catch(e){if(e!==CANCEL)throw e}
   }
   /* التصويت: لمسة للاختيار ثم زر تأكيد — لا إقصاء بلمسة خاطئة */
+  /* العمدة: صوته بصوتين — تذكير للمنظّم عند التصويت */
+  const mayorNote=()=>{const m=alive().find(p=>p.id==="mayor");return m?`<p class="note">${esc(t("n.mayorNote"))}</p>`:""};
   function dayView(noSync){
     if(!noSync)sync("day");
     const v=st.vote;
     const ok=v==null?"":`<div class="row"><button class="main" id="vOk">${esc(v==="x"?t("n.confirmTie"):t("n.confirmOut",{n:st.deal[v].n}))}</button></div>`;
     $("mplay").innerHTML=`<div class="pass"><div class="bigicon">${A.ico("chat")}</div><h2>${esc(t("n.discuss"))}</h2><p>${esc(t("n.pickOut"))}</p></div>${status()}
-      <div class="chips wrap" id="vChips">${alive().map(p=>{const i=st.deal.indexOf(p);return chip(i,"v",v===i)}).join("")}<button class="chip" data-v="x" aria-pressed="${v==="x"}">${esc(t("n.tie"))}</button></div>${ok}`;
+      ${mayorNote()}<div class="chips wrap" id="vChips">${alive().map(p=>{const i=st.deal.indexOf(p);return chip(i,"v",v===i)}).join("")}<button class="chip" data-v="x" aria-pressed="${v==="x"}">${esc(t("n.tie"))}</button></div>${ok}`;
   }
   function stop(){
     st.run++;V.cancel();V.keepAwake(false);closeAct();
@@ -397,7 +402,7 @@
       }
       let body;
       if(js.phase==="end"){
-        body=`<div class="role ${js.winner==="city"?"c":"m"} flip"><div class="bigicon">${A.ico(js.winner==="city"?"trophy":"mafia")}</div><h2>${esc(t(js.winner==="city"?"n.winCity":"n.winMafia"))}</h2></div>`;
+        const w=js.winner;body=`<div class="role ${w==="city"?"c":w==="jester"?"j":"m"} flip"><div class="bigicon">${A.ico(w==="city"?"trophy":w==="jester"?"jester":"mafia")}</div><h2>${esc(t(w==="city"?"n.winCity":w==="jester"?"n.winJester":"n.winMafia"))}</h2></div>`;
       }else if(!js.role){
         body=`<div class="pass"><div class="bigicon">${A.ico("mafia")}</div><p>${esc(t("join.wait"))}</p></div>`;
       }else{
@@ -411,13 +416,13 @@
     },
     msg(m){
           if(m.t==="ok"){js.on=true;js.name=m.name;A.store.set("joinName",m.name);Join.render()}
-          else if(m.t==="deal"){js.role=ROLE_IDS.includes(m.role)?m.role:"good";js.team=m.team==="m"?"m":"c";js.open=false;if(navigator.vibrate)navigator.vibrate(80);Join.render()}
+          else if(m.t==="deal"){js.role=ROLE_IDS.includes(m.role)?m.role:"good";js.team=m.team==="m"?"m":m.team==="j"?"j":"c";js.open=false;if(navigator.vibrate)navigator.vibrate(80);Join.render()}
           else if(m.t==="act"){if(!KINDS.includes(m.kind)||!Array.isArray(m.targets))return;js.act={kind:m.kind,targets:m.targets.slice(0,40).map(x=>({i:Math.trunc(+x.i)||0,n:String(x.n).slice(0,24)})),max:m.max===2?2:1};js.pick=undefined;js.sel=[];js.result="";if(navigator.vibrate)navigator.vibrate([80,40,80]);Join.render()}
           else if(m.t==="actEnd"){js.act=null;Join.render()}
-          else if(m.t==="result"){js.result=t(m.mafia?"act.isMafia":"act.notMafia",{n:String(m.target).slice(0,24)});Join.render()}
+          else if(m.t==="result"){const n=String(m.target).slice(0,24);js.result=m.role&&ROLE_IDS.includes(m.role)?t("act.roleIs",{n,r:rn(m.role)}):t(m.mafia?"act.isMafia":"act.notMafia",{n});Join.render()}
           else if(m.t==="state"){
             if(m.phase!=="night"){js.act=null;js.result=""}
-            const was=js.phase;js.phase=PHASES.includes(m.phase)?m.phase:"lobby";js.alive=!!m.alive;js.winner=m.winner==="city"?"city":m.winner==="mafia"?"mafia":null;
+            const was=js.phase;js.phase=PHASES.includes(m.phase)?m.phase:"lobby";js.alive=!!m.alive;js.winner=["city","mafia","jester"].includes(m.winner)?m.winner:null;
             if(m.phase==="lobby"){js.role=null}
             if(was!==m.phase&&navigator.vibrate)navigator.vibrate(m.phase==="night"?[60,40,60]:40);
             Join.render();
@@ -533,6 +538,8 @@
         if(v==="x")announce([t("say.tie")],t("say.voteDone"),nightNext);
         else{
           const p=st.deal[v];p.alive=false;
+          /* المهرّج: إذا طردته المدينة بالتصويت يفوز وحده وتنتهي اللعبة */
+          if(p.id==="jester"){st.jesterN=p.n;const my=++st.run;say(t("say.outRole",{n:p.n,r:rn(p.id)}),my).then(()=>end("jester",my)).catch(e=>fail(e,()=>end("jester",++st.run)));return}
           announce([V.cfg.reveal?t("say.outRole",{n:p.n,r:rn(p.id)}):t("say.out",{n:p.n})],t("say.voteDone"),nightNext);
         }
       }
