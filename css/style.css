@@ -248,3 +248,6 @@ s{opacity:.55}
 .wires button{width:70px;height:28px;border:2px solid #222;border-radius:6px}.wires button.on{outline:3px solid #fff;box-shadow:0 0 0 5px #222}.wires button:disabled{opacity:.25}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.nums button{padding:16px 0;font:700 1.2rem Tajawal,sans-serif;border-radius:10px;border:0;background:var(--btn);color:var(--btnt)}.nums button:disabled{background:#2f9e4f}
 .swipe{width:100%;height:44px;margin:20px 0}
+
+/* المهرّج: فريق محايد */
+.role.j{background:#6d3f86}.mrow.j{border-inline-start:4px solid #8a52a8}
