@@ -74,8 +74,31 @@
     else if(S.stock.length){while(S.stock.length&&!canPlay(h,S.chain))h.push(S.stock.pop());S.last={k:"draw",who:i}}
     else move(i,{k:"pass"});
   }
+  /* الروبوت: يلعب أثقل حجر مناسب (الدبل أولًا عند التساوي) ويختار الطرف الذي يُبقي له لعبًا، وإلا يسحب أو يمرّر */
+  let bt=0;
+  const isBot=i=>{const p=L.h&&L.h.players.find(q=>q.id===S.ids[i]);return !!(p&&p.bot)};
+  function botMove(i){
+    const h=S.hands[i],c=S.chain;
+    const opts=[];h.forEach(x=>fits(x,c).forEach(side=>opts.push({x,side})));
+    if(!opts.length){move(i,S.stock.length?{k:"draw"}:{k:"pass"});return}
+    const score=({x,side})=>{
+      const rest=h.filter(y=>y!==x);
+      let L2=c.length?c[0][0]:x[0],R2=c.length?c[c.length-1][1]:x[1];
+      if(c.length){if(side==="L")L2=x[1]===L2?x[0]:x[1];else R2=x[0]===R2?x[1]:x[0]}
+      const keep=rest.filter(y=>y.includes(L2)||y.includes(R2)).length;
+      return pip(x)*2+(x[0]===x[1]?3:0)+keep*2+Math.random();
+    };
+    opts.sort((a,b)=>score(b)-score(a));
+    move(i,{k:"play",t:opts[0].x,side:opts[0].side});
+  }
+  function botTurn(){
+    clearTimeout(bt);
+    if(!S||S.over||!isBot(S.turn))return;
+    bt=setTimeout(()=>{if(S&&!S.over&&isBot(S.turn)){botMove(S.turn);push()}},800+A.rnd(700));
+  }
   function push(){
     if(!S||!L.h)return;
+    botTurn();
     L.h.all(p=>{
       const i=S.ids.indexOf(p.id);
       return{t:"v",v:{me:i,names:S.names,counts:S.hands.map(h=>h.length),hand:i>=0?S.hands[i]:[],chain:S.chain,stock:S.stock.length,
@@ -135,10 +158,10 @@
     const d=b.dataset.d;if(d)L.send({k:d})
   }
   A.initDomino=function(){
-    L=A.Lobby({id:"dom",box:"dom",min:2,max:4,
+    L=A.Lobby({id:"dom",box:"dom",min:2,max:4,solo:[1,2,3],soloDef:3,
       start:l=>start(l),action:(p,a)=>act(p,a),
       msg:m=>{if(m.t==="v"){const was=V&&V.turn;V=m.v;if(V.turn===V.me&&was!==V.turn&&navigator.vibrate)navigator.vibrate(40);render()}},
-      stop:()=>{S=null;V=null;sel=null},
+      stop:()=>{clearTimeout(bt);S=null;V=null;sel=null},
       change:()=>push(),lang:()=>render(),
       opts:()=>`<label class="mrow"><span>${esc(t("dom.target"))}</span><select id="domT">${[51,101,151,201].map(x=>`<option${x===A.store.get("domTarget",101)?" selected":""}>${x}</option>`).join("")}</select></label>`,
       optChange:e=>{if(e.target.id==="domT")A.store.set("domTarget",+e.target.value)}

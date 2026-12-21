@@ -30,7 +30,8 @@
     const imps=new Set(A.shuf([...Array(n).keys()]).slice(0,Math.max(1,Math.min(c.imp,Math.floor((n-1)/2)))));
     S={n,ids:ps.map(p=>p.id),names:ps.map(p=>p.name),imp:[...imps],alive:ps.map(()=>true),pos:ps.map((p,i)=>spawn(i,n)),
       tasks:ps.map((p,i)=>imps.has(i)?[]:A.shuf([...ST.keys()]).slice(0,c.tasks).map(k=>({k,done:false}))),
-      bodies:[],cd:ps.map(()=>c.cd*0.6),em:ps.map(()=>1),ph:"play",meet:null,eject:null,end:null,tp:1,c,at:Date.now(),chat:[]};
+      bodies:[],cd:ps.map(()=>c.cd*0.6),em:ps.map(()=>1),ph:"play",meet:null,eject:null,end:null,tp:1,c,at:Date.now(),chat:[],
+      bot:ps.map(p=>!!p.bot),B:ps.map(()=>({p:[],wait:0,task:null,sus:{},rep:0,vote:0,said:false,saw:null}))};
     clearInterval(tick);tick=setInterval(step,100);
     A.Voice&&A.Voice.keepAwake&&A.Voice.keepAwake(true);
   }
@@ -59,8 +60,7 @@
     if(a.k==="chat"&&S.ph==="meet"&&S.alive[i]){const m=String(a.m||"").replace(/[\u0000-\u001f<>]/g,"").slice(0,80).trim();if(m){S.chat.push([i,m]);if(S.chat.length>30)S.chat.shift()}return}
     if(a.k==="vote"&&S.ph==="meet"&&S.alive[i]&&S.meet.votes[i]===undefined){
       const v=a.v==="skip"?"skip":Number.isInteger(a.v)&&S.alive[a.v]?a.v:null;if(v===null)return;
-      S.meet.votes[i]=v;
-      if(S.alive.every((al,k)=>!al||S.meet.votes[k]!==undefined))S.meet.until=Math.min(S.meet.until,Date.now()+1500);
+      castVote(i,v);
       return;
     }
     if(!S.alive[i]||S.ph!=="play")return;
@@ -68,17 +68,26 @@
     if(a.k==="kill"&&S.imp.includes(i)&&S.cd[i]<=0){
       const v=a.v;if(!Number.isInteger(v)||!S.alive[v]||S.imp.includes(v))return;
       if(d2(x,y,S.pos[v][0],S.pos[v][1])>130*130)return;
-      S.alive[v]=false;S.bodies.push([v,S.pos[v][0],S.pos[v][1]]);S.cd[i]=S.c.cd;S.kill=(S.kill||0)+1;
-      win();
+      doKill(i,v);
     }else if(a.k==="report"){
       const b=S.bodies.find(b=>d2(x,y,b[1],b[2])<150*150);if(b)meeting(i,b[0]);
     }else if(a.k==="emerg"&&S.em[i]>0&&d2(x,y,BTN[0],BTN[1])<110*110){S.em[i]--;meeting(i,null)}
   }
-  function meeting(by,body){S.ph="meet";S.meet={by,body,votes:{},until:Date.now()+S.c.meet*1000};S.chat=[]}
+  function doKill(i,v){S.alive[v]=false;S.bodies.push([v,S.pos[v][0],S.pos[v][1]]);S.cd[i]=S.c.cd;witness(i,v);win()}
+  function castVote(i,v){
+    S.meet.votes[i]=v;
+    if(S.alive.every((al,k)=>!al||S.meet.votes[k]!==undefined))S.meet.until=Math.min(S.meet.until,Date.now()+1500);
+  }
+  function meeting(by,body){
+    S.ph="meet";S.meet={by,body,votes:{},until:Date.now()+S.c.meet*1000};S.chat=[];
+    const now=Date.now();
+    S.B.forEach((b,i)=>{if(!S.bot[i])return;b.p=[];b.wait=0;b.rep=0;b.said=false;b.vote=now+4000+A.rnd(Math.max(3000,S.c.meet*1000*.45))});
+  }
   function step(){
     if(!S)return;
     const now=Date.now(),dt=(now-S.at)/1000;S.at=now;
-    if(S.ph==="play")S.cd=S.cd.map(c=>Math.max(0,c-dt));
+    if(S.ph==="play"){S.cd=S.cd.map(c=>Math.max(0,c-dt));bots(now,dt)}
+    else if(S.ph==="meet")botsMeet(now);
     if(S.ph==="meet"&&now>=S.meet.until){
       const tally={};Object.values(S.meet.votes).forEach(v=>{tally[v]=(tally[v]||0)+1});
       const top=Math.max(0,...Object.values(tally)),best=Object.keys(tally).filter(k=>tally[k]===top);
@@ -88,7 +97,7 @@
       S.ph="eject";
     }
     if(S.ph==="eject"&&now>=S.eject.until){
-      if(!win()){S.ph="play";S.bodies=[];S.tp++;S.pos=S.pos.map((p,i)=>spawn(i,S.n));S.cd=S.cd.map(()=>S.c.cd)}
+      if(!win()){S.ph="play";S.bodies=[];S.tp++;S.pos=S.pos.map((p,i)=>spawn(i,S.n));S.cd=S.cd.map(()=>S.c.cd);S.B.forEach(b=>{b.p=[];b.wait=0;b.task=null;b.saw=null})}
     }
     push();
   }
@@ -105,6 +114,99 @@
     });
   }
   function stopHost(){clearInterval(tick);tick=0;S=null}
+
+  /* ===== الروبوتات (يشغّلها المنظّم) =====
+     الطاقم: يمشي لمهامه وينفّذها، يبلّغ عن الجثث التي يراها، ويتذكّر من رآه يقتل.
+     المخادع: يتجوّل، ويقتل لاعبًا منفردًا لا يراه أحد، ويصوّت مع الأغلبية. */
+  const GS=20,GW=Math.ceil(W/GS),GH=Math.ceil(H/GS);
+  let GRID=null;
+  const grid=()=>GRID||(GRID=(()=>{const g=new Uint8Array(GW*GH);for(let y=0;y<GH;y++)for(let x=0;x<GW;x++)g[y*GW+x]=walk(x*GS+GS/2,y*GS+GS/2)?1:0;return g})());
+  function cellOf(x,y){
+    const g=grid(),cx=Math.floor(x/GS),cy=Math.floor(y/GS);
+    if(cx>=0&&cy>=0&&cx<GW&&cy<GH&&g[cy*GW+cx])return cy*GW+cx;
+    let best=-1,bd=1e9;for(let k=0;k<g.length;k++)if(g[k]){const dx=k%GW-cx,dy=(k/GW|0)-cy,d=dx*dx+dy*dy;if(d<bd){bd=d;best=k}}return best;
+  }
+  const los=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/8);for(let k=1;k<n;k++){if(!walk(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n))return false}return true};
+  function path(ax,ay,bx,by){
+    const g=grid(),s=cellOf(ax,ay),e=cellOf(bx,by);if(s<0||e<0)return[];
+    const prev=new Int32Array(g.length).fill(-1),q=[s];prev[s]=s;
+    for(let h=0;h<q.length;h++){const c=q[h];if(c===e)break;const x=c%GW,y=c/GW|0;
+      for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=GW||ny>=GH)continue;const n=ny*GW+nx;if(g[n]&&prev[n]<0){prev[n]=c;q.push(n)}}}
+    if(prev[e]<0)return[];
+    const pts=[];for(let c=e;c!==s;c=prev[c])pts.push([c%GW*GS+GS/2,(c/GW|0)*GS+GS/2]);
+    pts.reverse();if(walk(bx,by))pts.push([bx,by]);
+    /* تنعيم: تخطَّ النقاط التي يُرى ما بعدها بخط مستقيم */
+    const out=[];let cur=[ax,ay],k=0;
+    while(k<pts.length){let j=k;while(j+1<pts.length&&los(cur,pts[j+1]))j++;out.push(pts[j]);cur=pts[j];k=j+1}
+    return out;
+  }
+  const isImp=i=>S.imp.includes(i);
+  function witness(killer,victim){
+    const[vx,vy]=S.pos[victim];
+    S.B.forEach((b,j)=>{if(!S.bot[j]||!S.alive[j]||isImp(j)||j===victim)return;
+      if(d2(S.pos[j][0],S.pos[j][1],vx,vy)<300*300){b.sus[killer]=(b.sus[killer]||0)+6;b.saw=killer}});
+  }
+  function bots(now,dt){
+    S.B.forEach((b,i)=>{
+      if(!S.bot[i]||S.ph!=="play")return;
+      const al=S.alive[i],imp=isImp(i),me=S.pos[i];
+      if(!al&&imp)return;
+      /* تبليغ عن جثة قريبة */
+      if(al&&!imp){
+        const body=S.bodies.find(x=>d2(me[0],me[1],x[1],x[2])<170*170);
+        if(body){if(!b.rep)b.rep=now+700+A.rnd(1500);else if(now>=b.rep){
+          S.pos.forEach((p,j)=>{if(j!==i&&S.alive[j]&&d2(p[0],p[1],body[1],body[2])<220*220)b.sus[j]=(b.sus[j]||0)+1});
+          meeting(i,body[0]);return}}
+      }
+      /* المخادع: قتل لاعب منفرد */
+      if(al&&imp&&S.cd[i]<=0){
+        let tg=null,bd=380*380;
+        S.pos.forEach((p,j)=>{if(!S.alive[j]||isImp(j))return;const dd=d2(me[0],me[1],p[0],p[1]);if(dd>=bd)return;
+          const seen=S.pos.some((q,k)=>k!==i&&k!==j&&S.alive[k]&&!isImp(k)&&d2(q[0],q[1],p[0],p[1])<300*300);if(!seen){bd=dd;tg=j}});
+        if(tg!=null){
+          if(bd<80*80){doKill(i,tg);b.p=[];b.wait=now+1500;return}
+          if(!b.chase||now>b.chase){b.chase=now+700;b.p=path(me[0],me[1],S.pos[tg][0],S.pos[tg][1]);b.wait=0;b.task=null}
+        }
+      }
+      if(b.wait){if(now<b.wait)return;b.wait=0;if(b.task&&!imp){b.task.done=true;b.task=null;if(win())return}}
+      if(!b.p.length){
+        /* أحيانًا يتجوّل قبل المهمة التالية كي لا ينهي الطاقم بسرعة غير واقعية */
+        const tk=imp||A.rnd(10)<4?null:S.tasks[i].find(x=>!x.done);
+        const s=tk?ST[tk.k]:A.pick(ST);
+        b.task=tk||null;b.p=path(me[0],me[1],s[1],s[2]);
+        if(!b.p.length){b.wait=now+800;return}
+      }
+      let mv=SPEED*.7*dt;
+      while(mv>0&&b.p.length){
+        const[tx,ty]=b.p[0],dx=tx-me[0],dy=ty-me[1],d=Math.hypot(dx,dy);
+        if(d<=mv){me[0]=tx;me[1]=ty;mv-=d;b.p.shift()}else{me[0]+=dx/d*mv;me[1]+=dy/d*mv;mv=0}
+      }
+      if(!b.p.length)b.wait=now+(b.task?5000+A.rnd(4000):1500+A.rnd(3500));
+    });
+  }
+  function botsMeet(now){
+    S.B.forEach((b,i)=>{
+      if(!S.bot[i]||!S.alive[i]||S.meet.votes[i]!==undefined)return;
+      const imp=isImp(i);
+      if(!b.said&&now>b.vote-2500){
+        b.said=true;let m=null;
+        if(!imp&&b.saw!=null&&S.alive[b.saw])m=t("amg.botSaw",{n:S.names[b.saw]});
+        else if(imp&&A.rnd(3)===0){const c=S.alive.map((a,k)=>k).filter(k=>S.alive[k]&&!isImp(k)&&k!==i);if(c.length)m=t("amg.botSus",{n:S.names[A.pick(c)]})}
+        else m=t(A.pick(["amg.botNo1","amg.botNo2","amg.botNo3"]));
+        if(m){S.chat.push([i,m.replace(/[\u2066-\u2069]/g,"")]);if(S.chat.length>30)S.chat.shift()}
+      }
+      if(now<b.vote)return;
+      let v="skip";
+      if(!imp){
+        let best=null,bs=0;Object.keys(b.sus).forEach(k=>{k=+k;if(S.alive[k]&&k!==i&&b.sus[k]>bs){bs=b.sus[k];best=k}});
+        if(best!=null&&(bs>=3||A.rnd(2)===0))v=best;
+      }else{
+        const tl={};Object.values(S.meet.votes).forEach(x=>{if(x!=="skip"&&!isImp(x))tl[x]=(tl[x]||0)+1});
+        const k=Object.keys(tl).sort((a,c)=>tl[c]-tl[a])[0];if(k!=null)v=+k;
+      }
+      castVote(i,v);
+    });
+  }
 
   /* ===== الرسم والتحكم ===== */
   let cv=null,ctx=null,ui=null,lastPh="";
@@ -283,7 +385,7 @@
   }
   function stopAll(){cancelAnimationFrame(loop);loop=0;V=null;task=null;joy=null;lastPh="";A.Voice&&A.Voice.keepAwake&&A.Voice.keepAwake(false)}
   A.initAmong=function(){
-    L=A.Lobby({id:"amg",box:"amg",min:4,max:12,
+    L=A.Lobby({id:"amg",box:"amg",min:4,max:12,solo:[3,4,5,6,7,8,9],soloDef:5,
       start:l=>start(l),action:(p,a)=>act(p,a),msg:m=>{if(m.t==="v")onView(m.v)},
       stop:()=>{stopHost();stopAll()},change:()=>{},lang:()=>{if(V){build();onView(V)}},
       opts:()=>{const c=cfg(),sel=(id,vals,cur,lab)=>`<label class="mrow"><span>${esc(t(lab))}</span><select data-c="${id}">${vals.map(x=>`<option${x===cur?" selected":""}>${x}</option>`).join("")}</select></label>`;
@@ -308,6 +410,6 @@
     window.addEventListener("resize",size);
     A.backHooks.amg=()=>{if(task){task=null;$("aOver").classList.add("hide");return true}return L.back()};
     A.amgFromLink=()=>L.fromLink();
-    A.amgWalk=walk;A.amgState=()=>S;A.amgST=ST;   // للاختبار
+    A.amgWalk=walk;A.amgState=()=>S;A.amgST=ST;A.amgPath=(a,b,c,d)=>path(a,b,c,d);   // للاختبار
   };
 })(window.App);

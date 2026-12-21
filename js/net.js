@@ -13,9 +13,11 @@
       link:()=>`${location.origin}${location.pathname}?g=${game}&room=${h.code}#${game}`};
     h.players.push({id:0,name,local:true,on:true});
     let seq=1;
-    h.send=(p,m)=>{if(!p)return;if(p.local){cb.local&&cb.local(m);return}if(p.on&&p.conn&&p.conn.open){try{p.conn.send(m)}catch(e){}}if(m.t==="v")p.last=m};
+    h.send=(p,m)=>{if(!p||p.bot)return;if(p.local){cb.local&&cb.local(m);return}if(p.on&&p.conn&&p.conn.open){try{p.conn.send(m)}catch(e){}}if(m.t==="v")p.last=m};
     h.all=f=>h.players.forEach(p=>h.send(p,typeof f==="function"?f(p):f));
-    h.kick=p=>{if(p.local)return;try{p.conn.send({t:"bye"});p.conn.close()}catch(e){}h.players=h.players.filter(x=>x!==p);cb.change&&cb.change()};
+    /* روبوت: مقعد يلعبه المنظّم آليًا */
+    h.addBot=nm=>{const b={id:seq++,name:nm,bot:true,on:true};h.players.push(b);cb.change&&cb.change();return b};
+    h.kick=p=>{if(p.local)return;if(p.bot){h.players=h.players.filter(x=>x!==p);cb.change&&cb.change();return}try{p.conn.send({t:"bye"});p.conn.close()}catch(e){}h.players=h.players.filter(x=>x!==p);cb.change&&cb.change()};
     h.close=()=>{h.players.forEach(p=>{if(!p.local)try{p.conn.send({t:"bye"})}catch(e){}});try{h.peer&&h.peer.destroy()}catch(e){}h.peer=null};
     u.lib().then(()=>{
       const tryOpen=n=>{
@@ -101,7 +103,7 @@
     const ERR={nocode:"net.nocode",net:"net.net",lib:"net.lib",started:"net.started",full:"net.full",bye:"net.bye"};
     function names(){
       if(!L.isHost)return;
-      const n=L.h.players.map(p=>p.name+(p.on?"":" ⚠"));
+      const n=L.h.players.map(p=>(p.bot?"🤖 ":"")+p.name+(p.on?"":" ⚠"));
       L.h.all({t:"lob",n,code:L.h.code,on:L.playing});
       draw();
     }
@@ -113,24 +115,40 @@
         const q=L.code||"";
         lob.innerHTML=`<label class="mrow"><span>${esc(t("net.name"))}</span><input class="qin" id="${cfg.id}Name" maxlength="20" value="${esc(nameOf())}"></label>
           ${L.err?`<p class="note err">${esc(t(L.err))}</p>`:""}
-          <button class="main" data-l="host" style="width:100%">${esc(t("net.create"))}</button>
+          ${cfg.solo?`<div class="mrow"><span>${esc(t("net.soloBots"))}</span><select id="${cfg.id}Bots">${cfg.solo.map(n=>`<option${n===A.store.get(cfg.id+"Bots",cfg.soloDef)?" selected":""}>${n}</option>`).join("")}</select></div>
+          <button class="main" data-l="solo" style="width:100%;margin-bottom:10px">${esc(t("net.solo"))}</button>`:""}
+          <button class="main${cfg.solo?" alt":""}" data-l="host" style="width:100%">${esc(t("net.create"))}</button>
           <div class="mrow" style="margin-top:10px"><input class="qin" id="${cfg.id}Code" maxlength="6" placeholder="${esc(t("net.codeph"))}" value="${esc(q)}" dir="ltr" style="text-transform:uppercase;width:8em"><button class="main" data-l="join">${esc(t("net.join"))}</button></div>`;
       }else if(s==="opening")lob.innerHTML=`<p class="note">${esc(t("net.opening"))}</p>`;
       else{
-        const hst=L.isHost,list=hst?L.h.players.map(p=>({n:p.name,on:p.on,id:p.id})):L.names.map((n,i)=>({n,on:true,id:i}));
+        const hst=L.isHost,list=hst?L.h.players.map(p=>({n:(p.bot?"🤖 ":"")+p.name,on:p.on,id:p.id})):L.names.map((n,i)=>({n,on:true,id:i}));
         const ok=hst&&L.h.players.length>=cfg.min&&L.h.players.length<=cfg.max;
         lob.innerHTML=`<div class="roomcode"><small>${esc(t("net.code"))}</small><b>${esc(L.code)}</b></div>
           ${hst?`<div class="row"><button class="main alt" data-l="copy">${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" data-l="share">${esc(t("room.share"))}</button>`:""}</div>`:""}
           <h3 class="lh">${esc(t("room.lobby",{n:list.length}))} · ${esc(t("net.range",{a:cfg.min,b:cfg.max}))}</h3>
           <ol class="mall">${list.map((p,i)=>`<li class="mrow"><span>${esc(p.n)}${i===0?` <small>(${esc(t("net.hostTag"))})</small>`:""}</span>${hst&&i>0?`<button class="chip" data-kick="${p.id}">${esc(t("room.kick"))}</button>`:""}</li>`).join("")}</ol>
+          ${cfg.solo&&hst?`<div class="row" style="margin:6px 0"><button class="main alt" data-l="bot+"${L.h.players.length>=cfg.max?" disabled":""}>${esc(t("net.addBot"))}</button></div>`:""}
           ${cfg.opts&&hst?cfg.opts():""}
           <div class="row" style="margin-top:8px">${hst?`<button class="main" data-l="start"${ok?"":" disabled"}>${esc(t("net.start"))}</button>`:`<p class="note" style="flex:1">${esc(t("net.wait"))}</p>`}<button class="main alt" data-l="leave">${esc(t(hst?"room.close":"join.leave"))}</button></div>`;
       }
     }
+    /* لعب فردي ضد الروبوت: بلا إنترنت، «غرفة» محلية فيها المنظّم وروبوتات */
+    function solo(){
+      const nm=($(cfg.id+"Name").value||"").trim().slice(0,20)||t("net.you");
+      A.store.set("joinName",nm);
+      const k=+(($(cfg.id+"Bots")||{}).value||cfg.soloDef);A.store.set(cfg.id+"Bots",k);
+      let seq=1;
+      const h={code:"",started:true,players:[{id:0,name:nm,local:true,on:true}],link:()=>"",close(){},
+        send(p,m){if(p&&p.local)cfg.msg(m)},all(f){h.players.forEach(p=>{if(!p.bot)h.send(p,typeof f==="function"?f(p):f)})},
+        addBot(n){const b={id:seq++,name:n,bot:true,on:true};h.players.push(b);return b},kick(){}};
+      for(let i=1;i<=k;i++)h.addBot(botName(i));
+      L.h=h;L.isHost=true;L.solo=true;L.me=0;L.state="open";L.err="";L.playing=true;draw();cfg.start(L);
+    }
+    const botName=i=>t("net.bot",{n:i});
     function reset(err){
       L.playing=false;L.state=err?"err":"idle";L.err=err?(ERR[err]||"net.net"):"";
       try{L.h&&L.h.close()}catch(e){}try{L.j&&L.j.leave()}catch(e){}
-      L.h=L.j=null;L.isHost=false;L.me=null;play.innerHTML="";cfg.stop&&cfg.stop();draw();
+      L.h=L.j=null;L.isHost=false;L.solo=false;L.me=null;play.innerHTML="";cfg.stop&&cfg.stop();draw();
     }
     function hostRoom(){
       const nm=($(cfg.id+"Name").value||"").trim().slice(0,20);
@@ -166,6 +184,8 @@
       const b=e.target.closest("button");if(!b||b.disabled)return;
       const k=b.dataset.l;
       if(k==="host")hostRoom();
+      else if(k==="solo")solo();
+      else if(k==="bot+"){const n=L.h.players.filter(p=>p.bot).length+1;L.h.addBot(botName(n))}
       else if(k==="join")joinRoom();
       else if(k==="leave")reset();
       else if(k==="copy"){const u=L.h.link();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent=t("room.copied")},()=>prompt("",u))}
@@ -175,7 +195,7 @@
     });
     lob.addEventListener("change",e=>{cfg.optChange&&cfg.optChange(e)});
     /* إنهاء الجولة والعودة للغرفة (المنظّم) */
-    L.toLobby=()=>{if(!L.isHost)return;L.playing=false;L.h.started=false;
+    L.toLobby=()=>{if(!L.isHost)return;if(L.solo){reset();return}L.playing=false;L.h.started=false;
       L.h.players=L.h.players.filter(p=>p.local||p.on);play.innerHTML="";cfg.stop&&cfg.stop();names()};
     L.play=play;L.draw=draw;
     L.fromLink=()=>{const q=new URLSearchParams(location.search);if(q.get("g")===cfg.id&&q.get("room")){L.code=A.roomNorm(q.get("room"));draw();if(nameOf())joinRoom(L.code);return true}return false};
