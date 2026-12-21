@@ -361,7 +361,7 @@
       b.innerHTML=`<p class="note">${esc(t("room.note"))}</p>${lob.state==="err"?`<p class="note err">${esc(t("room.err"))}</p>`:""}<button class="main" id="lcreate" style="width:100%">${esc(t("room.create"))}</button>`;
     else if(lob.state==="opening")b.innerHTML=`<p class="note">${esc(t("room.opening"))}</p>`;
     else b.innerHTML=`<div class="roomcode"><small>${esc(t("room.code"))}</small><b>${esc(H.code)}</b></div>
-      <div class="row"><button class="main alt" id="lcopy">${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" id="lshare">${esc(t("room.share"))}</button>`:""}<button class="main alt" id="lclose">${A.ico("close")} ${esc(t("room.close"))}</button></div>
+      <div class="row"><button class="main alt" id="lcopy">${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" id="lshare">${esc(t("room.share"))}</button>`:""}<button class="main alt" id="lclose">${A.ico("close")} ${esc(t("room.close"))}</button>${A.Social?A.Social.inviteBtn("mafia",H.code):""}</div>
       <label class="mrow"><span>${esc(t("room.hostPlays"))}</span><input type="checkbox" id="lplay"${st.hostPlays?" checked":""}></label>
       <label class="mrow"><span>${esc(t("picks.opt"))}</span><input type="checkbox" id="lpick"${st.pickOn||st.hostPlays?" checked":""}${st.hostPlays?" disabled":""}></label>
       <h3 class="lh">${esc(t("room.lobby",{n:H.players.length}))}</h3>
@@ -370,7 +370,7 @@
   function openRoom(){
     lob.state="opening";lobby();
     H.open({
-      open:()=>{lob.state="open";lobby();cfgRows()},
+      open:()=>{lob.state="open";lobby();cfgRows();A.Social&&A.Social.roomOpen("mafia",H.code)},
       change:()=>{if(lob.state==="open"){lobby();if(!H.started)cfgRows()}},
       error:e=>{lob.state="err";lobby()},
       pick:onPick
@@ -558,6 +558,17 @@
     else if(st.ix<st.deal.length)resetAll();   // أثناء تمرير البطاقات
     else stop();                      // أثناء إدارة الليل/النهار ← الملخّص
     return true;
+  };
+  /* من الحساب: فتح غرفة مافيا (ابدأ لعبة مع صديق/كلان) أو الانضمام برمز دعوة */
+  A.mafiaHostRoom=()=>{
+    if(st.deal.length&&st.mode==="host"&&lob.state==="open"){A.Social&&A.Social.roomOpen("mafia",H.code);return}
+    if(st.mode!=="host")setMode("host");
+    if(lob.state==="open")A.Social&&A.Social.roomOpen("mafia",H.code);else if(lob.state!=="opening")openRoom();
+  };
+  A.mafiaJoinCode=c=>{
+    if(js.on&&!js.local)A.RoomJoin.leave();
+    js.on=false;js.code=A.roomNorm(c).slice(0,6);const m=A.Social&&A.Social.me;js.name=(m&&m.name)||A.store.get("joinName","");
+    setMode("join");Join.render();if(js.name)Join.go();
   };
   A.mafiaJoinFromLink=()=>{const q=new URLSearchParams(location.search);return !q.get("g")&&!!q.get("room")};
 })(window.App);

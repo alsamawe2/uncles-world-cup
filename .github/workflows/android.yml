@@ -49,6 +49,8 @@ jobs:
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's/android:allowBackup="true"/android:allowBackup="false"/' "$M"
           grep -q usesCleartextTraffic "$M" || sed -i 's/<application/<application android:usesCleartextTraffic="false"/' "$M"
+          # رجوع تسجيل الدخول بحساب Google من المتصفح إلى التطبيق: com.unclesworldcup.app://auth
+          grep -q 'android:scheme="com.unclesworldcup.app"' "$M" || sed -i '0,/<\/activity>/s##    <intent-filter>\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="com.unclesworldcup.app" android:host="auth" />\n            </intent-filter>\n        </activity>#' "$M"
           grep -q android.permission.VIBRATE "$M" || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' "$M"
           cat "$M"
           B=android/app/build.gradle

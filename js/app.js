@@ -3,7 +3,7 @@
   /* منع تضمين الصفحة داخل إطار (clickjacking) */
   if(window.top!==window.self){document.documentElement.hidden=true;try{window.top.location=window.location.href}catch(e){}return}
   const {$}=A;
-  const TABS=["quiz","guess","said","pic","salfa","mafia","amg","dom","kon","privacy"];
+  const TABS=["quiz","guess","said","pic","salfa","mafia","amg","dom","kon","privacy","acct"];
   const NET=["amg","dom","kon"];
   /* زر/إيماءة الرجوع: كل لعبة تسجّل دالة تتراجع خطوة وتعيد true إن عالجتها */
   A.backHooks=A.backHooks||{};
@@ -18,6 +18,7 @@
     $("privacy").innerHTML=`<h1 class="ph">${e(t("priv.h"))}</h1><p>${e(t("priv.p1"))}</p>
       <h2>${e(t("priv.h2"))}</h2><p>${e(t("priv.p2"))}</p>
       <h2>${e(t("priv.h3"))}</h2><p>${e(t("priv.p3"))}</p>
+      <h2>${e(t("priv.h5"))}</h2><p>${e(t("priv.p5"))}</p>
       <h2>${e(t("priv.h4"))}</h2><p>${e(t("priv.p4"))}</p><ul class="credits" id="credits"></ul><p>${e(t("priv.music"))}</p>
       <p dir="ltr" style="text-align:start">Yousef Mansour — kkbb.iraq@gmail.com</p>`;
     A.paged($("credits"),F,f=>`<li>${e(A.figName(f))} — ${e(f.a||"Wikimedia")} (${e(f.l)})</li>`,30);
@@ -31,9 +32,10 @@
     TABS.forEach(x=>A.show(x,x===t));
     A.show("home",home);A.show("homeBtn",!home);
     document.body.classList.toggle("is-home",home);
-    A.show("players",!(home||t==="salfa"||t==="mafia"||t==="privacy"||NET.includes(t)));
+    A.show("players",!(home||t==="salfa"||t==="mafia"||t==="privacy"||t==="acct"||NET.includes(t)));
     if(t==="privacy")renderPrivacy();
-    if(home)layoutHome();else if(t!=="privacy"&&!NET.includes(t))A.Score.place(t);
+    if(t==="acct")A.Social.show();
+    if(home)layoutHome();else if(t!=="privacy"&&t!=="acct"&&!NET.includes(t))A.Score.place(t);
     window.scrollTo({top:0});
   }
   /* الوضع الليلي: تلقائي ← فاتح ← داكن */
@@ -47,6 +49,9 @@
   A.Score.init();A.initSfx();
   A.applyI18n();
   A.initQuiz();A.initGuess();A.initSaid();A.initPic();A.initSalfa();A.initMafia();A.initAmong();A.initDomino();A.initKonkan();
+  A.go=t=>{if(t!==cur)go(t)};
+  A.Social.init();
+  $("acctBtn").onclick=()=>go("acct");
   $("tiles").onclick=e=>{const b=e.target.closest(".tile");if(b)go(b.dataset.t)};
   $("privLink").onclick=e=>{e.preventDefault();go("privacy")};
   let viaBtn=false;
@@ -71,7 +76,8 @@
   /* رابط دعوة: ?g=dom&room=CODE (دومينو/كونكان/أمونغ) أو ?room=CODE (المافيا) */
   const lg=new URLSearchParams(location.search).get("g");
   const fl={amg:A.amgFromLink,dom:A.domFromLink,kon:A.konFromLink}[lg];
-  go(fl&&fl()?lg:A.mafiaJoinFromLink()?"mafia":"home",true);
+  const sq=new URLSearchParams(location.search);
+  go(fl&&fl()?lg:A.mafiaJoinFromLink()?"mafia":(sq.get("clan")||sq.get("code"))?"acct":"home",true);
   if("serviceWorker" in navigator){
     /* إذا كانت هناك نسخة قديمة مثبّتة، حدّث الصفحة مرة واحدة عند استلام النسخة الجديدة */
     const had=!!navigator.serviceWorker.controller;let reloaded=false;
