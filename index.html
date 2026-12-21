@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com http://127.0.0.1:* ws://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://elhychzjuquxlcuboxzp.supabase.co https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' https://elhychzjuquxlcuboxzp.supabase.co wss://elhychzjuquxlcuboxzp.supabase.co https://0.peerjs.com wss://0.peerjs.com http://127.0.0.1:* ws://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17203a">
@@ -38,6 +38,8 @@
 <symbol id="i-among" viewBox="0 0 24 24"><path d="M7 20V10a5 5 0 0 1 10 0v10h-3.5v-3h-3v3z"/><path d="M10 9.5h6.5a1.5 1.5 0 0 1 0 3H10a1.5 1.5 0 0 1 0-3zM17 13h2.5v5H17"/></symbol>
 <symbol id="i-domino" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M7 12h10"/><circle cx="12" cy="7.2" r="1" fill="currentColor"/><circle cx="10" cy="15" r="1" fill="currentColor"/><circle cx="14" cy="18" r="1" fill="currentColor"/></symbol>
 <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2" transform="rotate(-10 8.5 12.5)"/><rect x="10" y="4" width="11" height="15" rx="2"/><path d="M15.5 8.5c-1.5 1.5-2.5 2.5-2.5 3.5a1.5 1.5 0 0 0 2.5 1.1A1.5 1.5 0 0 0 18 12c0-1-1-2-2.5-3.5z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c2.8 0 4.8 1.8 4.8 5"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
 <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
@@ -55,6 +57,7 @@
   <div class="tools">
     <button id="sndBtn" class="icon" data-aria="snd.h" aria-label="Sound"></button>
     <select id="langSel" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="es">Español</option></select>
+    <button id="acctBtn" class="icon acct" data-aria="acc.h" aria-label="Account"><svg class="i"><use href="#i-user"/></svg></button>
     <button id="themeBtn" class="icon" data-aria="theme" aria-label="Theme"><svg class="i"><use href="#i-auto"/></svg></button>
   </div>
 </header>
@@ -162,6 +165,7 @@
 <div id="kon" class="hide"><p class="sub" data-i="kon.sub"></p></div>
 
 <div id="privacy" class="hide"></div>
+<section id="acct" class="hide acct"></section>
 
 <section class="players" id="players"><h2 data-i="players.h"></h2><div class="add"><input id="pn" data-ph="players.ph" maxlength="24"><button class="main" id="addp" data-i="players.add"></button></div><ol id="plist"></ol></section>
 
@@ -192,6 +196,7 @@
 <script src="js/games/among.js"></script>
 <script src="js/games/domino.js"></script>
 <script src="js/games/konkan.js"></script>
+<script src="js/social.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

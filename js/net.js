@@ -5,13 +5,16 @@
 (function(A){
   const U=()=>A.RoomUtil,PRE="uwc-";
   const MAX=12;
+  /* صورة الحساب (إن سجّل اللاعب دخوله) — تُقبل فقط روابط صور الحسابات الموثوقة */
+  const myAv=()=>{const m=A.Social&&A.Social.on&&A.Social.me;return m&&A.avOk&&A.avOk(m.avatar)?m.avatar:null};
+  const avIn=v=>A.avOk&&A.avOk(v)?String(v).slice(0,500):null;
 
   /* ===== المنظّم ===== */
   function host(game,name,cb){
     const u=U();
     const h={code:"",players:[],started:false,peer:null,
       link:()=>`${location.origin}${location.pathname}?g=${game}&room=${h.code}#${game}`};
-    h.players.push({id:0,name,local:true,on:true});
+    h.players.push({id:0,name,local:true,on:true,av:myAv()});
     let seq=1;
     h.send=(p,m)=>{if(!p||p.bot)return;if(p.local){cb.local&&cb.local(m);return}if(p.on&&p.conn&&p.conn.open){try{p.conn.send(m)}catch(e){}}if(m.t==="v")p.last=m};
     h.all=f=>h.players.forEach(p=>h.send(p,typeof f==="function"?f(p):f));
@@ -42,7 +45,7 @@
             else if(h.players.length>=MAX){conn.send({t:"err",why:"full"});return}
             else{
               let nn=nm,k=2;while(h.players.some(p=>p.name===nn))nn=nm+" "+k++;
-              me={id:seq++,name:nn,conn,tok,on:true};h.players.push(me);
+              me={id:seq++,name:nn,conn,tok,on:true,av:avIn(m.av)};h.players.push(me);
             }
             conn.send({t:"ok",id:me.id,name:me.name});
             if(me.last)conn.send(me.last);
@@ -74,7 +77,7 @@
       peer.on("open",()=>{
         const conn=peer.connect(PRE+game+"-"+u.norm(code),{reliable:true});j.conn=conn;
         const to=setTimeout(()=>{if(j.id==null&&!j.dead)cb.error("nocode")},12000);
-        conn.on("open",()=>conn.send({t:"join",name,tok:u.token()}));
+        conn.on("open",()=>conn.send({t:"join",name,tok:u.token(),av:myAv()}));
         conn.on("data",m=>{
           if(!m||typeof m!=="object")return;
           if(m.t==="err"){clearTimeout(to);cb.error(m.why);return}
@@ -94,7 +97,7 @@
      L.me = رقم مقعدي، L.isHost، L.send(a) يرسل فعلًا للمنظّم (أو ينفّذه محليًا إن كنت المنظّم) */
   A.Lobby=function(cfg){
     const {$,esc}=A,t=(k,v)=>A.t(k,v);
-    const L={isHost:false,me:null,h:null,j:null,state:"idle",err:"",code:"",names:[],playing:false};
+    const L={isHost:false,me:null,h:null,j:null,state:"idle",err:"",code:"",names:[],avs:[],playing:false};
     const box=$(cfg.box),lob=document.createElement("div"),play=document.createElement("div");
     lob.className="lobby";play.className="gplay";box.append(lob,play);
     const nameOf=()=>A.store.get("joinName","");
@@ -104,7 +107,7 @@
     function names(){
       if(!L.isHost)return;
       const n=L.h.players.map(p=>(p.bot?"🤖 ":"")+p.name+(p.on?"":" ⚠"));
-      L.h.all({t:"lob",n,code:L.h.code,on:L.playing});
+      L.h.all({t:"lob",n,a:L.h.players.map(p=>p.av||null),code:L.h.code,on:L.playing});
       draw();
     }
     function draw(){
@@ -121,12 +124,12 @@
           <div class="mrow" style="margin-top:10px"><input class="qin" id="${cfg.id}Code" maxlength="6" placeholder="${esc(t("net.codeph"))}" value="${esc(q)}" dir="ltr" style="text-transform:uppercase;width:8em"><button class="main" data-l="join">${esc(t("net.join"))}</button></div>`;
       }else if(s==="opening")lob.innerHTML=`<p class="note">${esc(t("net.opening"))}</p>`;
       else{
-        const hst=L.isHost,list=hst?L.h.players.map(p=>({n:(p.bot?"🤖 ":"")+p.name,on:p.on,id:p.id})):L.names.map((n,i)=>({n,on:true,id:i}));
+        const hst=L.isHost,list=hst?L.h.players.map(p=>({n:(p.bot?"🤖 ":"")+p.name,on:p.on,id:p.id,av:p.av})):L.names.map((n,i)=>({n,on:true,id:i,av:avIn(L.avs[i])}));
         const ok=hst&&L.h.players.length>=cfg.min&&L.h.players.length<=cfg.max;
         lob.innerHTML=`<div class="roomcode"><small>${esc(t("net.code"))}</small><b>${esc(L.code)}</b></div>
-          ${hst?`<div class="row"><button class="main alt" data-l="copy">${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" data-l="share">${esc(t("room.share"))}</button>`:""}</div>`:""}
+          ${hst?`<div class="row"><button class="main alt" data-l="copy">${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" data-l="share">${esc(t("room.share"))}</button>`:""}${A.Social?A.Social.inviteBtn(cfg.id,L.code):""}</div>`:""}
           <h3 class="lh">${esc(t("room.lobby",{n:list.length}))} · ${esc(t("net.range",{a:cfg.min,b:cfg.max}))}</h3>
-          <ol class="mall">${list.map((p,i)=>`<li class="mrow"><span>${esc(p.n)}${i===0?` <small>(${esc(t("net.hostTag"))})</small>`:""}</span>${hst&&i>0?`<button class="chip" data-kick="${p.id}">${esc(t("room.kick"))}</button>`:""}</li>`).join("")}</ol>
+          <ol class="mall">${list.map((p,i)=>`<li class="mrow"><span class="who">${A.avatar?A.avatar(p.av,p.n.replace(/^🤖 /,"")):""}${esc(p.n)}${i===0?` <small>(${esc(t("net.hostTag"))})</small>`:""}</span>${hst&&i>0?`<button class="chip" data-kick="${p.id}">${esc(t("room.kick"))}</button>`:""}</li>`).join("")}</ol>
           ${cfg.solo&&hst?`<div class="row" style="margin:6px 0"><button class="main alt" data-l="bot+"${L.h.players.length>=cfg.max?" disabled":""}>${esc(t("net.addBot"))}</button></div>`:""}
           ${cfg.opts&&hst?cfg.opts():""}
           <div class="row" style="margin-top:8px">${hst?`<button class="main" data-l="start"${ok?"":" disabled"}>${esc(t("net.start"))}</button>`:`<p class="note" style="flex:1">${esc(t("net.wait"))}</p>`}<button class="main alt" data-l="leave">${esc(t(hst?"room.close":"join.leave"))}</button></div>`;
@@ -156,7 +159,7 @@
       A.store.set("joinName",nm);
       L.state="opening";L.err="";L.isHost=true;L.me=0;draw();
       L.h=A.Net.host(cfg.id,nm,{
-        open:c=>{L.code=c;L.state="open";names()},
+        open:c=>{L.code=c;L.state="open";names();A.Social&&A.Social.roomOpen(cfg.id,c)},
         change:()=>{names();cfg.change&&cfg.change()},
         error:e=>reset(e),
         action:(p,a)=>cfg.action(p,a),
@@ -172,7 +175,7 @@
       L.j=A.Net.join(cfg.id,c,nm,{
         ok:m=>{L.me=m.id;L.state="open";draw()},
         msg:m=>{
-          if(m.t==="lob"){L.names=m.n||[];if(!m.on&&L.playing){L.playing=false;play.innerHTML="";cfg.stop&&cfg.stop()}draw();return}
+          if(m.t==="lob"){L.names=m.n||[];L.avs=Array.isArray(m.a)?m.a:[];if(!m.on&&L.playing){L.playing=false;play.innerHTML="";cfg.stop&&cfg.stop()}draw();return}
           if(!L.playing){L.playing=true;draw()}
           cfg.msg(m);
         },
@@ -199,6 +202,11 @@
       L.h.players=L.h.players.filter(p=>p.local||p.on);play.innerHTML="";cfg.stop&&cfg.stop();names()};
     L.play=play;L.draw=draw;
     L.fromLink=()=>{const q=new URLSearchParams(location.search);if(q.get("g")===cfg.id&&q.get("room")){L.code=A.roomNorm(q.get("room"));draw();if(nameOf())joinRoom(L.code);return true}return false};
+    /* من الحساب: فتح غرفة تلقائيًا (ابدأ لعبة مع صديق/كلان) أو الانضمام برمز دعوة */
+    const fillName=()=>{const m=A.Social&&A.Social.me,i=$(cfg.id+"Name");if(i&&m&&m.name)i.value=m.name};
+    L.hostAuto=()=>{if(L.state==="open"&&L.isHost&&!L.solo){A.Social&&A.Social.roomOpen(cfg.id,L.code);return}reset();fillName();hostRoom()};
+    L.joinCode=c=>{reset();fillName();joinRoom(c)};
+    (A.lobbies=A.lobbies||{})[cfg.id]=L;
     L.back=()=>{if(L.playing&&!L.isHost)return false;if(L.state==="open"){reset();return true}return false};
     document.addEventListener("langchange",()=>{draw();cfg.lang&&cfg.lang()});
     draw();

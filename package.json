@@ -7,9 +7,11 @@
     "www": "rm -rf www && mkdir www && cp -r index.html manifest.webmanifest sw.js icon-192.png icon-512.png css js data img audio www/"
   },
   "dependencies": {
+    "@capacitor-community/text-to-speech": "^8.0.2",
     "@capacitor/android": "^9.1.1",
-    "@capacitor/core": "^9.1.1",
-    "@capacitor-community/text-to-speech": "^8.0.2"
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/core": "^9.1.1"
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
