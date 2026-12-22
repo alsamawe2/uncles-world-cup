@@ -23,13 +23,10 @@ window.App=window.App||{};
     "tab.pic":["الصورة","Photo","Foto"],
     "tab.salfa":["برّه السالفة","Out of the Loop","El impostor"],
     "tab.mafia":["المافيا","Mafia","Mafia"],
-    "tab.amg":["أمونغ أس","Among Us","Among Us"],
     "tab.dom":["الدومينو","Dominoes","Dominó"],
     "tab.kon":["الكونكان","Konkan","Konkan"],
-    "home.amg":["خريطة ومهام ومخادع — أونلاين","Map, tasks & impostor — online","Mapa, tareas e impostor — online"],
     "home.dom":["2–4 لاعبين برابط","2–4 players via link","2–4 jugadores por enlace"],
     "home.kon":["ورق: نزول 51 — أونلاين","Cards: 51 to go down — online","Cartas: bajar con 51 — online"],
-    "amg.sub":["العب وحدك ضد الروبوتات، أو أنشئ غرفة وشارك الرابط (4–12، ويمكن إكمال العدد بروبوتات).","Play solo vs bots, or create a room and share the link (4–12, fill seats with bots).","Juega solo contra bots, o crea una sala y comparte el enlace (4–12, completa con bots)."],
     "dom.sub":["دومينو 6-6: العب ضد الروبوت، أو أنشئ غرفة وشارك الرابط مع صديق (ويمكن إضافة روبوتات).","Double-six dominoes: play vs bots, or create a room and share the link (bots can fill seats).","Dominó doble seis: juega contra bots, o crea una sala y comparte el enlace (con bots si quieres)."],
     "kon.sub":["كونكان بمجموعتين وجوكرين: 14 ورقة، والنزول الأول 51 نقطة.","Konkan with two decks and two jokers: 14 cards, first meld needs 51 points.","Konkan con dos barajas y dos comodines: 14 cartas, la primera bajada necesita 51 puntos."],
     "net.solo":["العب ضد الروبوت (بدون إنترنت)","Play vs bots (offline)","Jugar contra bots (sin internet)"],
@@ -37,11 +34,6 @@ window.App=window.App||{};
     "net.addBot":["+ أضف روبوت","+ Add bot","+ Añadir bot"],
     "net.bot":["روبوت {n}","Bot {n}","Bot {n}"],
     "net.you":["أنت","You","Tú"],
-    "amg.botSaw":["شفت {n} يقتل! صوّتوا عليه","I saw {n} kill! Vote them out","¡Vi a {n} matar! Expúlsenlo"],
-    "amg.botSus":["أشك بـ {n}، كان يتمشى لوحده","I suspect {n}, they were alone","Sospecho de {n}, estaba solo"],
-    "amg.botNo1":["ما شفت شي، كنت أسوي مهامي","Didn't see anything, I was doing tasks","No vi nada, hacía mis tareas"],
-    "amg.botNo2":["ما عندي دليل، أتخطى","No proof, I'll skip","Sin pruebas, salto"],
-    "amg.botNo3":["منو كان قريب من الجثة؟","Who was near the body?","¿Quién estaba cerca del cuerpo?"],
     "net.name":["اسمك","Your name","Tu nombre"],
     "net.create":["إنشاء غرفة","Create room","Crear sala"],
     "net.codeph":["رمز الغرفة","Room code","Código"],
@@ -108,47 +100,6 @@ window.App=window.App||{};
     "kon.addTip":["لتركيب ورق على نزول موجود: اختر الأوراق ثم المس النزول","To add to a meld: select cards, then tap the meld","Para añadir: elige cartas y toca la jugada"],
     "kon.won":["{n} خلّص ورقه!","{n} went out!","¡{n} se quedó sin cartas!"],
     "kon.scoreNote":["النقاط عقوبات: الأقل أفضل. من لم ينزل +100، والجوكر 25.","Scores are penalties — lower is better. Never laid down +100, joker 25.","Los puntos son penalizaciones: menos es mejor. Sin bajar +100, comodín 25."],
-    "amg.use":["استخدم","Use","Usar"],
-    "amg.report":["بلّغ","Report","Reportar"],
-    "amg.kill":["اقتل","Kill","Matar"],
-    "amg.emerg":["طوارئ","Emergency","Emergencia"],
-    "amg.youImp":["أنت المخادع","You are the Impostor","Eres el Impostor"],
-    "amg.youCrew":["أنت من الطاقم","You are Crew","Eres Tripulante"],
-    "amg.ghost":["شبح","ghost","fantasma"],
-    "amg.impTip":["اقتل الطاقم دون أن يكشفوك","Eliminate the crew without getting caught","Elimina a la tripulación sin que te descubran"],
-    "amg.r.caf":["الكافتيريا","Cafeteria","Cafetería"],"amg.r.weap":["الأسلحة","Weapons","Armas"],"amg.r.nav":["الملاحة","Navigation","Navegación"],
-    "amg.r.shld":["الدروع","Shields","Escudos"],"amg.r.stor":["المخزن","Storage","Almacén"],"amg.r.elec":["الكهرباء","Electrical","Electricidad"],
-    "amg.r.eng":["المحرّك","Engine","Motor"],"amg.r.med":["العيادة","MedBay","Enfermería"],"amg.r.adm":["الإدارة","Admin","Administración"],
-    "amg.t.wires":["صِل الأسلاك","Fix wiring","Arreglar cables"],"amg.t.nums":["الأرقام بالترتيب","Numbers in order","Números en orden"],
-    "amg.t.swipe":["مرّر البطاقة","Swipe card","Pasar tarjeta"],"amg.t.hold":["تنزيل البيانات","Download data","Descargar datos"],
-    "amg.h.wires":["المس سلكًا ثم السلك بنفس اللون","Tap a wire, then the matching color","Toca un cable y luego el del mismo color"],
-    "amg.h.nums":["المس من 1 إلى 8 بالترتيب","Tap 1 to 8 in order","Toca del 1 al 8 en orden"],
-    "amg.h.swipe":["اسحب للنهاية بسرعة متوسطة","Slide to the end at a steady speed","Desliza hasta el final a velocidad media"],
-    "amg.h.hold":["اضغط مطولًا حتى يكتمل","Hold until complete","Mantén pulsado hasta completar"],
-    "amg.holdBtn":["اضغط مطولًا","Hold","Mantener"],
-    "amg.tooFast":["سريع جدًا، أعد","Too fast, try again","Demasiado rápido"],
-    "amg.tooSlow":["بطيء جدًا، أعد","Too slow, try again","Demasiado lento"],
-    "amg.close":["إغلاق","Close","Cerrar"],
-    "amg.meeting":["اجتماع","Meeting","Reunión"],
-    "amg.found":["{a} وجد جثة {b}","{a} found {b}'s body","{a} encontró el cuerpo de {b}"],
-    "amg.called":["{a} ضغط زر الطوارئ","{a} called an emergency","{a} llamó a emergencia"],
-    "amg.skip":["تخطّي التصويت","Skip vote","Saltar voto"],
-    "amg.confirmVote":["أكّد التصويت","Confirm vote","Confirmar voto"],
-    "amg.chatPh":["اكتب رسالة…","Type a message…","Escribe un mensaje…"],
-    "amg.send":["إرسال","Send","Enviar"],
-    "amg.ghostNoVote":["الأشباح لا تصوّت ولا تتكلم","Ghosts can't vote or chat","Los fantasmas no votan ni hablan"],
-    "amg.noEject":["لم يُطرد أحد","No one was ejected","Nadie fue expulsado"],
-    "amg.wasImp":["{n} كان المخادع","{n} was the Impostor","{n} era el Impostor"],
-    "amg.notImp":["{n} لم يكن المخادع","{n} was not the Impostor","{n} no era el Impostor"],
-    "amg.impLeft":["المخادعون المتبقّون: {n}","Impostors remaining: {n}","Impostores restantes: {n}"],
-    "amg.impWin":["فاز المخادع!","Impostors win!","¡Ganan los impostores!"],
-    "amg.crewWin":["فاز الطاقم!","Crew wins!","¡Gana la tripulación!"],
-    "amg.imps":["المخادع: {n}","Impostor: {n}","Impostor: {n}"],
-    "amg.again":["العب مرة ثانية","Play again","Jugar otra vez"],
-    "amg.cImp":["عدد المخادعين","Impostors","Impostores"],
-    "amg.cCd":["مهلة القتل (ث)","Kill cooldown (s)","Espera para matar (s)"],
-    "amg.cMeet":["وقت الاجتماع (ث)","Meeting time (s)","Tiempo de reunión (s)"],
-    "amg.cTasks":["مهام كل لاعب","Tasks per player","Tareas por jugador"],
     "theme":["الوضع الليلي/النهاري","Light / dark mode","Modo claro / oscuro"],
     "common.yes":["نعم","Yes","Sí"],"common.no":["لا","No","No"],"common.maybe":["تقريبًا","Sort of","Más o menos"],
     "common.confirm":["اضغط مرة ثانية للتأكيد","Tap again to confirm","Toca otra vez para confirmar"],
@@ -287,6 +238,7 @@ window.App=window.App||{};
     "acc.why":["سجّل دخولك مرة واحدة بحساب Google: اسمك وصورتك ثابتة، وتضيف أصدقاء بمعرّف اللاعب، وتنضم لكلان دائم وتوصلك دعوات اللعب مباشرة.","Sign in once with Google: keep your name and photo, add friends by player ID, join a permanent clan and get game invites instantly.","Inicia sesión una vez con Google: guarda tu nombre y foto, añade amigos por ID de jugador, únete a un clan permanente y recibe invitaciones al instante."],
     "acc.google":["الدخول بحساب Google","Sign in with Google","Entrar con Google"],
     "acc.offline":["الألعاب كلها تشتغل بدون حساب أيضًا.","All games also work without an account.","Todos los juegos funcionan también sin cuenta."],
+    "acc.noGoogle":["تسجيل الدخول بحساب Google غير مفعّل بعد. باقي الألعاب تشتغل بدون حساب.","Google sign-in isn't enabled yet. All games work without an account.","El acceso con Google aún no está activado. Todos los juegos funcionan sin cuenta."],
     "acc.errLogin":["تعذّر تسجيل الدخول، حاول مرة ثانية.","Sign-in failed, please try again.","No se pudo iniciar sesión, inténtalo de nuevo."],
     "acc.errNet":["تعذّر الاتصال بالخادم.","Couldn't reach the server.","No se pudo conectar con el servidor."],
     "acc.errLimit":["وصلت للحد الأقصى.","Limit reached.","Límite alcanzado."],
@@ -507,6 +459,8 @@ window.App=window.App||{};
   };
   A.lang=A.store.get("lang",null)||"ar";
   if(!LANGS.includes(A.lang))A.lang="ar";
+  /* نصوص كل لعبة جديدة تُعرّف في ملفها */
+  A.addT=o=>Object.assign(T,o);
   A.t=(k,v)=>{
     const e=T[k];let s=e?(e[LANGS.indexOf(A.lang)]??e[0]):k;
     /* القيم النصية (أسماء اللاعبين…) معزولة الاتجاه FSI…PDI كي لا ينقلب ترتيبها داخل جملة عربية */
@@ -514,18 +468,18 @@ window.App=window.App||{};
     return s;
   };
   /* محتوى كل لغة: تصنيفات وأسئلة ومواضيع واقتراحات */
-  const ICON=[],COLS=["#5b6bc0","#7c4dbd","#b0476a","#b4452f","#2e7ba6","#2a8a8f","#3f8f5b","#5f6b7a"];
+  const COLS=["#5b6bc0","#7c4dbd","#b0476a","#b4452f","#a8671f","#2e7ba6","#3f8f5b","#2a8a8f","#a8404a","#5f6b7a"];
   const CACHE={};   // كاش: يُبنى المحتوى مرة واحدة لكل لغة
   A.content=function(){
     if(CACHE[A.lang])return CACHE[A.lang];
     const L=Data.lang&&Data.lang[A.lang];
     const ar=A.lines(Data.questions);
-    const cats=(L?L.cats:Data.cats.map(c=>c.n)).map((n,i)=>({n,c:COLS[i],i:ICON[i]}));
+    const cats=(L?L.cats:Data.cats).map((n,i)=>({n,c:COLS[i]}));
     const rows=L?L.q.trim().split("\n").map(l=>l.split("|")):ar;
     const sep=L?",":"،";
     return CACHE[A.lang]={
       cats,
-      questions:rows.map((p,i)=>({c:+p[0],q:p[1],a:p[2],k:ar[i][1]})),   // k: مفتاح ثابت (السؤال العربي)
+      questions:rows.map((p,i)=>({c:+p[0],d:+p[1],q:p[2],a:p[3],w:p.slice(4,7),k:ar[i][2]})),   // d: الصعوبة، w: الخيارات الخاطئة، k: مفتاح ثابت (السؤال العربي)
       topics:(L?L.topics:Data.topics).trim().split("\n").map(l=>{const p=l.split("|");return{n:p[0],items:p[1].split(sep)}}),
       q20:(L?L.q20:Data.q20).split(sep)
     };

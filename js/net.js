@@ -1,4 +1,4 @@
-/* غرف أونلاين عامة للألعاب (دومينو، كونكان، أمونغ أس) عبر PeerJS:
+/* غرف أونلاين عامة للألعاب (دومينو، كونكان، ليلة العزيمة، غرفة المسابقة) عبر PeerJS:
    - المنظّم هو المرجع: يملك حالة اللعبة ويرسل لكل لاعب «منظره» فقط (ورقه لا يراه غيره).
    - اللاعب يرسل «أفعالًا» فقط، والمنظّم يتحقق منها.
    - المنظّم لاعب أيضًا (المقعد 0)، وإعادة الاتصال بنفس الرمز السري تعيد اللاعب لمقعده. */
@@ -33,7 +33,7 @@
           else if(e.type!=="peer-unavailable")cb.error&&cb.error(e.type||"err");
         });
         peer.on("connection",conn=>{
-          let me=null;const ok=u.limiter(game==="amg"?40:15);
+          let me=null;const ok=u.limiter(game==="azm"?40:15);
           conn.on("data",m=>{
             if(!ok()||!m||typeof m!=="object")return;
             if(m.t==="a"){if(me&&me.conn===conn&&m.a&&typeof m.a==="object")cb.action&&cb.action(me,m.a);return}
@@ -118,7 +118,7 @@
         const q=L.code||"";
         lob.innerHTML=`<label class="mrow"><span>${esc(t("net.name"))}</span><input class="qin" id="${cfg.id}Name" maxlength="20" value="${esc(nameOf())}"></label>
           ${L.err?`<p class="note err">${esc(t(L.err))}</p>`:""}
-          ${cfg.solo?`<div class="mrow"><span>${esc(t("net.soloBots"))}</span><select id="${cfg.id}Bots">${cfg.solo.map(n=>`<option${n===A.store.get(cfg.id+"Bots",cfg.soloDef)?" selected":""}>${n}</option>`).join("")}</select></div>
+          ${cfg.solo?`<div class="mrow"><span>${esc(t("net.soloBots"))}</span><select id="${cfg.id}Bots">${cfg.solo.map(n=>`<option${n===A.store.get(cfg.id+"Bots",cfg.soloDef)?" selected":""}>${n}</option>`).join("")}</select></div>${cfg.soloOpts?cfg.opts():""}
           <button class="main" data-l="solo" style="width:100%;margin-bottom:10px">${esc(t("net.solo"))}</button>`:""}
           <button class="main${cfg.solo?" alt":""}" data-l="host" style="width:100%">${esc(t("net.create"))}</button>
           <div class="mrow" style="margin-top:10px"><input class="qin" id="${cfg.id}Code" maxlength="6" placeholder="${esc(t("net.codeph"))}" value="${esc(q)}" dir="ltr" style="text-transform:uppercase;width:8em"><button class="main" data-l="join">${esc(t("net.join"))}</button></div>`;

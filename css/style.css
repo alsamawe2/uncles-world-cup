@@ -229,9 +229,9 @@ s{opacity:.55}
 .kdeck{background:var(--btn);color:var(--btnt);border-radius:8px;padding:12px 10px;font-weight:700}
 .ksc{margin:8px auto;border-collapse:collapse}.ksc td{padding:3px 12px;border-bottom:1px solid var(--line)}
 /* أمونغ أس */
-.amg{position:relative}
-.amgtop{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.amgtop span{font-weight:700;font-size:.9rem;white-space:nowrap}.amgtop span.imp{color:#d33b3b}
+.azm{position:relative}
+.ztop{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.ztop span{font-weight:700;font-size:.9rem;white-space:nowrap}.ztop span.imp{color:#d33b3b}
 .abar{flex:1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}.abar i{display:block;height:100%;width:0;background:#2f9e4f;transition:width .3s}
 .abar.big{height:22px;margin:14px 0}
 .acv{position:relative;height:64vh;min-height:340px;border-radius:var(--r);overflow:hidden;touch-action:none;background:#0b0f1c}
@@ -241,13 +241,9 @@ s{opacity:.55}
 .abtns{position:absolute;bottom:10px;inset-inline-end:10px;display:flex;flex-direction:column;gap:8px}
 .ab{min-width:78px;border:0;border-radius:12px;padding:10px 12px;font:700 .95rem Tajawal,sans-serif;background:#ece9e4;color:#111;opacity:.95}
 .ab.red{background:#d33b3b;color:#fff}.ab:disabled{opacity:.35}
-.aover{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 96%,transparent);border-radius:var(--r);padding:14px;overflow:auto;z-index:5}
+.aover{position:absolute;inset:0;background:var(--bg);border-radius:var(--r);padding:14px;overflow:auto;z-index:5}
 .avote{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.avote .chip.dead{opacity:.4;text-decoration:line-through}
 .achat{max-height:28vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:.9rem}
-.wires{display:flex;justify-content:space-between;gap:30px;margin:12px 0}.wires>div{display:flex;flex-direction:column;gap:12px}
-.wires button{width:70px;height:28px;border:2px solid #222;border-radius:6px}.wires button.on{outline:3px solid #fff;box-shadow:0 0 0 5px #222}.wires button:disabled{opacity:.25}
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.nums button{padding:16px 0;font:700 1.2rem Tajawal,sans-serif;border-radius:10px;border:0;background:var(--btn);color:var(--btnt)}.nums button:disabled{background:#2f9e4f}
-.swipe{width:100%;height:44px;margin:20px 0}
 
 /* المهرّج: فريق محايد */
 .role.j{background:#6d3f86}.mrow.j{border-inline-start:4px solid #8a52a8}
@@ -289,3 +285,32 @@ s{opacity:.55}
 .sheetbox{background:var(--bg,var(--card));color:var(--ink);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto;max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}
 .sheetbox h3{margin:0 0 10px}
 .sheetbox .row{margin-top:14px}
+
+/* ===== المسابقة: الخيارات وغرفة المسابقة ===== */
+.qopts{display:grid;gap:8px;margin:12px 0}
+.qopt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;text-align:start;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 14px;font:600 1rem Tajawal,system-ui,sans-serif;cursor:pointer}
+.card .qopt{background:var(--bg)}
+.qopt b{color:var(--mute);font-family:ui-monospace,Menlo,monospace}.qopt small{flex-basis:100%;font-weight:500;opacity:.85}
+.qopt.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.card .qopt.ok,.qopt.ok{background:#23813f;border-color:#23813f;color:#fff}.card .qopt.no,.qopt.no{background:#b3363a;border-color:#b3363a;color:#fff}.qopt.ok b,.qopt.no b{color:#fff}
+#qbar{margin:8px 0}#qbar i,#qzBar{background:var(--accent);transition:none}
+.card.qzc{min-height:110px}
+.qzb{list-style:none;padding:0;margin:8px 0;display:grid;gap:5px}
+.qzb li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.qzb li.me{border-color:var(--accent)}.qzb b{margin-inline-start:auto}.qzb i{font-style:normal;color:#2f9e4f;font-weight:700;margin-inline-start:auto}.qzb i+b{margin-inline-start:0}
+/* ===== ليلة العزيمة ===== */
+.ztop b{font-variant-numeric:tabular-nums}.ztop b.low{color:#d33b3b}
+.azm .abar i{background:#e07b1f}
+.azm .atasks{display:flex;flex-wrap:wrap;gap:2px 8px;max-width:none;inset-inline-end:6px}.azm .atasks .done{text-decoration:none;opacity:.6}.azm .atasks small{flex-basis:100%}
+.ab.dark{background:#2b3352;color:#fff}
+.znews{position:absolute;top:66px;inset-inline:10px;background:#7a2f2f;color:#fff;border-radius:10px;padding:8px 12px;font-weight:600;font-size:.9rem;text-align:center;pointer-events:none}
+.ztrail{list-style:none;padding:0;margin:4px 0;display:grid;gap:4px}.ztrail li{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.ztrail b{background:var(--c);color:#fff;border-radius:8px;padding:1px 8px;font-size:.85rem}
+.zscale{position:relative;height:40px;border-radius:10px;background:var(--line);margin:18px 0;overflow:hidden}.zscale u{position:absolute;top:0;bottom:0;background:#2f9e4f}.zscale i{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ink)}
+.zgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.zgrid.six{grid-template-columns:repeat(3,1fr)}
+.zgrid button{font-size:1.8rem;padding:10px 0;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}.zgrid .wilt{filter:grayscale(1) brightness(.6);transform:rotate(10deg)}.zgrid:not(.six) button:disabled{background:#2f9e4f}
+.zcup{position:relative;width:110px;height:170px;margin:14px auto;border:4px solid var(--ink);border-top:0;border-radius:0 0 22px 22px;overflow:hidden}.zcup i{position:absolute;inset:auto 0 0 0;height:0;background:#5aa9d6}.zcup u{position:absolute;inset-inline:0;height:4px;background:#d33b3b}
+.zbig{font-size:2.6rem;text-align:center;min-height:1.6em}
+@media (max-width:430px){.top{padding-inline:10px;gap:6px}.brand{gap:7px}.logo{display:none}.tools{gap:5px}.tools select{padding:5px 4px;max-width:78px}.top .icon{width:34px;height:34px}.top h1{white-space:normal;font-size:.92rem;line-height:1.2;max-height:2.4em}}
+/* وصف اللعبة يختفي أثناء اللعب لتوفير المساحة */
+.sub:has(~.lobby.hide){display:none}

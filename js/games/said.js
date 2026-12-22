@@ -4,7 +4,7 @@
   const S=A.lines(Data.quotes).map(p=>({q:p[0],a:p[1]}));
   const V=A.lines(Data.verses).map(p=>{const h=p[0].split("*");return{a:h[0].trim(),b:h[1].trim(),w:p[1]}});
   const SW=S.concat(V.map(v=>({q:`«${v.a} … ${v.b}»`,a:v.w})));
-  const sq=A.Seq("saidV2",SW.length),vq=A.Seq("verseV1",V.length);
+  const sq=A.Seq("saidV3",SW.length),vq=A.Seq("verseV2",V.length);
   let mode="who",si=-1;
   function labels(){
     $("stag").textContent=A.t("said.tag."+mode);$("snext").textContent=A.t("said.new."+mode);
