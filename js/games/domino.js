@@ -168,6 +168,5 @@
     });
     L.play.addEventListener("click",click);
     A.backHooks.dom=()=>L.back();
-    A.domFromLink=()=>L.fromLink();
   };
 })(window.App);

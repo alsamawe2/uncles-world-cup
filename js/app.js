@@ -3,8 +3,8 @@
   /* منع تضمين الصفحة داخل إطار (clickjacking) */
   if(window.top!==window.self){document.documentElement.hidden=true;try{window.top.location=window.location.href}catch(e){}return}
   const {$}=A;
-  const TABS=["quiz","guess","said","pic","salfa","mafia","amg","dom","kon","privacy","acct"];
-  const NET=["amg","dom","kon"];
+  const TABS=["quiz","guess","said","pic","salfa","mafia","qz","azm","dom","kon","privacy","acct"];
+  const NET=["qz","azm","dom","kon"];
   /* زر/إيماءة الرجوع: كل لعبة تسجّل دالة تتراجع خطوة وتعيد true إن عالجتها */
   A.backHooks=A.backHooks||{};
   let cur="home";
@@ -28,6 +28,7 @@
     const home=t==="home";
     if(!pop&&!home&&cur==="home"){try{history.pushState({a:1},"","#"+t)}catch(e){}}
     else{try{history.replaceState(null,"",location.pathname+location.search+(home?"":"#"+t))}catch(e){}}
+    if(cur==="quiz"&&t!=="quiz"&&A.quizLeave)A.quizLeave();
     cur=t;
     TABS.forEach(x=>A.show(x,x===t));
     A.show("home",home);A.show("homeBtn",!home);
@@ -48,7 +49,7 @@
   }
   A.Score.init();A.initSfx();
   A.applyI18n();
-  A.initQuiz();A.initGuess();A.initSaid();A.initPic();A.initSalfa();A.initMafia();A.initAmong();A.initDomino();A.initKonkan();
+  A.initQuiz();A.initGuess();A.initSaid();A.initPic();A.initSalfa();A.initMafia();A.initQuizRoom();A.initFeast();A.initDomino();A.initKonkan();
   A.go=t=>{if(t!==cur)go(t)};
   A.Social.init();
   $("acctBtn").onclick=()=>go("acct");
@@ -73,9 +74,9 @@
   $("themeBtn").onclick=()=>{const m=A.store.get("theme","auto");theme(THEMES[(THEMES.indexOf(m)+1)%3])};
   theme();
   const h=location.hash.slice(1);
-  /* رابط دعوة: ?g=dom&room=CODE (دومينو/كونكان/أمونغ) أو ?room=CODE (المافيا) */
+  /* رابط دعوة: ?g=dom&room=CODE (الألعاب الأونلاين) أو ?room=CODE (المافيا) */
   const lg=new URLSearchParams(location.search).get("g");
-  const fl={amg:A.amgFromLink,dom:A.domFromLink,kon:A.konFromLink}[lg];
+  const fl=NET.includes(lg)&&A.lobbies[lg].fromLink;
   const sq=new URLSearchParams(location.search);
   go(fl&&fl()?lg:A.mafiaJoinFromLink()?"mafia":(sq.get("clan")||sq.get("code"))?"acct":"home",true);
   if("serviceWorker" in navigator){

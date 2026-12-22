@@ -2,7 +2,7 @@
 (function(A){
   const {$,esc}=A;
   const G=A.lines(Data.clues).map(p=>({n:p[0],c:p.slice(1)}));
-  const gq=A.Seq("guessV1",G.length);
+  const gq=A.Seq("guessV2",G.length);
   let gi=-1,gs=0,g2={n:"",log:[],end:false},mode="clue";
 
   function showPhoto(el,name,prefix){

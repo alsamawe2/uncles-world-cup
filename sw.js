@@ -1,8 +1,8 @@
-const V="uncles-v28",IMG="uncles-img-v2";
+const V="uncles-v29",IMG="uncles-img-v2";
 const CORE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","css/style.css",
  "data/questions.js","data/texts.js","data/figures.js","data/lang/en.js","data/lang/es.js",
  "js/util.js","js/i18n.js","js/figures.js","js/score.js","js/voice.js","js/sfx.js","js/room.js","js/net.js","js/social.js","js/app.js",
- "js/games/quiz.js","js/games/guess.js","js/games/said.js","js/games/pic.js","js/games/salfa.js","js/games/mafia.js","js/games/among.js","js/games/domino.js","js/games/konkan.js"];
+ "js/games/quiz.js","js/games/guess.js","js/games/said.js","js/games/pic.js","js/games/salfa.js","js/games/mafia.js","js/games/quizroom.js","js/games/feast.js","js/games/domino.js","js/games/konkan.js"];
 /* الكاش: الملفات الأساسية تُخزَّن فورًا، والصور (WebP) تُخزَّن في الخلفية دون تعطيل التثبيت */
 async function warmImages(){
   try{

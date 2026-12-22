@@ -8,7 +8,7 @@
   const SB_URL="https://elhychzjuquxlcuboxzp.supabase.co",SB_KEY="sb_publishable_xRJeKCgfkUs3RXqHf4ZwdA_c--r6xZf";
   const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
   const APP_CB="com.unclesworldcup.app://auth";
-  const GAMES=["mafia","dom","kon","amg"];
+  const GAMES=["mafia","qz","azm","dom","kon"];
   const AV_OK=/^https:\/\/(elhychzjuquxlcuboxzp\.supabase\.co\/storage\/v1\/object\/public\/avatars\/|lh[0-9]\.googleusercontent\.com\/)[^\s"'<>]*$/;
   const ONLINE_MS=150000;
   const {$,esc}=A,t=(k,v)=>A.t(k,v);
@@ -36,9 +36,14 @@
   S.client=client;
 
   /* ===== الدخول / الخروج ===== */
+  /* هل فُعّل Google في لوحة Supabase؟ بدونه تظهر صفحة خطأ خارج التطبيق، فنعرض رسالة بدلها */
+  async function googleOn(){
+    try{const r=await fetch(SB_URL+"/auth/v1/settings",{headers:{apikey:SB_KEY}});const j=await r.json();return !j||!j.external||j.external.google!==false}catch(e){return true}
+  }
   async function signIn(){
     S.err="";render();
     try{
+      if(!await googleOn()){S.err=t("acc.noGoogle");render();return}
       await client();A.store.set("sbOn",1);
       if(NATIVE){
         const {data,error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:APP_CB,skipBrowserRedirect:true,queryParams:{prompt:"select_account"}}});

@@ -113,8 +113,80 @@
     const x=h[h.length-1];h.splice(h.length-1,1);S.pile.push(x);S.last={k:"throw",who:i,c:x};
     S.turn=(S.turn+1)%S.n;S.phase="draw";S.must=null;S.laid=0;
   }
+  /* ===== الروبوت =====
+     يبحث عن أفضل تقسيم لأوراقه إلى مجموعات، ينزل متى بلغ 51، يركّب على النازل، ويرمي أقل ورقة فائدة. */
+  function options(h){
+    const J=h.filter(isJ),nat=h.filter(x=>!isJ(x)),out=[],seen=new Set();
+    const at=(s,r)=>nat.find(x=>suit(x)===s&&rank(x)===r);
+    const add=ids=>{const k=ids.slice().sort((a,b)=>a-b).join();if(seen.has(k))return;const m=meld(ids);if(m){seen.add(k);out.push({ids,v:m.value})}};
+    for(let r=1;r<=13;r++){
+      const c=[0,1,2,3].map(s=>at(s,r)).filter(x=>x!=null);
+      if(c.length>=3){add(c);if(c.length===4)c.forEach(x=>add(c.filter(y=>y!==x)))}
+      else if(c.length===2&&J.length)add([...c,J[0]]);
+    }
+    for(let s=0;s<4;s++)for(let lo=1;lo<=12;lo++){
+      const ids=[];let miss=0;
+      for(let r=lo;r<=14;r++){
+        const x=at(s,r===14?1:r);
+        if(r===14&&lo===1)break;
+        if(x!=null)ids.push(x);else if(++miss>J.length||miss>1)break;
+        if(x!=null&&r-lo>=2)add(miss?[...ids,J[0]]:ids.slice());
+      }
+    }
+    return out;
+  }
+  /* need: ورقة يجب أن تدخل ضمن النزول (المأخوذة من المرمي) */
+  function best(h,need){
+    const memo=new Map();
+    const go=(cards,dep)=>{
+      if(!dep)return{g:[],v:0,n:0};
+      const key=cards.slice().sort((a,b)=>a-b).join();if(memo.has(key))return memo.get(key);
+      let b={g:[],v:0,n:0};
+      options(cards).sort((x,y)=>y.v-x.v).slice(0,7).forEach(o=>{
+        const r=go(cards.filter(x=>!o.ids.includes(x)),dep-1),c={g:[o.ids,...r.g],v:o.v+r.v,n:o.ids.length+r.n};
+        if(c.v>b.v||(c.v===b.v&&c.n>b.n))b=c;
+      });
+      memo.set(key,b);return b;
+    };
+    if(need==null)return go(h,4);
+    let b={g:[],v:0,n:0};
+    options(h).filter(o=>o.ids.includes(need)).forEach(o=>{const r=go(h.filter(x=>!o.ids.includes(x)),3),v=o.v+r.v;if(v>b.v)b={g:[o.ids,...r.g],v,n:o.ids.length+r.n}});
+    return b;
+  }
+  const spot=x=>S.melds.find(m=>{const r=meld([...m.cards,x]);return r&&r.kind===m.kind});
+  /* فائدة الورقة: قرب أوراق من نفس الرقم أو الشكل */
+  function worth(x,h){
+    if(isJ(x))return 99;
+    let w=0;h.forEach(y=>{if(y===x||isJ(y))return;const d=Math.abs(rank(x)-rank(y));if(d===0&&suit(x)!==suit(y))w+=3;else if(suit(x)===suit(y)&&d===1)w+=3;else if(suit(x)===suit(y)&&d===2)w+=1.5});
+    return w-pts(rank(x))/12;
+  }
+  function botStep(i){
+    const h=S.hands[i],p={id:S.ids[i]},go=a=>act0(p,a);
+    if(S.phase==="draw"){
+      const x=S.pile[S.pile.length-1];
+      if(x!=null){const b=best([...h,x],x);if(S.down[i]?b.g.length||spot(x):b.v>=MIN_DOWN){go({k:"pile"});return}}
+      const n=h.length;go({k:"deck"});if(h.length===n)autoTurn();   // لا أوراق في الكومة
+      return;
+    }
+    const b=best(h,S.must!=null&&!(S.down[i]&&spot(S.must))?S.must:null);
+    if(b.g.length&&(S.down[i]||b.v>=MIN_DOWN)){go({k:"down",g:b.g});return}
+    if(S.down[i]){
+      const x=S.must!=null&&spot(S.must)?S.must:h.find(y=>spot(y));
+      if(x!=null){go({k:"add",m:spot(x).id,c:[x]});return}
+    }
+    if(S.must!=null){if(S.laid===0)go({k:"untake"});else autoTurn();return}
+    const c=h.slice().sort((a,z)=>worth(a,h)-worth(z,h))[0];go({k:"throw",c});
+  }
+  let bt=0;
+  const isBot=i=>{const p=L.h&&L.h.players.find(q=>q.id===S.ids[i]);return !!(p&&p.bot)};
+  function botTurn(){
+    clearTimeout(bt);
+    if(!S||S.over||!isBot(S.turn))return;
+    bt=setTimeout(()=>{if(S&&!S.over&&isBot(S.turn)){botStep(S.turn);push()}},700+A.rnd(600));
+  }
   function push(){
     if(!S||!L.h)return;
+    botTurn();
     L.h.all(p=>{
       const i=S.ids.indexOf(p.id);
       return{t:"v",v:{me:i,names:S.names,counts:S.hands.map(h=>h.length),hand:i>=0?S.hands[i]:[],melds:S.melds,top:S.pile.length?S.pile[S.pile.length-1]:null,
@@ -190,14 +262,13 @@
     else if(k)L.send({k});
   }
   A.initKonkan=function(){
-    L=A.Lobby({id:"kon",box:"kon",min:2,max:4,
+    L=A.Lobby({id:"kon",box:"kon",min:2,max:4,solo:[1,2,3],soloDef:2,
       start:l=>start(l),action:(p,a)=>act(p,a),
       msg:m=>{if(m.t==="v"){const was=V&&V.turn;V=m.v;if(V.turn===V.me&&was!==V.turn&&navigator.vibrate)navigator.vibrate(40);render()}},
-      stop:()=>{S=null;V=null;sel.clear();stage=[]},
+      stop:()=>{clearTimeout(bt);S=null;V=null;sel.clear();stage=[]},
       change:()=>push(),lang:()=>render()});
     L.play.addEventListener("click",click);
     A.backHooks.kon=()=>L.back();
-    A.konFromLink=()=>L.fromLink();
-    A.konMeld=meld;A.konState=()=>S;A.konPush=()=>push();   // للاختبار
+    A.konMeld=meld;A.konState=()=>S;A.konBest=best;A.konBotStep=()=>botStep(S.turn);A.konPush=()=>push();   // للاختبار
   };
 })(window.App);
