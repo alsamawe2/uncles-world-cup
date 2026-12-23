@@ -469,6 +469,7 @@
     }
   }
   function onView(v){
+    if(v.ph==="end"&&v.me>=0&&V&&V.ph!=="end"&&v.end)setTimeout(A.flash,300,A.Stats.add("azm",{win:(v.end.w==="bad")===(v.role==="bad"),solo:L.solo}));
     const first=!V||V.tp!==v.tp;
     if(!V||!cv||!document.body.contains(cv)){V=v;sm={};lastNews=v.news?v.news.id:0;toastAt=0;build()}
     V=v;

@@ -71,7 +71,15 @@
     const box=$(cfg.box),lob=document.createElement("div"),play=document.createElement("div");
     lob.className="lobby";play.className="gplay";box.append(lob,play);
     const nameOf=()=>A.store.get("joinName","");
-    L.send=a=>{if(L.isHost){const p=L.h.players[0];cfg.action(p,a)}else if(L.j)L.j.send(a)};
+    /* تفاعل سريع: المنظّم يوزّعه على الكل، وبحدّ واحد كل ثانية وربع لكل لاعب */
+    const act=(p,a)=>{
+      if(a.k!=="em"){cfg.action(p,a);return}
+      const n=Date.now();if(!L.playing||!Number.isInteger(a.e)||a.e<0||a.e>=A.reactCount||n-(p.em||0)<1250)return;
+      p.em=n;L.h.all({t:"em",id:p.id,e:a.e});
+    };
+    L.send=a=>{if(L.isHost)act(L.h.players[0],a);else if(L.j)L.j.send(a)};
+    L.avOf=i=>L.isHost?(L.h.players[i]||{}).av:avIn(L.avs[i]);
+    L.isBot=i=>L.isHost?!!(L.h.players[i]||{}).bot:/^🤖/.test(L.names[i]||"");
     L.players=()=>L.h?L.h.players:[];
     const ERR={nocode:"net.nocode",net:"net.net",lib:"net.lib",started:"net.started",full:"net.full",bye:"net.bye"};
     function names(){
@@ -88,14 +96,14 @@
         const q=L.code||"";
         lob.innerHTML=`<label class="mrow"><span>${esc(t("net.name"))}</span><input class="qin" id="${cfg.id}Name" maxlength="20" value="${esc(nameOf())}"></label>
           ${L.err?`<p class="note err">${esc(t(L.err))}</p>`:""}
-          ${cfg.solo?`<div class="mrow"><span>${esc(t("net.soloBots"))}</span><select id="${cfg.id}Bots">${cfg.solo.map(n=>`<option${n===A.store.get(cfg.id+"Bots",cfg.soloDef)?" selected":""}>${n}</option>`).join("")}</select></div>${cfg.soloOpts?cfg.opts():""}
+          ${cfg.solo?`<div class="mrow${cfg.solo.length<2?" hide":""}"><span>${esc(t("net.soloBots"))}</span><select id="${cfg.id}Bots">${cfg.solo.map(n=>`<option${n===A.store.get(cfg.id+"Bots",cfg.soloDef)?" selected":""}>${n}</option>`).join("")}</select></div>${cfg.soloOpts?cfg.opts():""}
           <button class="main" data-l="solo" style="width:100%;margin-bottom:10px">${esc(t("net.solo"))}</button>`:""}
           <button class="main${cfg.solo?" alt":""}" data-l="host" style="width:100%">${esc(t("net.create"))}</button>
           <div class="mrow" style="margin-top:10px"><input class="qin" id="${cfg.id}Code" maxlength="6" placeholder="${esc(t("net.codeph"))}" value="${esc(q)}" dir="ltr" style="text-transform:uppercase;width:8em"><button class="main" data-l="join">${esc(t("net.join"))}</button></div>`;
       }else if(s==="opening")lob.innerHTML=`<p class="note">${esc(t("net.opening"))}</p>`;
       else{
         const hst=L.isHost,list=hst?L.h.players.map(p=>({n:(p.bot?"🤖 ":"")+p.name,on:p.on,id:p.id,av:p.av})):L.names.map((n,i)=>({n,on:true,id:i,av:avIn(L.avs[i])}));
-        const ok=hst&&L.h.players.length>=cfg.min&&L.h.players.length<=cfg.max;
+        const ok=hst&&(cfg.fill||L.h.players.length>=cfg.min)&&L.h.players.length<=cfg.max;
         lob.innerHTML=`<div class="roomcode"><small>${esc(t("net.code"))}</small><b>${esc(L.code)}</b></div>
           ${hst?`<div class="row"><button class="main alt" data-l="copy">${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" data-l="share">${esc(t("room.share"))}</button>`:""}${A.qrBtn(L.h.link(),L.code)}${A.Social?A.Social.inviteBtn(cfg.id,L.code):""}</div>`:""}
           <h3 class="lh">${esc(t("room.lobby",{n:list.length}))} · ${esc(t("net.range",{a:cfg.min,b:cfg.max}))}</h3>
@@ -111,13 +119,15 @@
       A.store.set("joinName",nm);
       const k=+(($(cfg.id+"Bots")||{}).value||cfg.soloDef);A.store.set(cfg.id+"Bots",k);
       let seq=1;
-      const h={code:"",started:true,players:[{id:0,name:nm,local:true,on:true}],link:()=>"",close(){},
+      const h={code:"",started:true,players:[{id:0,name:nm,local:true,on:true,av:myAv()}],link:()=>"",close(){},
         send(p,m){if(p&&p.local)cfg.msg(m)},all(f){h.players.forEach(p=>{if(!p.bot)h.send(p,typeof f==="function"?f(p):f)})},
         addBot(n){const b={id:seq++,name:n,bot:true,on:true};h.players.push(b);return b},kick(){}};
       for(let i=1;i<=k;i++)h.addBot(botName(i));
       L.h=h;L.isHost=true;L.solo=true;L.me=0;L.state="open";L.err="";L.playing=true;draw();cfg.start(L);
     }
-    const botName=i=>t("net.bot",{n:i});
+    /* أسماء الروبوتات: شخصيات العزيمة */
+    const BOTS=[["أبو جاسم","Abu Jasim"],["أم علي","Um Ali"],["عمو فاضل","Uncle Fadhil"],["خالة زهرة","Aunt Zahra"],["أبو سمير","Abu Samir"],["حجي كاظم","Haji Kadhim"],["أم حيدر","Um Haider"],["عمو نوري","Uncle Nouri"],["خالة سعاد","Aunt Suad"],["أبو ليث","Abu Laith"],["عمو رزاق","Uncle Razzaq"]];
+    const botName=i=>{const b=BOTS[(i-1)%BOTS.length];return b[A.lang==="ar"?0:1]};
     function reset(err){
       L.playing=false;L.state=err?"err":"idle";L.err=err?(ERR[err]||"net.net"):"";
       try{L.h&&L.h.close()}catch(e){}try{L.j&&L.j.leave()}catch(e){}
@@ -132,7 +142,7 @@
         open:c=>{L.code=c;L.state="open";names();A.Social&&A.Social.roomOpen(cfg.id,c)},
         change:()=>{names();cfg.change&&cfg.change()},
         error:e=>reset(e),
-        action:(p,a)=>cfg.action(p,a),
+        action:act,
         local:m=>cfg.msg(m)
       });
     }
@@ -163,7 +173,9 @@
       else if(k==="leave")reset();
       else if(k==="copy"){A.copy(L.h.link(),b)}
       else if(k==="share")navigator.share({title:t("tab."+cfg.id),text:t("net.invite",{c:L.code}),url:L.h.link()}).catch(()=>{});
-      else if(k==="start"){L.h.started=true;L.playing=true;draw();cfg.start(L);names()}
+      else if(k==="start"){
+        if(cfg.fill)while(L.h.players.length<cfg.min)L.h.addBot(botName(L.h.players.length));   // الروبوت يكمل المقاعد الناقصة
+        L.h.started=true;L.playing=true;draw();cfg.start(L);names()}
       else if(b.dataset.kick!=null){const p=L.h.players.find(x=>x.id===+b.dataset.kick);if(p)L.h.kick(p)}
     });
     lob.addEventListener("change",e=>{cfg.optChange&&cfg.optChange(e)});

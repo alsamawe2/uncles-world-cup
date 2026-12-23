@@ -20,4 +20,5 @@ jobs:
       # أدوات الاختبار خارج package.json حتى لا تدخل في بناء التطبيق
       - run: npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.63.0 peer@1.0.2
       - run: npx playwright install --with-deps --only-shell chromium
+      - run: node tests/tarneeb.cjs
       - run: node tests/e2e.cjs all www

@@ -118,6 +118,7 @@
   A.initQuizRoom=function(){
     L=A.Lobby({id:"qz",box:"qz",min:2,max:12,solo:[1,2,3,4,5],soloDef:3,start,action:act,
       msg:m=>{
+        if(m.t==="v"&&m.v.ph==="end"&&m.v.me>=0&&(!V||V.ph!=="end"))setTimeout(A.flash,300,A.Stats.add("qz",{win:m.v.scores[m.v.me]>0&&m.v.scores[m.v.me]===Math.max(...m.v.scores),solo:L.solo}));
         if(m.t!=="v")return;
         const was=V;V=m.v;endAt=Date.now()+V.ms;
         if(V.ph==="r"&&(!was||was.ph!=="r")&&V.gain&&A.Voice&&A.Voice.chime)A.Voice.chime(V.gain[V.me]?"tick":"alert");

@@ -69,6 +69,21 @@
       o.connect(g);g.connect(ac.destination);o.start(t+d);o.stop(t+d+.16);
     });
   };
+  /* أصوات الطاولة: ورقة، حجر، دورك، تفاعل، فوز (كلها مولّدة، بلا ملفات) */
+  S.play=function(kind){
+    if(!S.cfg.fx||!ctx()||document.hidden)return;
+    const t=ac.currentTime+.01,v=.05+.16*S.cfg.vol;
+    const tone=(f,d,len,g0,type)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(g0,t+d+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d+len);o.connect(g);g.connect(ac.destination);o.start(t+d);o.stop(t+d+len+.02)};
+    if(kind==="card"||kind==="tile"){
+      const n=Math.floor(ac.sampleRate*(kind==="card"?.09:.045)),b=ac.createBuffer(1,n,ac.sampleRate),x=b.getChannelData(0);
+      for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+      const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type="bandpass";f.frequency.value=kind==="card"?2600:1100;f.Q.value=.8;g.gain.value=v*3;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t);
+      if(kind==="tile")tone(190,0,.08,v*1.2,"triangle");
+    }else if(kind==="turn"){tone(660,0,.16,v);tone(880,.11,.2,v)}
+    else if(kind==="pop")tone(520,0,.1,v*.8);
+    else if(kind==="win")[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.35,v,"triangle"));
+  };
   /* المتصفح يمنع التشغيل التلقائي: تبدأ الموسيقى مع أول لمسة */
   document.addEventListener("pointerdown",e=>{
     if(S.cfg.music&&!started)S.startMusic();
