@@ -35,7 +35,7 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Prepare web assets
-        run: npm run www
+        run: npm test && npm run www
 
       - name: Add Android platform
         run: npx cap add android
@@ -55,39 +55,47 @@ jobs:
           cat "$M"
           B=android/app/build.gradle
           sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" "$B"
-          sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" "$B"
+          sed -i "s/versionName \"[^\"]*\"/versionName \"1.1.${{ github.run_number }}\"/" "$B"
 
-      - name: Build debug APK (installable directly)
+      - name: Build release APK
         working-directory: android
-        run: ./gradlew --no-daemon assembleDebug
+        run: ./gradlew --no-daemon assembleRelease
 
       - name: Build release AAB (Google Play)
         if: env.HAS_KEYSTORE == 'true'
         working-directory: android
         run: ./gradlew --no-daemon bundleRelease
 
-      - name: Sign AAB with the upload key
-        if: env.HAS_KEYSTORE == 'true'
+      # التوقيع بالمفتاح الدائم من أسرار المستودع، فيتحدّث التطبيق فوق القديم.
+      # بدون الأسرار: مفتاح مؤقت لهذا البناء فقط (يجب حذف النسخة السابقة قبل التثبيت).
+      - name: Sign
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
-          AAB=android/app/build/outputs/bundle/release/app-release.aab
-          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
-            -keystore "$RUNNER_TEMP/upload.jks" -storepass "$KS_PASS" -keypass "${KEY_PASS:-$KS_PASS}" \
-            "$AAB" "$KS_ALIAS"
-          rm -f "$RUNNER_TEMP/upload.jks"
-
-      - name: Collect outputs
-        run: |
           mkdir out
-          cp android/app/build/outputs/apk/debug/app-debug.apk out/uncles-world-cup.apk
-          # AAB يُنشر فقط إذا كان موقّعًا بمفتاح الرفع (غير الموقّع لا يقبله Google Play)
-          if [ "$HAS_KEYSTORE" = "true" ]; then cp android/app/build/outputs/bundle/release/app-release.aab out/uncles-world-cup.aab; fi
-          ls -la out
+          KS="$RUNNER_TEMP/upload.jks"
+          if [ "$HAS_KEYSTORE" = "true" ]; then
+            echo "$KS_B64" | base64 -d > "$KS"
+          else
+            KS_PASS=$(openssl rand -hex 16); KS_ALIAS=temp; echo "::add-mask::$KS_PASS"
+            keytool -genkeypair -keystore "$KS" -storepass "$KS_PASS" -alias temp -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=temporary"
+            echo "::warning::No signing secrets: this APK uses a temporary key and cannot update an installed copy."
+          fi
+          export KS_PASS KEY_PASS="${KEY_PASS:-$KS_PASS}"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/zipalign" -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/a.apk"
+          "$BT/apksigner" sign --ks "$KS" --ks-key-alias "$KS_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
+            --out out/uncles-world-cup.apk "$RUNNER_TEMP/a.apk"
+          "$BT/apksigner" verify --print-certs out/uncles-world-cup.apk
+          if [ "$HAS_KEYSTORE" = "true" ]; then
+            cp android/app/build/outputs/bundle/release/app-release.aab out/uncles-world-cup.aab
+            jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore "$KS" -storepass:env KS_PASS -keypass:env KEY_PASS \
+              out/uncles-world-cup.aab "$KS_ALIAS"
+          fi
+          rm -f "$KS" "$RUNNER_TEMP/a.apk"; ls -la out
 
       - uses: actions/upload-artifact@v7
         with:

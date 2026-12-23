@@ -1,6 +1,11 @@
 /* أدوات مشتركة */
 window.App=window.App||{};
 (function(A){
+  const CAP=window.Capacitor;
+  A.native=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());   // داخل تطبيق أندرويد
+  /* رابط الدعوات: داخل التطبيق العنوان هو https://localhost فلا يصلح للمشاركة، فنستعمل رابط الموقع */
+  A.SITE="https://alsamawe2.github.io/uncles-world-cup/";
+  A.siteUrl=()=>A.native?A.SITE:location.origin+location.pathname;
   A.backHooks={};   // رجوع خطوة لكل لعبة (يملؤها كل ملف لعبة)
   A.$=id=>document.getElementById(id);
   A.esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -46,5 +51,11 @@ window.App=window.App||{};
   /* صورة بتحميل كسول + هيكل عظمي (skeleton) حتى تكتمل */
   A.img=(src,cls="",alt="")=>`<img class="${cls} skel" loading="lazy" decoding="async" width="256" height="256" alt="${A.esc(alt)}" src="${A.esc(src)}">`;
   document.addEventListener("load",e=>{const i=e.target;if(i&&i.tagName==="IMG")i.classList.remove("skel")},true);   // بدون onload مضمّن (متوافق مع CSP)
+  /* تحميل مكتبة عند الحاجة، مرة واحدة */
+  const LIBS={};
+  A.script=src=>LIBS[src]||(LIBS[src]=new Promise((ok,no)=>{
+    const s=document.createElement("script");s.src=src;
+    s.onload=()=>ok();s.onerror=()=>{delete LIBS[src];s.remove();no(new Error("lib"))};document.head.appendChild(s);
+  }));
   A.ico=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 })(window.App);

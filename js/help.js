@@ -1,0 +1,47 @@
+/* «كيف نلعب»: شرح مختصر لكل لعبة — سطر لكل خطوة [عربي, English, Español] */
+(function(A){
+  const {esc}=A;
+  A.addT({"help.h":["كيف نلعب","How to play","Cómo se juega"]});
+  const H={
+    quiz:[["اختاروا تصنيفًا أو «الكل»، واضغطوا «سؤال جديد».","Pick a category or “All”, then tap “New question”.","Elijan una categoría o «Todas» y toquen «Nueva pregunta»."],
+      ["«مقدّم»: واحد يقرأ والبقية يجاوبون، وبعدها يكشف الجواب.","“Quizmaster”: one person reads, the rest answer, then reveal.","«Presentador»: uno lee, los demás responden y luego se revela."],
+      ["«اختيارات ووقت»: أربع خيارات و20 ثانية.","“Choices & timer”: four options and 20 seconds.","«Opciones y tiempo»: cuatro opciones y 20 segundos."],
+      ["أضيفوا أسماءكم تحت، واختاروا من أجاب. السهل نقطة، والمتوسط نقطتان، والصعب 3.","Add your names below and pick who got it. Easy 1, medium 2, hard 3 points.","Añadan sus nombres abajo y elijan quién acertó. Fácil 1, media 2, difícil 3."]],
+    guess:[["«تلميحات»: يظهر تلميح واحد كل مرة. كلما خمّنتم أبكر زادت النقاط.","“Clues”: one clue at a time. Guess earlier for more points.","«Pistas»: una pista cada vez. Cuanto antes acierten, más puntos."],
+      ["«20 سؤال»: لاعب يفكر بشخصية ويكتب اسمها سرًّا.","“20 Questions”: one player secretly enters a character.","«20 preguntas»: un jugador escribe un personaje en secreto."],
+      ["البقية يسألون أسئلة جوابها نعم أو لا أو ربما، حتى 20 سؤالًا.","Others ask up to 20 yes / no / maybe questions.","Los demás hacen hasta 20 preguntas de sí, no o quizá."]],
+    said:[["«من القائل»: اقرؤوا العبارة أو البيت وخمّنوا صاحبه.","“Who said it”: read the line and guess who said it.","«¿Quién lo dijo?»: lean la frase y adivinen el autor."],
+      ["«أكمل البيت»: يظهر الشطر الأول، وعليكم الشطر الثاني.","“Finish the verse”: you see the first half, recite the second.","«Completa el verso»: ven la primera mitad y dicen la segunda."],
+      ["اكشفوا الجواب واختاروا من أجاب لينال نقطة.","Reveal, then pick who answered to give a point.","Revelen y elijan quién acertó para darle un punto."]],
+    pic:[["تظهر صورة شخصية مشهورة، وأول من يعرفها يأخذ نقطة.","A famous person's picture appears; first to name them scores.","Aparece la foto de un famoso; quien lo reconozca primero gana un punto."],
+      ["«صوري»: أضيفوا صور أقاربكم وأصدقائكم. تبقى على جهازكم فقط.","“My pictures”: add photos of friends and family. They stay on your device.","«Mis fotos»: añadan fotos de amigos y familia. Se quedan en su dispositivo."]],
+    salfa:[["مرّروا الموبايل: كل لاعب يشوف السالفة، إلا «برّه السالفة».","Pass the phone: everyone sees the topic except the outsider.","Pasen el móvil: todos ven el tema menos el infiltrado."],
+      ["اسألوا بعضكم أسئلة عن السالفة بدون ما تفضحوها.","Ask each other about the topic without giving it away.","Háganse preguntas sobre el tema sin delatarlo."],
+      ["صوّتوا على من تشكون به. وإذا انكشف، له فرصة يخمّن السالفة.","Vote on who you suspect. If caught, they may guess the topic.","Voten al sospechoso. Si lo descubren, puede adivinar el tema."]],
+    mafia:[["وزّعوا البطاقات بالسر: مافيا ضد أهل المدينة. ومرّروا الموبايل بترتيب الأسماء، أو العبوا بغرفة وكل واحد من جهازه.","Deal secret cards: mafia vs town. Pass the phone in name order, or use a room with one phone each.","Repartan cartas secretas: mafia contra pueblo. Pasen el móvil en orden o usen una sala."],
+      ["بالليل الكل يغمض، والمذيع ينادي كل دور ليختار.","At night everyone closes their eyes and the announcer calls each role.","De noche todos cierran los ojos y el presentador llama a cada rol."],
+      ["بالنهار تناقشوا وصوّتوا على إخراج واحد. التعادل لا يُخرج أحدًا.","By day, discuss and vote someone out. A tie removes nobody.","De día debatan y voten para expulsar. Un empate no expulsa a nadie."],
+      ["تفوز المدينة إذا خرجت كل المافيا، وتفوز المافيا إذا تساوى عددهم مع البقية.","Town wins when all mafia are out; mafia wins when they equal the rest.","El pueblo gana si no queda mafia; la mafia gana si iguala al resto."],
+      ["المهرّج يفوز وحده إذا صوّتّم على إخراجه.","The Jester wins alone if you vote them out.","El Bufón gana solo si lo expulsan por votación."]],
+    qz:[["نفس السؤال يظهر على كل الأجهزة، وكل واحد يجاوب من موبايله.","Everyone sees the same question and answers on their own phone.","Todos ven la misma pregunta y responden en su móvil."],
+      ["النقاط حسب الصعوبة (100 إلى 300)، ومكافأة سرعة حتى 100.","Points depend on difficulty (100–300) plus up to 100 for speed.","Los puntos dependen de la dificultad (100–300) más hasta 100 por rapidez."]],
+    azm:[["اسحب على الشاشة للمشي. خذ مكوّنًا من محل وحطه بالقدر قبل ما يخلص الوقت.","Drag to walk. Take an ingredient from a shop to the pot before time runs out.","Arrastra para caminar. Lleva ingredientes de las tiendas a la olla antes de que acabe el tiempo."],
+      ["بينكم طفيلي يرشّ الملح ويطفّي الكهرباء.","A gate-crasher among you salts the pot and cuts the power.","Un colado sala la olla y corta la luz."],
+      ["كل رشّة ملح تترك أثرًا: أسماء من كانوا يمّ القدر.","Every salting leaves a trail: who was near the pot.","Cada vez que salan queda un rastro: quién estaba cerca."],
+      ["اجمعوا المجلس وصوّتوا على من تشكون به ليروح لبيته.","Call the majlis and vote to send a suspect home.","Convoquen la asamblea y voten para mandar a casa a un sospechoso."]],
+    dom:[["حط حجرًا يطابق أحد طرفي السلسلة. الأحجار الممكنة لونها أخضر.","Play a tile that matches either end. Playable tiles are outlined green.","Juega una ficha que coincida con un extremo. Las jugables van en verde."],
+      ["إذا ما عندك حجر مناسب اسحب، وإذا خلص المخزون مرّر.","No match? Draw. If the stock is empty, pass.","¿No tienes? Roba. Si no quedan, pasa."],
+      ["أول من يخلص أحجاره يأخذ مجموع نقاط البقية. والفائز من يوصل للهدف أولًا.","First to go out scores everyone else's pips. First to the target wins.","Quien se queda sin fichas suma los puntos de los demás. Gana el primero en llegar a la meta."]],
+    kon:[["بدورك اسحب ورقة من الكومة أو خذ المرمية، وبعدها ارمِ ورقة.","On your turn draw from the deck or take the discard, then discard one.","En tu turno roba del mazo o toma el descarte, y luego descarta una."],
+      ["كوّن مجموعات: 3 أو 4 أوراق بنفس الرقم، أو سلسلة متتالية بنفس الشكل.","Make sets of 3–4 equal ranks, or runs in the same suit.","Forma grupos de 3–4 iguales o escaleras del mismo palo."],
+      ["أول نزول لازم مجموعه 51 أو أكثر. وبعده تگدر تركّب على مجموعات البقية.","Your first meld must total 51+. After that you can add to any meld.","La primera bajada debe sumar 51 o más. Después puedes añadir a cualquier grupo."],
+      ["إذا أخذت الورقة المرمية لازم تستخدمها بنفس الدور.","If you take the discard you must use it that same turn.","Si tomas el descarte debes usarlo en ese turno."],
+      ["أول من يخلص ورقه يفوز، والبقية تنحسب عليهم قيمة أوراقهم. الأقل نقاطًا أفضل.","First to empty their hand wins; the rest score their cards. Fewer points is better.","Gana quien se queda sin cartas; el resto suma las suyas. Menos puntos es mejor."]]
+  };
+  A.hasHelp=id=>!!H[id];
+  A.help=id=>{
+    if(!H[id])return;
+    const i=["ar","en","es"].indexOf(A.lang);
+    A.sheet(A.t("help.h")+": "+A.t("tab."+id),`<ol class="helpl">${H[id].map(r=>`<li>${esc(r[i])}</li>`).join("")}</ol>`);
+  };
+})(window.App);

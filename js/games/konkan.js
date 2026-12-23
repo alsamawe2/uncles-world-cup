@@ -111,6 +111,7 @@
     if(S.must!=null&&h.includes(S.must)){h.splice(h.indexOf(S.must),1);S.pile.push(S.must);S.must=null;S.phase="draw"}
     if(S.phase==="draw"){if(!S.deck.length){const top=S.pile.pop();S.deck=A.shuf(S.pile);S.pile=top!=null?[top]:[]}if(S.deck.length)h.push(S.deck.pop())}
     const x=h[h.length-1];h.splice(h.length-1,1);S.pile.push(x);S.last={k:"throw",who:i,c:x};
+    if(!h.length){finish(i);return}
     S.turn=(S.turn+1)%S.n;S.phase="draw";S.must=null;S.laid=0;
   }
   /* ===== الروبوت =====

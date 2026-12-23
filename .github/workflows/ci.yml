@@ -1,0 +1,23 @@
+name: Tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test && npm run www
+      # أدوات الاختبار خارج package.json حتى لا تدخل في بناء التطبيق
+      - run: npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.63.0 peer@1.0.2
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: node tests/e2e.cjs all www

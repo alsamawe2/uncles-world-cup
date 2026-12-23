@@ -20,6 +20,7 @@
       ||`<li class="empty">${esc(A.t("players.empty"))}</li>`;
     $("who").innerHTML=S.players.map((p,i)=>`<button class="chip" data-w="${i}">${esc(p.n)}</button>`).join("")+`<button class="chip" data-w="x">${esc(A.t("award.none"))}</button>`;
     if(S.open&&!S.awarded&&S.players.length)A.show("award",true);
+    A.show("pzero",S.players.some(p=>p.s>0));
     A.store.set("players",S.players);
   }
   S.render=render;
@@ -28,6 +29,7 @@
     S.players=A.store.get("players",[]);
     $("addp").onclick=add;
     $("pn").onkeydown=e=>{if(e.key==="Enter")add()};
+    $("pzero").onclick=()=>{S.players.forEach(p=>p.s=0);render()};
     $("plist").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.players.splice(+b.dataset.r,1);render()};
     $("who").onclick=e=>{
       const b=e.target.closest("button");if(!b)return;

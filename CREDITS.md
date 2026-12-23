@@ -387,3 +387,7 @@
 |ملحم بركات|img/figs/melhembarakat.webp|CC BY-SA 3.0|listenarabic.com|
 |ماجدة الرومي|img/figs/majidaelroumi.webp|CC BY 3.0|Said Abdullah Al-Obaidli|
 |نانسي عجرم|img/figs/nancyajram.webp|CC BY 2.0|Diana Farroukh|
+
+## الخطوط والمكتبات
+- Tajawal و Reem Kufi — SIL Open Font License 1.1 (`fonts/LICENSE.txt`)
+- PeerJS (MIT) · supabase-js (MIT) · qrcode-generator (MIT, Kazuhiko Arase)
