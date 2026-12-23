@@ -55,7 +55,7 @@ jobs:
           cat "$M"
           B=android/app/build.gradle
           sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" "$B"
-          sed -i "s/versionName \"[^\"]*\"/versionName \"1.1.${{ github.run_number }}\"/" "$B"
+          sed -i "s/versionName \"[^\"]*\"/versionName \"1.2.${{ github.run_number }}\"/" "$B"
 
       - name: Build release APK
         working-directory: android

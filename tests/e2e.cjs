@@ -1,10 +1,10 @@
-/* node tests/e2e.cjs [ui|rooms|pwa|social|all] [مجلد]
+/* node tests/e2e.cjs [ui|rooms|table|pwa|social|all] [مجلد]
    اختبار كامل بمتصفح حقيقي: كل الشاشات، الغرف، الرجوع بعد الانقطاع، الطرد، والعمل بلا إنترنت */
 const {chromium}=require("playwright"),serve=require("./serve.cjs"),path=require("path");
 const PART=process.argv[2]||"all",ROOT=path.resolve(process.argv[3]||path.join(__dirname,"..")),PP=9200+process.pid%500,SHOT=process.env.SHOTS;
 let bad=0;const ok=(c,m)=>{console.log(c?"✓":"✗",m);if(!c)bad++};
 const T=s=>String(s).replace(/\s+/g," ").trim();
-const SCREENS=["home","quiz","guess","said","pic","salfa","mafia","qz","azm","dom","kon","privacy","acct"];
+const SCREENS=["home","quiz","guess","said","pic","salfa","mafia","qz","azm","dom","kon","tar","privacy","acct"];
 (async()=>{
   const srv=await serve(ROOT,PP),Q=`?peerhost=127.0.0.1&peerport=${PP}&peersecure=0`;
   const b=await chromium.launch({args:["--allow-loopback-in-peer-connection","--disable-features=WebRtcHideLocalIpsWithMdns"]});
@@ -119,6 +119,36 @@ const SCREENS=["home","quiz","guess","said","pic","salfa","mafia","qz","azm","do
   ok(await V.evaluate(()=>document.documentElement.dataset.v)==="A"&&await V.isVisible("#mafia"),"update never interrupts a game");
   await V.click(".updbar button");await at("B");ok(true,"update applied on tap");
   await V.evaluate(()=>App.go("home"));srv.ver="C";await upd();await at("C");ok(true,"home screen updates by itself");
+  });
+  /* ---- الطاولة: طرنيب بغرفة، تفاعلات، انقطاع، ومقاسات ---- */
+  await run("table",async()=>{
+    const [H,J]=await Promise.all([mk("th"),mk("tj",{viewport:{width:320,height:600}})]);
+    await H.evaluate(()=>App.go("tar"));await H.fill("#tarName","علي");await H.click("#tar [data-l=host]");await H.waitForSelector("#tar .roomcode b");
+    const c=T(await H.textContent("#tar .roomcode b"));
+    await J.evaluate(()=>{App.setLang("en");App.go("tar")});await J.fill("#tarName","Sara");await J.fill("#tarCode",c);await J.click("#tar [data-l=join]");
+    await H.waitForFunction(()=>document.querySelectorAll("#tar .mall li").length===2);await H.click("#tar [data-l=start]");
+    await Promise.all([H,J].map(p=>p.waitForSelector("#tar .tseat>>nth=3")));
+    ok(await J.locator("#tar .bot").count()===2&&await J.locator("#tar .khand .kc").count()===13,"bots fill empty seats, 13 cards each");
+    ok(await H.evaluate(()=>{const v=App.lobbies.tar.h.players[1].last.v,o=new Set(App.tar.state().hands.filter((_,i)=>i!==1).flat());return v.hand.length===13&&!("hands" in v)&&!v.hand.some(c=>o.has(c))}),"other hands are not sent");
+    await J.click(".treact");await J.click('[data-r="9"]');await H.waitForSelector(".bub");ok(/عاشت/.test(await H.textContent(".bub")),"reaction shown in each player's language");
+    const fit=p=>p.evaluate(()=>{const r=document.querySelector(".tb").getBoundingClientRect(),k=[...document.querySelectorAll(".khand .kc")].every(x=>{const q=x.getBoundingClientRect();return q.left>=0&&q.right<=innerWidth+1&&x.parentNode.getBoundingClientRect().width>=30});return k&&document.documentElement.scrollWidth<=innerWidth});
+    ok(await fit(H)&&await fit(J),"table and hand fit 360 and 320 px");
+    /* اللعب: كل طرف يتصرف بنفسه حتى نهاية الجولة */
+    const play=p=>p.evaluate(()=>{const q=s=>document.querySelector("#tar "+s);const a=q('[data-s="0"]')||q('.tbids [data-b="7"]:not(:disabled)')||q('.tbids [data-b="0"]')||q(".khand .kc.ok");if(a)a.click()});
+    await H.waitForFunction(()=>App.tar.state().phase==="play"||App.tar.state().turn<2,null,{timeout:15000});
+    for(let i=0;i<400&&await H.evaluate(()=>!App.tar.state().over);i++){await play(H);await play(J);if(i===12)await J.evaluate(()=>{App.tarFast=true});await H.evaluate(()=>{App.tarFast=true});await H.waitForTimeout(90)}
+    await J.waitForSelector("#tar .tover:not(.hide) h2");ok(/XP/.test(await J.textContent("#tar .tcard")),"full round played over the network");
+    ok(await J.evaluate(()=>App.store.get("stats",{}).g.tar[0])===1&&await H.evaluate(()=>App.store.get("stats",{}).g.tar[0])===1,"round counted once on each phone");
+    /* انقطاع لاعب: يُلعب عنه بعد 8 ثوانٍ */
+    await H.click('#tar [data-d="next"]');await H.waitForFunction(()=>!App.tar.state().over);await J.close();
+    const q0=await H.evaluate(()=>{const s=App.tar.state();s.turn=1;s.seq++;s.phase="bid";s.bids=[null,null,null,null];s.high=null;App.lobbies.tar.h.players[1].conn.close();return s.bids[1]});
+    await H.waitForFunction(()=>App.lobbies.tar.h.players[1].on===false);
+    await H.waitForFunction(()=>{const s=App.tar.state();return s.bids[1]!==null||s.round>2||s.phase!=="bid"},null,{timeout:14000});
+    ok(q0===null&&await H.evaluate(()=>{const s=App.tar.state();return s.bids[1]!==null||s.round>2||s.phase!=="bid"}),"absent player's turn is played automatically");
+    /* سلسلة الدومينو: لا تتراكب الأحجار بأي طول */
+    const over=await H.evaluate(()=>{let bad=0;for(const [W,Hh] of [[230,300],[300,260],[700,300]])for(let n=1;n<=28;n++){const c=[...Array(n)].map((_,i)=>i%5===2?[i%7,i%7]:[i%7,(i+1)%7]),s=App.domSnake(c,W,Hh),R=s.out.map(o=>[o.x,o.y,o.x+(o.v?1:2),o.y+(o.v?2:1)]);
+      for(let a=0;a<n;a++){for(let b=a+1;b<n;b++)if(R[a][0]<R[b][2]-.01&&R[b][0]<R[a][2]-.01&&R[a][1]<R[b][3]-.01&&R[b][1]<R[a][3]-.01)bad++;if(s.ox+R[a][0]*s.k<-1||s.ox+R[a][2]*s.k>W+1)bad++}}return bad});
+    ok(over===0,"domino chain never overlaps or leaves the board "+over);
   });
   /* ---- الحساب والدعوات (خادم وهمي) ---- */
   await run("social",async()=>{
