@@ -15,6 +15,13 @@
   const S=A.Social={on:false,me:null,user:null,friends:[],reqIn:[],reqOut:[],clans:[],invites:[],open:null,err:"",busy:false};
   let sb=null,sbP=null,chan=null,tick=null,pend=null;
 
+  A.addT({
+    "acc.week":["ترتيب الأسبوع","This week's ranking","Clasificación semanal"],
+    "acc.weekNone":["ماكو نتائج هذا الأسبوع بعد. العب جولة وتظهر هنا.","No results yet this week. Play a round to appear here.","Aún no hay resultados esta semana. Juega una ronda para aparecer."],
+    "acc.weekHint":["يبدأ من جديد كل سبت. الفوز 30 نقطة والمشاركة 10، والضعف بالغرف الأونلاين.","Resets every Saturday. A win is 30 XP, taking part 10, doubled in online rooms.","Se reinicia cada sábado. Ganar da 30 XP, participar 10, y el doble en salas en línea."],
+    "acc.lastWeek":["بطل الأسبوع الماضي: {n} ({x} XP)","Last week's champion: {n} ({x} XP)","Campeón de la semana pasada: {n} ({x} XP)"],
+    "acc.wl":["{w} فوز من {p}","{w} wins of {p}","{w} de {p} ganadas"]
+  });
   A.avOk=u=>typeof u==="string"&&AV_OK.test(u);
   /* صورة اللاعب أو الحرف الأول من اسمه */
   A.avatar=(u,name,cls="av")=>A.avOk(u)?`<img class="${cls}" src="${esc(u)}" alt="" referrerpolicy="no-referrer">`:`<span class="${cls} avl">${esc((String(name||"?").trim()[0]||"?").toUpperCase())}</span>`;
@@ -67,15 +74,47 @@
     S.user=u;S.on=!!u;
     if(chan){try{sb.removeChannel(chan)}catch(e){}chan=null}
     clearInterval(tick);tick=null;
-    if(!u){S.me=null;S.friends=[];S.reqIn=[];S.reqOut=[];S.clans=[];S.invites=[];headBtn();render();return}
+    if(!u){S.me=null;S.friends=[];S.reqIn=[];S.reqOut=[];S.clans=[];S.invites=[];S.board=[];headBtn();render();return}
     A.store.set("sbOn",1);
     /* إزالة ?code= من العنوان بعد الدخول على الويب */
     try{const q=new URLSearchParams(location.search);if(q.has("code")){q.delete("code");history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash)}}catch(e){}
     await loadAll();
+    await syncStats();
     live();
     touch();tick=setInterval(()=>{if(!document.hidden)touch()},60000);
     const pc=A.store.get("pendClan","");if(pc){A.store.set("pendClan","");clanJoin(pc)}
     recentInvites();
+  }
+  /* المستوى يُحفظ بالحساب. إحصائيات الجهاز تُدمج إذا كانت لهذا الحساب أو لضيف، ولا تنتقل من حساب إلى آخر */
+  async function syncStats(){
+    const uid=S.user&&S.user.id;if(!uid)return;
+    const {data,error}=await sb.from("progress").select("stats").eq("user_id",uid).limit(1);
+    if(error||!S.user||S.user.id!==uid)return;
+    const own=A.store.get("statsOwner",null);
+    A.Stats.merge(data&&data[0]&&data[0].stats,!own||own===uid);
+    A.store.set("statsOwner",uid);saveStats();
+  }
+  const saveStats=()=>S.user&&A.store.get("statsOwner",null)===S.user.id&&sb.from("progress").upsert({user_id:S.user.id,stats:A.Stats.raw()}).then(()=>{},()=>{});
+  /* نهاية جولة: نقاط الأسبوع يحسبها الخادم */
+  S.result=(game,x)=>{
+    if(!S.on||!sb)return;
+    saveStats();
+    sb.rpc("add_result",{g:game,win:!!x.win,solo:!!x.solo}).then(loadBoard,()=>{});
+  };
+  async function loadBoard(){
+    if(!S.user)return;
+    try{const {data,error}=await sb.rpc("board");if(!error){S.board=Array.isArray(data)?data:[];render()}}catch(e){}
+  }
+  /* ترتيب الأسبوع بين الأصدقاء أو داخل كلان */
+  function boardHtml(){
+    const k=S.clans.some(c=>c.id===S.bsel)?S.bsel:"",cl=S.clans.find(c=>c.id===k),ps=cl?cl.members:[S.me,...S.friends].filter(Boolean);
+    const at=(id,cur)=>(S.board||[]).find(r=>r.user_id===id&&!!r.cur===cur);
+    const rows=ps.map(p=>({p,r:at(p.id,true)})).filter(x=>x.r).sort((a,b)=>b.r.xp-a.r.xp||b.r.wins-a.r.wins);
+    const old=ps.map(p=>({p,r:at(p.id,false)})).filter(x=>x.r).sort((a,b)=>b.r.xp-a.r.xp)[0];
+    return `<h2>${esc(t("acc.week"))}</h2>${S.clans.length?`<div class="chips wrap">${[["",t("acc.friends")],...S.clans.map(c=>[c.id,c.name])].map(([i,n])=>`<button class="chip" data-a="board" data-id="${esc(i)}" aria-pressed="${i===k}">${esc(n)}</button>`).join("")}</div>`:""}
+      ${old?`<p class="note">👑 ${esc(t("acc.lastWeek",{n:old.p.name,x:+old.r.xp}))}</p>`:""}
+      ${rows.length?`<ol class="wboard">${rows.map(({p,r},i)=>`<li class="mrow${p.id===S.user.id?" me":""}"><b class="rk">${["🥇","🥈","🥉"][i]||i+1}</b><span class="who">${A.avatar(p.avatar,p.name)}${esc(p.name)}</span><small>${esc(t("acc.wl",{w:+r.wins,p:+r.plays}))}</small><b dir="ltr">${+r.xp} XP</b></li>`).join("")}</ol>`:`<p class="note">${esc(t("acc.weekNone"))}</p>`}
+      <p class="lh">${esc(t("acc.weekHint"))}</p>`;
   }
   const touch=()=>sb.rpc("touch").then(()=>{},()=>{});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.on){touch();loadAll()}});
@@ -101,7 +140,7 @@
     S.reqIn=fr.filter(x=>x.status==="pending"&&x.b===uid).map(x=>P[x.a]).filter(Boolean);
     S.reqOut=fr.filter(x=>x.status==="pending"&&x.a===uid).map(x=>P[x.b]).filter(Boolean);
     S.clans=(c.data||[]).map(k=>({id:k.id,name:k.name,code:k.code,owner:k.owner,members:(k.clan_members||[]).map(m=>P[m.user_id]).filter(Boolean).sort((a,b)=>onl(b)-onl(a))})).sort((a,b)=>a.name.localeCompare(b.name));
-    S.err="";headBtn();render();
+    S.err="";headBtn();render();loadBoard();
   }
   const onl=p=>p&&Date.now()-new Date(p.last_seen).getTime()<ONLINE_MS?1:0;
 
@@ -247,6 +286,7 @@
       </div>
       ${S.err?`<p class="note err">${esc(S.err)}</p>`:S.note?`<p class="note">${esc(S.note)}</p>`:""}
       ${inv}
+      ${boardHtml()}
       <h2>${esc(t("acc.clans"))}</h2>
       ${S.clans.length?`<ul class="slist">${S.clans.map(c=>`<li><button class="clanrow" data-a="clan" data-id="${c.id}" aria-expanded="${c.id===S.open}"><b>${esc(c.name)}</b><small>${esc(t("acc.members",{n:c.members.length,o:c.members.filter(onl).length}))}</small></button>
         ${c.id===S.open?`<div class="clanbox">
@@ -315,6 +355,7 @@
       else if(a==="fplay"){S.fopen=S.fopen===b.dataset.u?null:b.dataset.u;render()}
       else if(a==="mkClan"){const n=$("clanName").value.trim();if(!n)return;const id=await rpc("clan_create",{n});if(id){S.open=id;loadAll()}}
       else if(a==="joinClan")clanJoin($("clanCode").value);
+      else if(a==="board"){S.bsel=b.dataset.id;render()}
       else if(a==="clan"){S.open=S.open===b.dataset.id?null:b.dataset.id;render()}
       else if(a==="clanLink"){const u=clanLink(b.dataset.code);if(navigator.share)navigator.share({title:t("acc.clanShare"),url:u}).catch(()=>{});else A.copy(u,b)}
       else if(a==="leave"){if(confirm(t("acc.leaveQ"))&&await rpc("clan_leave",{c:b.dataset.id})!==undefined){S.open=null;loadAll()}}
