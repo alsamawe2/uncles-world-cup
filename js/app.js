@@ -5,7 +5,7 @@
   const {$}=A;
   /* الألعاب: [المعرّف، الأيقونة، اللون] — لإضافة لعبة أضف سطرًا هنا وملفها في js/games */
   const LOCAL=[["quiz","quiz","#4b5fd6"],["guess","guess","#0e7a7f"],["said","said","#8a4fc0"],["pic","pic","#b84f26"],["salfa","salfa","#2f7f5a"],["mafia","mafia","#a8404a"]];
-  const ONLINE=[["qz","buzz","#2a6f9e"],["azm","pot","#a35a22"],["dom","domino","#6a5a3a"],["kon","cards","#2f7f45"],["tar","spade","#7a3b6b"]];
+  const ONLINE=[["qz","buzz","#2a6f9e"],["azm","pot","#a35a22"],["dom","domino","#6a5a3a"],["kon","cards","#2f7f45"],["tar","spade","#7a3b6b"],["trx","crown","#8a5a14"]];
   const ONLY={said:"ar"};
   const NET=ONLINE.map(g=>g[0]),TABS=[...LOCAL,...ONLINE].map(g=>g[0]).concat("privacy","acct");
   /* زر/إيماءة الرجوع: كل لعبة تسجّل دالة تتراجع خطوة وتعيد true إن عالجتها */
@@ -56,7 +56,7 @@
   $("tiles").innerHTML=LOCAL.map(tile).join("");$("tilesNet").innerHTML=ONLINE.map(tile).join("");
   A.Score.init();A.initSfx();
   A.applyI18n();
-  A.initQuiz();A.initGuess();A.initSaid();A.initPic();A.initSalfa();A.initMafia();A.initQuizRoom();A.initFeast();A.initDomino();A.initKonkan();A.initTarneeb();A.Stats.badge();
+  A.initQuiz();A.initGuess();A.initSaid();A.initPic();A.initSalfa();A.initMafia();A.initQuizRoom();A.initFeast();A.initDomino();A.initKonkan();A.initTarneeb();A.initTrix();A.Stats.badge();
   A.go=t=>A.closeSheet(()=>{if(t!==cur)go(t)});
   A.Social.init();
   $("acctBtn").onclick=()=>go("acct");

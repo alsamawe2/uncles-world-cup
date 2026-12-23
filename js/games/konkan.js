@@ -185,7 +185,7 @@
   function botTurn(){
     clearTimeout(bt);
     if(!S||S.over||!isBot(S.turn))return;
-    bt=setTimeout(()=>{if(S&&!S.over&&isBot(S.turn)){botStep(S.turn);push()}},700+A.rnd(600));
+    bt=setTimeout(()=>{if(S&&!S.over&&isBot(S.turn)){if(S.phase==="draw"&&A.botSlip())autoTurn();else botStep(S.turn);push()}},700+A.rnd(600));
   }
   function push(){
     if(!S||!L.h)return;
@@ -279,7 +279,7 @@
     mark=k||mark;render();if(fin&&w)TB.win();
   }
   A.initKonkan=function(){
-    L=A.Lobby({id:"kon",box:"kon",min:2,max:4,solo:[1,2,3],soloDef:2,
+    L=A.Lobby({lvl:true,id:"kon",box:"kon",min:2,max:4,solo:[1,2,3],soloDef:2,
       start:l=>start(l),action:(p,a)=>act(p,a),
       msg:onMsg,
       stop:()=>{clearTimeout(bt);clock.stop();S=null;V=null;sel.clear();stage=[];mark="";TB.reset()},

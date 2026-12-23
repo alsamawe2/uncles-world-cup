@@ -4,7 +4,7 @@ const {chromium}=require("playwright"),serve=require("./serve.cjs"),path=require
 const PART=process.argv[2]||"all",ROOT=path.resolve(process.argv[3]||path.join(__dirname,"..")),PP=9200+process.pid%500,SHOT=process.env.SHOTS;
 let bad=0;const ok=(c,m)=>{console.log(c?"✓":"✗",m);if(!c)bad++};
 const T=s=>String(s).replace(/\s+/g," ").trim();
-const SCREENS=["home","quiz","guess","said","pic","salfa","mafia","qz","azm","dom","kon","tar","privacy","acct"];
+const SCREENS=["home","quiz","guess","said","pic","salfa","mafia","qz","azm","dom","kon","tar","trx","privacy","acct"];
 (async()=>{
   const srv=await serve(ROOT,PP),Q=`?peerhost=127.0.0.1&peerport=${PP}&peersecure=0`;
   const b=await chromium.launch({args:["--allow-loopback-in-peer-connection","--disable-features=WebRtcHideLocalIpsWithMdns"]});
@@ -145,6 +145,24 @@ const SCREENS=["home","quiz","guess","said","pic","salfa","mafia","qz","azm","do
     await H.waitForFunction(()=>App.lobbies.tar.h.players[1].on===false);
     await H.waitForFunction(()=>{const s=App.tar.state();return s.bids[1]!==null||s.round>2||s.phase!=="bid"},null,{timeout:14000});
     ok(q0===null&&await H.evaluate(()=>{const s=App.tar.state();return s.bids[1]!==null||s.round>2||s.phase!=="bid"}),"absent player's turn is played automatically");
+    /* التركس بين جهازين: جولتان تشملان لعبة التركس نفسها */
+    const [X,Y]=await Promise.all([mk("xh",{viewport:{width:320,height:600}}),mk("xj")]);
+    await X.evaluate(()=>{App.store.set("trxLen",1);App.go("trx")});await X.fill("#trxName","علي");await X.click("#trx [data-l=host]");await X.waitForSelector("#trx .roomcode b");
+    const xc=T(await X.textContent("#trx .roomcode b"));
+    ok(await X.locator("#trx [data-lvl]").count()===1,"bot level offered in the room");
+    await Y.evaluate(()=>App.go("trx"));await Y.fill("#trxName","سارة");await Y.fill("#trxCode",xc);await Y.click("#trx [data-l=join]");
+    await X.waitForFunction(()=>document.querySelectorAll("#trx .mall li").length===2);await X.click("#trx [data-l=start]");
+    await Promise.all([X,Y].map(p=>p.waitForSelector("#trx .tseat>>nth=3")));
+    await X.evaluate(()=>{App.tarFast=true;const s=App.trx.state();s.king=s.turn=1;s.seq++;App.trx.push()});
+    await Y.click('[data-g="4"]');await X.waitForSelector("#trx .tboard");
+    const px=p=>p.evaluate(()=>{const a=document.querySelector("#trx .tgames button:not(:disabled)")||document.querySelector("#trx .khand .kc.ok");if(a)a.click()});
+    let fits=true;
+    for(let i=0;i<500&&await X.evaluate(()=>!App.trx.state().over);i++){await px(X);await px(Y);await X.waitForTimeout(70);
+      if(i%15===5)fits=fits&&await X.evaluate(()=>{const c=document.querySelector("#trx .tcenter").getBoundingClientRect();return[...document.querySelectorAll("#trx .tcol .kc:not([data-new])")].every(k=>{const r=k.getBoundingClientRect();return r.top>=c.top-3&&r.bottom<=c.bottom+3&&r.left>=c.left-3&&r.right<=c.right+3})&&document.documentElement.scrollWidth<=innerWidth})}
+    await Y.waitForSelector("#trx .tover:not(.hide) .ksc");
+    ok(await X.evaluate(()=>App.trx.state().over.pts.slice().sort((a,b)=>a-b).join()==="50,100,150,200"),"trix deal played over the network");await X.evaluate(()=>{const s=App.trx.state();s.over=null;s.game=4;s.phase="play";s.board=[[2,14],[2,14],[2,14],[2,14]];s.turn=0;s.hands[0]=[5];App.trx.push()});await X.screenshot({path:(process.env.SHOTS||require("os").tmpdir())+"/trix320.png"});
+    ok(fits,"trix board stays inside the table at 320 px");
+    await Promise.all([X.close(),Y.close()]);
     /* سلسلة الدومينو: لا تتراكب الأحجار بأي طول */
     const over=await H.evaluate(()=>{let bad=0;for(const [W,Hh] of [[230,300],[300,260],[700,300]])for(let n=1;n<=28;n++){const c=[...Array(n)].map((_,i)=>i%5===2?[i%7,i%7]:[i%7,(i+1)%7]),s=App.domSnake(c,W,Hh),R=s.out.map(o=>[o.x,o.y,o.x+(o.v?1:2),o.y+(o.v?2:1)]);
       for(let a=0;a<n;a++){for(let b=a+1;b<n;b++)if(R[a][0]<R[b][2]-.01&&R[b][0]<R[a][2]-.01&&R[a][1]<R[b][3]-.01&&R[b][1]<R[a][3]-.01)bad++;if(s.ox+R[a][0]*s.k<-1||s.ox+R[a][2]*s.k>W+1)bad++}}return bad});

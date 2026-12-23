@@ -46,7 +46,7 @@
     const now=Date.now(),d=A.content().questions[S.qs[S.k]].d;
     S.perm=A.shuf([0,1,2,3]);S.ans={};S.gain=null;S.ph="q";S.until=now+S.s*1000;
     /* الروبوت: يجيب بعد وقت عشوائي ونسبة صوابه تقل مع الصعوبة */
-    S.plan=S.bot.map(b=>b?{at:now+1800+A.rnd(Math.max(1000,S.s*1000*.6)),ok:A.rnd(100)<[82,60,42][d-1]}:null);
+    S.plan=S.bot.map(b=>b?{at:now+1800+A.rnd(Math.max(1000,S.s*1000*.6)),ok:A.rnd(100)<[82,60,42][d-1]+[-25,0,14][A.botLvl()]}:null);
     push();
   }
   function reveal(){
@@ -116,7 +116,7 @@
     raf=requestAnimationFrame(bar);
   }
   A.initQuizRoom=function(){
-    L=A.Lobby({id:"qz",box:"qz",min:2,max:12,solo:[1,2,3,4,5],soloDef:3,start,action:act,
+    L=A.Lobby({lvl:true,id:"qz",box:"qz",min:2,max:12,solo:[1,2,3,4,5],soloDef:3,start,action:act,
       msg:m=>{
         if(m.t==="v"&&m.v.ph==="end"&&m.v.me>=0&&(!V||V.ph!=="end"))setTimeout(A.flash,300,A.Stats.add("qz",{win:m.v.scores[m.v.me]>0&&m.v.scores[m.v.me]===Math.max(...m.v.scores),solo:L.solo}));
         if(m.t!=="v")return;

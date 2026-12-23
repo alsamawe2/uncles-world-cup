@@ -8,7 +8,7 @@
   const SB_URL="https://elhychzjuquxlcuboxzp.supabase.co",SB_KEY="sb_publishable_xRJeKCgfkUs3RXqHf4ZwdA_c--r6xZf";
   const CAP=window.Capacitor;
   const APP_CB="com.unclesworldcup.app://auth";
-  const GAMES=["mafia","qz","azm","dom","kon","tar"];
+  const GAMES=["mafia","qz","azm","dom","kon","tar","trx"];
   const AV_OK=/^https:\/\/(elhychzjuquxlcuboxzp\.supabase\.co\/storage\/v1\/object\/public\/avatars\/|lh[0-9]\.googleusercontent\.com\/)[^\s"'<>]*$/;
   const ONLINE_MS=150000;
   const {$,esc}=A,t=(k,v)=>A.t(k,v);
@@ -94,7 +94,7 @@
     S.people=P;S.me=P[uid]||null;
     if(S.me&&S.me.name){
       A.store.set("joinName",S.me.name);
-      ["qzName","azmName","domName","konName","tarName","jname"].forEach(k=>{const i=$(k);if(i&&!i.value){i.value=S.me.name;i.dispatchEvent(new Event("input",{bubbles:true}))}});   // الاسم جاهز في كل الغرف
+      ["qzName","azmName","domName","konName","tarName","trxName","jname"].forEach(k=>{const i=$(k);if(i&&!i.value){i.value=S.me.name;i.dispatchEvent(new Event("input",{bubbles:true}))}});   // الاسم جاهز في كل الغرف
     }
     const fr=f.data||[],o=x=>x.a===uid?x.b:x.a;
     S.friends=fr.filter(x=>x.status==="accepted").map(o).map(id=>P[id]).filter(Boolean).sort((a,b)=>onl(b)-onl(a)||a.name.localeCompare(b.name));

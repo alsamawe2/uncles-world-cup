@@ -220,9 +220,9 @@ s{opacity:.55}
 /* ===== غرف الألعاب الأونلاين ===== */
 /* ----- الطاولة المشتركة ----- */
 .tb{display:flex;flex-direction:column;gap:6px;height:calc(100vh - 57px - 20px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - 57px - 20px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:470px}
-#dom:has(.tb)>.sub,#kon:has(.tb)>.sub,#tar:has(.tb)>.sub{display:none}
-body:has(#dom:not(.hide) .tb,#kon:not(.hide) .tb,#tar:not(.hide) .tb) footer{display:none}
-body:has(#dom:not(.hide) .tb,#kon:not(.hide) .tb,#tar:not(.hide) .tb) main{padding-bottom:8px;max-width:820px}
+#dom:has(.tb)>.sub,#kon:has(.tb)>.sub,#tar:has(.tb)>.sub,#trx:has(.tb)>.sub{display:none}
+body:has(#dom:not(.hide) .tb,#kon:not(.hide) .tb,#tar:not(.hide) .tb,#trx:not(.hide) .tb) footer{display:none}
+body:has(#dom:not(.hide) .tb,#kon:not(.hide) .tb,#tar:not(.hide) .tb,#trx:not(.hide) .tb) main{padding-bottom:8px;max-width:820px}
 .tbinfo{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:26px;font-size:.88rem;font-weight:600;color:var(--mute)}
 .tbinfo .kdeck{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1px 10px}
 .tscore{display:flex;align-items:center;gap:6px}.tscore b{border-radius:9px;padding:2px 10px;color:#fff}.tscore .ta{background:#2559c7}.tscore .tz{background:#a8404a}
@@ -293,6 +293,16 @@ body:has(#dom:not(.hide) .tb,#kon:not(.hide) .tb,#tar:not(.hide) .tb) main{paddi
 .trick .cb{--p:translateY(44px)}.trick .ct{--p:translateY(-44px)}.trick .cr{--p:translateX(52px) rotate(4deg)}.trick .cl{--p:translateX(-52px) rotate(-4deg)}
 .trick .win{box-shadow:0 0 0 4px #ffd84a,0 4px 14px rgba(0,0,0,.4);z-index:2}
 .ttr{position:absolute;inset:0;display:grid;place-items:center;font-size:5rem;opacity:.35}
+/* التركس */
+.tboard{display:flex;justify-content:center;gap:6px;height:100%;max-height:300px}
+.tcol{display:flex;flex-direction:column;justify-content:center;min-height:0;width:29px}
+.tc{flex:0 1 17px;min-height:0}.tc:last-child{flex:none;height:42px}.tcol .jj{box-shadow:0 0 0 2px #ffd84a}
+.tcol .empty{--w:29px;border-width:1px}.tcol .empty u{color:#fff;opacity:.55;right:5px;bottom:8px}
+@media (min-width:600px){.tboard{gap:14px}.tcol{width:40px}.tcol .kc.sm{--w:40px}.tc{flex-basis:20px}.tc:last-child{height:57px}}
+#trx .felt .tcenter{inset-block:74px 76px}
+.tgames{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.tgames button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:6px 2px;font:inherit;cursor:pointer;min-width:0;min-height:76px;line-height:1.25}
+.tgames button:disabled{opacity:.3}.tgames i{display:block;font-style:normal;font-size:1.4rem;line-height:1.1}.tgames i.r{color:#d33b3b}.tgames b{display:block;font-size:.8rem}.tgames small{display:block;font-size:.68rem;color:var(--mute)}
 /* الدومينو */
 .dt{--k:24px;display:inline-grid;grid-template:1fr/1fr 1fr;box-sizing:border-box;width:calc(var(--k)*2);height:var(--k);background:linear-gradient(160deg,#fffdf5,#efe6d2);border:1px solid #6d6047;border-radius:calc(var(--k)*.2);box-shadow:0 2px 3px rgba(0,0,0,.35),inset 0 -1px 0 #cdbf9f;vertical-align:middle;overflow:hidden}
 .dt.v{grid-template:1fr 1fr/1fr;width:var(--k);height:calc(var(--k)*2)}

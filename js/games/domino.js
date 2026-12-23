@@ -94,7 +94,7 @@
   function botTurn(){
     clearTimeout(bt);
     if(!S||S.over||!isBot(S.turn))return;
-    bt=setTimeout(()=>{if(S&&!S.over&&isBot(S.turn)){botMove(S.turn);push()}},800+A.rnd(700));
+    bt=setTimeout(()=>{if(S&&!S.over&&isBot(S.turn)){if(A.botSlip())autoMove(S.turn);else botMove(S.turn);push()}},800+A.rnd(700));
   }
   function push(){
     if(!S||!L.h)return;
@@ -192,7 +192,7 @@
     mark=k||mark;render();if(fin&&w)TB.win();
   }
   A.initDomino=function(){
-    L=A.Lobby({id:"dom",box:"dom",min:2,max:4,solo:[1,2,3],soloDef:3,
+    L=A.Lobby({lvl:true,id:"dom",box:"dom",min:2,max:4,solo:[1,2,3],soloDef:3,
       start:l=>start(l),action:(p,a)=>act(p,a),
       msg:onMsg,
       stop:()=>{clearTimeout(bt);clock.stop();S=null;V=null;sel=null;mark="";TB.reset()},

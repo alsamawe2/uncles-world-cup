@@ -20,7 +20,7 @@
     "st.b.net":["فوز في غرفة أونلاين","Win in an online room","Gana en una sala en línea"],
     "st.b.kab":["كبّوت: كل اللمّات بالطرنيب","Kaboot: all 13 Tarneeb tricks","Kaboot: las 13 bazas en Tarneeb"]
   });
-  const GAMES=["qz","azm","dom","kon","tar"];
+  const GAMES=["qz","azm","dom","kon","tar","trx"];
   const load=()=>{const d=A.store.get("stats",null)||{};return{xp:+d.xp||0,g:d.g||{},cur:+d.cur||0,best:+d.best||0,b:Array.isArray(d.b)?d.b:[]}};
   let D=load();
   /* المستوى n يحتاج 100×n خبرة إضافية */

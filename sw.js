@@ -6,7 +6,7 @@ const CORE=["index.html","manifest.webmanifest","icon-192.png","css/style.css",
  "fonts/tajawal-latin-400-normal.woff2","fonts/tajawal-latin-500-normal.woff2","fonts/tajawal-latin-700-normal.woff2","fonts/reem-kufi-arabic-700-normal.woff2",
  "data/questions.js","data/texts.js","data/figures.js","data/lang/en.js","data/lang/es.js",
  "js/util.js","js/i18n.js","js/ui.js","js/help.js","js/figures.js","js/score.js","js/voice.js","js/sfx.js","js/room.js","js/net.js","js/stats.js","js/table.js","js/social.js","js/app.js",
- "js/games/quiz.js","js/games/guess.js","js/games/said.js","js/games/pic.js","js/games/salfa.js","js/games/mafia.js","js/games/quizroom.js","js/games/feast.js","js/games/domino.js","js/games/konkan.js","js/games/tarneeb.js"];
+ "js/games/quiz.js","js/games/guess.js","js/games/said.js","js/games/pic.js","js/games/salfa.js","js/games/mafia.js","js/games/quizroom.js","js/games/feast.js","js/games/domino.js","js/games/konkan.js","js/games/tarneeb.js","js/games/trix.js"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:"reload"}))))));
 self.addEventListener("activate",e=>{
   e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("uncles-")&&x!==V&&x!==IMG).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));
