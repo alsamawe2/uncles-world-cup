@@ -1,4 +1,4 @@
-/* المستوى والإحصائيات والإنجازات — محلية على الجهاز، بلا حساب ولا خادم */
+/* المستوى والإحصائيات والإنجازات — على الجهاز، وتُحفظ بالحساب عند تسجيل الدخول (js/social.js) */
 (function(A){
   const {$,esc}=A,t=(k,v)=>A.t(k,v);
   A.addT({
@@ -36,12 +36,21 @@
       D.xp+=xp;
       const got=Object.keys(B).filter(k=>!D.b.includes(k)&&B[k](x));D.b.push(...got);
       A.store.set("stats",D);S.badge();
+      if(A.Social&&A.Social.result)A.Social.result(game,x);
       const now=lvl(D.xp).n;
       got.forEach((k,i)=>setTimeout(()=>A.flash(ICO[k]+" "+t("st.got",{n:t("st.b."+k)})),900+i*2700));
       if(now>was)setTimeout(()=>A.flash(t("st.up",{n:now})),900+got.length*2700);
       return `+${xp} XP`;
     },
     level:()=>lvl(D.xp).n,
+    raw:()=>D=load(),
+    /* دمج نسختين (الجهاز والحساب): الأعلى من كل رقم، واتحاد الإنجازات */
+    merge(x,own){
+      const a=own?load():{xp:0,g:{},cur:0,best:0,b:[]},n=v=>Math.max(0,Math.floor(+v)||0),o=x&&typeof x==="object"?x:{},og=o.g&&typeof o.g==="object"?o.g:{},g={};
+      GAMES.forEach(k=>{const p=a.g[k]||[0,0],q=Array.isArray(og[k])?og[k]:[0,0];if(p[0]||n(q[0]))g[k]=[Math.max(p[0],n(q[0])),Math.max(p[1],n(q[1]))]});
+      D={xp:Math.max(a.xp,n(o.xp)),g,cur:Math.max(a.cur,n(o.cur)),best:Math.max(a.best,n(o.best)),b:Object.keys(B).filter(k=>a.b.includes(k)||Array.isArray(o.b)&&o.b.includes(k))};
+      A.store.set("stats",D);S.badge();return D;
+    },
     badge(){
       const b=$("lvl");if(!b)return;const l=lvl(D.xp);
       b.innerHTML=`<span class="lvn">${l.n}</span><span class="lvb"><b>${esc(t("st.lv",{n:l.n}))}</b><i><u style="width:${Math.round(l.a/l.b*100)}%"></u></i></span><small>${esc(t("st.next",{a:l.a,b:l.b}))}</small>`;

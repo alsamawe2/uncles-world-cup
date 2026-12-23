@@ -177,6 +177,17 @@ const SCREENS=["home","quiz","guess","said","pic","salfa","mafia","qz","azm","do
     await A1.click("#acctBtn");ok(/محمد/.test(await A1.textContent("#acct"))&&/العمام/.test(await A1.textContent("#acct")),"friends and clan listed");
     if(SHOT)await A1.screenshot({path:SHOT+"/acct_in.png",fullPage:true});
     ok(await A1.evaluate(()=>[...document.querySelectorAll("#acct .chip")].every(b=>{const r=b.getBoundingClientRect(),q=b.closest(".mrow");if(!q)return true;const w=q.getBoundingClientRect();return r.left>=w.left&&r.right<=w.right})),"account buttons stay inside their rows");
+    /* ترتيب الأسبوع وحفظ المستوى بالحساب */
+    await A1.waitForSelector(".wboard li");
+    ok(await A1.evaluate(()=>{const r=[...document.querySelectorAll(".wboard li")];return r.length===2&&/محمد/.test(r[0].textContent)&&/300/.test(r[0].textContent)&&r[1].classList.contains("me")&&/500/.test(document.querySelector("#acct").textContent)&&document.documentElement.scrollWidth<=innerWidth}),"weekly ranking sorted, last week's champion shown");
+    await A1.click('[data-a="board"][data-id="c1"]');ok(await A1.locator(".wboard li").count()===2,"clan ranking");
+    await A1.evaluate(()=>App.Stats.add("dom",{win:true,solo:false}));
+    ok(await A1.evaluate(()=>fakeSb.saved.user_id==="u1"&&fakeSb.saved.stats.xp===60&&fakeSb.res.g==="dom"&&fakeSb.res.win===true&&fakeSb.res.solo===false),"round reported and level saved");
+    const swap=async(owner,xp)=>{await A1.evaluate(([o,x])=>{App.store.set("statsOwner",o);App.store.set("stats",{xp:x,g:{dom:[5,3]},cur:0,best:1,b:["first"]});localStorage.setItem("fakeProg",JSON.stringify([{stats:{xp:250,g:{kon:[4,2],dom:[2,1]},best:3,b:["s3","<x>"]}}]))},[owner,xp]);await A1.reload();await A1.waitForFunction(()=>App.Social.me&&fakeSb.saved);await A1.evaluate(()=>{App.Sfx.cfg.music=false});return A1.evaluate(()=>App.store.get("stats"))};
+    const g1=await swap(null,90),g2=await swap("u9",9000);
+    ok(g1.xp===250&&g1.g.dom[0]===5&&g1.g.kon[0]===4&&g1.b.join()==="first,s3","guest progress merges with the account "+JSON.stringify(g1));
+    ok(g2.xp===250&&!g2.b.includes("first"),"another account's progress is not inherited");
+    await A1.evaluate(()=>{localStorage.removeItem("fakeProg")});
     await A1.evaluate(()=>App.go("dom"));await A1.click("#dom [data-l=host]");await A1.click("[data-inv]");
     ok(await A1.isDisabled('[data-k="send"]'),"nothing selected yet");await A1.click('[data-k="u:u2"]');await A1.click('[data-k="send"]');await A1.waitForSelector(".flash");
     const inv=await A1.evaluate(()=>fakeSb.sent[0]);ok(inv.to_user==="u2"&&inv.game==="dom"&&/^[A-Z0-9]{6}$/.test(inv.code),"invite sent");

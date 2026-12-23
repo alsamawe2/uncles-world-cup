@@ -425,3 +425,5 @@ body:has(#dom:not(.hide) .tb,#kon:not(.hide) .tb,#tar:not(.hide) .tb,#trx:not(.h
 #mlobby .row+.mrow{margin-top:10px}
 /* وصف اللعبة يختفي أثناء اللعب لتوفير المساحة */
 .sub:has(~.lobby.hide){display:none}
+/* ترتيب الأسبوع */
+.wboard{list-style:none;margin:8px 0;padding:0}.wboard .mrow{gap:10px}.wboard .rk{min-width:26px;text-align:center}.wboard .who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wboard small{color:var(--mute);white-space:nowrap}.wboard .me{border-color:var(--accent)}
