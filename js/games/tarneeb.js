@@ -137,7 +137,7 @@
     if(!S||!L.h)return;
     clearTimeout(bt);
     const off=L.h.players.filter(q=>!q.on).map(q=>S.ids.indexOf(q.id)),live=!S.over&&!S.show;
-    if(live&&isBot(S.turn))bt=setTimeout(()=>{if(S&&!S.over&&!S.show&&isBot(S.turn)&&move(S.turn,botAct(S.turn)))push()},600+A.rnd(600));
+    if(live&&isBot(S.turn))bt=setTimeout(()=>{if(S&&!S.over&&!S.show&&isBot(S.turn)&&move(S.turn,S.phase==="play"&&A.botSlip()?{k:"play",c:A.pick(legal(S.hands[S.turn],S.trick.length?suit(S.trick[0].c):null))}:botAct(S.turn)))push()},600+A.rnd(600));
     if(live&&!L.solo&&!isBot(S.turn))clock.set([S.round,S.seq,S.turn,off.includes(S.turn)].join(),off.includes(S.turn)?8000:30000,()=>{if(S&&!S.over&&!S.show&&move(S.turn,botAct(S.turn)))push()});
     else clock.stop();
     L.h.all(p=>{
@@ -186,7 +186,7 @@
     mark=k||mark;render();if(k&&fin)TB.win();
   }
   A.initTarneeb=function(){
-    L=A.Lobby({id:"tar",box:"tar",min:4,max:4,fill:true,solo:[3],soloDef:3,start,action:act,msg:onMsg,
+    L=A.Lobby({lvl:true,id:"tar",box:"tar",min:4,max:4,fill:true,solo:[3],soloDef:3,start,action:act,msg:onMsg,
       stop:()=>{clearAll();S=null;V=null;mark="";TB.reset()},change:()=>push(),lang:()=>render(),
       opts:()=>`<label class="mrow"><span>${esc(t("dom.target"))}</span><select id="tarT">${[31,41,61].map(x=>`<option${x===A.store.get("tarTarget",31)?" selected":""}>${x}</option>`).join("")}</select></label>`,soloOpts:true,
       optChange:e=>{if(e.target.id==="tarT")A.store.set("tarTarget",+e.target.value)}

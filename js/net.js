@@ -65,6 +65,10 @@
   /* ===== شاشة الغرفة المشتركة =====
      cfg: {id, box, min, max, start(L), action(p,a), msg(m), stop()}
      L.me = رقم مقعدي، L.isHost، L.send(a) يرسل فعلًا للمنظّم (أو ينفّذه محليًا إن كنت المنظّم) */
+  /* صعوبة الروبوت: السهل والمتوسط يخطئان أحيانًا، والصعب يلعب بأفضل ما عنده */
+  A.addT({"net.lvl":["مستوى الروبوت","Bot level","Nivel de los bots"],"net.lvl0":["سهل","Easy","Fácil"],"net.lvl1":["متوسط","Medium","Medio"],"net.lvl2":["صعب","Hard","Difícil"]});
+  A.botLvl=()=>{const l=A.store.get("botLvl",1);return[0,1,2].includes(l)?l:1};
+  A.botSlip=()=>Math.random()<[.55,.18,0][A.botLvl()];
   A.Lobby=function(cfg){
     const {$,esc}=A,t=(k,v)=>A.t(k,v);
     const L={isHost:false,me:null,h:null,j:null,state:"idle",err:"",code:"",names:[],avs:[],playing:false};
@@ -96,7 +100,7 @@
         const q=L.code||"";
         lob.innerHTML=`<label class="mrow"><span>${esc(t("net.name"))}</span><input class="qin" id="${cfg.id}Name" maxlength="20" value="${esc(nameOf())}"></label>
           ${L.err?`<p class="note err">${esc(t(L.err))}</p>`:""}
-          ${cfg.solo?`<div class="mrow${cfg.solo.length<2?" hide":""}"><span>${esc(t("net.soloBots"))}</span><select id="${cfg.id}Bots">${cfg.solo.map(n=>`<option${n===A.store.get(cfg.id+"Bots",cfg.soloDef)?" selected":""}>${n}</option>`).join("")}</select></div>${cfg.soloOpts?cfg.opts():""}
+          ${cfg.solo?`<div class="mrow${cfg.solo.length<2?" hide":""}"><span>${esc(t("net.soloBots"))}</span><select id="${cfg.id}Bots">${cfg.solo.map(n=>`<option${n===A.store.get(cfg.id+"Bots",cfg.soloDef)?" selected":""}>${n}</option>`).join("")}</select></div>${lvlRow()}${cfg.soloOpts?cfg.opts():""}
           <button class="main" data-l="solo" style="width:100%;margin-bottom:10px">${esc(t("net.solo"))}</button>`:""}
           <button class="main${cfg.solo?" alt":""}" data-l="host" style="width:100%">${esc(t("net.create"))}</button>
           <div class="mrow" style="margin-top:10px"><input class="qin" id="${cfg.id}Code" maxlength="6" placeholder="${esc(t("net.codeph"))}" value="${esc(q)}" dir="ltr" style="text-transform:uppercase;width:8em"><button class="main" data-l="join">${esc(t("net.join"))}</button></div>`;
@@ -109,7 +113,7 @@
           <h3 class="lh">${esc(t("room.lobby",{n:list.length}))} · ${esc(t("net.range",{a:cfg.min,b:cfg.max}))}</h3>
           <ol class="mall">${list.map((p,i)=>`<li class="mrow"><span class="who">${A.avatar?A.avatar(p.av,p.n.replace(/^🤖 /,"")):""}${esc(p.n)}${i===0?` <small>(${esc(t("net.hostTag"))})</small>`:""}</span>${hst&&i>0?`<button class="chip" data-kick="${p.id}">${esc(t("room.kick"))}</button>`:""}</li>`).join("")}</ol>
           ${cfg.solo&&hst?`<div class="row" style="margin:6px 0"><button class="main alt" data-l="bot+"${L.h.players.length>=cfg.max?" disabled":""}>${esc(t("net.addBot"))}</button></div>`:""}
-          ${cfg.opts&&hst?cfg.opts():""}
+          ${hst?lvlRow():""}${cfg.opts&&hst?cfg.opts():""}
           <div class="row" style="margin-top:8px">${hst?`<button class="main" data-l="start"${ok?"":" disabled"}>${esc(t("net.start"))}</button>`:`<p class="note" style="flex:1">${esc(t("net.wait"))}</p>`}<button class="main alt" data-l="leave">${esc(t(hst?"room.close":"join.leave"))}</button></div>`;
       }
     }
@@ -125,6 +129,7 @@
       for(let i=1;i<=k;i++)h.addBot(botName(i));
       L.h=h;L.isHost=true;L.solo=true;L.me=0;L.state="open";L.err="";L.playing=true;draw();cfg.start(L);
     }
+    const lvlRow=()=>cfg.lvl?`<label class="mrow"><span>${esc(t("net.lvl"))}</span><select data-lvl>${[0,1,2].map(n=>`<option value="${n}"${n===A.botLvl()?" selected":""}>${esc(t("net.lvl"+n))}</option>`).join("")}</select></label>`:"";
     /* أسماء الروبوتات: شخصيات العزيمة */
     const BOTS=[["أبو جاسم","Abu Jasim"],["أم علي","Um Ali"],["عمو فاضل","Uncle Fadhil"],["خالة زهرة","Aunt Zahra"],["أبو سمير","Abu Samir"],["حجي كاظم","Haji Kadhim"],["أم حيدر","Um Haider"],["عمو نوري","Uncle Nouri"],["خالة سعاد","Aunt Suad"],["أبو ليث","Abu Laith"],["عمو رزاق","Uncle Razzaq"]];
     const botName=i=>{const b=BOTS[(i-1)%BOTS.length];return b[A.lang==="ar"?0:1]};
@@ -178,7 +183,7 @@
         L.h.started=true;L.playing=true;draw();cfg.start(L);names()}
       else if(b.dataset.kick!=null){const p=L.h.players.find(x=>x.id===+b.dataset.kick);if(p)L.h.kick(p)}
     });
-    lob.addEventListener("change",e=>{cfg.optChange&&cfg.optChange(e)});
+    lob.addEventListener("change",e=>{if(e.target.matches("[data-lvl]"))A.store.set("botLvl",+e.target.value);cfg.optChange&&cfg.optChange(e)});
     /* إنهاء الجولة والعودة للغرفة (المنظّم) */
     L.toLobby=()=>{if(!L.isHost)return;if(L.solo){reset();return}L.playing=false;L.h.started=false;
       L.h.players=L.h.players.filter(p=>p.local||p.on);play.innerHTML="";cfg.stop&&cfg.stop();names()};
