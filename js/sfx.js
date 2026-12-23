@@ -72,7 +72,7 @@
   /* المتصفح يمنع التشغيل التلقائي: تبدأ الموسيقى مع أول لمسة */
   document.addEventListener("pointerdown",e=>{
     if(S.cfg.music&&!started)S.startMusic();
-    const b=e.target.closest&&e.target.closest("button,summary,.chip,.tile,label.mrow input");
+    const b=e.target.closest&&e.target.closest("button,summary,label.mrow input");
     if(!b||b.disabled)return;
     S.click(b.classList.contains("tile")?"tile":b.classList.contains("chip")?"soft":"");
   },true);
@@ -81,15 +81,13 @@
     if(document.hidden){if(au)au.pause();if(ac)ac.suspend()}
     else{if(au&&started&&S.cfg.music){const p=au.play();p&&p.catch&&p.catch(()=>{})}if(ac&&S.cfg.fx)ac.resume()}
   });
-  /* واجهة التحكم: زر الرأس + إعدادات الشاشة الرئيسية */
+  /* واجهة التحكم في لوحة الإعدادات */
   A.initSfx=function(){
-    const btn=document.getElementById("sndBtn"),mu=document.getElementById("sndMusic"),fx=document.getElementById("sndFx"),vol=document.getElementById("sndVol");
+    const mu=document.getElementById("sndMusic"),fx=document.getElementById("sndFx"),vol=document.getElementById("sndVol");
     const sync=()=>{
-      if(btn)btn.innerHTML=A.ico(S.cfg.music||S.cfg.fx?"sound":"mute");
       if(mu)mu.checked=S.cfg.music;if(fx)fx.checked=S.cfg.fx;if(vol)vol.value=S.cfg.vol;
     };
     sync();
-    if(btn)btn.onclick=()=>{const on=!(S.cfg.music||S.cfg.fx);S.cfg.music=S.cfg.fx=on;S.save();sync();S.refresh()};
     if(mu)mu.onchange=()=>{S.cfg.music=mu.checked;S.save();sync();S.refresh()};
     if(fx)fx.onchange=()=>{S.cfg.fx=fx.checked;S.save();sync()};
     if(vol)vol.oninput=()=>{S.cfg.vol=+vol.value;S.save();if(au&&started)fadeTo(target(),150)};

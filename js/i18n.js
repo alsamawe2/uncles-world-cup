@@ -5,7 +5,6 @@ window.App=window.App||{};
   const LANGS=["ar","en","es"],DIR={ar:"rtl",en:"ltr",es:"ltr"};
   const T={
     "title":["كأس العالم للعمام","Uncles World Cup","Copa Mundial de los Tíos"],
-    "snd.h":["الصوت","Sound","Sonido"],
     "snd.music":["موسيقى هادئة","Calm music","Música tranquila"],
     "snd.fx":["أصوات الأزرار","Button sounds","Sonidos de botones"],
     "snd.vol":["مستوى الصوت","Volume","Volumen"],
@@ -100,7 +99,6 @@ window.App=window.App||{};
     "kon.addTip":["لتركيب ورق على نزول موجود: اختر الأوراق ثم المس النزول","To add to a meld: select cards, then tap the meld","Para añadir: elige cartas y toca la jugada"],
     "kon.won":["{n} خلّص ورقه!","{n} went out!","¡{n} se quedó sin cartas!"],
     "kon.scoreNote":["النقاط عقوبات: الأقل أفضل. من لم ينزل +100، والجوكر 25.","Scores are penalties — lower is better. Never laid down +100, joker 25.","Los puntos son penalizaciones: menos es mejor. Sin bajar +100, comodín 25."],
-    "theme":["الوضع الليلي/النهاري","Light / dark mode","Modo claro / oscuro"],
     "common.yes":["نعم","Yes","Sí"],"common.no":["لا","No","No"],"common.maybe":["تقريبًا","Sort of","Más o menos"],
     "common.confirm":["اضغط مرة ثانية للتأكيد","Tap again to confirm","Toca otra vez para confirmar"],
     "common.hide":["إخفاء","Hide","Ocultar"],
@@ -238,6 +236,8 @@ window.App=window.App||{};
     "acc.why":["سجّل دخولك مرة واحدة بحساب Google: اسمك وصورتك ثابتة، وتضيف أصدقاء بمعرّف اللاعب، وتنضم لكلان دائم وتوصلك دعوات اللعب مباشرة.","Sign in once with Google: keep your name and photo, add friends by player ID, join a permanent clan and get game invites instantly.","Inicia sesión una vez con Google: guarda tu nombre y foto, añade amigos por ID de jugador, únete a un clan permanente y recibe invitaciones al instante."],
     "acc.google":["الدخول بحساب Google","Sign in with Google","Entrar con Google"],
     "acc.offline":["الألعاب كلها تشتغل بدون حساب أيضًا.","All games also work without an account.","Todos los juegos funcionan también sin cuenta."],
+    "acc.errSetup":["إعدادات الدخول بـ Google غير مكتملة عند المطوّر. الألعاب تعمل بدون حساب.","Google sign-in isn't set up correctly on our side yet. All games work without an account.","El acceso con Google aún no está bien configurado. Los juegos funcionan sin cuenta."],
+    "acc.errCancel":["أُلغي تسجيل الدخول.","Sign-in was cancelled.","Se canceló el inicio de sesión."],
     "acc.noGoogle":["تسجيل الدخول بحساب Google غير مفعّل بعد. باقي الألعاب تشتغل بدون حساب.","Google sign-in isn't enabled yet. All games work without an account.","El acceso con Google aún no está activado. Todos los juegos funcionan sin cuenta."],
     "acc.errLogin":["تعذّر تسجيل الدخول، حاول مرة ثانية.","Sign-in failed, please try again.","No se pudo iniciar sesión, inténtalo de nuevo."],
     "acc.errNet":["تعذّر الاتصال بالخادم.","Couldn't reach the server.","No se pudo conectar con el servidor."],

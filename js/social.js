@@ -6,33 +6,24 @@
    المكتبة تُحمَّل عند الحاجة فقط، فلا تؤثر على اللعب بدون حساب أو بدون إنترنت. */
 (function(A){
   const SB_URL="https://elhychzjuquxlcuboxzp.supabase.co",SB_KEY="sb_publishable_xRJeKCgfkUs3RXqHf4ZwdA_c--r6xZf";
-  const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+  const CAP=window.Capacitor;
   const APP_CB="com.unclesworldcup.app://auth";
   const GAMES=["mafia","qz","azm","dom","kon"];
   const AV_OK=/^https:\/\/(elhychzjuquxlcuboxzp\.supabase\.co\/storage\/v1\/object\/public\/avatars\/|lh[0-9]\.googleusercontent\.com\/)[^\s"'<>]*$/;
   const ONLINE_MS=150000;
   const {$,esc}=A,t=(k,v)=>A.t(k,v);
   const S=A.Social={on:false,me:null,user:null,friends:[],reqIn:[],reqOut:[],clans:[],invites:[],open:null,err:"",busy:false};
-  let sb=null,libP=null,chan=null,tick=null,pend=null;
+  let sb=null,sbP=null,chan=null,tick=null,pend=null;
 
   A.avOk=u=>typeof u==="string"&&AV_OK.test(u);
   /* صورة اللاعب أو الحرف الأول من اسمه */
   A.avatar=(u,name,cls="av")=>A.avOk(u)?`<img class="${cls}" src="${esc(u)}" alt="" referrerpolicy="no-referrer">`:`<span class="${cls} avl">${esc((String(name||"?").trim()[0]||"?").toUpperCase())}</span>`;
 
-  function lib(){
-    if(window.supabase&&window.supabase.createClient)return Promise.resolve();
-    return libP||(libP=new Promise((ok,no)=>{
-      const s=document.createElement("script");s.src="js/vendor/supabase.min.js";
-      s.onload=ok;s.onerror=()=>{libP=null;no(new Error("lib"))};document.head.appendChild(s);
-    }));
-  }
-  async function client(){
-    if(sb)return sb;
-    await lib();
-    sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:!NATIVE,storageKey:"uwc-auth"}});
+  const client=()=>sbP||(sbP=A.script("js/vendor/supabase.min.js").then(()=>{
+    sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:!A.native,storageKey:"uwc-auth"}});
     sb.auth.onAuthStateChange((ev,ses)=>{setTimeout(()=>onSession(ses),0)});
     return sb;
-  }
+  }).catch(e=>{sbP=null;throw e}));
   S.client=client;
 
   /* ===== الدخول / الخروج ===== */
@@ -45,7 +36,7 @@
     try{
       if(!await googleOn()){S.err=t("acc.noGoogle");render();return}
       await client();A.store.set("sbOn",1);
-      if(NATIVE){
+      if(A.native){
         const {data,error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:APP_CB,skipBrowserRedirect:true,queryParams:{prompt:"select_account"}}});
         if(error)throw error;
         await CAP.Plugins.Browser.open({url:data.url});
@@ -55,12 +46,14 @@
       }
     }catch(e){S.err=t("acc.errLogin");render()}
   }
+  /* سبب الفشل القادم من Google/Supabase ← رسالة مفهومة */
+  const loginErr=d=>t(/exchange external code|invalid_client|client secret/i.test(d||"")?"acc.errSetup":/access_denied|denied/i.test(d||"")?"acc.errCancel":"acc.errLogin");
   /* عودة تطبيق أندرويد من المتصفح: com.unclesworldcup.app://auth?code=... */
   async function fromApp(url){
     if(!url||!url.startsWith(APP_CB))return;
     try{CAP.Plugins.Browser.close()}catch(e){}
     const q=new URL(url.replace(APP_CB,"https://x/auth")).searchParams,code=q.get("code");
-    if(!code){S.err=t("acc.errLogin");render();return}
+    if(!code){S.err=loginErr(q.get("error_description")||q.get("error"));render();return}
     try{await client();const {error}=await sb.auth.exchangeCodeForSession(code);if(error)throw error}catch(e){S.err=t("acc.errLogin");render()}
   }
   async function signOut(){
@@ -99,7 +92,10 @@
     if(p.error||f.error||c.error){S.err=t("acc.errNet");render();return}
     const P={};(p.data||[]).forEach(x=>P[x.id]=x);
     S.people=P;S.me=P[uid]||null;
-    if(S.me&&S.me.name)A.store.set("joinName",S.me.name);
+    if(S.me&&S.me.name){
+      A.store.set("joinName",S.me.name);
+      ["qzName","azmName","domName","konName","jname"].forEach(k=>{const i=$(k);if(i&&!i.value){i.value=S.me.name;i.dispatchEvent(new Event("input",{bubbles:true}))}});   // الاسم جاهز في كل الغرف
+    }
     const fr=f.data||[],o=x=>x.a===uid?x.b:x.a;
     S.friends=fr.filter(x=>x.status==="accepted").map(o).map(id=>P[id]).filter(Boolean).sort((a,b)=>onl(b)-onl(a)||a.name.localeCompare(b.name));
     S.reqIn=fr.filter(x=>x.status==="pending"&&x.b===uid).map(x=>P[x.a]).filter(Boolean);
@@ -135,11 +131,6 @@
     if(navigator.vibrate)navigator.vibrate([60,40,60]);
   }
 
-  /* رسالة قصيرة عائمة */
-  function flash(m){
-    const d=document.createElement("div");d.className="flash";d.setAttribute("role","status");d.textContent=m;document.body.appendChild(d);
-    setTimeout(()=>d.remove(),2600);
-  }
   /* ===== شريط الدعوة ===== */
   let toastEl=null;
   function toast(){
@@ -156,7 +147,10 @@
   const inviteText=v=>t(v.clan?"acc.invClan":"acc.inv",{n:v.who?v.who.name:"?",g:t("tab."+v.game),c:v.clan?v.clan.name:""});
   function acceptInvite(v){
     if(!/^[A-Z0-9]{4,8}$/.test(v.code))return;
-    A.go&&A.go(v.game);
+    A.closeSheet(()=>enter(v));
+  }
+  function enter(v){
+    A.go(v.game);
     if(v.game==="mafia")A.mafiaJoinCode&&A.mafiaJoinCode(v.code);
     else{const L=A.lobbies&&A.lobbies[v.game];L&&L.joinCode(v.code)}
   }
@@ -171,7 +165,7 @@
     if(!S.on||!code)return 0;
     const rows=to.map(x=>x.clan?{clan_id:x.clan,game,code}:{to_user:x.user,game,code});
     const {error}=await sb.from("invites").insert(rows);
-    flash(t(error?"acc.errNet":"acc.sent"));
+    A.flash(t(!error?"acc.sent":/limit/.test(error.message)?"acc.errLimit":"acc.errNet"));
     return error?0:rows.length;
   }
   /* «ابدأ لعبة» من صفحة صديق أو كلان: نفتح غرفة في اللعبة ونرسل الدعوة عند جاهزيتها */
@@ -184,20 +178,15 @@
   }
   /* نافذة اختيار من ندعو (من داخل غرفة مفتوحة) */
   S.pickInvite=(game,code)=>{
-    if(!S.on){A.go&&A.go("acct");return}
-    const dlg=document.createElement("div");dlg.className="sheet";
+    if(!S.on){A.go("acct");return}
     const opts=[...S.clans.map(c=>({k:"c:"+c.id,n:"👥 "+c.name})),...S.friends.map(f=>({k:"u:"+f.id,n:(onl(f)?"🟢 ":"")+f.name}))];
-    dlg.innerHTML=`<div class="sheetbox"><h3>${esc(t("acc.inviteTo",{g:t("tab."+game)}))}</h3>
-      ${opts.length?`<div class="chips wrap">${opts.map(o=>`<button class="chip" data-k="${esc(o.k)}" aria-pressed="false">${esc(o.n)}</button>`).join("")}</div>`:`<p class="note">${esc(t("acc.noOne"))}</p>`}
-      <div class="row"><button class="main" data-k="send" disabled>${esc(t("acc.send"))}</button><button class="main alt" data-k="x">${esc(t("acc.cancel"))}</button></div></div>`;
-    document.body.appendChild(dlg);
+    const dlg=A.sheet(t("acc.inviteTo",{g:t("tab."+game)}),`${opts.length?`<div class="chips wrap">${opts.map(o=>`<button class="chip" data-k="${esc(o.k)}" aria-pressed="false">${esc(o.n)}</button>`).join("")}</div>
+      <div class="row"><button class="main" data-k="send" disabled>${esc(t("acc.send"))}</button></div>`:`<p class="note">${esc(t("acc.noOne"))}</p>`}`);
     dlg.addEventListener("click",async e=>{
-      const b=e.target.closest("button");
-      if(e.target===dlg||(b&&b.dataset.k==="x")){dlg.remove();return}
-      if(!b)return;
+      const b=e.target.closest("[data-k]");if(!b)return;
       if(b.dataset.k==="send"){
         const to=[...dlg.querySelectorAll('.chip[aria-pressed="true"]')].map(c=>{const [k,id]=c.dataset.k.split(":");return k==="c"?{clan:id}:{user:id}});
-        b.disabled=true;await sendInvites(game,code,to);dlg.remove();return;
+        b.disabled=true;await sendInvites(game,code,to);A.closeSheet();return;
       }
       b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");
       dlg.querySelector('[data-k="send"]').disabled=!dlg.querySelector('.chip[aria-pressed="true"]');
@@ -308,8 +297,7 @@
     if(r.error){S.err=t("acc.errNet");render();return}
     A.store.set("joinName",n);S.note=t("acc.saved");await loadAll();
   }
-  const copy=(txt,b)=>(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent=t("room.copied")},()=>prompt("",txt));
-  const clanLink=code=>`${location.protocol==="https:"&&!NATIVE?location.origin+location.pathname:"https://alsamawe2.github.io/uncles-world-cup/"}?clan=${code}#acct`;
+  const clanLink=code=>`${A.siteUrl()}?clan=${code}#acct`;
 
   S.init=function(){
     const box=$("acct");
@@ -320,7 +308,7 @@
       else if(a==="out")signOut();
       else if(a==="del"){if(!confirm(t("acc.delQ")))return;try{await sb.storage.from("avatars").remove([S.user.id+"/a.jpg"])}catch(e){}if(await rpc("delete_account",{})!==undefined)signOut()}
       else if(a==="name")setName($("accName").value);
-      else if(a==="copyId")copy(S.me.pid,b);
+      else if(a==="copyId")A.copy(S.me.pid,b);
       else if(a==="addFr")addFriend($("frId").value);
       else if(a==="acc"){if(await rpc("friend_accept",{u:b.dataset.u})!==undefined)loadAll()}
       else if(a==="rm"){if(await rpc("friend_remove",{u:b.dataset.u})!==undefined){S.fopen=null;loadAll()}}
@@ -328,7 +316,7 @@
       else if(a==="mkClan"){const n=$("clanName").value.trim();if(!n)return;const id=await rpc("clan_create",{n});if(id){S.open=id;loadAll()}}
       else if(a==="joinClan")clanJoin($("clanCode").value);
       else if(a==="clan"){S.open=S.open===b.dataset.id?null:b.dataset.id;render()}
-      else if(a==="clanLink"){const u=clanLink(b.dataset.code);if(navigator.share)navigator.share({title:t("acc.clanShare"),url:u}).catch(()=>{});else copy(u,b)}
+      else if(a==="clanLink"){const u=clanLink(b.dataset.code);if(navigator.share)navigator.share({title:t("acc.clanShare"),url:u}).catch(()=>{});else A.copy(u,b)}
       else if(a==="leave"){if(confirm(t("acc.leaveQ"))&&await rpc("clan_leave",{c:b.dataset.id})!==undefined){S.open=null;loadAll()}}
       else if(a==="kick"){if(await rpc("clan_kick",{c:b.dataset.c,u:b.dataset.u})!==undefined)loadAll()}
       else if(a==="play"){const [k,id]=b.dataset.to.split(":");startWith(b.dataset.g,[k==="c"?{clan:id}:{user:id}])}
@@ -337,16 +325,18 @@
     box.addEventListener("change",e=>{if(e.target.id==="avFile")setPhoto(e.target.files[0])});
     box.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const m={frId:"addFr",clanName:"mkClan",clanCode:"joinClan",accName:"name"}[e.target.id];if(m){const b=box.querySelector(`[data-a="${m}"]`);b&&b.click()}});
     document.addEventListener("langchange",()=>{render();toast()});
-    if(NATIVE&&CAP.Plugins.App){
+    if(A.native&&CAP.Plugins.App){
       CAP.Plugins.App.addListener("appUrlOpen",d=>fromApp(d&&d.url));
       CAP.Plugins.App.getLaunchUrl().then(d=>d&&fromApp(d.url)).catch(()=>{});
     }
     const q=new URLSearchParams(location.search);
     if(q.get("clan"))A.store.set("pendClan",String(q.get("clan")).slice(0,6));
+    /* عودة من Google بخطأ: نعرض السبب وننظّف العنوان */
+    if(q.get("error")){S.err=loginErr(q.get("error_description")||q.get("error"));try{history.replaceState(history.state,"",location.pathname+"#acct")}catch(e){}}
     /* نحمّل المكتبة فقط إذا سجّل المستخدم دخوله سابقًا أو عاد من صفحة Google */
     if(A.store.get("sbOn",0)||q.has("code"))client().then(c=>c.auth.getSession()).then(r=>onSession(r.data.session)).catch(()=>{});
     headBtn();
   };
   /* عند فتح صفحة الحساب */
-  S.show=()=>{if(!sb&&!S.on&&(A.store.get("sbOn",0)))client();render();if(S.on)loadAll()};
+  S.show=()=>{if(!sb&&!S.on&&(A.store.get("sbOn",0)))client().catch(()=>{});render();if(S.on)loadAll()};
 })(window.App);

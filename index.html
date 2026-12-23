@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://elhychzjuquxlcuboxzp.supabase.co https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' https://elhychzjuquxlcuboxzp.supabase.co wss://elhychzjuquxlcuboxzp.supabase.co https://0.peerjs.com wss://0.peerjs.com http://127.0.0.1:* ws://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://elhychzjuquxlcuboxzp.supabase.co https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' https://elhychzjuquxlcuboxzp.supabase.co wss://elhychzjuquxlcuboxzp.supabase.co https://0.peerjs.com wss://0.peerjs.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17203a">
@@ -12,8 +12,13 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>كأس العالم للعمام</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap">
+<meta name="description" content="ألعاب جماعية عربية: مسابقة، مافيا، برّه السالفة، دومينو، كونكان وليلة العزيمة. على جهاز واحد أو كل واحد من موبايله.">
+<meta property="og:title" content="كأس العالم للعمام">
+<meta property="og:description" content="ألعاب للجمعات والعزايم: على جهاز واحد أو أونلاين برابط">
+<meta property="og:image" content="https://alsamawe2.github.io/uncles-world-cup/icon-512.png">
+<meta property="og:url" content="https://alsamawe2.github.io/uncles-world-cup/">
+<link rel="preload" href="fonts/tajawal-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/reem-kufi-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -50,39 +55,25 @@
 <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h4v-6h4v6h4V10"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
-<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
 </defs></svg>
 <header class="top">
-  <div class="brand"><button id="homeBtn" class="icon hide" data-aria="home.back" aria-label="Home"><svg class="i"><use href="#i-home"/></svg></button><span class="logo"><svg class="i"><use href="#i-trophy"/></svg></span><h1 data-i="title">كأس العالم للعمام</h1></div>
+  <div class="brand"><button id="homeBtn" class="icon hide" data-aria="home.back" aria-label="Home"><svg class="i"><use href="#i-home"/></svg></button><span class="logo"><svg class="i"><use href="#i-trophy"/></svg></span><h1 id="topTitle">كأس العالم للعمام</h1></div>
   <div class="tools">
-    <button id="sndBtn" class="icon" data-aria="snd.h" aria-label="Sound"></button>
-    <select id="langSel" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="es">Español</option></select>
+    <button id="helpBtn" class="icon hide" data-aria="help.h" aria-label="Help"><svg class="i"><use href="#i-help"/></svg></button>
     <button id="acctBtn" class="icon acct" data-aria="acc.h" aria-label="Account"><svg class="i"><use href="#i-user"/></svg></button>
-    <button id="themeBtn" class="icon" data-aria="theme" aria-label="Theme"><svg class="i"><use href="#i-auto"/></svg></button>
+    <button id="setBtn" class="icon" data-aria="set.h" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
   </div>
 </header>
 <main>
 
 <section id="home">
   <div class="hero"><div class="mark"><svg class="i"><use href="#i-trophy"/></svg></div><h2 data-i="title"></h2><p data-i="home.tag"></p></div>
-  <div class="tiles" id="tiles">
-    <button class="tile" data-t="quiz" style="--c:#4b5fd6"><svg class="i bg"><use href="#i-quiz"/></svg><span class="tic"><svg class="i"><use href="#i-quiz"/></svg></span><b data-i="tab.quiz"></b><small data-i="home.quiz"></small></button>
-    <button class="tile" data-t="guess" style="--c:#0e8a8f"><svg class="i bg"><use href="#i-guess"/></svg><span class="tic"><svg class="i"><use href="#i-guess"/></svg></span><b data-i="tab.guess"></b><small data-i="home.guess"></small></button>
-    <button class="tile" data-t="said" data-only="ar" style="--c:#8a4fc0"><svg class="i bg"><use href="#i-said"/></svg><span class="tic"><svg class="i"><use href="#i-said"/></svg></span><b data-i="tab.said"></b><small data-i="home.said"></small></button>
-    <button class="tile" data-t="pic" style="--c:#c4572b"><svg class="i bg"><use href="#i-pic"/></svg><span class="tic"><svg class="i"><use href="#i-pic"/></svg></span><b data-i="tab.pic"></b><small data-i="home.pic"></small></button>
-    <button class="tile" data-t="salfa" style="--c:#2f7f5a"><svg class="i bg"><use href="#i-salfa"/></svg><span class="tic"><svg class="i"><use href="#i-salfa"/></svg></span><b data-i="tab.salfa"></b><small data-i="home.salfa"></small></button>
-    <button class="tile" data-t="mafia" style="--c:#a8404a"><svg class="i bg"><use href="#i-mafia"/></svg><span class="tic"><svg class="i"><use href="#i-mafia"/></svg></span><b data-i="tab.mafia"></b><small data-i="home.mafia"></small></button>
-    <button class="tile" data-t="qz" style="--c:#2a6f9e"><svg class="i bg"><use href="#i-buzz"/></svg><span class="tic"><svg class="i"><use href="#i-buzz"/></svg></span><b data-i="tab.qz"></b><small data-i="home.qz"></small></button>
-    <button class="tile" data-t="azm" style="--c:#b0652a"><svg class="i bg"><use href="#i-pot"/></svg><span class="tic"><svg class="i"><use href="#i-pot"/></svg></span><b data-i="tab.azm"></b><small data-i="home.azm"></small></button>
-    <button class="tile" data-t="dom" style="--c:#6a5a3a"><svg class="i bg"><use href="#i-domino"/></svg><span class="tic"><svg class="i"><use href="#i-domino"/></svg></span><b data-i="tab.dom"></b><small data-i="home.dom"></small></button>
-    <button class="tile" data-t="kon" style="--c:#2f7f45"><svg class="i bg"><use href="#i-cards"/></svg><span class="tic"><svg class="i"><use href="#i-cards"/></svg></span><b data-i="tab.kon"></b><small data-i="home.kon"></small></button>
-  </div>
-  <details class="snd"><summary data-i="snd.h"></summary>
-    <label class="mrow"><span data-i="snd.music"></span><input type="checkbox" id="sndMusic"></label>
-    <label class="mrow"><span data-i="snd.fx"></span><input type="checkbox" id="sndFx"></label>
-    <label class="mrow"><span data-i="snd.vol"></span><input type="range" id="sndVol" min="0" max="1" step="0.05"></label>
-  </details>
+  <h3 class="hs"><span data-i="home.local"></span><small data-i="home.localS"></small></h3>
+  <div class="tiles" id="tiles"></div>
+  <h3 class="hs"><span data-i="home.net"></span><small data-i="home.netS"></small></h3>
+  <div class="tiles" id="tilesNet"></div>
 </section>
 
 <div id="quiz">
@@ -173,12 +164,23 @@
 <div id="privacy" class="hide"></div>
 <section id="acct" class="hide acct"></section>
 
-<section class="players" id="players"><h2 data-i="players.h"></h2><div class="add"><input id="pn" data-ph="players.ph" maxlength="24"><button class="main" id="addp" data-i="players.add"></button></div><ol id="plist"></ol></section>
+<section class="players" id="players"><div class="phead"><h2 data-i="players.h"></h2><button class="chip hide" id="pzero" data-i="players.zero"></button></div><div class="add"><input id="pn" data-ph="players.ph" maxlength="24"><button class="main" id="addp" data-i="players.add"></button></div><ol id="plist"></ol></section>
 
 <footer class="about" dir="ltr"><p><b>Developed by Yousef Mansour</b></p><p><a href="mailto:kkbb.iraq@gmail.com">kkbb.iraq@gmail.com</a> · <a href="tel:+9647746826442">07746826442</a></p>
 <p><a href="#privacy" id="privLink">Privacy · الخصوصية</a></p>
 </footer>
 </main>
+
+<div id="settings" class="sheet hide"><div class="sheetbox">
+  <div class="sheethead"><h2 data-i="set.h"></h2><button class="icon" data-x data-aria="ui.close" aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <label class="mrow"><span data-i="set.lang"></span><select id="langSel"><option value="ar">العربية</option><option value="en">English</option><option value="es">Español</option></select></label>
+  <div class="mrow"><span data-i="set.theme"></span><div class="seg" id="themeSeg"><button data-m="auto"><svg class="i"><use href="#i-auto"/></svg><span data-i="set.auto"></span></button><button data-m="light"><svg class="i"><use href="#i-sun"/></svg><span data-i="set.light"></span></button><button data-m="dark"><svg class="i"><use href="#i-moon"/></svg><span data-i="set.dark"></span></button></div></div>
+  <label class="mrow"><span data-i="snd.music"></span><input type="checkbox" id="sndMusic"></label>
+  <label class="mrow"><span data-i="snd.fx"></span><input type="checkbox" id="sndFx"></label>
+  <label class="mrow"><span data-i="snd.vol"></span><input type="range" id="sndVol" min="0" max="1" step="0.05"></label>
+  <button class="main hide" id="instBtn" style="width:100%;margin-top:8px" data-i="set.install"></button>
+  <p class="ver" id="ver" dir="ltr">dev</p>
+</div></div>
 
 <script src="data/questions.js"></script>
 <script src="data/texts.js"></script>
@@ -187,6 +189,8 @@
 <script src="data/figures.js"></script>
 <script src="js/util.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/help.js"></script>
 <script src="js/figures.js"></script>
 <script src="js/score.js"></script>
 <script src="js/voice.js"></script>

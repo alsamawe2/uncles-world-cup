@@ -361,7 +361,7 @@
       b.innerHTML=`<p class="note">${esc(t("room.note"))}</p>${lob.state==="err"?`<p class="note err">${esc(t("room.err"))}</p>`:""}<button class="main" id="lcreate" style="width:100%">${esc(t("room.create"))}</button>`;
     else if(lob.state==="opening")b.innerHTML=`<p class="note">${esc(t("room.opening"))}</p>`;
     else b.innerHTML=`<div class="roomcode"><small>${esc(t("room.code"))}</small><b>${esc(H.code)}</b></div>
-      <div class="row"><button class="main alt" id="lcopy">${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" id="lshare">${esc(t("room.share"))}</button>`:""}<button class="main alt" id="lclose">${A.ico("close")} ${esc(t("room.close"))}</button>${A.Social?A.Social.inviteBtn("mafia",H.code):""}</div>
+      <div class="row"><button class="main alt" id="lcopy">${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" id="lshare">${esc(t("room.share"))}</button>`:""}${A.qrBtn(H.link(),H.code)}<button class="main alt" id="lclose">${A.ico("close")} ${esc(t("room.close"))}</button>${A.Social?A.Social.inviteBtn("mafia",H.code):""}</div>
       <label class="mrow"><span>${esc(t("room.hostPlays"))}</span><input type="checkbox" id="lplay"${st.hostPlays?" checked":""}></label>
       <label class="mrow"><span>${esc(t("picks.opt"))}</span><input type="checkbox" id="lpick"${st.pickOn||st.hostPlays?" checked":""}${st.hostPlays?" disabled":""}></label>
       <h3 class="lh">${esc(t("room.lobby",{n:H.players.length}))}</h3>
@@ -436,7 +436,7 @@
       A.RoomJoin.connect(code,name,{
         msg:Join.msg,
         error(why){
-          js.on=false;js.err=why==="started"?t("join.started"):why==="full"?t("join.full"):why==="nocode"?t("join.fail"):t("room.err");
+          js.on=false;js.err=why==="started"?t("join.started"):why==="full"?t("join.full"):why==="nocode"?t("join.fail"):why==="bye"?t("join.lost"):t("room.err");
           A.RoomJoin.leave();Join.render();
         },
         close(){if(js.on){js.on=false;js.err=t("join.lost");Join.render()}}
@@ -453,8 +453,7 @@
       if(b.id==="lcreate")openRoom();
       else if(b.id==="lclose"){H.close();lob.state="idle";lobby();cfgRows()}
       else if(b.id==="lcopy"){
-        const done=()=>{b.textContent=t("room.copied");setTimeout(lobby,1500)};
-        (navigator.clipboard?navigator.clipboard.writeText(H.link()):Promise.reject()).then(done).catch(()=>prompt("",H.link()));
+        A.copy(H.link(),b);
       }
       else if(b.id==="lshare")navigator.share({title:t("title"),url:H.link()}).catch(()=>{});
       else if(b.dataset.kick!==undefined)H.kick(H.players[+b.dataset.kick]);

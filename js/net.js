@@ -11,84 +11,54 @@
 
   /* ===== المنظّم ===== */
   function host(game,name,cb){
-    const u=U();
-    const h={code:"",players:[],started:false,peer:null,
-      link:()=>`${location.origin}${location.pathname}?g=${game}&room=${h.code}#${game}`};
+    const u=U(),ban=new Set();
+    const h={code:"",players:[],started:false,link:()=>`${A.siteUrl()}?g=${game}&room=${h.code}#${game}`};
     h.players.push({id:0,name,local:true,on:true,av:myAv()});
     let seq=1;
-    h.send=(p,m)=>{if(!p||p.bot)return;if(p.local){cb.local&&cb.local(m);return}if(p.on&&p.conn&&p.conn.open){try{p.conn.send(m)}catch(e){}}if(m.t==="v")p.last=m};
+    h.send=(p,m)=>{if(!p||p.bot)return;if(p.local){cb.local(m);return}if(p.on&&p.conn&&p.conn.open){try{p.conn.send(m)}catch(e){}}if(m.t==="v")p.last=m};
     h.all=f=>h.players.forEach(p=>h.send(p,typeof f==="function"?f(p):f));
     /* روبوت: مقعد يلعبه المنظّم آليًا */
-    h.addBot=nm=>{const b={id:seq++,name:nm,bot:true,on:true};h.players.push(b);cb.change&&cb.change();return b};
-    h.kick=p=>{if(p.local)return;if(p.bot){h.players=h.players.filter(x=>x!==p);cb.change&&cb.change();return}try{p.conn.send({t:"bye"});p.conn.close()}catch(e){}h.players=h.players.filter(x=>x!==p);cb.change&&cb.change()};
-    h.close=()=>{h.players.forEach(p=>{if(!p.local)try{p.conn.send({t:"bye"})}catch(e){}});try{h.peer&&h.peer.destroy()}catch(e){}h.peer=null};
-    u.lib().then(()=>{
-      const tryOpen=n=>{
-        h.code=u.code();
-        const peer=new Peer(PRE+game+"-"+h.code,u.opts());h.peer=peer;
-        peer.on("open",()=>cb.open&&cb.open(h.code));
-        peer.on("disconnected",()=>{try{peer.reconnect()}catch(e){}});
-        peer.on("error",e=>{
-          if(e.type==="unavailable-id"&&n<5){peer.destroy();tryOpen(n+1)}
-          else if(e.type!=="peer-unavailable")cb.error&&cb.error(e.type||"err");
+    h.addBot=nm=>{const b={id:seq++,name:nm,bot:true,on:true};h.players.push(b);cb.change();return b};
+    h.kick=p=>{if(p.local)return;if(!p.bot){ban.add(p.tok);u.bye(p.conn)}h.players=h.players.filter(x=>x!==p);cb.change()};
+    const hp=u.openHost(PRE+game+"-",{
+      open:c=>{h.code=c;cb.open(c)},error:cb.error,
+      conn:conn=>{
+        let me=null;const ok=u.limiter(game==="azm"?40:15);
+        conn.on("data",m=>{
+          if(!ok()||!m||typeof m!=="object")return;
+          if(m.t==="a"){if(me&&me.conn===conn&&m.a&&typeof m.a==="object"&&h.players.includes(me))cb.action(me,m.a);return}
+          if(m.t!=="join"||me)return;
+          const nm=u.clean(m.name).slice(0,20)||"?",tok=String(m.tok||"").slice(0,64);
+          if(ban.has(tok)){conn.send({t:"err",why:"bye"});return}
+          const old=tok&&h.players.find(p=>!p.local&&p.tok===tok);
+          if(old){if(old.conn!==conn&&old.conn.open)u.bye(old.conn);old.conn=conn;old.on=true;me=old}   // عودة لنفس المقعد
+          else if(h.started){conn.send({t:"err",why:"started"});return}
+          else if(h.players.length>=MAX){conn.send({t:"err",why:"full"});return}
+          else{
+            let nn=nm,k=2;while(h.players.some(p=>p.name===nn))nn=nm+" "+k++;
+            me={id:seq++,name:nn,conn,tok,on:true,av:avIn(m.av)};h.players.push(me);
+          }
+          conn.send({t:"ok",id:me.id,name:me.name});
+          if(me.last&&h.started)conn.send(me.last);
+          cb.change();
         });
-        peer.on("connection",conn=>{
-          let me=null;const ok=u.limiter(game==="azm"?40:15);
-          conn.on("data",m=>{
-            if(!ok()||!m||typeof m!=="object")return;
-            if(m.t==="a"){if(me&&me.conn===conn&&m.a&&typeof m.a==="object")cb.action&&cb.action(me,m.a);return}
-            if(m.t!=="join"||me)return;
-            const nm=u.clean(m.name).slice(0,20)||"?",tok=String(m.tok||"").slice(0,64);
-            const old=h.players.find(p=>!p.local&&p.tok===tok);
-            if(old){old.conn=conn;old.on=true;me=old}
-            else if(h.started){conn.send({t:"err",why:"started"});return}
-            else if(h.players.length>=MAX){conn.send({t:"err",why:"full"});return}
-            else{
-              let nn=nm,k=2;while(h.players.some(p=>p.name===nn))nn=nm+" "+k++;
-              me={id:seq++,name:nn,conn,tok,on:true,av:avIn(m.av)};h.players.push(me);
-            }
-            conn.send({t:"ok",id:me.id,name:me.name});
-            if(me.last)conn.send(me.last);
-            cb.change&&cb.change();
-          });
-          conn.on("close",()=>{
-            if(!me||me.conn!==conn)return;
-            me.on=false;
-            if(!h.started)h.players=h.players.filter(p=>p!==me);
-            cb.change&&cb.change();
-          });
+        conn.on("close",()=>{
+          if(!me||me.conn!==conn)return;
+          me.on=false;
+          if(!h.started)h.players=h.players.filter(p=>p!==me);
+          cb.change();
         });
-      };
-      tryOpen(0);
-    },()=>cb.error&&cb.error("lib"));
+      }
+    });
+    h.close=()=>{h.players.forEach(p=>{if(p.conn)u.bye(p.conn)});hp.close()};
     return h;
   }
 
   /* ===== اللاعب ===== */
   function join(game,code,name,cb){
-    const u=U();
-    const j={peer:null,conn:null,id:null,dead:false};
-    j.send=a=>{try{j.conn&&j.conn.open&&j.conn.send({t:"a",a})}catch(e){}};
-    j.leave=()=>{j.dead=true;try{j.conn&&j.conn.close()}catch(e){}try{j.peer&&j.peer.destroy()}catch(e){}};
-    u.lib().then(()=>{
-      if(j.dead)return;
-      const peer=new Peer(u.opts());j.peer=peer;
-      peer.on("error",e=>{if(!j.dead)cb.error(e.type==="peer-unavailable"?"nocode":"net")});
-      peer.on("open",()=>{
-        const conn=peer.connect(PRE+game+"-"+u.norm(code),{reliable:true});j.conn=conn;
-        const to=setTimeout(()=>{if(j.id==null&&!j.dead)cb.error("nocode")},12000);
-        conn.on("open",()=>conn.send({t:"join",name,tok:u.token(),av:myAv()}));
-        conn.on("data",m=>{
-          if(!m||typeof m!=="object")return;
-          if(m.t==="err"){clearTimeout(to);cb.error(m.why);return}
-          if(m.t==="ok"){clearTimeout(to);j.id=m.id;cb.ok&&cb.ok(m);return}
-          if(m.t==="bye"){cb.close&&cb.close("bye");return}
-          cb.msg&&cb.msg(m);
-        });
-        conn.on("close",()=>{clearTimeout(to);if(!j.dead)cb.close&&cb.close("net")});
-      });
-    },()=>cb.error("lib"));
-    return j;
+    const u=U(),d=u.dial(PRE+game+"-"+u.norm(code),()=>({t:"join",name,tok:u.token(),av:myAv()}),{
+      msg:m=>m.t==="ok"?cb.ok(m):cb.msg(m),error:cb.error,close:cb.close,retry:A.netBanner});
+    return{send:a=>d.send({t:"a",a}),leave:d.leave};
   }
   A.Net={host,join};
 
@@ -127,7 +97,7 @@
         const hst=L.isHost,list=hst?L.h.players.map(p=>({n:(p.bot?"🤖 ":"")+p.name,on:p.on,id:p.id,av:p.av})):L.names.map((n,i)=>({n,on:true,id:i,av:avIn(L.avs[i])}));
         const ok=hst&&L.h.players.length>=cfg.min&&L.h.players.length<=cfg.max;
         lob.innerHTML=`<div class="roomcode"><small>${esc(t("net.code"))}</small><b>${esc(L.code)}</b></div>
-          ${hst?`<div class="row"><button class="main alt" data-l="copy">${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" data-l="share">${esc(t("room.share"))}</button>`:""}${A.Social?A.Social.inviteBtn(cfg.id,L.code):""}</div>`:""}
+          ${hst?`<div class="row"><button class="main alt" data-l="copy">${esc(t("room.link"))}</button>${navigator.share?`<button class="main alt" data-l="share">${esc(t("room.share"))}</button>`:""}${A.qrBtn(L.h.link(),L.code)}${A.Social?A.Social.inviteBtn(cfg.id,L.code):""}</div>`:""}
           <h3 class="lh">${esc(t("room.lobby",{n:list.length}))} · ${esc(t("net.range",{a:cfg.min,b:cfg.max}))}</h3>
           <ol class="mall">${list.map((p,i)=>`<li class="mrow"><span class="who">${A.avatar?A.avatar(p.av,p.n.replace(/^🤖 /,"")):""}${esc(p.n)}${i===0?` <small>(${esc(t("net.hostTag"))})</small>`:""}</span>${hst&&i>0?`<button class="chip" data-kick="${p.id}">${esc(t("room.kick"))}</button>`:""}</li>`).join("")}</ol>
           ${cfg.solo&&hst?`<div class="row" style="margin:6px 0"><button class="main alt" data-l="bot+"${L.h.players.length>=cfg.max?" disabled":""}>${esc(t("net.addBot"))}</button></div>`:""}
@@ -191,7 +161,7 @@
       else if(k==="bot+"){const n=L.h.players.filter(p=>p.bot).length+1;L.h.addBot(botName(n))}
       else if(k==="join")joinRoom();
       else if(k==="leave")reset();
-      else if(k==="copy"){const u=L.h.link();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent=t("room.copied")},()=>prompt("",u))}
+      else if(k==="copy"){A.copy(L.h.link(),b)}
       else if(k==="share")navigator.share({title:t("tab."+cfg.id),text:t("net.invite",{c:L.code}),url:L.h.link()}).catch(()=>{});
       else if(k==="start"){L.h.started=true;L.playing=true;draw();cfg.start(L);names()}
       else if(b.dataset.kick!=null){const p=L.h.players.find(x=>x.id===+b.dataset.kick);if(p)L.h.kick(p)}
