@@ -1,0 +1,52 @@
+/* صفحة الخصوصية العامة (privacy.html) */
+@import "./base/fonts.css";
+
+:root {
+  --paper: #fbfcfa;
+  --ink: #17251f;
+  --soft: #46534c;
+  --brand: #0e5c3f;
+  --line: #d9e0da;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101914;
+    --ink: #e9f0ec;
+    --soft: #a9b9b1;
+    --brand: #6fd3a5;
+    --line: #2c3b34;
+  }
+}
+body {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.75 Rubik, Tahoma, sans-serif;
+  overflow-wrap: anywhere;
+}
+article + article {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+h1 {
+  color: var(--brand);
+  font: 400 1.7rem/1.35 Lalezar, Rubik, Tahoma, sans-serif;
+}
+h2 {
+  margin: 1.4em 0 0.2em;
+  font-size: 1.05rem;
+}
+p {
+  margin: 0.4em 0;
+}
+a {
+  color: var(--brand);
+}
+ul {
+  padding-inline-start: 20px;
+  color: var(--soft);
+  font-size: 0.85rem;
+}

@@ -1,0 +1,7 @@
+/* الشاشات والألعاب: ملف منفصل يُحمَّل بعد ظهور الرئيسية (src/shell/screens.js) */
+@import "./screens/stage.css";
+@import "./screens/secret.css";
+@import "./screens/lobby.css";
+@import "./screens/cards.css";
+@import "./screens/table.css";
+@import "./screens/feast.css";

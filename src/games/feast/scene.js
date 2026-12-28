@@ -1,11 +1,15 @@
 /* رسم حارة «ليلة العزيمة» على canvas. الأرضية والمباني لا تتغيّر، فتُرسم مرة واحدة على لوحة جانبية،
    ويُرسم فوقها في كل إطار ما يتحرك فقط: القدر والمولّدة واللاعبون ومدى الرؤية. */
+import symbols from "sprite:feast";
+import { addSprite } from "../../core/sprites.js";
 import { GENERATOR, HEIGHT, HOUSES, ITEMS, POT, RIVER, SHOPS, WIDTH } from "./map.js";
+
+addSprite(symbols);
 
 const VISIBLE = 760; // ما يظهر من الحارة على الضلع الأطول للشاشة
 const MARGIN = 60; // هامش خارج الخريطة قبل أن تتوقف الكاميرا
 const GROUND_SCALE = 1.5; // دقة اللوحة الجانبية
-const FONT = '"Rubik Variable", sans-serif';
+const FONT = "Rubik, sans-serif";
 const FULL_CIRCLE = Math.PI * 2;
 
 const COLORS = {

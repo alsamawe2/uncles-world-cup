@@ -1,0 +1,283 @@
+/* الهيكل: الشريط العلوي، عمود المحتوى، التذييل، والرئيسية */
+.app-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 1000px;
+  min-height: var(--bar);
+  margin-inline: auto;
+  padding: 0 16px;
+}
+.app-bar__title {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0.15em;
+  overflow: hidden;
+  font: 400 1.6rem/1.2 var(--font-title);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-bar__logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #fbfcfa;
+}
+.app-bar__logo .art {
+  width: 28px;
+  height: 28px;
+}
+[data-at="home"] .app-bar__back,
+[data-at="screen"] :is(.app-bar__logo, .app-bar__account) {
+  display: none;
+}
+[data-at="screen"] .app-bar__title {
+  font-size: 1.45rem;
+}
+.app-bar__account {
+  position: relative;
+}
+.app-bar__account .avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  font-size: 0.95rem;
+}
+.has-dot::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -3px;
+  inset-inline-end: -3px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--felt);
+  border-radius: 50%;
+  background: #ff6b57;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
+  padding: 4px 16px 20px;
+}
+[data-at="home"] main {
+  max-width: 1000px;
+}
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 40vh;
+  font-size: 1.4rem;
+}
+
+.app-foot {
+  padding: 4px 16px 18px;
+  color: var(--on-felt-soft);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  text-align: center;
+}
+.app-foot b {
+  color: var(--on-felt);
+  font-weight: 500;
+}
+.app-foot a {
+  text-decoration: none;
+}
+.app-foot .link-btn {
+  padding-block: 2px;
+}
+
+/* ===== الرئيسية ===== */
+.level {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 0.87rem;
+  background: var(--felt-deep);
+  color: var(--on-felt);
+}
+.level .meter {
+  flex: 1;
+  background: rgb(255 255 255 / 0.14);
+}
+.level .meter i {
+  background: var(--mint);
+}
+.level small {
+  color: var(--on-felt-soft);
+  font-size: inherit;
+}
+
+.home__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  margin: 16px 2px 9px;
+}
+.home__title small {
+  color: var(--on-felt-soft);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+/* لعبة وحدها في الصف الأخير (لغة بلا «من القائل») تأخذ مكان لعبتين */
+.game-grid[data-count="5"] > :nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.game-grid[data-count="5"] {
+  grid-template-columns: repeat(6, 1fr);
+}
+.game-grid[data-count="5"] > :nth-child(n + 3) {
+  grid-column: span 2;
+}
+
+.game-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+  height: 130px;
+  padding: 0 4px 9px;
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  transition: translate 0.15s;
+}
+.game-card::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8.5px;
+}
+.game-card .art {
+  width: 62px;
+  height: 62px;
+}
+.game-card b {
+  position: relative;
+  max-width: 100%;
+  font: 400 1.15rem/1.15 var(--font-title);
+  white-space: nowrap;
+}
+.game-card__players {
+  position: absolute;
+  inset-block-start: 9px;
+  inset-inline-start: 11px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.game-card__players .i {
+  width: 9px;
+  height: 9px;
+  opacity: 0.75;
+}
+.game-card:active {
+  translate: 0 2px;
+}
+@media (hover: hover) {
+  .game-card:hover {
+    translate: 0 -3px;
+  }
+}
+[data-theme="dark"] .game-card .art {
+  /* الرسوم غامقة الخطوط: بطاقة فاتحة قليلًا خلفها تحفظ وضوحها */
+  padding: 5px;
+  border-radius: 14px;
+  background: #dfe8e2;
+}
+
+.room-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+.room-bar .art {
+  width: 30px;
+  height: 30px;
+}
+.room-bar b {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 720px) {
+  .game-grid,
+  .game-grid[data-count="5"] {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+  .game-grid[data-count="5"] {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .game-grid[data-count="5"] > :nth-child(n) {
+    grid-column: auto;
+  }
+  .game-card {
+    height: 164px;
+    padding-bottom: 14px;
+  }
+  .game-card .art {
+    width: 78px;
+    height: 78px;
+  }
+  .game-card b {
+    font-size: 1.3rem;
+  }
+  .home__title {
+    margin-top: 26px;
+  }
+}
+
+/* شاشات صغيرة جدًا */
+@media (max-width: 345px) {
+  .app-bar__title {
+    font-size: 1.3rem;
+  }
+  .game-card b {
+    font-size: 1rem;
+  }
+}
+/* هاتف قصير: كل الألعاب في شاشة واحدة */
+@media (max-width: 500px) and (max-height: 720px) {
+  .game-card {
+    height: 112px;
+    padding-bottom: 7px;
+  }
+  .game-card .art {
+    width: 52px;
+    height: 52px;
+  }
+  .home__title {
+    margin-block: 11px 7px;
+  }
+}

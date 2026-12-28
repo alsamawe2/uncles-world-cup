@@ -15,10 +15,18 @@ export const interceptBack = (fn) => interceptors.push(fn);
 
 const pathOnly = () => location.pathname + location.search;
 
-function display(id) {
+/** يضيف معاملات للرابط أو يزيلها (القيمة الفارغة)، فتحديث الصفحة يعيد اللاعب إلى غرفته. */
+export function setParams(changes) {
+  const kept = [...new URLSearchParams(location.search)].filter(([name]) => !(name in changes));
+  const added = Object.entries(changes).filter(([, value]) => value);
+  const query = new URLSearchParams([...kept, ...added]).toString();
+  history.replaceState(history.state, "", location.pathname + (query && `?${query}`) + location.hash);
+}
+
+function display(id, intent = {}) {
   const previous = current;
   current = id;
-  options.show(id, previous);
+  options.show(id, previous, intent);
 }
 
 const fromHash = () => {
@@ -26,16 +34,21 @@ const fromHash = () => {
   return options.has(id) ? id : HOME;
 };
 
-export function go(id) {
-  if (id === current) return;
+/** intent: ما يُطلب من الشاشة عند فتحها، مثل {join: "رمز الغرفة"}. */
+export function go(id, intent) {
+  if (id === current) {
+    if (intent) display(id, intent);
+    return;
+  }
   if (id === HOME) return goHome();
   if (current === HOME) history.pushState({ screen: id }, "", `#${id}`);
   else history.replaceState(history.state, "", `#${id}`);
-  display(id);
+  display(id, intent);
 }
 
 /** زر البيت: يرجع بالسجل إن كانت هناك خطوة، فيبقى زر رجوع الجهاز متّسقًا معه. */
 export function goHome() {
+  if (current === HOME) return;
   if (history.state?.screen) {
     leavingByButton = true;
     history.back();
@@ -45,7 +58,7 @@ export function goHome() {
   display(HOME);
 }
 
-export function startRouter(config, first) {
+export function startRouter(config, first, intent) {
   options = config;
   addEventListener("popstate", () => {
     if (interceptors.some((fn) => fn())) return;
@@ -59,5 +72,5 @@ export function startRouter(config, first) {
     display(target);
   });
   history.replaceState(null, "", pathOnly() + (first === HOME ? "" : `#${first}`));
-  display(first);
+  display(first, intent);
 }

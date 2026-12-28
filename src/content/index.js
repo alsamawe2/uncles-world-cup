@@ -109,19 +109,18 @@ export const FIGURE_CATEGORIES = [
   "world",
 ];
 
+export const parseFigures = (text) =>
+  rows(text).map(([key, category, ar, en, es, license, author]) => ({
+    key,
+    category,
+    names: { ar, en, es: es || en },
+    license,
+    author: author || "Wikimedia",
+    src: `img/figs/${key}.webp`,
+  }));
+
 /** الشخصيات المصوّرة وحقوق صورها. */
-export function loadFigures() {
-  return once("figures", async () => {
-    const { default: text } = await import("./figures.txt");
-    return rows(text).map(([key, category, ar, en, es, license, author]) => ({
-      key,
-      category,
-      names: { ar, en, es: es || en },
-      license,
-      author: author || "Wikimedia",
-      src: `img/figs/${key}.webp`,
-    }));
-  });
-}
+export const loadFigures = () =>
+  once("figures", async () => parseFigures((await import("./figures.txt")).default));
 
 export const figureName = (figure) => figure.names[language()];

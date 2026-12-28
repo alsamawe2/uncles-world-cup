@@ -177,7 +177,8 @@ export function createFeastView(root, { act, isHost, onEnd }) {
     main.disabled = !action;
     const kind = action?.kind ?? (view.hands[view.me] ? "drop" : "take");
     const picture = action?.item ? art(action.item) : kind === "drop" && view.hands[view.me] ? art(view.hands[view.me]) : "";
-    write(main, `${picture}${esc(t(`azm.${kind}`))}`);
+    const label = t(`azm.${kind}`);
+    write(main, `${picture}${esc(label)}`);
     button("bell").classList.toggle("hide", !(active && atPot && view.bells > 0));
     write(button("bell"), `${icon("bell")}${esc(t("azm.bell"))}`);
     const salt = button("salt");

@@ -10,7 +10,7 @@ import { clearOffer, offerPoints } from "../ui/scoreboard.js";
 import { stage, stageIntro } from "../ui/stage.js";
 
 const PHOTOS_KEY = "picsV1";
-const ALL = "*";
+const ALL = "all";
 
 let root = null;
 let figures = [];

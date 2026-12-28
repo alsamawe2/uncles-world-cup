@@ -53,8 +53,7 @@ export function hostFeast(room, options) {
         if (player.local && state.phase === "end") start();
         return;
       }
-      act(state, seatOf(player), action, clock());
-      push();
+      act(state, seatOf(player), action, clock()); // يصل أثره للجميع مع النبضة التالية
     },
     playersChanged() {}, // المقاعد ثابتة طوال اللعبة، والمنقطع يقف مكانه حتى يعود
     stop: () => clearInterval(timer),

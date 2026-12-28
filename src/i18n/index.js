@@ -2,6 +2,7 @@
    القيمة نص، أو كائن صيغ الجمع {one, two, few, many, other} تُختار حسب {n}. */
 import { emit } from "../core/bus.js";
 import { store } from "../core/storage.js";
+import { format } from "./format.js";
 
 export const LANGUAGES = {
   ar: { name: "العربية", dir: "rtl" },
@@ -23,16 +24,7 @@ export const language = () => current;
 
 export function t(key, vars) {
   const entry = strings[key];
-  if (entry === undefined) return key;
-  const text =
-    typeof entry === "string" ? entry : (entry[plurals.select(Number(vars?.n) || 0)] ?? entry.other);
-  if (!vars) return text;
-  /* النصوص (أسماء اللاعبين…) معزولة الاتجاه كي لا ينقلب ترتيبها داخل جملة عربية */
-  return text.replace(/\{(\w+)\}/g, (match, name) => {
-    const value = vars[name];
-    if (value === undefined || value === null) return match;
-    return typeof value === "string" ? `\u2068${value}\u2069` : String(value);
-  });
+  return entry === undefined ? key : format(entry, vars, plurals);
 }
 
 /** يجمع قائمة أسماء: «أ، ب وج». */

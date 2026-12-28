@@ -1,0 +1,300 @@
+/* ليلة العزيمة: الحارة على canvas، وفوقها المكوّنات والأزرار واللوحات */
+body:has(.feast) main:has(.is-playing:not(.hide)) {
+  max-width: 900px;
+  padding: 0 8px 8px;
+}
+.feast {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  height: calc(100dvh - 60px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  min-height: 420px;
+}
+.feast__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 4px;
+}
+.feast__bar .meter {
+  flex: 1;
+  height: 9px;
+  background: var(--felt-deep);
+}
+.feast__bar .meter i {
+  background: #d98a4b;
+  transition: width 0.3s;
+}
+.feast__time {
+  min-width: 3em;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+.feast__time.is-low {
+  color: #ff9d8f;
+}
+.feast__role {
+  font-size: 0.87rem;
+}
+.feast__role.is-crasher {
+  padding: 2px 9px;
+  border-radius: 8px;
+  background: var(--red);
+  font-weight: 600;
+}
+.feast__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.feast__stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.feast__needs {
+  position: absolute;
+  inset: 8px 8px auto;
+  pointer-events: none;
+}
+.feast__needs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.feast__needs li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px 3px 5px;
+  border-radius: 9px;
+  color: #fff;
+  background: rgb(7 29 21 / 0.78);
+  font-size: 0.8rem;
+}
+.feast__needs .art {
+  width: 20px;
+  height: 20px;
+}
+.feast__needs .is-done {
+  color: #0a3626;
+  background: var(--mint);
+}
+.feast__needs small {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  color: #fff;
+  background: rgb(7 29 21 / 0.78);
+}
+.feast__news {
+  position: absolute;
+  inset: 46% 16px auto;
+  width: fit-content;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: 9px 15px;
+  border-radius: 12px;
+  color: #fff;
+  background: rgb(150 35 32 / 0.95);
+  font-weight: 500;
+  text-align: center;
+  pointer-events: none;
+}
+.feast__buttons {
+  position: absolute;
+  inset: auto 10px 10px;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.feast__buttons .btn {
+  --plain: #fbfcfa;
+  --on-plain: #17251f;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.35);
+  pointer-events: auto;
+}
+.feast__buttons .btn--primary {
+  min-width: 46%;
+  color: #fff;
+  background: #1f7a54;
+}
+.feast__buttons .btn:disabled {
+  opacity: 0.62;
+}
+.feast__over {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5;
+  max-width: 480px;
+  max-height: 82dvh;
+  margin-inline: auto;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -6px 30px rgb(0 0 0 / 0.45);
+  overflow-y: auto;
+  animation: rise 0.2s ease-out;
+}
+@media (min-width: 560px) {
+  .feast__over {
+    inset-block-end: 24px;
+    border-radius: 18px;
+  }
+}
+.feast__over h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 400 1.35rem/1.35 var(--font-title);
+}
+.feast__over .panel--center {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.feast__left {
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.person {
+  display: inline-block;
+  padding-inline-start: 13px;
+  position: relative;
+}
+.person::before,
+.feast__over .chip[style]::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+.person::before {
+  position: absolute;
+  inset-block-start: 0.45em;
+  inset-inline-start: 0;
+}
+.trails {
+  display: grid;
+  gap: 6px;
+}
+.trails li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--paper-2);
+  font-size: 0.9rem;
+}
+[data-votes] {
+  display: grid;
+  gap: 10px;
+}
+.chat {
+  max-height: 150px;
+  overflow-y: auto;
+  font-size: 0.92rem;
+}
+
+/* ===== الألعاب المصغّرة ===== */
+.task {
+  display: grid;
+  gap: 14px;
+}
+.task__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.task__grid--six {
+  grid-template-columns: repeat(3, 1fr);
+}
+.task__grid button {
+  display: grid;
+  place-items: center;
+  height: 66px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f3f6f3;
+}
+.task__grid .art {
+  width: 42px;
+  height: 42px;
+}
+.task__grid button:disabled {
+  opacity: 0.3;
+}
+.is-wilted .art {
+  filter: grayscale(0.85) brightness(0.8);
+  rotate: 18deg;
+}
+.task__order {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 72px;
+  font-size: 2rem;
+}
+.task__order .art {
+  width: 52px;
+  height: 52px;
+}
+.task__button {
+  touch-action: none;
+}
+.scale {
+  position: relative;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--paper-2);
+}
+.scale u {
+  position: absolute;
+  inset-block: 0;
+  background: #4fae82;
+}
+.scale i {
+  position: absolute;
+  inset-block: -5px;
+  width: 5px;
+  margin-inline-start: -2.5px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+.cup {
+  position: relative;
+  width: 116px;
+  height: 142px;
+  margin-inline: auto;
+  border: 4px solid var(--ink-soft);
+  border-top: 0;
+  border-radius: 0 0 26px 26px;
+  overflow: hidden;
+}
+.cup i {
+  position: absolute;
+  inset: auto 0 0;
+  background: #5aa9c9;
+}
+.cup u {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 3px dashed var(--red);
+}
+.meter--big {
+  height: 24px;
+  border-radius: 12px;
+}

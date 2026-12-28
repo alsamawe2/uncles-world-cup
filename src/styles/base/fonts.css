@@ -1,0 +1,26 @@
+@font-face {
+  font-family: Lalezar;
+  src: url("fonts/lalezar-arabic.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0600-06FF;
+}
+@font-face {
+  font-family: Lalezar;
+  src: url("fonts/lalezar-latin.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0020-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A, U+20AC;
+}
+@font-face {
+  font-family: Rubik;
+  src: url("fonts/rubik-arabic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF;
+}
+@font-face {
+  font-family: Rubik;
+  src: url("fonts/rubik-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0020-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A, U+20AC;
+}

@@ -50,15 +50,18 @@ function hostQuiz(room) {
   const absent = (seat) => !room.players.find((player) => player.id === ids[seat])?.online;
   let state = null;
   let timer = 0;
+  let round = 0; // يميّز كل مسابقة عن سابقتها في الغرفة نفسها، فتُحسب خبرتها
 
   const push = () =>
-    room.broadcast((player) => ({ t: "view", me: seatOf(player), ...viewOf(state, seatOf(player), Date.now()) }), {
-      keep: "view",
-    });
+    room.broadcast(
+      (player) => ({ t: "view", me: seatOf(player), round, ...viewOf(state, seatOf(player), Date.now()) }),
+      { keep: "view" },
+    );
 
   async function start() {
     const { questions } = await loadQuiz(language());
     if (timer === null) return; // أُغلقت الغرفة أثناء التحميل
+    round++;
     state = createQuiz(
       { players: room.players, questions: drawQuestions(questions), seconds: pace(setting(SECONDS)), botLevel: botLevel() },
       Date.now(),
@@ -169,7 +172,7 @@ function play({ root, room, act, isSolo, session, code, playerOf }) {
   }
 
   function settle() {
-    const key = [code(), session, "qz", view.count].join();
+    const key = [code(), session, "qz", view.round].join();
     if (view.me < 0 || store.get(LAST_KEY, "") === key) return;
     store.set(LAST_KEY, key);
     const mine = view.scores[view.me];

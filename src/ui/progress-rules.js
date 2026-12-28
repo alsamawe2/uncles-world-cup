@@ -65,7 +65,7 @@ export const ACHIEVEMENTS = {
   p100: { icon: "hundred", earned: (stats) => totals(stats).plays >= 100 },
   w50: { icon: "crown", earned: (stats) => totals(stats).wins >= 50 },
   all: { icon: "globe", earned: (stats) => RANKED_GAMES.every((id) => stats.games[id]?.[1] > 0) },
-  net: { icon: "handshake", earned: (_, round) => Boolean(round?.win && !round.solo) },
+  net: { icon: "link", earned: (_, round) => Boolean(round?.win && !round.solo) },
   kab: { icon: "cards", earned: (_, round) => Boolean(round?.kaboot) },
 };
 

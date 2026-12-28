@@ -2,25 +2,18 @@
 import { delegate, esc, icon, onAction } from "../core/dom.js";
 import { soundSettings, updateSound } from "../core/sound.js";
 import { store } from "../core/storage.js";
+import { darkQuery, isDark, savedTheme, THEMES } from "../core/theme.js";
 import { language, LANGUAGES, setLanguage, t } from "../i18n/index.js";
 import { segmented, switchField } from "./controls.js";
 import { openSheet } from "./sheet.js";
 
-const THEMES = { auto: "auto", light: "sun", dark: "moon" };
+const THEME_ICON = { auto: "auto", light: "sun", dark: "moon" };
 const THEME_COLOR = { light: "#0e4632", dark: "#0a2219" };
 
-const currentTheme = () => {
-  const saved = store.get("theme", "auto");
-  return saved in THEMES ? saved : "auto";
-};
-
-const darkQuery = matchMedia("(prefers-color-scheme: dark)");
-
 export function applyTheme() {
-  const theme = currentTheme();
-  const dark = theme === "dark" || (theme === "auto" && darkQuery.matches);
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-  document.querySelector('meta[name="theme-color"]').content = THEME_COLOR[dark ? "dark" : "light"];
+  const theme = isDark() ? "dark" : "light";
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').content = THEME_COLOR[theme];
 }
 
 darkQuery.addEventListener("change", applyTheme);
@@ -42,8 +35,8 @@ const body = () => `
     <div class="field field--stack"><span>${esc(t("set.theme"))}</span>
       ${segmented(
         "theme",
-        Object.entries(THEMES).map(([id, name]) => ({ id, label: t(`set.${id}`), icon: name })),
-        currentTheme(),
+        THEMES.map((id) => ({ id, label: t(`set.${id}`), icon: THEME_ICON[id] })),
+        savedTheme(),
       )}</div>
   </div>
   <div class="group">

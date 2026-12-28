@@ -26,16 +26,24 @@ export function onAction(root, actions) {
   });
 }
 
-/** يعيد رسم الحاوية ويُبقي التركيز في مكانه، وأقسام [data-keep] التي فتحها المستخدم مفتوحة. */
+/** محدّد يصل للعنصر نفسه بعد إعادة الرسم: باسم الحقل داخل نموذجه، أو بفعل الزر. */
+function selectorOf(el) {
+  const form = el.form?.dataset.form;
+  if (el.name) return `${form ? `[data-form="${form}"] ` : ""}[name="${CSS.escape(el.name)}"]`;
+  return el.dataset.do ? `[data-do="${CSS.escape(el.dataset.do)}"]` : "";
+}
+
+/** يعيد رسم الحاوية ويُبقي ما يخص المستخدم: التركيز، وما يكتبه الآن، وأقسام [data-keep] المفتوحة. */
 export function rerender(root, html) {
   const opened = $$("details[open][data-keep]", root).map((el) => el.dataset.keep);
   const active = root.contains(document.activeElement) ? document.activeElement : null;
-  const { name } = active ?? {};
-  const action = active?.dataset.do;
+  const selector = active && selectorOf(active);
   root.innerHTML = html;
   for (const el of $$("details[data-keep]", root)) el.open ||= opened.includes(el.dataset.keep);
-  const selector = name ? `[name="${CSS.escape(name)}"]` : action ? `[data-do="${CSS.escape(action)}"]` : "";
-  if (selector) $(selector, root)?.focus({ preventScroll: true });
+  const next = selector && $(selector, root);
+  if (!next) return;
+  if (active.matches("input[type=text], input:not([type]), textarea")) next.value = active.value;
+  next.focus({ preventScroll: true });
 }
 
 export const prefersCalm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;

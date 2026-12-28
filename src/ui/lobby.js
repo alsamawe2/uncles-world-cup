@@ -4,6 +4,7 @@ import { emit } from "../core/bus.js";
 import { $, art, delegate, esc, icon, onAction, rerender } from "../core/dom.js";
 import { isSignedIn, playerAvatar, playerName, rememberName } from "../core/identity.js";
 import { randomHex } from "../core/random.js";
+import { setParams } from "../core/router.js";
 import { store } from "../core/storage.js";
 import { BOT_LEVELS, botLevel, botNames, setBotLevel } from "../games/bots.js";
 import { t } from "../i18n/index.js";
@@ -151,6 +152,11 @@ export function onlineScreen(game) {
 
   /* ===== الانتقالات ===== */
 
+  function setPhase(next) {
+    phase = next;
+    emit("room:change", { game: game.id });
+  }
+
   function reset(reason = "") {
     stopPlaying();
     connectionBanner(false);
@@ -160,13 +166,14 @@ export function onlineScreen(game) {
     players = [];
     isPlaying = false;
     error = reason;
-    phase = "idle";
+    setParams({ g: "", room: "" });
+    setPhase("idle");
     draw();
   }
 
   function startPlaying() {
     root.innerHTML = '<div class="play"></div>';
-    phase = "playing";
+    setPhase("playing");
     root.closest(".screen")?.classList.add("is-playing");
     play = game.play({
       root: root.firstElementChild,
@@ -184,7 +191,7 @@ export function onlineScreen(game) {
     if (!play) return;
     play.stop();
     play = null;
-    phase = "open";
+    setPhase("open");
     root.closest(".screen")?.classList.remove("is-playing");
   }
 
@@ -272,7 +279,7 @@ export function onlineScreen(game) {
       on: {
         open(newCode) {
           code = newCode;
-          phase = "open";
+          setPhase("open");
           announce();
           emit("room:open", { game: game.id, code });
         },
@@ -307,7 +314,8 @@ export function onlineScreen(game) {
       on: {
         joined() {
           if (phase !== "opening") return;
-          phase = "open";
+          setParams({ g: game.id, room: code }); // تحديث الصفحة يعيده إلى مقعده
+          setPhase("open");
           draw();
         },
         message: receive,
@@ -359,7 +367,7 @@ export function onlineScreen(game) {
     share: () => share({ title: t(`tab.${game.id}`), text: t("net.invite", { c: code }), url: roomUrl() }),
     qr: () => showQr(roomUrl(), code),
     async invite() {
-      const { openInvite } = await import("../social/invite.js");
+      const { openInvite } = await import("../social/invites.js");
       openInvite(game.id, code);
     },
     kick: (id) => room.kick(Number(id)),
@@ -418,7 +426,8 @@ export function onlineScreen(game) {
       else setTimeout(askToLeave); // بعد أن يعيد الموجّه خطوة السجل
       return true;
     },
-    isBusy: () => phase !== "idle",
+    /** "" بلا غرفة، وإلا دور هذا الجهاز: solo | host | guest. */
+    isBusy: () => (phase === "idle" ? "" : room?.isSolo ? "solo" : room ? "host" : "guest"),
     quit: askToLeave,
   };
 

@@ -1,7 +1,11 @@
 /* رسم ورق اللعب: زاوية (الرقم والشكل) ورسمة في الوسط. الشايب والبنت والولد رسوم من src/art. */
 import { ACE_HIGH, isJoker, isRed, JACK, KING, powerOf, QUEEN, rankOf, suitOf } from "../games/cards.js";
 import { art, cls, icon } from "../core/html.js";
+import { addSprite } from "../core/sprites.js";
 import { t } from "../i18n/index.js";
+import symbols from "sprite:cards";
+
+addSprite(symbols);
 
 const SUIT_ICONS = ["spade", "heart", "diamond", "club"];
 const LETTERS = { [JACK]: "J", [QUEEN]: "Q", [KING]: "K", [ACE_HIGH]: "A" };
