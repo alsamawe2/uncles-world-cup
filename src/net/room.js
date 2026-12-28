@@ -3,8 +3,9 @@
 import { PROTOCOL } from "../core/config.js";
 import { siteUrl } from "../core/platform.js";
 import { isTrustedAvatar } from "../ui/avatar.js";
-import { cleanText, deviceToken, normalizeCode, rateLimiter, uniqueName } from "./codes.js";
+import { deviceToken, normalizeCode } from "./codes.js";
 import { dialConnection, openConnection } from "./connection.js";
+import { cleanText, rateLimiter, sanitize, uniqueName } from "./guard.js";
 
 const NAME_LENGTH = 24;
 const TOKEN_LENGTH = 64;
@@ -52,7 +53,6 @@ export function hostRoom({ game, maxPlayers, host, messagesPerSecond = 15, on })
     started: false,
     isSolo: false,
     players: [],
-    link: () => roomLink(game, room.code),
     /** options.keep: اسم الخانة التي تُحفظ فيها الرسالة لإعادتها عند العودة. */
     send(player, message, options = {}) {
       if (!player || player.bot) return;
@@ -118,8 +118,9 @@ export function hostRoom({ game, maxPlayers, host, messagesPerSecond = 15, on })
   function accept(link) {
     const allowed = rateLimiter(messagesPerSecond);
     let player = null;
-    link.onMessage = (message) => {
-      if (!allowed() || !isObject(message)) return;
+    link.onMessage = (raw) => {
+      if (!allowed() || !isObject(raw)) return;
+      const message = sanitize(raw);
       if (message.t === "a") {
         if (player?.link === link && isObject(message.a) && room.players.includes(player)) {
           on.action(player, message.a);
@@ -167,7 +168,6 @@ export function soloRoom({ host, bots, on }) {
     started: true,
     isSolo: true,
     players,
-    link: () => "",
     send,
     broadcast: (message) => send(players[0], typeof message === "function" ? message(players[0]) : message),
     addBot() {},
@@ -182,7 +182,7 @@ export function joinRoom({ game, code, name, avatar = "", on }) {
   const connection = dialConnection(
     prefixOf(game) + normalizeCode(code),
     () => ({ t: "join", v: PROTOCOL, name, tok: deviceToken(), av: avatar }),
-    on,
+    { ...on, message: (message) => on.message(sanitize(message)) },
   );
   return {
     act: (action, options) => connection.send({ t: "a", a: action }, options),

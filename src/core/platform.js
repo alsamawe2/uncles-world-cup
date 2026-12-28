@@ -10,6 +10,10 @@ export const siteUrl = () => (isNative ? SITE : location.origin + location.pathn
 
 export const isLocalDev = !isNative && /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
+/* للاختبار المحلي: ?fast يسرّع الروبوتات وساعات اللعب */
+const speed = isLocalDev && new URLSearchParams(location.search).has("fast") ? 0.04 : 1;
+export const pace = (ms) => ms * speed;
+
 export const vibrate = (pattern) => navigator.vibrate?.(pattern);
 
 /* إبقاء الشاشة مضاءة أثناء غرفة مفتوحة أو ليل المافيا */
