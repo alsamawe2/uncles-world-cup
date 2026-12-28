@@ -1,0 +1,12 @@
+Places|pharmacy|hotel|gas station|library|barbershop|bakery|courthouse|museum|prison|public bath|mall|gym|cemetery|circus|cave|ship
+Food & sweets|stew|roast lamb|falafel|pickles|meat patties|lentil soup|okra|maqluba|kunafa|doughnuts|ice cream|hamburger|noodles|fried eggs|salad|popcorn
+Fruit & vegetables|watermelon|pomegranate|dates|orange|banana|fig|grapes|apricot|cucumber|tomato|eggplant|onion|potato|garlic|carrot|lemon
+Animals|buffalo|rooster|parrot|monkey|wolf|rabbit|turtle|snake|bear|tiger|bat|scorpion|bee|octopus|peacock|owl
+Jobs|baker|plumber|electrician|fisherman|nurse|judge|journalist|tailor|mail carrier|guard|TV host|clown|astronaut|butcher|translator|dentist
+Games & sports|backgammon|mheibes|golf|skiing|karate|cycling|gymnastics|bowling|tug of war|hide and seek|rock paper scissors|weightlifting|diving|rowing|lottery|table tennis
+Around the house|fridge|washing machine|air conditioner|air cooler|carpet|mirror|pillow|broom|teapot|frying pan|remote control|charger|curtain|candle|ladder|door
+Transport|minibus|cargo tricycle|train|airplane|ship|motorcycle|bus|ambulance|truck|helicopter|boat|horse cart|subway|taxi|rocket|hot-air balloon
+Occasions|wedding|Eid|birthday|graduation|engagement|Ramadan|Mother's Day|New Year|final exam|first day of school|family trip|World Cup final|job interview|moving house|birth of a baby|dinner party
+Cities & countries|Sulaymaniyah|Samarra|Nasiriyah|Beirut|Amman|Mecca|Doha|Tehran|New York|Rome|Moscow|Madrid|India|Morocco|Brazil|Australia
+Tech & internet|Wi-Fi|WhatsApp|YouTube|password|selfie|artificial intelligence|laptop|headphones|PlayStation|security camera|smartwatch|maps app|live stream|printer|battery|emoji
+Nature & weather|rain|sandstorm|rainbow|volcano|earthquake|snow|waterfall|desert|palm tree|cloud|lightning|sea|island|solar eclipse|forest|fog
