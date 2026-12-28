@@ -1,0 +1,277 @@
+#5|ما عاصمة {}؟|What is the capital of {}?|¿Cuál es la capital de {}?
+1;العراق/Iraq/Irak;بغداد/Baghdad/Bagdad
+1;مصر/Egypt/Egipto;القاهرة/Cairo/El Cairo
+1;فرنسا/France/Francia;باريس/Paris/París
+1;إسبانيا/Spain/España;مدريد/Madrid
+1;اليابان/Japan/Japón;طوكيو/Tokyo/Tokio
+1;روسيا/Russia/Rusia;موسكو/Moscow/Moscú
+1;الأردن/Jordan/Jordania;عمّان/Amman/Amán
+1;سوريا/Syria/Siria;دمشق/Damascus/Damasco
+1;السعودية/Saudi Arabia/Arabia Saudita;الرياض/Riyadh/Riad
+1;قطر/Qatar/Catar;الدوحة/Doha
+1;تركيا/Turkey/Turquía;أنقرة/Ankara
+1;إيران/Iran/Irán;طهران/Tehran/Teherán
+2;المغرب/Morocco/Marruecos;الرباط/Rabat
+2;تونس/Tunisia/Túnez;تونس العاصمة/Tunis/Ciudad de Túnez
+2;ليبيا/Libya/Libia;طرابلس/Tripoli/Trípoli
+2;اليمن/Yemen;صنعاء/Sanaa/Saná
+2;البحرين/Bahrain/Baréin;المنامة/Manama
+2;السودان/Sudan/Sudán;الخرطوم/Khartoum/Jartum
+2;البرازيل/Brazil/Brasil;برازيليا/Brasília/Brasilia
+2;الأرجنتين/Argentina;بوينس آيرس/Buenos Aires
+2;كندا/Canada/Canadá;أوتاوا/Ottawa
+2;أستراليا/Australia;كانبرا/Canberra
+2;الهند/India;نيودلهي/New Delhi/Nueva Delhi
+2;السويد/Sweden/Suecia;ستوكهولم/Stockholm/Estocolmo
+2;النرويج/Norway/Noruega;أوسلو/Oslo
+2;الدنمارك/Denmark/Dinamarca;كوبنهاغن/Copenhagen/Copenhague
+2;فنلندا/Finland/Finlandia;هلسنكي/Helsinki
+2;بولندا/Poland/Polonia;وارسو/Warsaw/Varsovia
+2;النمسا/Austria;فيينا/Vienna/Viena
+2;اليونان/Greece/Grecia;أثينا/Athens/Atenas
+2;البرتغال/Portugal;لشبونة/Lisbon/Lisboa
+2;كوبا/Cuba;هافانا/Havana/La Habana
+2;تايلاند/Thailand/Tailandia;بانكوك/Bangkok
+2;ماليزيا/Malaysia/Malasia;كوالالمبور/Kuala Lumpur
+3;باكستان/Pakistan/Pakistán;إسلام آباد/Islamabad
+3;أفغانستان/Afghanistan/Afganistán;كابول/Kabul
+3;إثيوبيا/Ethiopia/Etiopía;أديس أبابا/Addis Ababa/Adís Abeba
+3;كينيا/Kenya/Kenia;نيروبي/Nairobi
+3;السنغال/Senegal;داكار/Dakar
+3;فيتنام/Vietnam;هانوي/Hanoi/Hanói
+3;بيرو/Peru/Perú;ليما/Lima
+3;أيسلندا/Iceland/Islandia;ريكيافيك/Reykjavik/Reikiavik
+3;المجر/Hungary/Hungría;بودابست/Budapest
+3;رومانيا/Romania/Rumania;بوخارست/Bucharest/Bucarest
+3;أوكرانيا/Ukraine/Ucrania;كييف/Kyiv/Kiev
+3;جورجيا/Georgia;تبليسي/Tbilisi/Tiflis
+3;منغوليا/Mongolia;أولان باتور/Ulaanbaatar/Ulán Bator
+#5|في أي دولة تقع مدينة {}؟|In which country is the city of {}?|¿En qué país está la ciudad de {}?
+1;دبي/Dubai/Dubái;الإمارات/United Arab Emirates/Emiratos Árabes Unidos
+1;نيويورك/New York/Nueva York;الولايات المتحدة/United States/Estados Unidos
+1;الإسكندرية/Alexandria/Alejandría;مصر/Egypt/Egipto
+1;ميلانو/Milan/Milán;إيطاليا/Italy/Italia
+2;مراكش/Marrakesh/Marrakech;المغرب/Morocco/Marruecos
+2;حلب/Aleppo/Alepo;سوريا/Syria/Siria
+2;ميونخ/Munich/Múnich;ألمانيا/Germany/Alemania
+2;مومباي/Mumbai/Bombay;الهند/India
+2;شنغهاي/Shanghai/Shanghái;الصين/China
+2;ملبورن/Melbourne;أستراليا/Australia
+2;أوساكا/Osaka;اليابان/Japan/Japón
+2;جنيف/Geneva/Ginebra;سويسرا/Switzerland/Suiza
+2;تورونتو/Toronto;كندا/Canada/Canadá
+2;أصفهان/Isfahan/Isfahán;إيران/Iran/Irán
+3;كيب تاون/Cape Town/Ciudad del Cabo;جنوب أفريقيا/South Africa/Sudáfrica
+3;لاهور/Lahore;باكستان/Pakistan/Pakistán
+3;صفاقس/Sfax;تونس/Tunisia/Túnez
+3;وهران/Oran/Orán;الجزائر/Algeria/Argelia
+3;أنتويرب/Antwerp/Amberes;بلجيكا/Belgium/Bélgica
+3;روتردام/Rotterdam/Róterdam;هولندا/Netherlands/Países Bajos
+3;كراكوف/Kraków/Cracovia;بولندا/Poland/Polonia
+#5|ما عملة {}؟|What is the currency of {}?|¿Cuál es la moneda de {}?
+1;اليابان/Japan/Japón;الين/Yen/Yen
+1;بريطانيا/the United Kingdom/Reino Unido;الجنيه الإسترليني/Pound sterling/Libra esterlina
+2;الهند/India;الروبية/Rupee/Rupia
+2;الصين/China;اليوان/Yuan
+2;روسيا/Russia/Rusia;الروبل/Ruble/Rublo
+2;تركيا/Turkey/Turquía;الليرة/Lira
+2;الإمارات/the UAE/Emiratos Árabes;الدرهم/Dirham/Dírham
+3;سويسرا/Switzerland/Suiza;الفرنك/Franc/Franco
+3;البرازيل/Brazil/Brasil;الريال البرازيلي/Real
+3;كوريا الجنوبية/South Korea/Corea del Sur;الوون/Won
+3;بولندا/Poland/Polonia;الزلوتي/Zloty/Esloti
+#0|في أي عام {}؟|In which year {}?|¿En qué año {}?
+1;هبط أول إنسان على القمر/did the first human land on the Moon/llegó el primer ser humano a la Luna;1969
+1;سقط جدار برلين/did the Berlin Wall fall/cayó el Muro de Berlín;1989
+1;وصل كولومبوس إلى أمريكا/did Columbus reach the Americas/llegó Colón a América;1492
+2;بدأت الحرب العالمية الأولى/did World War I begin/empezó la Primera Guerra Mundial;1914
+2;انتهت الحرب العالمية الثانية/did World War II end/terminó la Segunda Guerra Mundial;1945
+2;قامت الثورة الفرنسية/did the French Revolution begin/empezó la Revolución francesa;1789
+2;أُعلن استقلال الولايات المتحدة/was US independence declared/se declaró la independencia de Estados Unidos;1776
+2;فُتحت القسطنطينية على يد العثمانيين/did the Ottomans take Constantinople/tomaron los otomanos Constantinopla;1453
+2;سقطت غرناطة آخر معاقل الأندلس/did Granada, last Muslim state in Spain, fall/cayó Granada en manos de los Reyes Católicos;1492
+2;أُطلق أول قمر صناعي «سبوتنيك»/was Sputnik, the first satellite, launched/se lanzó el Sputnik, el primer satélite;1957
+3;قامت الثورة الروسية/did the Russian Revolution take place/ocurrió la Revolución rusa;1917
+3;افتُتحت قناة السويس/did the Suez Canal open/se inauguró el canal de Suez;1869
+3;أُمّمت قناة السويس/was the Suez Canal nationalised/se nacionalizó el canal de Suez;1956
+3;استقلت الجزائر عن فرنسا/did Algeria gain independence from France/se independizó Argelia de Francia;1962
+3;وقعت معركة واترلو/was the Battle of Waterloo/fue la batalla de Waterloo;1815
+3;وقعت كارثة تشيرنوبيل/was the Chernobyl disaster/ocurrió el desastre de Chernóbil;1986
+3;تأسست الأمم المتحدة/was the United Nations founded/se fundó la ONU;1945
+3;نالت الهند استقلالها/did India become independent/se independizó la India;1947
+#0|من أي بلد كان الزعيم أو الحاكم {}؟|Which country was {} a leader of?|¿De qué país fue líder {}?
+1;جمال عبد الناصر/Gamal Abdel Nasser;مصر/Egypt/Egipto
+1;نابليون بونابرت/Napoleon Bonaparte/Napoleón Bonaparte;فرنسا/France/Francia
+1;جورج واشنطن/George Washington;الولايات المتحدة/United States/Estados Unidos
+1;نيلسون مانديلا/Nelson Mandela;جنوب أفريقيا/South Africa/Sudáfrica
+2;ونستون تشرشل/Winston Churchill;بريطانيا/United Kingdom/Reino Unido
+2;ماو تسي تونغ/Mao Zedong;الصين/China
+2;فيدل كاسترو/Fidel Castro;كوبا/Cuba
+2;جواهر لال نهرو/Jawaharlal Nehru;الهند/India
+2;موسوليني/Mussolini;إيطاليا/Italy/Italia
+2;فرانكو/Francisco Franco;إسبانيا/Spain/España
+2;الحبيب بورقيبة/Habib Bourguiba/Habib Burguiba;تونس/Tunisia/Túnez
+3;هو تشي منه/Ho Chi Minh;فيتنام/Vietnam
+3;سوكارنو/Sukarno;إندونيسيا/Indonesia
+3;تيتو/Tito;يوغوسلافيا/Yugoslavia
+3;هيلا سيلاسي/Haile Selassie;إثيوبيا/Ethiopia/Etiopía
+3;أحمد بن بلة/Ahmed Ben Bella;الجزائر/Algeria/Argelia
+3;بسمارك/Bismarck;ألمانيا/Germany/Alemania
+3;محمد علي جناح/Muhammad Ali Jinnah;باكستان/Pakistan/Pakistán
+#0|من {}؟|Who {}?|¿Quién {}?
+1;أول إنسان مشى على القمر/was the first person to walk on the Moon/fue la primera persona en pisar la Luna;نيل أرمسترونغ/Neil Armstrong
+1;القائد الذي استعاد القدس عام 1187/recaptured Jerusalem in 1187/reconquistó Jerusalén en 1187;صلاح الدين الأيوبي/Saladin/Saladino
+1;مؤسس إمبراطورية المغول/founded the Mongol Empire/fundó el Imperio mongol;جنكيز خان/Genghis Khan/Gengis Kan
+2;أول خليفة راشدي/was the first Rashidun caliph/fue el primer califa ortodoxo;أبو بكر الصديق/Abu Bakr
+2;القائد المقدوني الذي هزم الفرس/was the Macedonian king who defeated Persia/fue el rey macedonio que venció a Persia;الإسكندر الأكبر/Alexander the Great/Alejandro Magno
+2;السلطان العثماني الذي فتح القسطنطينية/was the Ottoman sultan who took Constantinople/fue el sultán otomano que tomó Constantinopla;محمد الفاتح/Mehmed II/Mehmed II
+2;قائد المسلمين في معركة اليرموك/commanded the Muslims at Yarmouk/dirigió a los musulmanes en Yarmuk;خالد بن الوليد/Khalid ibn al-Walid/Jálid ibn al-Walid
+2;الزعيم الهندي الذي قاد المقاومة السلمية/led India's non-violent resistance/lideró la resistencia pacífica en la India;المهاتما غاندي/Mahatma Gandhi
+2;الرئيس الأمريكي الذي أصدر إعلان تحرير العبيد عام 1863/issued the US Emancipation Proclamation in 1863/emitió la Proclamación de Emancipación de EE. UU. en 1863;أبراهام لينكولن/Abraham Lincoln
+3;قاد أول رحلة بحرية دارت حول الأرض/set out leading the first voyage around the world/inició la primera vuelta al mundo por mar;فرديناند ماجلان/Ferdinand Magellan/Fernando de Magallanes
+3;البحّار الذي وصل إلى الهند بحرًا عام 1498/reached India by sea in 1498/llegó a la India por mar en 1498;فاسكو دا غاما/Vasco da Gama
+3;الخليفة الأموي الذي بنى قبة الصخرة/was the Umayyad caliph who built the Dome of the Rock/fue el califa omeya que construyó la Cúpula de la Roca;عبد الملك بن مروان/Abd al-Malik ibn Marwan/Abd al-Málik
+3;الفرعون الذي عُثر على مقبرته شبه كاملة عام 1922/was the pharaoh whose nearly intact tomb was found in 1922/fue el faraón cuya tumba casi intacta se halló en 1922;توت عنخ آمون/Tutankhamun/Tutankamón
+3;مؤسس الدولة الأموية في الأندلس/founded the Umayyad state in al-Andalus/fundó el emirato omeya de al-Ándalus;عبد الرحمن الداخل/Abd al-Rahman I/Abderramán I
+#1|من مؤلف «{}»؟|Who wrote “{}”?|¿Quién escribió «{}»?
+1;روميو وجولييت/Romeo and Juliet/Romeo y Julieta;وليم شكسبير/William Shakespeare
+1;هاري بوتر/Harry Potter;ج. ك. رولينغ/J. K. Rowling
+1;البؤساء/Les Misérables/Los miserables;فيكتور هوغو/Victor Hugo
+1;الأمير الصغير/The Little Prince/El principito;أنطوان دو سانت إكزوبيري/Antoine de Saint-Exupéry
+1;دون كيخوته/Don Quixote/Don Quijote;ميغيل دي ثيربانتس/Miguel de Cervantes
+1;سيد الخواتم/The Lord of the Rings/El señor de los anillos;ج. ر. ر. تولكين/J. R. R. Tolkien
+2;الجريمة والعقاب/Crime and Punishment/Crimen y castigo;فيودور دوستويفسكي/Fyodor Dostoevsky/Fiódor Dostoyevski
+2;الحرب والسلم/War and Peace/Guerra y paz;ليو تولستوي/Leo Tolstoy/León Tolstói
+2;مئة عام من العزلة/One Hundred Years of Solitude/Cien años de soledad;غابرييل غارسيا ماركيز/Gabriel García Márquez
+2;الخيميائي/The Alchemist/El alquimista;باولو كويلو/Paulo Coelho
+2;الشيخ والبحر/The Old Man and the Sea/El viejo y el mar;إرنست همنغواي/Ernest Hemingway
+2;النبي/The Prophet/El profeta;جبران خليل جبران/Kahlil Gibran/Khalil Gibran
+2;الأيام/The Days/Los días;طه حسين/Taha Hussein
+2;كليلة ودمنة (الترجمة العربية)/Kalila wa-Dimna (Arabic version)/Calila y Dimna (versión árabe);ابن المقفع/Ibn al-Muqaffa
+2;مغامرات توم سوير/The Adventures of Tom Sawyer/Las aventuras de Tom Sawyer;مارك توين/Mark Twain
+2;موبي ديك/Moby-Dick;هرمان ملفيل/Herman Melville
+2;جزيرة الكنز/Treasure Island/La isla del tesoro;روبرت لويس ستيفنسون/Robert Louis Stevenson
+2;روبنسون كروزو/Robinson Crusoe;دانيال ديفو/Daniel Defoe
+2;جين إير/Jane Eyre;شارلوت برونتي/Charlotte Brontë
+2;مرتفعات وذرنغ/Wuthering Heights/Cumbres borrascosas;إميلي برونتي/Emily Brontë
+2;صورة دوريان غراي/The Picture of Dorian Gray/El retrato de Dorian Gray;أوسكار وايلد/Oscar Wilde
+2;أليس في بلاد العجائب/Alice in Wonderland/Alicia en el país de las maravillas;لويس كارول/Lewis Carroll
+2;رسالة الغفران/The Epistle of Forgiveness/La epístola del perdón;أبو العلاء المعري/Al-Maʿarri/Al-Maarri
+2;المقدمة/The Muqaddimah/Al-Muqaddima;ابن خلدون/Ibn Khaldun/Ibn Jaldún
+2;طوق الحمامة/The Ring of the Dove/El collar de la paloma;ابن حزم/Ibn Hazm
+3;الغريب/The Stranger/El extranjero;ألبير كامو/Albert Camus
+3;الكوميديا الإلهية/The Divine Comedy/La divina comedia;دانتي أليغييري/Dante Alighieri
+3;فاوست/Faust/Fausto;غوته/Goethe
+3;مدام بوفاري/Madame Bovary;غوستاف فلوبير/Gustave Flaubert
+3;الأحمر والأسود/The Red and the Black/Rojo y negro;ستندال/Stendhal
+3;اسم الوردة/The Name of the Rose/El nombre de la rosa;أمبرتو إيكو/Umberto Eco
+3;غاتسبي العظيم/The Great Gatsby/El gran Gatsby;ف. سكوت فيتزجيرالد/F. Scott Fitzgerald
+3;عناقيد الغضب/The Grapes of Wrath/Las uvas de la ira;جون شتاينبك/John Steinbeck
+3;أن تقتل طائرًا بريئًا/To Kill a Mockingbird/Matar a un ruiseñor;هاربر لي/Harper Lee
+3;العمى/Blindness/Ensayo sobre la ceguera;جوزيه ساراماغو/José Saramago
+3;اسمي أحمر/My Name Is Red/Me llamo Rojo;أورهان باموق/Orhan Pamuk
+3;يوتوبيا/Utopia/Utopía;توماس مور/Thomas More/Tomás Moro
+3;الأمير/The Prince/El príncipe;مكيافيلي/Machiavelli/Maquiavelo
+3;فهرنهايت 451/Fahrenheit 451;راي برادبري/Ray Bradbury
+3;فرانكشتاين في بغداد/Frankenstein in Baghdad/Frankenstein en Bagdad;أحمد سعداوي/Ahmed Saadawi
+3;ذاكرة الجسد/Memory in the Flesh/Memoria del cuerpo;أحلام مستغانمي/Ahlam Mosteghanemi
+#1|من أي بلد الأديب {}؟|Which country was the writer {} from?|¿De qué país era el escritor o la escritora {}?
+1;وليم شكسبير/William Shakespeare;إنجلترا/England/Inglaterra
+2;نجيب محفوظ/Naguib Mahfouz/Naguib Mahfuz;مصر/Egypt/Egipto
+2;محمود درويش/Mahmoud Darwish;فلسطين/Palestine/Palestina
+2;نزار قباني/Nizar Qabbani;سوريا/Syria/Siria
+2;أبو القاسم الشابي/Aboul-Qacem Echebbi;تونس/Tunisia/Túnez
+2;بدر شاكر السياب/Badr Shakir al-Sayyab;العراق/Iraq/Irak
+2;أنطون تشيخوف/Anton Chekhov/Antón Chéjov;روسيا/Russia/Rusia
+2;غابرييل غارسيا ماركيز/Gabriel García Márquez;كولومبيا/Colombia
+2;إدغار آلان بو/Edgar Allan Poe;الولايات المتحدة/United States/Estados Unidos
+2;هانس كريستيان أندرسن/Hans Christian Andersen;الدنمارك/Denmark/Dinamarca
+3;بابلو نيرودا/Pablo Neruda;تشيلي/Chile
+3;خورخي لويس بورخيس/Jorge Luis Borges;الأرجنتين/Argentina
+3;طاغور/Rabindranath Tagore;الهند/India
+3;هاروكي موراكامي/Haruki Murakami;اليابان/Japan/Japón
+3;هنريك إبسن/Henrik Ibsen;النرويج/Norway/Noruega
+3;ناظم حكمت/Nâzım Hikmet;تركيا/Turkey/Turquía
+3;ماريو فارغاس يوسا/Mario Vargas Llosa;بيرو/Peru/Perú
+3;إيتالو كالفينو/Italo Calvino;إيطاليا/Italy/Italia
+3;فيديريكو غارسيا لوركا/Federico García Lorca;إسبانيا/Spain/España
+3;نيكوس كازانتزاكيس/Nikos Kazantzakis;اليونان/Greece/Grecia
+#1|في أي عمل تظهر شخصية {}؟|In which work does the character {} appear?|¿En qué obra aparece el personaje {}?
+1;شهرزاد/Scheherazade/Sherezade;ألف ليلة وليلة/One Thousand and One Nights/Las mil y una noches
+1;موغلي/Mowgli;كتاب الأدغال/The Jungle Book/El libro de la selva
+2;جان فالجان/Jean Valjean;البؤساء/Les Misérables/Los miserables
+2;فرودو باغنز/Frodo Baggins/Frodo Bolsón;سيد الخواتم/The Lord of the Rings/El señor de los anillos
+2;أوفيليا/Ophelia/Ofelia;هاملت/Hamlet
+2;شايلوك/Shylock;تاجر البندقية/The Merchant of Venice/El mercader de Venecia
+3;كوازيمودو/Quasimodo;أحدب نوتردام/The Hunchback of Notre-Dame/Nuestra Señora de París
+3;راسكولنيكوف/Raskolnikov/Raskólnikov;الجريمة والعقاب/Crime and Punishment/Crimen y castigo
+#2|في أي مدينة يقع {}؟|In which city is {}?|¿En qué ciudad está {}?
+1;برج إيفل/the Eiffel Tower/la torre Eiffel;باريس/Paris/París
+1;الكولوسيوم/the Colosseum/el Coliseo;روما/Rome/Roma
+1;ساعة بيغ بن/Big Ben/el Big Ben;لندن/London/Londres
+1;تمثال الحرية/the Statue of Liberty/la Estatua de la Libertad;نيويورك/New York/Nueva York
+1;تاج محل/the Taj Mahal/el Taj Mahal;أغرا/Agra
+2;البارثينون/the Parthenon/el Partenón;أثينا/Athens/Atenas
+2;آيا صوفيا/Hagia Sophia/Santa Sofía;إسطنبول/Istanbul/Estambul
+2;بوابة براندنبورغ/the Brandenburg Gate/la Puerta de Brandeburgo;برلين/Berlin/Berlín
+2;كاتدرائية القديس باسيل/Saint Basil's Cathedral/la catedral de San Basilio;موسكو/Moscow/Moscú
+2;تمثال المسيح الفادي/Christ the Redeemer/el Cristo Redentor;ريو دي جانيرو/Rio de Janeiro/Río de Janeiro
+2;الجامع الأموي الكبير الذي يضم ضريح يحيى/the Umayyad Mosque with the shrine of John the Baptist/la mezquita omeya con el santuario de Juan el Bautista;دمشق/Damascus/Damasco
+2;الأزهر/Al-Azhar Mosque/la mezquita de al-Azhar;القاهرة/Cairo/El Cairo
+2;مسجد الحسن الثاني/the Hassan II Mosque/la mezquita de Hasán II;الدار البيضاء/Casablanca
+2;برجا بتروناس/the Petronas Towers/las Torres Petronas;كوالالمبور/Kuala Lumpur
+2;متحف غوغنهايم ذو الواجهة التيتانيوم/the titanium-clad Guggenheim Museum/el Museo Guggenheim de titanio;بلباو/Bilbao
+3;قصر شونبرون/Schönbrunn Palace/el palacio de Schönbrunn;فيينا/Vienna/Viena
+3;جسر تشارلز/Charles Bridge/el puente de Carlos;براغ/Prague/Praga
+3;متحف أوفيتزي/the Uffizi Gallery/la Galería Uffizi;فلورنسا/Florence/Florencia
+3;متحف ريكز/the Rijksmuseum/el Rijksmuseum;أمستردام/Amsterdam/Ámsterdam
+3;المسجد الجامع ذو الأقواس الحمراء والبيضاء/the mosque-cathedral with red and white arches/la mezquita-catedral de arcos rojos y blancos;قرطبة/Córdoba
+3;معبد القبة الذهبية كينكاكوجي/Kinkaku-ji, the Golden Pavilion/Kinkaku-ji, el Pabellón Dorado;كيوتو/Kyoto/Kioto
+3;قصر دوجي/the Doge's Palace/el Palacio Ducal del dux;البندقية/Venice/Venecia
+#2|من رسم لوحة «{}»؟|Who painted “{}”?|¿Quién pintó «{}»?
+1;الموناليزا/Mona Lisa/La Gioconda;ليوناردو دافنشي/Leonardo da Vinci
+1;ليلة النجوم/The Starry Night/La noche estrellada;فينسنت فان غوخ/Vincent van Gogh
+2;غيرنيكا/Guernica;بابلو بيكاسو/Pablo Picasso
+2;الصرخة/The Scream/El grito;إدفارد مونك/Edvard Munch
+2;الفتاة ذات القرط اللؤلؤي/Girl with a Pearl Earring/La joven de la perla;يوهانس فيرمير/Johannes Vermeer
+2;علب حساء كامبل/Campbell's Soup Cans/Latas de sopa Campbell;آندي وارهول/Andy Warhol
+2;الحرية تقود الشعب/Liberty Leading the People/La Libertad guiando al pueblo;أوجين ديلاكروا/Eugène Delacroix
+3;مدرسة أثينا/The School of Athens/La escuela de Atenas;رافاييل/Raphael/Rafael
+3;ابن الإنسان (رجل بتفاحة)/The Son of Man/El hijo del hombre;رينيه ماغريت/René Magritte
+3;الثالث من مايو 1808/The Third of May 1808/El 3 de mayo en Madrid;فرانثيسكو غويا/Francisco Goya
+3;حديقة المباهج الأرضية/The Garden of Earthly Delights/El jardín de las delicias;هيرونيموس بوش/Hieronymus Bosch/El Bosco
+3;صقور الليل/Nighthawks/Noctámbulos;إدوارد هوبر/Edward Hopper
+3;قوط أمريكي (أمريكان غوثيك)/American Gothic;غرانت وود/Grant Wood
+3;لاعبو الورق/The Card Players/Los jugadores de cartas;بول سيزان/Paul Cézanne
+3;ظهيرة أحد على جزيرة لا غراند جات/A Sunday on La Grande Jatte/Tarde de domingo en la isla de La Grande Jatte;جورج سورا/Georges Seurat
+3;تتويج نابليون/The Coronation of Napoleon/La coronación de Napoleón;جاك لوي دافيد/Jacques-Louis David
+#2|من أي بلد الفنان {}؟|Which country was the artist {} from?|¿De qué país era el artista {}?
+1;فينسنت فان غوخ/Vincent van Gogh;هولندا/Netherlands/Países Bajos
+1;بابلو بيكاسو/Pablo Picasso;إسبانيا/Spain/España
+2;فريدا كاهلو/Frida Kahlo;المكسيك/Mexico/México
+2;مايكل أنجلو/Michelangelo/Miguel Ángel;إيطاليا/Italy/Italia
+2;كلود مونيه/Claude Monet;فرنسا/France/Francia
+2;آندي وارهول/Andy Warhol;الولايات المتحدة/United States/Estados Unidos
+2;جواد سليم/Jewad Selim/Yawad Salim;العراق/Iraq/Irak
+3;إدفارد مونك/Edvard Munch;النرويج/Norway/Noruega
+3;غوستاف كليمت/Gustav Klimt;النمسا/Austria
+3;رينيه ماغريت/René Magritte;بلجيكا/Belgium/Bélgica
+3;كاتسوشيكا هوكوساي/Katsushika Hokusai;اليابان/Japan/Japón
+3;فرناندو بوتيرو/Fernando Botero;كولومبيا/Colombia
+3;ألبرخت دورر/Albrecht Dürer/Alberto Durero;ألمانيا/Germany/Alemania
+3;محمود مختار صاحب «نهضة مصر»/Mahmoud Mokhtar (Egypt's Awakening)/Mahmud Mujtar (El despertar de Egipto);مصر/Egypt/Egipto
+#2|في أي بلد يوجد معلم {}؟|In which country is {}?|¿En qué país está {}?
+1;أهرامات الجيزة/the Pyramids of Giza/las pirámides de Guiza;مصر/Egypt/Egipto
+1;برج بيزا المائل/the Leaning Tower of Pisa/la torre inclinada de Pisa;إيطاليا/Italy/Italia
+2;أنغكور وات/Angkor Wat;كمبوديا/Cambodia/Camboya
+2;ستونهنج/Stonehenge;بريطانيا/United Kingdom/Reino Unido
+2;المدينة المحرّمة/the Forbidden City/la Ciudad Prohibida;الصين/China
+2;جبل راشمور/Mount Rushmore/el monte Rushmore;الولايات المتحدة/United States/Estados Unidos
+2;معبد بعلبك/the temples of Baalbek/los templos de Baalbek;لبنان/Lebanon/Líbano
+3;تماثيل مواي/the moai statues/los moáis;تشيلي/Chile
+3;تشيتشن إيتزا/Chichén Itzá;المكسيك/Mexico/México
+3;معبد بوروبودور/Borobudur;إندونيسيا/Indonesia
+3;مدينة شبام الطينية/the mud-brick city of Shibam/la ciudad de adobe de Shibam;اليمن/Yemen
+3;برسبوليس/Persepolis/Persépolis;إيران/Iran/Irán
+3;قلعة نويشفانشتاين/Neuschwanstein Castle/el castillo de Neuschwanstein;ألمانيا/Germany/Alemania
+3;كنائس لاليبيلا المنحوتة في الصخر/the rock-hewn churches of Lalibela/las iglesias excavadas de Lalibela;إثيوبيا/Ethiopia/Etiopía

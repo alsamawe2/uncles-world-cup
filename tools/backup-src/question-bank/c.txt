@@ -1,0 +1,99 @@
+#8|ما مركز محافظة {}؟|What is the capital of Iraq's {} governorate?|¿Cuál es la capital de la gobernación iraquí de {}?
+2;الأنبار/Anbar/Ambar;الرمادي/Ramadi
+2;ديالى/Diyala;بعقوبة/Baqubah/Baquba
+2;ذي قار/Dhi Qar;الناصرية/Nasiriyah/Nasiriya
+2;ميسان/Maysan;العمارة/Amarah/Amara
+2;واسط/Wasit;الكوت/Kut
+2;صلاح الدين/Salah al-Din/Saladino;تكريت/Tikrit
+2;القادسية/Al-Qadisiyyah/Al-Qadisiya;الديوانية/Diwaniyah/Diwaniya
+3;المثنى/Muthanna/Mutana;السماوة/Samawah/Samawa
+2;نينوى/Nineveh/Nínive;الموصل/Mosul
+2;بابل/Babil/Babilonia;الحلة/Hillah/Hilla
+#8|ما معنى كلمة «{}» باللهجة العراقية؟|In Iraqi Arabic, what does “{}” mean?|En árabe iraquí, ¿qué significa «{}»?
+1;شلونك/shlonak;كيف حالك/How are you?/¿Cómo estás?
+1;هسه/hassa;الآن/Now/Ahora
+1;هواية/hwaya;كثيرًا/A lot/Mucho
+1;خاشوگة/khashuga/jashuga;ملعقة/Spoon/Cuchara
+1;چطل/chatal/chatal;شوكة/Fork/Tenedor
+1;ميز/mez;طاولة/Table/Mesa
+1;باچر/bacher;غدًا/Tomorrow/Mañana
+1;زعطوط/zaʿtut/zaatut;طفل صغير/Little kid/Niño pequeño
+2;گلاص/glaas/glas;كأس/Drinking glass/Vaso
+2;چرباية/charpaya/charpaya;سرير/Bed/Cama
+2;دوشگ/doshag;فراش/Mattress/Colchón
+2;بزونة/bazzuna;قطة/Cat/Gata
+2;ركّي/raggi;بطيخ أحمر/Watermelon/Sandía
+2;طماطة/tamata;بندورة/Tomato/Tomate
+2;پردة/parda;ستارة/Curtain/Cortina
+2;قندرة/qundara/cúndara;حذاء/Shoe/Zapato
+2;ماكو/maku;لا يوجد/There isn't any/No hay
+3;تنگة/tunga;جرّة ماء فخارية/Clay water jug/Cántaro de barro
+3;بلم/balam;قارب صغير/Small boat/Barca pequeña
+#8|في أي مدينة عراقية يقع {}؟|In which Iraqi city is {}?|¿En qué ciudad iraquí está {}?
+1;مرقد الإمام الحسين/the Imam Hussein Shrine/el santuario del imán Huséin;كربلاء/Karbala/Kerbala
+1;نصب الحرية/the Freedom Monument/el Monumento a la Libertad;بغداد/Baghdad/Bagdad
+2;المئذنة الملوية/the spiral Malwiya minaret/el minarete en espiral de la Malwiya;سامراء/Samarra
+2;جامع النوري ومنارته الحدباء/the Great Mosque of al-Nuri and its leaning minaret/la mezquita de al-Nuri y su minarete inclinado;الموصل/Mosul
+2;تمثال السياب على شط العرب/the statue of al-Sayyab on the Shatt al-Arab/la estatua de al-Sayyab junto al Shatt al-Arab;البصرة/Basra/Basora
+3;مسجد السهلة/the al-Sahla Mosque/la mezquita de al-Sahla;الكوفة/Kufa
+3;متحف الأمن الأحمر «أمنه سوره كه»/the Amna Suraka museum/el museo Amna Suraka;السليمانية/Sulaymaniyah/Suleimaniya
+#8|من {}؟|Who {}?|¿Quién {}?
+1;كاتب قصيدة «أنشودة المطر»/wrote the poem “Rain Song”/escribió el poema «Canción de la lluvia»;بدر شاكر السياب/Badr Shakir al-Sayyab
+2;الشاعر الملقب بشاعر العرب الأكبر/was the poet called “the greatest Arab poet” of modern Iraq/fue el poeta iraquí llamado «el mayor poeta de los árabes»;محمد مهدي الجواهري/Muhammad Mahdi al-Jawahiri
+2;شاعرة عراقية رائدة في الشعر الحر/was the Iraqi woman who pioneered Arabic free verse/fue la poeta iraquí pionera del verso libre árabe;نازك الملائكة/Nazik al-Malaika
+2;المعمارية العراقية التي فازت بجائزة بريتزكر/was the Iraqi-born winner of the Pritzker Prize/fue la arquitecta de origen iraquí ganadora del Pritzker;زها حديد/Zaha Hadid
+2;النحات صاحب «نصب الحرية»/sculpted Baghdad's Freedom Monument/esculpió el Monumento a la Libertad de Bagdad;جواد سليم/Jewad Selim/Yawad Salim
+2;الخليفة العباسي الذي بنى بغداد/was the Abbasid caliph who founded Baghdad/fue el califa abasí que fundó Bagdad;أبو جعفر المنصور/Al-Mansur
+2;الخليفة الذي ارتبط اسمه بألف ليلة وليلة/was the caliph featured in the One Thousand and One Nights/fue el califa que aparece en Las mil y una noches;هارون الرشيد/Harun al-Rashid/Harún al-Rashid
+2;أول ملك للعراق الحديث/was the first king of modern Iraq/fue el primer rey del Irak moderno;فيصل الأول/Faisal I/Fáysal I
+2;آخر ملوك العراق/was the last king of Iraq/fue el último rey de Irak;فيصل الثاني/Faisal II/Fáysal II
+2;سجّل هدف العراق في نهائي كأس آسيا 2007/scored Iraq's goal in the 2007 Asian Cup final/marcó el gol de Irak en la final de la Copa Asiática 2007;يونس محمود/Younis Mahmoud
+3;رئيس وزراء العراق بعد ثورة 1958/became prime minister after Iraq's 1958 revolution/fue primer ministro tras la revolución iraquí de 1958;عبد الكريم قاسم/Abd al-Karim Qasim
+3;عازف العود العراقي مؤسس «بيت العود»/is the Iraqi oud player who founded the Oud House/es el laudista iraquí fundador de la Casa del Laúd;نصير شمة/Naseer Shamma
+#9|من أي بلد تأتي أكلة {} أصلًا؟|Which country does {} come from?|¿De qué país viene {}?
+1;البيتزا/pizza/la pizza;إيطاليا/Italy/Italia
+1;التاكو/the taco/el taco;المكسيك/Mexico/México
+1;الباييا/paella/la paella;إسبانيا/Spain/España
+1;الكيمتشي/kimchi/el kimchi;كوريا/Korea/Corea
+1;الكرواسون بشكله الحالي/the modern croissant/el cruasán moderno;فرنسا/France/Francia
+2;المنسف/mansaf/el mansaf;الأردن/Jordan/Jordania
+2;الكشري/koshari/el koshari;مصر/Egypt/Egipto
+2;حساء فو/pho/el pho;فيتنام/Vietnam
+2;باد تاي/pad thai/el pad thai;تايلاند/Thailand/Tailandia
+2;البرياني الحيدرآبادي/Hyderabadi biryani/el biryani de Hyderabad;الهند/India
+2;الفوندو بالجبن/cheese fondue/la fondue de queso;سويسرا/Switzerland/Suiza
+2;الموساكا بالبشاميل/moussaka with béchamel/la musaca con bechamel;اليونان/Greece/Grecia
+2;الفيجوادا بالفاصوليا السوداء/black-bean feijoada/la feijoada negra;البرازيل/Brazil/Brasil
+3;السيفيتشي/ceviche/el ceviche;بيرو/Peru/Perú
+3;الغولاش/goulash/el gulash;المجر/Hungary/Hungría
+3;فيش آند تشيبس/fish and chips/el fish and chips;بريطانيا/United Kingdom/Reino Unido
+#9|ما ناتج {}؟|What is {}?|¿Cuánto es {}?
+1;9 × 9;81
+1;12 × 12;144
+1;100 ÷ 4;25
+2;15 × 6;90
+2;17 + 28;45
+2;2 أس 10/2 to the power of 10/2 elevado a 10;1024
+2;25% من 200/25% of 200/el 25 % de 200;50
+3;13 × 7;91
+3;جذر 196/the square root of 196/la raíz cuadrada de 196;14
+3;مضروب 5 (‎5!)/5 factorial (5!)/5 factorial (5!);120
+#9|من مؤسس أو مبتكر {}؟|Who founded or created {}?|¿Quién fundó o creó {}?
+1;فيسبوك/Facebook;مارك زوكربيرغ/Mark Zuckerberg
+2;آبل (مع ستيف وزنياك)/Apple (with Steve Wozniak)/Apple (con Steve Wozniak);ستيف جوبز/Steve Jobs
+2;سبيس إكس/SpaceX;إيلون ماسك/Elon Musk
+2;علي بابا/Alibaba;جاك ما/Jack Ma
+3;تيليغرام/Telegram;بافل دوروف/Pavel Durov/Pável Dúrov
+3;ويكيبيديا (مع لاري سانغر)/Wikipedia (with Larry Sanger)/Wikipedia (con Larry Sanger);جيمي ويلز/Jimmy Wales
+3;نواة لينكس/the Linux kernel/el núcleo Linux;لينوس تورفالدس/Linus Torvalds
+3;لغة بايثون/the Python language/el lenguaje Python;غيدو فان روسم/Guido van Rossum
+3;شبكة الويب العالمية/the World Wide Web/la World Wide Web;تيم برنرز لي/Tim Berners-Lee
+3;لغة C/the C language/el lenguaje C;دينيس ريتشي/Dennis Ritchie
+#9|ما اسم صغير {}؟|What is a young {} called?|¿Cómo se llama la cría {}?
+1;القطة/cat/del gato;هرّ صغير/Kitten/Gatito
+1;الكلب/dog/del perro;جرو/Puppy/Cachorro de perro
+2;الحصان/horse/del caballo;مُهر/Foal/Potro
+2;البقرة/cow/de la vaca;عجل/Calf/Ternero
+2;الخروف/sheep/de la oveja;حَمَل/Lamb/Cordero
+2;الدجاجة/hen/de la gallina;صوص/Chick/Pollito
+2;الضفدع/frog/de la rana;شرغوف/Tadpole/Renacuajo

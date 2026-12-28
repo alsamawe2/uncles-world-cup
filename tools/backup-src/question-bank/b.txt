@@ -1,0 +1,284 @@
+#3|من مخرج فيلم «{}»؟|Who directed “{}”?|¿Quién dirigió «{}»?
+1;تيتانيك (1997)/Titanic (1997);جيمس كاميرون/James Cameron
+2;العرّاب/The Godfather/El padrino;فرانسيس فورد كوبولا/Francis Ford Coppola
+2;بالب فيكشن/Pulp Fiction;كوينتن تارانتينو/Quentin Tarantino
+2;حرب النجوم (1977)/Star Wars (1977)/La guerra de las galaxias (1977);جورج لوكاس/George Lucas
+2;ثلاثية «سيد الخواتم»/The Lord of the Rings trilogy/la trilogía de El señor de los anillos;بيتر جاكسون/Peter Jackson
+2;ذا دارك نايت/The Dark Knight/El caballero oscuro;كريستوفر نولان/Christopher Nolan
+2;قائمة شندلر/Schindler's List/La lista de Schindler;ستيفن سبيلبرغ/Steven Spielberg
+2;المصارع (2000)/Gladiator (2000);ريدلي سكوت/Ridley Scott
+2;المخطوفة (سبيريتد أواي)/Spirited Away/El viaje de Chihiro;هاياو ميازاكي/Hayao Miyazaki
+2;أضواء المدينة/City Lights/Luces de la ciudad;تشارلي تشابلن/Charlie Chaplin
+2;باب الحديد/Cairo Station/Estación Central de El Cairo;يوسف شاهين/Youssef Chahine
+3;طفيلي (باراسايت)/Parasite/Parásitos;بونغ جون هو/Bong Joon-ho
+3;البريق (ذا شاينينغ)/The Shining/El resplandor;ستانلي كوبريك/Stanley Kubrick
+3;سائق التاكسي (1976)/Taxi Driver;مارتن سكورسيزي/Martin Scorsese
+3;المواطن كين/Citizen Kane/Ciudadano Kane;أورسون ويلز/Orson Welles
+3;الطيب والشرس والقبيح/The Good, the Bad and the Ugly/El bueno, el feo y el malo;سيرجيو ليوني/Sergio Leone
+3;الحياة حلوة (لا دولتشي فيتا)/La Dolce Vita;فيديريكو فيليني/Federico Fellini
+3;لورنس العرب/Lawrence of Arabia/Lawrence de Arabia;ديفيد لين/David Lean
+3;عازف البيانو (2002)/The Pianist (2002)/El pianista (2002);رومان بولانسكي/Roman Polanski
+3;متاهة بان/Pan's Labyrinth/El laberinto del fauno;غييرمو ديل تورو/Guillermo del Toro
+3;سبعة (Se7en)/Se7en/Seven;ديفيد فينشر/David Fincher
+3;كفرناحوم/Capernaum/Cafarnaúm;نادين لبكي/Nadine Labaki
+3;المومياء (ليلة حساب السنين)/The Night of Counting the Years/La noche de contar los años;شادي عبد السلام/Shadi Abdel Salam
+#3|من بطل فيلم أو مسلسل «{}»؟|Who stars in “{}”?|¿Quién protagoniza «{}»?
+1;الرجل الحديدي (آيرون مان)/Iron Man;روبرت داوني جونيور/Robert Downey Jr.
+1;مستر بين/Mr. Bean;روان أتكينسون/Rowan Atkinson
+2;تيتانيك بدور جاك/Titanic (as Jack)/Titanic (como Jack);ليوناردو دي كابريو/Leonardo DiCaprio
+2;ماتريكس بدور نيو/The Matrix (as Neo)/Matrix (como Neo);كيانو ريفز/Keanu Reeves
+2;روكي/Rocky;سيلفستر ستالون/Sylvester Stallone
+2;المدمّر (تيرميناتور)/The Terminator/Terminator;أرنولد شوارزنيغر/Arnold Schwarzenegger
+2;داي هارد/Die Hard/La jungla de cristal;بروس ويليس/Bruce Willis
+2;قناع زورو (1998)/The Mask of Zorro (1998)/La máscara del Zorro (1998);أنطونيو بانديراس/Antonio Banderas
+2;القناع (ذا ماسك، 1994)/The Mask (1994)/La máscara (1994);جيم كاري/Jim Carrey
+2;مطاردة السعادة/The Pursuit of Happyness/En busca de la felicidad;ويل سميث/Will Smith
+2;إنديانا جونز/Indiana Jones;هاريسون فورد/Harrison Ford
+2;جوكر (2019)/Joker (2019);خواكين فينيكس/Joaquin Phoenix
+2;بيكي بلايندرز/Peaky Blinders;كيليان ميرفي/Cillian Murphy
+2;شيرلوك (مسلسل BBC)/Sherlock (BBC series)/Sherlock (serie de la BBC);بنديكت كامبرباتش/Benedict Cumberbatch
+3;لوجان/Logan;هيو جاكمان/Hugh Jackman
+3;صمت الحملان بدور هانيبال/The Silence of the Lambs (as Hannibal)/El silencio de los corderos (como Hannibal);أنتوني هوبكنز/Anthony Hopkins
+3;ذا شاينينغ بدور جاك تورانس/The Shining (as Jack Torrance)/El resplandor (como Jack Torrance);جاك نيكلسون/Jack Nicholson
+3;العرّاب بدور فيتو كورليوني/The Godfather (as Vito Corleone)/El padrino (como Vito Corleone);مارلون براندو/Marlon Brando
+3;سكارفيس بدور توني مونتانا/Scarface (as Tony Montana)/Scarface (como Tony Montana);آل باتشينو/Al Pacino
+3;القلب الشجاع/Braveheart;ميل غيبسون/Mel Gibson
+3;دكتور جيفاغو/Doctor Zhivago;عمر الشريف/Omar Sharif
+3;لعبة التقليد/The Imitation Game/Descifrando enigma;بنديكت كامبرباتش/Benedict Cumberbatch
+#3|في أي فيلم أو مسلسل تظهر شخصية {}؟|In which film or series does {} appear?|¿En qué película o serie aparece {}?
+1;سيمبا/Simba;الأسد الملك/The Lion King/El rey león
+1;نيمو/Nemo;البحث عن نيمو/Finding Nemo/Buscando a Nemo
+1;إلسا/Elsa;فروزن/Frozen
+1;الحمار الثرثار/the talking Donkey/el Asno parlanchín;شريك/Shrek
+1;دارث فيدر/Darth Vader;حرب النجوم/Star Wars
+1;وحش الديموغورغون/the Demogorgon/el Demogorgon;أشياء غريبة/Stranger Things
+2;لايتنينغ ماكوين/Lightning McQueen/Rayo McQueen;سيارات/Cars
+2;ميغيل وغيتاره/Miguel and his guitar/Miguel y su guitarra;كوكو/Coco
+2;جون سنو/Jon Snow/Jon Nieve;صراع العروش/Game of Thrones/Juego de tronos
+2;برلين اللص بالبدلة الحمراء/Berlin, the red-suited robber/Berlín, el ladrón de mono rojo;لا كاسا دي بابيل/Money Heist/La casa de papel
+2;شيلدون كوبر/Sheldon Cooper;نظرية الانفجار العظيم/The Big Bang Theory
+2;روس وراتشيل/Ross and Rachel/Ross y Rachel;فريندز/Friends
+2;لوفي صاحب قبعة القش/Luffy with the straw hat/Luffy, el del sombrero de paja;ون بيس/One Piece
+2;إيرين ييغر/Eren Yeager;هجوم العمالقة/Attack on Titan/Ataque a los titanes
+2;غوكو/Goku;دراغون بول/Dragon Ball
+2;المحقق إل/Detective L/el detective L;مذكرة الموت/Death Note
+3;هال 9000/HAL 9000;2001: أوديسة الفضاء/2001: A Space Odyssey/2001: Una odisea del espacio
+3;تايلر ديردن/Tyler Durden;نادي القتال/Fight Club/El club de la lucha
+3;آندي دوفرين/Andy Dufresne;الخلاص من شاوشانك/The Shawshank Redemption/Cadena perpetua
+3;دون درايبر/Don Draper;ماد مين/Mad Men
+3;ريبلي/Ellen Ripley;الفضائي (إيليان)/Alien
+3;أنطون شيغور/Anton Chigurh;لا بلد للعجائز/No Country for Old Men/No es país para viejos
+#4|من مغني أغنية «{}»؟|Who sang “{}”?|¿Quién canta «{}»?
+1;بيلي جين/Billie Jean;مايكل جاكسون/Michael Jackson
+1;ديسباسيتو/Despacito;لويس فونسي/Luis Fonsi
+1;واكا واكا/Waka Waka;شاكيرا/Shakira
+1;نور العين/Nour El Ain;عمرو دياب/Amr Diab
+1;هيلو (2015)/Hello (2015);أديل/Adele
+1;غانغنام ستايل/Gangnam Style;ساي/PSY
+2;زيديني عشقًا/Zidini Ishqan;كاظم الساهر/Kadim Al Sahir
+2;ألف ليلة وليلة/Alf Leila wa Leila;أم كلثوم/Umm Kulthum
+2;زهرة المدائن/Zahrat al-Mada'en;فيروز/Fairuz
+2;قارئة الفنجان/Qariat al-Fingan;عبد الحليم حافظ/Abdel Halim Hafez
+2;فوق النخل (الأشهر)/Fog il-Nakhal (classic version)/Fog il-Najal (versión clásica);ناظم الغزالي/Nazem al-Ghazali
+2;ديدي/Didi;الشاب خالد/Khaled
+2;شيب أوف يو/Shape of You;إد شيران/Ed Sheeran
+2;لوز يورسلف/Lose Yourself;إيمينيم/Eminem
+2;رولينغ إن ذا ديب/Rolling in the Deep;أديل/Adele
+2;بلايندينغ لايتس/Blinding Lights;ذا ويكند/The Weeknd
+2;أي ويل أولويز لاف يو (من فيلم الحارس)/I Will Always Love You (in The Bodyguard)/I Will Always Love You (en El guardaespaldas);ويتني هيوستن/Whitney Houston
+2;ماي هارت ويل غو أون/My Heart Will Go On;سيلين ديون/Celine Dion/Céline Dion
+2;باد غاي/Bad Guy;بيلي آيليش/Billie Eilish
+2;أمبريلا/Umbrella;ريهانا/Rihanna
+2;ليفيتيتنغ/Levitating;دوا ليبا/Dua Lipa
+3;لا في أون روز/La Vie en rose;إديث بياف/Édith Piaf
+3;ماي واي/My Way;فرانك سيناترا/Frank Sinatra
+3;نو وومان نو كراي/No Woman, No Cry;بوب مارلي/Bob Marley
+3;لا بوهيم/La Bohème;شارل أزنافور/Charles Aznavour
+3;بيربل رين/Purple Rain;برنس/Prince
+3;سبيس أوديتي/Space Oddity;ديفيد بووي/David Bowie
+3;جيلهاوس روك/Jailhouse Rock;إلفيس بريسلي/Elvis Presley
+#4|أي فرقة قدّمت «{}»؟|Which band recorded “{}”?|¿Qué grupo grabó «{}»?
+1;ليت إت بي/Let It Be;البيتلز/The Beatles
+2;بوهيميان رابسودي/Bohemian Rhapsody;كوين/Queen
+2;هوتيل كاليفورنيا/Hotel California;إيغلز/Eagles
+2;دانسينغ كوين/Dancing Queen;آبا/ABBA
+2;سملز لايك تين سبيريت/Smells Like Teen Spirit;نيرفانا/Nirvana
+2;ذا وول/The Wall;بينك فلويد/Pink Floyd
+2;إن ذا إند/In the End;لينكن بارك/Linkin Park
+2;فيفا لا فيدا/Viva la Vida;كولدبلاي/Coldplay
+3;ستيرواي تو هيفن/Stairway to Heaven;ليد زيبلين/Led Zeppelin
+3;نثينغ إلس ماترز/Nothing Else Matters;ميتاليكا/Metallica
+3;ساتيسفاكشن/(I Can't Get No) Satisfaction;الرولينغ ستونز/The Rolling Stones
+3;سويت تشايلد أو ماين/Sweet Child O' Mine;غنز إن روزز/Guns N' Roses
+#4|من أي بلد {}؟|Which country is {} from?|¿De qué país es {}?
+1;المغنية شاكيرا/the singer Shakira/la cantante Shakira;كولومبيا/Colombia
+1;المغنية فيروز/the singer Fairuz/la cantante Fairuz;لبنان/Lebanon/Líbano
+1;المطربة أم كلثوم/the singer Umm Kulthum/la cantante Umm Kulthum;مصر/Egypt/Egipto
+2;فرقة آبا/the band ABBA/el grupo ABBA;السويد/Sweden/Suecia
+2;الشاب خالد/the singer Khaled/el cantante Khaled;الجزائر/Algeria/Argelia
+2;موسيقى الفلامنكو/flamenco music/el flamenco;إسبانيا/Spain/España
+2;موسيقى التانغو/tango/el tango;الأرجنتين/Argentina
+2;موسيقى السامبا/samba/la samba;البرازيل/Brazil/Brasil
+2;الفنان كاظم الساهر/the singer Kadim Al Sahir/el cantante Kadim Al Sahir;العراق/Iraq/Irak
+2;المطرب صباح فخري/the singer Sabah Fakhri/el cantante Sabah Fakhri;سوريا/Syria/Siria
+2;فرقة AC-DC/the band AC-DC/el grupo AC-DC;أستراليا/Australia
+3;فرقة رامشتاين/the band Rammstein/el grupo Rammstein;ألمانيا/Germany/Alemania
+3;المغنية بيورك/the singer Björk/la cantante Björk;أيسلندا/Iceland/Islandia
+3;فرقة يو تو/the band U2/el grupo U2;أيرلندا/Ireland/Irlanda
+3;المغنية سيلين ديون/the singer Celine Dion/la cantante Céline Dion;كندا/Canada/Canadá
+3;الموسيقار بيلا بارتوك/the composer Béla Bartók/el compositor Béla Bartók;المجر/Hungary/Hungría
+3;المؤلف سيبيليوس/the composer Sibelius/el compositor Sibelius;فنلندا/Finland/Finlandia
+3;آلة السيتار/the sitar/el sitar;الهند/India
+3;آلة الكوتو/the koto/el koto;اليابان/Japan/Japón
+#4|من مؤلف مقطوعة أو أوبرا «{}»؟|Who composed “{}”?|¿Quién compuso «{}»?
+2;الفصول الأربعة/The Four Seasons/Las cuatro estaciones;فيفالدي/Vivaldi
+2;الناي السحري/The Magic Flute/La flauta mágica;موزارت/Mozart
+2;السيمفونية التاسعة «نشيد الفرح»/Symphony No. 9 “Ode to Joy”/Novena sinfonía «Himno a la alegría»;بيتهوفن/Beethoven/Beethoven
+2;كسارة البندق/The Nutcracker/El cascanueces;تشايكوفسكي/Tchaikovsky/Chaikovski
+3;شهرزاد/Scheherazade;ريمسكي كورساكوف/Rimsky-Korsakov/Rimski-Kórsakov
+3;حلاق إشبيلية/The Barber of Seville/El barbero de Sevilla;روسيني/Rossini
+3;بوليرو/Boléro/Bolero;رافيل/Ravel
+3;هللويا من «المسيح»/the Hallelujah chorus (Messiah)/el Aleluya de El Mesías;هاندل/Handel/Händel
+3;ركوب الفالكيري/Ride of the Valkyries/La cabalgata de las valquirias;فاغنر/Wagner
+3;ضوء القمر (كلير دو لون)/Clair de lune;ديبوسي/Debussy
+3;مدام بترفلاي/Madama Butterfly;بوتشيني/Puccini
+3;المسيرة التركية (روندو ألا توركا)/Rondo alla Turca/Marcha turca (Rondó);موزارت/Mozart
+#6|من أي بلد الرياضي {}؟|Which country is {} from?|¿De qué país es {}?
+1;ليونيل ميسي/Lionel Messi;الأرجنتين/Argentina
+1;محمد صلاح/Mohamed Salah;مصر/Egypt/Egipto
+1;نيمار/Neymar;البرازيل/Brazil/Brasil
+1;كيليان مبابي/Kylian Mbappé;فرنسا/France/Francia
+2;يونس محمود/Younis Mahmoud;العراق/Iraq/Irak
+2;رياض محرز/Riyad Mahrez;الجزائر/Algeria/Argelia
+2;أشرف حكيمي/Achraf Hakimi;المغرب/Morocco/Marruecos
+2;لوكا مودريتش/Luka Modrić;كرواتيا/Croatia/Croacia
+2;روبرت ليفاندوفسكي/Robert Lewandowski;بولندا/Poland/Polonia
+2;زلاتان إبراهيموفيتش/Zlatan Ibrahimović;السويد/Sweden/Suecia
+2;إرلينغ هالاند/Erling Haaland;النرويج/Norway/Noruega
+2;يوسين بولت/Usain Bolt;جامايكا/Jamaica
+2;روجر فيدرر/Roger Federer;سويسرا/Switzerland/Suiza
+2;نوفاك ديوكوفيتش/Novak Djokovic;صربيا/Serbia
+2;مايكل شوماخر/Michael Schumacher;ألمانيا/Germany/Alemania
+2;كيفن دي بروين/Kevin De Bruyne;بلجيكا/Belgium/Bélgica
+2;سون هيونغ مين/Son Heung-min;كوريا الجنوبية/South Korea/Corea del Sur
+2;لويس سواريز (لاعب برشلونة السابق)/Luis Suárez (ex-Barcelona striker)/Luis Suárez (exdelantero del Barcelona);الأوروغواي/Uruguay
+2;يوهان كرويف/Johan Cruyff;هولندا/Netherlands/Países Bajos
+2;جورج ويا/George Weah;ليبيريا/Liberia
+2;صامويل إيتو/Samuel Eto'o;الكاميرون/Cameroon/Camerún
+2;ديدييه دروغبا/Didier Drogba;ساحل العاج/Ivory Coast/Costa de Marfil
+3;ساديو ماني/Sadio Mané;السنغال/Senegal
+3;علي دائي/Ali Daei/Alí Daei;إيران/Iran/Irán
+3;ماجد عبد الله/Majed Abdullah;السعودية/Saudi Arabia/Arabia Saudita
+3;فيرينتس بوشكاش/Ferenc Puskás;المجر/Hungary/Hungría
+3;ياو مينغ/Yao Ming;الصين/China
+3;هريستو ستويتشكوف/Hristo Stoichkov;بلغاريا/Bulgaria
+3;جورج هاجي/Gheorghe Hagi;رومانيا/Romania/Rumanía
+3;أنس جابر/Ons Jabeur;تونس/Tunisia/Túnez
+#6|في أي رياضة اشتهر {}؟|In which sport is {} famous?|¿En qué deporte es famoso {}?
+1;محمد علي كلاي/Muhammad Ali;الملاكمة/Boxing/Boxeo
+1;مايكل جوردان/Michael Jordan;كرة السلة/Basketball/Baloncesto
+1;يوسين بولت/Usain Bolt;ألعاب القوى/Athletics/Atletismo
+1;تايغر وودز/Tiger Woods;الغولف/Golf
+2;لويس هاميلتون/Lewis Hamilton;الفورمولا 1/Formula 1/Fórmula 1
+2;سيرينا ويليامز/Serena Williams;التنس/Tennis/Tenis
+2;غاري كاسباروف/Garry Kasparov/Garri Kaspárov;الشطرنج/Chess/Ajedrez
+2;سيمون بايلز/Simone Biles;الجمباز/Gymnastics/Gimnasia
+2;حبيب نورمحمدوف/Khabib Nurmagomedov/Jabib Nurmagomédov;الفنون القتالية المختلطة/Mixed martial arts/Artes marciales mixtas
+2;كوبي براينت/Kobe Bryant;كرة السلة/Basketball/Baloncesto
+2;توم برادي/Tom Brady;كرة القدم الأمريكية/American football/Fútbol americano
+3;توني هوك/Tony Hawk;التزلج على اللوح/Skateboarding/Monopatín
+3;فالنتينو روسي/Valentino Rossi;الدراجات النارية/Motorcycle racing/Motociclismo
+3;لانس أرمسترونغ/Lance Armstrong;ركوب الدراجات/Cycling/Ciclismo
+3;نعيم سليمان أوغلو/Naim Süleymanoğlu;رفع الأثقال/Weightlifting/Halterofilia
+3;روني أوسوليفان/Ronnie O'Sullivan;السنوكر/Snooker
+3;واين غريتزكي/Wayne Gretzky;هوكي الجليد/Ice hockey/Hockey sobre hielo
+3;كيلي سلاتر/Kelly Slater;ركوب الأمواج/Surfing/Surf
+#6|من فاز بكأس العالم للرجال عام {}؟|Who won the men's World Cup in {}?|¿Quién ganó el Mundial masculino de {}?
+1;2022;الأرجنتين/Argentina
+1;2018;فرنسا/France/Francia
+2;2014;ألمانيا/Germany/Alemania
+2;2010;إسبانيا/Spain/España
+2;2006;إيطاليا/Italy/Italia
+2;2002;البرازيل/Brazil/Brasil
+3;1986;الأرجنتين/Argentina
+3;1966;إنجلترا/England/Inglaterra
+3;1950;الأوروغواي/Uruguay
+3;1982;إيطاليا/Italy/Italia
+3;1998;فرنسا/France/Francia
+#6|في أي مدينة يلعب نادي {}؟|In which city does {} play?|¿En qué ciudad juega {}?
+1;ريال مدريد/Real Madrid/el Real Madrid;مدريد/Madrid
+2;يوفنتوس/Juventus/la Juventus;تورينو/Turin/Turín
+2;إنتر/Inter/el Inter;ميلانو/Milan/Milán
+2;أرسنال/Arsenal/el Arsenal;لندن/London/Londres
+2;بايرن/FC Bayern/el Bayern;ميونخ/Munich/Múnich
+2;الأهلي والزمالك المصريان/Egypt's Al Ahly and Zamalek/el Al Ahly y el Zamalek egipcios;القاهرة/Cairo/El Cairo
+3;أياكس/Ajax/el Ajax;أمستردام/Amsterdam/Ámsterdam
+3;بنفيكا/Benfica/el Benfica;لشبونة/Lisbon/Lisboa
+3;سيلتيك/Celtic/el Celtic;غلاسكو/Glasgow
+3;لاتسيو/Lazio/la Lazio;روما/Rome/Roma
+3;بوكا جونيورز/Boca Juniors;بوينس آيرس/Buenos Aires
+#7|ما الرمز الكيميائي {}؟|What is the chemical symbol for {}?|¿Cuál es el símbolo químico {}?
+1;للأكسجين/oxygen/del oxígeno;O
+1;للهيدروجين/hydrogen/del hidrógeno;H
+1;للكربون/carbon/del carbono;C
+2;للذهب/gold/del oro;Au
+2;للحديد/iron/del hierro;Fe
+2;للنحاس/copper/del cobre;Cu
+2;للهيليوم/helium/del helio;He
+2;للكالسيوم/calcium/del calcio;Ca
+2;للكلور/chlorine/del cloro;Cl
+2;للألمنيوم/aluminium/del aluminio;Al
+2;للزنك/zinc/del cinc;Zn
+2;للسيليكون/silicon/del silicio;Si
+3;للبوتاسيوم/potassium/del potasio;K
+3;للرصاص/lead/del plomo;Pb
+3;للزئبق/mercury/del mercurio;Hg
+3;للقصدير/tin/del estaño;Sn
+3;للتنغستن/tungsten/del wolframio;W
+#7|ما وحدة قياس {}؟|What is the unit of {}?|¿Cuál es la unidad de {}?
+2;القوة/force/fuerza;نيوتن/Newton/Newton
+2;الطاقة/energy/energía;جول/Joule/Julio
+2;القدرة/power/potencia;واط/Watt/Vatio
+2;الجهد الكهربائي/voltage/voltaje;فولت/Volt/Voltio
+2;التردد/frequency/frecuencia;هرتز/Hertz/Hercio
+2;الضغط/pressure/presión;باسكال/Pascal
+3;السعة الكهربائية/capacitance/capacitancia;فاراد/Farad/Faradio
+3;الحث الكهربائي/inductance/inductancia;هنري/Henry/Henrio
+3;الشحنة الكهربائية/electric charge/carga eléctrica;كولوم/Coulomb/Culombio
+3;كثافة الفيض المغناطيسي/magnetic flux density/densidad de flujo magnético;تسلا/Tesla
+#7|من صاحب {}؟|Who is behind {}?|¿Quién está detrás de {}?
+1;النظرية النسبية/the theory of relativity/la teoría de la relatividad;ألبرت أينشتاين/Albert Einstein
+1;قانون الجذب العام/the law of universal gravitation/la ley de la gravitación universal;إسحاق نيوتن/Isaac Newton
+2;اكتشاف البنسلين/the discovery of penicillin/el descubrimiento de la penicilina;ألكسندر فليمنغ/Alexander Fleming
+2;الجدول الدوري للعناصر/the periodic table/la tabla periódica;ديمتري مندلييف/Dmitri Mendeleev/Dmitri Mendeléyev
+2;كتاب «القانون في الطب»/The Canon of Medicine/El canon de medicina;ابن سينا/Avicenna/Avicena
+2;كتاب «المناظر» في البصريات/the Book of Optics/el Libro de óptica;ابن الهيثم/Ibn al-Haytham (Alhazen)/Alhacén
+2;كتاب «الجبر والمقابلة»/the founding book on algebra (al-Jabr)/el libro fundador del álgebra;الخوارزمي/Al-Khwarizmi/Al-Juarismi
+2;أول لقاح ضد الجدري/the first smallpox vaccine/la primera vacuna contra la viruela;إدوارد جينر/Edward Jenner
+2;اختراع الديناميت/the invention of dynamite/la invención de la dinamita;ألفرد نوبل/Alfred Nobel
+3;قوانين الوراثة على نبات البازلاء/the laws of heredity from pea plants/las leyes de la herencia con guisantes;غريغور مندل/Gregor Mendel
+3;قوانين حركة الكواكب الثلاثة/the three laws of planetary motion/las tres leyes del movimiento planetario;يوهانس كبلر/Johannes Kepler
+3;اكتشاف الأشعة السينية/the discovery of X-rays/el descubrimiento de los rayos X;فيلهلم رونتغن/Wilhelm Röntgen
+3;اكتشاف الدورة الدموية الصغرى/the discovery of pulmonary circulation/el descubrimiento de la circulación pulmonar;ابن النفيس/Ibn al-Nafis
+3;نموذج مركزية الشمس عام 1543/the 1543 heliocentric model/el modelo heliocéntrico de 1543;كوبرنيكوس/Copernicus/Copérnico
+3;بطارية الأعمدة الأولى/the first electric battery (pile)/la primera pila eléctrica;أليساندرو فولتا/Alessandro Volta
+#7|أي كوكب {}؟|Which planet {}?|¿Qué planeta {}?
+1;هو الأكبر في المجموعة الشمسية/is the largest in the solar system/es el más grande del sistema solar;المشتري/Jupiter/Júpiter
+1;يُلقّب بالكوكب الأحمر/is called the Red Planet/se conoce como el planeta rojo;المريخ/Mars/Marte
+1;يشتهر بحلقاته الواضحة/is famous for its bright rings/es famoso por sus anillos;زحل/Saturn/Saturno
+2;هو الأقرب إلى الشمس/is closest to the Sun/está más cerca del Sol;عطارد/Mercury/Mercurio
+2;هو الأبعد عن الشمس/is farthest from the Sun/está más lejos del Sol;نبتون/Neptune/Neptuno
+3;يدور مائلًا على جنبه تقريبًا/rotates almost on its side/gira casi tumbado;أورانوس/Uranus/Urano
+3;يدور حوله القمر تيتان/has the moon Titan/tiene la luna Titán;زحل/Saturn/Saturno
+3;يدور حوله القمران فوبوس وديموس/has the moons Phobos and Deimos/tiene las lunas Fobos y Deimos;المريخ/Mars/Marte
+3;يدور حوله القمر أوروبا/has the moon Europa/tiene la luna Europa;المشتري/Jupiter/Júpiter
+#7|ماذا يدرس علم {}؟|What does {} study?|¿Qué estudia la {}?
+2;الجيولوجيا/geology/geología;الأرض والصخور/Earth and rocks/La Tierra y las rocas
+2;الفلك/astronomy/astronomía;النجوم والأجرام السماوية/Stars and celestial bodies/Astros y cuerpos celestes
+2;النبات/botany/botánica;النباتات/Plants/Las plantas
+2;الأرصاد الجوية/meteorology/meteorología;الطقس والغلاف الجوي/Weather and the atmosphere/El tiempo y la atmósfera
+3;الإنتومولوجيا/entomology/entomología;الحشرات/Insects/Los insectos
+3;الأورنيثولوجيا/ornithology/ornitología;الطيور/Birds/Las aves
+3;السيزمولوجيا/seismology/sismología;الزلازل/Earthquakes/Los terremotos
+3;الهيماتولوجيا/haematology/hematología;الدم/Blood/La sangre
+3;الباليونتولوجيا/palaeontology/paleontología;الأحافير/Fossils/Los fósiles
