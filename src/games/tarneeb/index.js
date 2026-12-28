@@ -2,7 +2,7 @@
 import { cls, esc } from "../../core/dom.js";
 import { range } from "../../core/random.js";
 import { store } from "../../core/storage.js";
-import { t } from "../../i18n/index.js";
+import { signed, t } from "../../i18n/index.js";
 import { cardHand, playingCard, suitIcon } from "../../ui/cards.js";
 import { onlineScreen } from "../../ui/lobby.js";
 import { trickMarkup } from "../../ui/trick.js";
@@ -27,10 +27,9 @@ function createView({ act, current }) {
     const us = myTeam(view);
     const bid = view.high
       ? `<span>${esc(t("tar.high", { n: view.high.bid }))}${view.trump === null ? "" : suitIcon(view.trump)}</span>`
-      : "";
-    return `<span class="score" data-team="0"><small>${esc(t("tar.us"))}</small><b>${view.scores[us]}</b></span>
-      <span class="score" data-team="1"><small>${esc(t("tar.them"))}</small><b>${view.scores[1 - us]}</b></span>
-      <small>${esc(t("dom.to", { n: view.target }))}</small>${bid}
+      : `<span>${esc(t("dom.to", { n: view.target }))}</span>`;
+    return `<span class="score" data-team="0"><small>${esc(t("tar.us"))}</small><b>${signed(view.scores[us])}</b></span>
+      <span class="score" data-team="1"><small>${esc(t("tar.them"))}</small><b>${signed(view.scores[1 - us])}</b></span>${bid}
       <span>${esc(t("tar.tricks", { a: view.tricks[us], b: view.tricks[1 - us] }))}</span>`;
   }
 
@@ -88,8 +87,8 @@ function createView({ act, current }) {
       title: isFinal ? t("tar.won", { a: names[over.match], b: names[over.match + 2] }) : outcome,
       next: isFinal ? "dom.newMatch" : "dom.nextRound",
       body: `${isFinal ? `<p>${esc(outcome)}</p>` : ""}<div class="figures">
-        <div><b>${scores[us]}</b><small>${esc(t("tar.us"))}</small></div>
-        <div><b>${scores[1 - us]}</b><small>${esc(t("tar.them"))}</small></div></div>`,
+        <div><b>${signed(scores[us])}</b><small>${esc(t("tar.us"))}</small></div>
+        <div><b>${signed(scores[1 - us])}</b><small>${esc(t("tar.them"))}</small></div></div>`,
     };
   }
 

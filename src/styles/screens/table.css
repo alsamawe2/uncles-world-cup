@@ -5,8 +5,14 @@ body:has(.is-playing:not(.hide)) .app-foot {
 body:has(.is-playing:not(.hide)) .app-bar {
   min-height: 52px;
 }
-body:has(.table) main:has(.is-playing:not(.hide)) {
-  max-width: 800px;
+/* الإشعارات فوق الطاولة، لا فوق ورق اللاعب */
+body:has(.is-playing:not(.hide)) .toast {
+  inset-block: calc(62px + env(safe-area-inset-top)) auto;
+}
+body:has(.is-playing:not(.hide) .table) {
+  --page: 800px;
+}
+main:has(.is-playing:not(.hide) .table) {
   padding: 0 10px 8px;
 }
 
@@ -45,9 +51,27 @@ body:has(.table) main:has(.is-playing:not(.hide)) {
   flex: 1;
   flex-direction: column;
   min-height: 0;
-  border: 1px solid rgb(255 255 255 / 0.09);
   border-radius: 20px;
   background: var(--felt-deep);
+}
+/* خط الحافة ونجمة الوسط، مثل طاولات الورق */
+.table__board::before,
+.table__board::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.table__board::after {
+  inset: 0;
+  width: min(62%, 260px);
+  aspect-ratio: 1;
+  margin: auto;
+  border: 0;
+  opacity: 0.07;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23fff'%3E%3Cpath d='M36 4l9.4 9.4h13.2v13.2L68 36l-9.4 9.4v13.2H45.4L36 68l-9.4-9.4H13.4V45.4L4 36l9.4-9.4V13.4h13.2z'/%3E%3Cpath d='M36 11l7.3 7.3h10.4v10.4L61 36l-7.3 7.3v10.4H43.3L36 61l-7.3-7.3H18.3V43.3L11 36l7.3-7.3V18.3h10.4z'/%3E%3Cpath d='M36 24l12 12-12 12-12-12z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
 }
 .table__center {
   position: relative;
@@ -250,16 +274,16 @@ body:has(.table) main:has(.is-playing:not(.hide)) {
 [data-layout="cross"] .table__board .seat__text {
   max-width: 100%;
 }
-[data-layout="cross"] [data-place="top"] {
+[data-layout="cross"] .seat[data-place="top"] {
   top: 8px;
   left: calc(50% - 39px);
 }
-[data-layout="cross"] [data-place="left"] {
+[data-layout="cross"] .seat[data-place="left"] {
   top: 50%;
   left: 4px;
   translate: 0 -50%;
 }
-[data-layout="cross"] [data-place="right"] {
+[data-layout="cross"] .seat[data-place="right"] {
   top: 50%;
   right: 4px;
   translate: 0 -50%;
@@ -268,7 +292,7 @@ body:has(.table) main:has(.is-playing:not(.hide)) {
   margin: 74px 0 0;
 }
 /* صفوف التركس تحتاج العرض كله: اللاعبان على الجانبين يصعدان للأعلى */
-.table__board:has(.rows) :is([data-place="left"], [data-place="right"]) {
+[data-layout="cross"] .table__board:has(.rows) .seat:is([data-place="left"], [data-place="right"]) {
   top: 8px;
   translate: none;
 }

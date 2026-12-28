@@ -4,6 +4,7 @@ import { $, art, cls, esc, icon, onAction } from "../../core/dom.js";
 import { vibrate } from "../../core/platform.js";
 import { chime } from "../../core/voice.js";
 import { joinNames, t } from "../../i18n/index.js";
+import { xpLine } from "../../ui/progress.js";
 import { createControls } from "./controls.js";
 import { SIGHT, SIGHT_DARK } from "./engine.js";
 import { GENERATOR, isNear, isWalkable, ITEMS, POT, SHOPS, WALK_SPEED } from "./map.js";
@@ -304,7 +305,7 @@ export function createFeastView(root, { act, isHost, onEnd }) {
       <h2>${esc(t(view.end.winner === "cooks" ? "azm.cookWin" : "azm.badWin"))}</h2>
       <p>${esc(t(`azm.w.${view.end.reason}`))}</p>
       <p>${esc(t("azm.who", { n: joinNames(view.crashers.map((seat) => view.names[seat])) }))}</p>
-      <p class="table__xp" data-xp></p></div>${trailList()}
+      <div data-xp></div></div>${trailList()}
       ${
         isHost
           ? `<div class="btn-row"><button class="btn btn--quiet" data-do="lobby">${esc(t("net.toLobby"))}</button><button class="btn btn--primary" data-do="again">${esc(t("azm.again"))}</button></div>`
@@ -398,7 +399,7 @@ export function createFeastView(root, { act, isHost, onEnd }) {
     },
     showXp: (gained) => {
       const line = $("[data-xp]", over);
-      if (line && gained) line.textContent = `+${gained} XP`;
+      if (line) line.innerHTML = xpLine(gained);
     },
     /** زر الرجوع يغلق اللعبة المصغّرة أولًا. */
     back() {

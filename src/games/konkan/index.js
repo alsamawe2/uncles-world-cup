@@ -91,7 +91,7 @@ function createView({ act, redraw, current }) {
     return `<div class="staged">${staged
       .map((group, i) => {
         const meld = toMeld(group);
-        return `<button class="${cls("meld", !meld && "is-invalid")}" dir="ltr" data-do="drop:${i}">${(meld?.cards ?? group).map((card) => playingCard(card, { small: true })).join("")}<b>${meld ? meld.value : "✕"}</b></button>`;
+        return `<button class="${cls("meld", !meld && "is-invalid")}" dir="ltr" data-do="drop:${i}">${(meld?.cards ?? group).map((card) => playingCard(card, { small: true })).join("")}<b>${meld ? meld.value : icon("close")}</b></button>`;
       })
       .join("")}${total}</div>`;
   }

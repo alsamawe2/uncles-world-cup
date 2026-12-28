@@ -1,10 +1,17 @@
-/* الهيكل: الشريط العلوي، عمود المحتوى، التذييل، والرئيسية */
+/* الهيكل: الشريط العلوي، عمود المحتوى، التذييل، والرئيسية.
+   --page عرض الشاشة الحالية: الشريط والمحتوى على نفس الحافة */
+body {
+  --page: 500px;
+}
+[data-at="home"] {
+  --page: 1000px;
+}
 .app-bar {
   display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
-  max-width: 1000px;
+  max-width: var(--page);
   min-height: var(--bar);
   margin-inline: auto;
   padding: 0 16px;
@@ -13,10 +20,11 @@
   flex: 1;
   min-width: 0;
   padding-top: 0.15em;
-  overflow: hidden;
   font: 400 1.6rem/1.2 var(--font-title);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+.app-bar__title:not(:lang(ar)) {
+  font-size: 1.35rem;
+  line-height: 1.05;
 }
 .app-bar__logo {
   display: grid;
@@ -35,7 +43,7 @@
 [data-at="screen"] :is(.app-bar__logo, .app-bar__account) {
   display: none;
 }
-[data-at="screen"] .app-bar__title {
+[data-at="screen"] .app-bar__title:lang(ar) {
   font-size: 1.45rem;
 }
 .app-bar__account {
@@ -62,12 +70,9 @@
 main {
   flex: 1;
   width: 100%;
-  max-width: 500px;
+  max-width: var(--page);
   margin-inline: auto;
   padding: 4px 16px 20px;
-}
-[data-at="home"] main {
-  max-width: 1000px;
 }
 .loading {
   display: grid;
@@ -181,6 +186,9 @@ main {
   font: 400 1.15rem/1.15 var(--font-title);
   white-space: nowrap;
 }
+.game-card b:not(:lang(ar)) {
+  font-size: 1rem;
+}
 .game-card__players {
   position: absolute;
   inset-block-start: 9px;
@@ -206,11 +214,12 @@ main {
     translate: 0 -3px;
   }
 }
-[data-theme="dark"] .game-card .art {
-  /* الرسوم غامقة الخطوط: بطاقة فاتحة قليلًا خلفها تحفظ وضوحها */
-  padding: 5px;
-  border-radius: 14px;
-  background: #dfe8e2;
+/* ورق اللعب يبقى فاتحًا على الطاولة الداكنة، لكن أهدأ على العين */
+[data-theme="dark"] .game-card {
+  --line: #bcc8c0;
+  --ink-soft: #4c5a52;
+  color: #17251f;
+  background: #dde5df;
 }
 
 .room-bar {
@@ -250,7 +259,7 @@ main {
     width: 78px;
     height: 78px;
   }
-  .game-card b {
+  .game-card b:lang(ar) {
     font-size: 1.3rem;
   }
   .home__title {
@@ -263,8 +272,11 @@ main {
   .app-bar__title {
     font-size: 1.3rem;
   }
-  .game-card b {
-    font-size: 1rem;
+  .game-card b:lang(ar) {
+    font-size: 0.94rem;
+  }
+  .game-card b:not(:lang(ar)) {
+    font-size: 0.85rem;
   }
 }
 /* هاتف قصير: كل الألعاب في شاشة واحدة */

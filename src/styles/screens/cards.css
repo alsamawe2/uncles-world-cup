@@ -127,7 +127,7 @@
   inset: 0;
 }
 .trick .playing-card {
-  --w: clamp(52px, 15.5vw, 72px);
+  --w: clamp(56px, 18vw, 84px);
   position: absolute;
   top: 50%;
   left: 50%;
@@ -140,10 +140,10 @@
   transform: translateY(-58%);
 }
 .trick [data-place="right"] {
-  transform: translateX(92%) rotate(4deg);
+  transform: translateX(88%) rotate(4deg);
 }
 .trick [data-place="left"] {
-  transform: translateX(-92%) rotate(-4deg);
+  transform: translateX(-88%) rotate(-4deg);
 }
 .trick .is-winner {
   z-index: 1;

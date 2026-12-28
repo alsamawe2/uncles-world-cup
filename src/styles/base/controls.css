@@ -118,6 +118,9 @@
   background: var(--paper);
   font-weight: 600;
 }
+[data-theme="dark"] .segmented [aria-pressed="true"] {
+  background: #27392f;
+}
 :is(.panel, .sheet__box) .segmented {
   background: var(--paper-2);
 }
@@ -143,6 +146,11 @@
 }
 .chips--scroll::-webkit-scrollbar {
   display: none;
+}
+@media (min-width: 720px) {
+  .chips--scroll {
+    flex-wrap: wrap;
+  }
 }
 .chip {
   display: inline-flex;

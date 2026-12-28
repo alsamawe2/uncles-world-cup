@@ -3,7 +3,7 @@ import { emit, on } from "../core/bus.js";
 import { esc, icon } from "../core/dom.js";
 import { store } from "../core/storage.js";
 import { gameById } from "../games/registry.js";
-import { t } from "../i18n/index.js";
+import { signed, t } from "../i18n/index.js";
 import { toast } from "./feedback.js";
 import { openSheet } from "./sheet.js";
 import {
@@ -46,6 +46,9 @@ export function recordRound(game, round) {
   if (level > levelOf(before.xp).level) toast(t("st.up", { n: level }), { icon: "arrow-up" });
   return gained;
 }
+
+/** سطر الخبرة بلوحة نهاية الجولة. */
+export const xpLine = (gained) => (gained ? `<p class="table__xp">${signed(`+${gained} XP`)}</p>` : "");
 
 const figure = (value, label) => `<div><b>${esc(value)}</b><small>${esc(label)}</small></div>`;
 

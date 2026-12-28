@@ -3,7 +3,7 @@
 import { esc, onAction } from "../core/dom.js";
 import { store } from "../core/storage.js";
 import { t } from "../i18n/index.js";
-import { recordRound } from "../ui/progress.js";
+import { recordRound, xpLine } from "../ui/progress.js";
 import { createTable } from "../ui/table.js";
 import { hostTable } from "./table-host.js";
 
@@ -11,7 +11,7 @@ const LAST_ROUND_KEY = "lastRound"; // آخر جولة احتُسبت: إعاد�
 
 /** لوحة نهاية الجولة: العنوان والمحتوى، ثم أزرار المنظّم. */
 const resultPanel = ({ title, body, gained, next, isHost }) => `<h2>${esc(title)}</h2>${body}
-    ${gained ? `<p class="table__xp">+${gained} XP</p>` : ""}
+    ${xpLine(gained)}
     ${
       isHost
         ? `<div class="btn-row"><button class="btn btn--quiet" data-do="lobby">${esc(t("net.toLobby"))}</button>

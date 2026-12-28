@@ -5,9 +5,9 @@ import { pace, vibrate } from "../../core/platform.js";
 import { shuffle } from "../../core/random.js";
 import { store } from "../../core/storage.js";
 import { chime } from "../../core/voice.js";
-import { joinNames, language, t } from "../../i18n/index.js";
+import { joinNames, language, signed, t } from "../../i18n/index.js";
 import { onlineScreen } from "../../ui/lobby.js";
-import { recordRound } from "../../ui/progress.js";
+import { recordRound, xpLine } from "../../ui/progress.js";
 import { botLevel } from "../bots.js";
 import { answer, CHOICES, createQuiz, tick, view as viewOf } from "./engine.js";
 
@@ -113,7 +113,7 @@ function play({ root, room, act, isSolo, session, code, playerOf }) {
     .map(
       ({ name, seat, score }, rank) => `<li${seat === view.me ? ' class="is-me"' : ""}><span class="players__rank">${rank + 1}</span>
         <span class="players__name" dir="auto">${esc(name)}${view.phase === "question" && view.answered[seat] ? icon("check") : ""}</span>
-        ${view.gains?.[seat] ? `<em>+${view.gains[seat]}</em>` : ""}<b>${score}</b></li>`,
+        ${view.gains?.[seat] ? `<em>${signed(view.gains[seat], "+")}</em>` : ""}<b>${score}</b></li>`,
     )
     .join("")}</ol>`;
 
@@ -122,7 +122,7 @@ function play({ root, room, act, isSolo, session, code, playerOf }) {
     const winners = view.names.filter((_, seat) => view.scores[seat] === top);
     return `<div class="panel panel--center">${art("cup", "art--xl")}
         <h2>${esc(winners.length > 1 ? t("qz.tie") : t("qz.winner", { n: winners[0] }))}</h2>
-        ${gained ? `<p class="table__xp">+${gained} XP</p>` : ""}${board()}
+        ${xpLine(gained)}${board()}
         ${
           room
             ? `<div class="btn-row"><button class="btn btn--quiet" data-do="lobby">${esc(t("net.toLobby"))}</button><button class="btn btn--primary" data-do="again">${esc(t("qz.again"))}</button></div>`

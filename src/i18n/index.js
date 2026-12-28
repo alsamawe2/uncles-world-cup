@@ -4,6 +4,8 @@ import { emit } from "../core/bus.js";
 import { store } from "../core/storage.js";
 import { format } from "./format.js";
 
+export { signed } from "./format.js";
+
 export const LANGUAGES = {
   ar: { name: "العربية", dir: "rtl" },
   en: { name: "English", dir: "ltr" },

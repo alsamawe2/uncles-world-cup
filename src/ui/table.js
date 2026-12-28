@@ -3,7 +3,7 @@
 import { $, cls, delegate, esc, icon, onAction, prefersCalm } from "../core/dom.js";
 import { vibrate } from "../core/platform.js";
 import { playEffect } from "../core/sound.js";
-import { t } from "../i18n/index.js";
+import { signed, t } from "../i18n/index.js";
 import { avatar } from "./avatar.js";
 import { cardBack } from "./cards.js";
 
@@ -70,7 +70,7 @@ export function createTable(root, { layout, playerOf, react }) {
         <span class="seat__photo">${avatar({ ...player, name })}${isTurn ? turnRing(view.clock) : ""}${
           mine || !view.counts ? "" : `<em class="seat__count" title="${esc(t("tb.cards", { n: view.counts[seat] }))}">${view.counts[seat]}</em>`
         }</span>
-        <span class="seat__text"><b class="seat__name" dir="auto">${esc(name)}</b>${score ? `<small>${esc(score(seat))}</small>` : ""}</span>
+        <span class="seat__text"><b class="seat__name" dir="auto">${esc(name)}</b>${score ? `<small>${signed(score(seat))}</small>` : ""}</span>
         ${mark === "" ? "" : `<span class="seat__badge">${mark}</span>`}
       </div>`;
   }

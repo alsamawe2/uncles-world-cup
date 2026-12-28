@@ -13,12 +13,13 @@ const code = readdirSync(SRC, { recursive: true })
   .map(read)
   .join("\n");
 
-/** كل النصوص الثابتة في الكود، والقوالب من شكل `help.${id}.${n}` كتعبير نمطي. */
 const literals = new Set([...code.matchAll(/"([\w.-]+)"/g)].map((match) => match[1]));
-const patterns = [...code.matchAll(/`([\w.-]*(?:\$\{(?:[^{}]|\{[^{}]*\})*\}[\w.-]*)+)`/g)]
-  .map((match) => match[1].replaceAll(/\$\{(?:[^{}]|\{[^{}]*\})*\}/g, "*"))
-  .filter((pattern) => pattern.includes(".") && !pattern.startsWith("*"))
-  .map((pattern) => new RegExp(`^${pattern.replaceAll(".", "\\.").replaceAll("*", "[\\w-]+")}$`));
+/* القوالب: `help.${id}.${n}` في أي مكان، و`${id}.sub` داخل t() فقط */
+const HOLE = /\$\{(?:[^{}]|\{[^{}]*\})*\}/g;
+const patterns = [...code.matchAll(/(\bt\()?`((?:[\w.-]|\$\{(?:[^{}]|\{[^{}]*\})*\})+)`/g)]
+  .filter(([, called, template]) => template.includes("${") && (/^\w+\./.test(template) || called))
+  .map(([, , template]) => template.replaceAll(".", "\\.").replaceAll(HOLE, "[\\w-]+"))
+  .map((pattern) => new RegExp(`^${pattern}$`));
 
 const textsOf = (entry) => (typeof entry === "string" ? [entry] : Object.values(entry));
 const variablesOf = (entry) => new Set(textsOf(entry).flatMap((text) => text.match(/\{\w+\}/g) ?? []));

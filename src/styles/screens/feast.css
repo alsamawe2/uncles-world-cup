@@ -1,6 +1,8 @@
 /* ليلة العزيمة: الحارة على canvas، وفوقها المكوّنات والأزرار واللوحات */
-body:has(.feast) main:has(.is-playing:not(.hide)) {
-  max-width: 900px;
+body:has(.is-playing:not(.hide) .feast) {
+  --page: 900px;
+}
+main:has(.is-playing:not(.hide) .feast) {
   padding: 0 8px 8px;
 }
 .feast {

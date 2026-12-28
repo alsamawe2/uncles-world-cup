@@ -2,7 +2,7 @@
 import { cls, esc, icon } from "../../core/dom.js";
 import { range } from "../../core/random.js";
 import { store } from "../../core/storage.js";
-import { t } from "../../i18n/index.js";
+import { signed, t } from "../../i18n/index.js";
 import { cardHand, playingCard, suitIcon } from "../../ui/cards.js";
 import { onlineScreen } from "../../ui/lobby.js";
 import { trickMarkup } from "../../ui/trick.js";
@@ -29,7 +29,6 @@ const CONTRACT_ICONS = ["crown", "queen", "diamond", "cards", "arrow-up"];
 const ROW_ORDER = [SPADES, HEARTS, CLUBS, DIAMONDS];
 
 const contractName = (contract) => t(`trx.g${contract}`);
-const signed = (points) => (points > 0 ? `+${points}` : String(points));
 
 function createView({ act, current }) {
   const isMine = (view) => view.turn === view.me && !view.over && !view.complete;
@@ -86,7 +85,7 @@ function createView({ act, current }) {
     if (view.last?.kind === "pass" && view.last.seat === seat) return esc(t("tar.pass"));
     const place = view.finished.indexOf(seat);
     if (place >= 0) return `#${place + 1}`;
-    return view.points[seat] ? `<bdi dir="ltr">${view.points[seat]}</bdi>` : "";
+    return view.points[seat] ? signed(view.points[seat]) : "";
   }
 
   function result({ over, names, scores, me }) {
@@ -99,7 +98,7 @@ function createView({ act, current }) {
       body: `<ul class="tally">${rowsByScore
         .map(
           ({ name, seat, points, score }) =>
-            `<li${seat === me ? ' class="is-me"' : ""}><b dir="auto">${esc(name)}</b><span dir="ltr">${signed(points)}</span><strong dir="ltr">${score}</strong></li>`,
+            `<li${seat === me ? ' class="is-me"' : ""}><b dir="auto">${esc(name)}</b><span>${signed(points, "+")}</span><strong>${signed(score)}</strong></li>`,
         )
         .join("")}</ul>`,
     };
