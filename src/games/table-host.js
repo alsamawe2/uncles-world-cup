@@ -10,7 +10,7 @@ const BOT_EXTRA_MS = 650;
 /**
  * @param {object} context
  * @param {object} context.room الغرفة (net/room.js)
- * @param {object} context.engine {act, autoMove, view, nextRound, automatic?, clockKey?}
+ * @param {object} context.engine {act, view, nextRound, autoMove?, automatic?, clockKey?}
  * @param {function} context.botMove (state, seat, careless)
  * @param {object} context.state حالة المباراة من engine.createGame
  * @param {number} context.turnMs وقت الدور في الغرف (لا وقت في اللعب ضد الروبوت)
@@ -39,7 +39,8 @@ export function hostTable({ room, engine, botMove, state, turnMs }) {
     clock = { key, total, until: Date.now() + total };
     clockTimer = setTimeout(() => {
       clock = null;
-      engine.autoMove(state, state.turn);
+      if (engine.autoMove) engine.autoMove(state, state.turn);
+      else botMove(state, state.turn, false);
       advance();
     }, total);
   }

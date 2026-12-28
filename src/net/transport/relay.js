@@ -11,7 +11,8 @@ const PING_MS = 10000;
 const SILENCE_MS = 26000; // بلا أي رسالة طوال هذه المدة = انقطع الطرف الثاني
 const KNOCK_MS = 1500;
 const KNOCKS = 4;
-const VOLATILE_MS = 200; // مواقع اللاعبين: آخر قيمة فقط، 5 مرات في الثانية (حد الخطة المجانية 100 رسالة/ث)
+const VOLATILE_MS = 200; // مواقع اللاعبين: آخر قيمة فقط، 5 مرات في الثانية
+const VOLATILE_PER_SEAT_MS = 40; // المنظّم يتباطأ مع كثرة المقاعد (حد الخطة المجانية 100 رسالة/ث للمشروع كله)
 
 const doorTopic = (id) => `room:${id}`;
 const seatTopic = (id, seat) => `room:${id}:${seat}`;
@@ -29,7 +30,7 @@ const channelOf = (client, topic) =>
 const emit = (channel, event, payload) => channel.send({ type: "broadcast", event, payload });
 
 /** قناة لاعب واحد بعد الاتفاق على المفتاح، بالواجهة المشتركة نفسها. */
-function wrap(channel, secure, dispose) {
+function wrap(channel, secure, { dispose, volatileGap = () => VOLATILE_MS }) {
   let open = true;
   let lastHeard = Date.now();
   let lastVolatile = 0;
@@ -56,7 +57,7 @@ function wrap(channel, secure, dispose) {
       if (!volatile) return void transmit(message);
       pendingVolatile = message;
       if (volatileTimer) return;
-      const wait = Math.max(0, lastVolatile + VOLATILE_MS - Date.now());
+      const wait = Math.max(0, lastVolatile + volatileGap() - Date.now());
       volatileTimer = setTimeout(() => {
         volatileTimer = 0;
         lastVolatile = Date.now();
@@ -113,9 +114,12 @@ export async function listen(id, on) {
       const own = await createKeyPair();
       const secure = await createSecureChannel(own, String(key), seatTopic(id, seat), true);
       const channel = channelOf(client, seatTopic(id, seat));
-      const link = wrap(channel, secure, () => {
-        seats.delete(seat);
-        client.removeChannel(channel);
+      const link = wrap(channel, secure, {
+        volatileGap: () => Math.max(VOLATILE_MS, seats.size * VOLATILE_PER_SEAT_MS),
+        dispose() {
+          seats.delete(seat);
+          client.removeChannel(channel);
+        },
       });
       let greeted = false; // القناة تعيد الاشتراك بنفسها بعد كل انقطاع قصير
       channel.subscribe((status) => {
@@ -173,7 +177,7 @@ export async function dial(id, on) {
     clearInterval(timer);
     client.removeChannel(door);
     const secure = await createSecureChannel(own, String(payload.key), topic, false);
-    on.open(wrap(channel, secure, () => setTimeout(() => client.disconnect(), 200)));
+    on.open(wrap(channel, secure, { dispose: () => setTimeout(() => client.disconnect(), 200) }));
   });
 
   const knock = () => {

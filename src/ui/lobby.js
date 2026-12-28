@@ -1,7 +1,7 @@
 /* شاشة الألعاب الأونلاين: ضد الروبوت، أو إنشاء غرفة، أو الانضمام برمز، ثم قائمة اللاعبين، ثم اللعب.
    كل لعبة تمرّر تعريفها إلى onlineScreen وتعيد شاشة بالواجهة المعتادة {render, enter, leave, back}. */
 import { emit } from "../core/bus.js";
-import { $, art, delegate, esc, icon, onAction } from "../core/dom.js";
+import { $, art, delegate, esc, icon, onAction, rerender } from "../core/dom.js";
 import { isSignedIn, playerAvatar, playerName, rememberName } from "../core/identity.js";
 import { randomHex } from "../core/random.js";
 import { store } from "../core/storage.js";
@@ -39,8 +39,8 @@ const errorText = (reason) => (reason ? t(ERRORS[reason] ?? "net.net") : "");
  * @param {{options: number[], initial: number}=} game.bots عدد الروبوتات في اللعب الفردي (بلا قيمة = لا روبوتات)
  * @param {number=} game.messagesPerSecond
  * @param {function=} game.settings ← [{key, label, options:[{value, label}], fallback}] خيارات المباراة
- * @param {function=} game.panel (room) ← HTML إضافي في غرفة الانتظار، وgame.onPanelChange(input)
- * @param {function=} game.blocker (room) ← سبب يمنع البدء (نص) أو ""
+ * @param {object=} game.setup لوحة إضافية عند المنظّم في غرفة الانتظار:
+ *   {render(room) ← HTML، problem(room) ← سبب يمنع البدء أو ""، actions، change(input) ← true إن تخص اللوحة}
  * @param {function} game.play (context) ← {start, action, playersChanged, message, react, redraw, stop, back?}
  */
 export function onlineScreen(game) {
@@ -53,6 +53,7 @@ export function onlineScreen(game) {
   let play = null;
   let players = [];
   let session = "";
+  let isPlaying = false; // كما أعلن المنظّم: رسالة متأخرة بعد انتهاء اللعبة لا تعيد فتحها
   const lastReaction = new Map();
 
   const localPlayer = () => room.players.find((player) => player.local);
@@ -91,7 +92,7 @@ export function onlineScreen(game) {
         game.bots
           ? `<div class="panel">${nameField()}
           <button class="btn btn--primary btn--block btn--lg" data-do="solo">${icon("bot")}${esc(t("net.solo"))}</button>
-          <details class="options"><summary>${esc(t("net.options"))}</summary>${botCountField()}${levelField()}${settingFields()}</details></div>`
+          <details class="more-options" data-keep="options"><summary>${esc(t("net.options"))}</summary>${botCountField()}${levelField()}${settingFields()}</details></div>`
           : ""
       }
       <div class="panel"><h2 class="panel__title">${esc(t("net.friends"))}</h2>${game.bots ? "" : nameField()}
@@ -118,14 +119,15 @@ export function onlineScreen(game) {
   }
 
   const isFull = () => room.players.length >= game.max;
-  const canStart = () => (game.fill || room.players.length >= game.min) && !game.blocker?.(room);
+  const problem = () => game.setup?.problem(room) ?? "";
+  const canStart = () => (game.fill || room.players.length >= game.min) && !problem();
 
   function openMarkup() {
     const controls = room
       ? `${game.bots ? `<button class="btn btn--quiet btn--block" data-do="add-bot"${isFull() ? " disabled" : ""}>${icon("plus")}${esc(t("net.addBot"))}</button>` : ""}
-         </div>${game.panel?.(room) ?? ""}
-         ${game.bots || game.settings ? `<details class="panel options"><summary>${esc(t("net.options"))}</summary>${game.bots ? levelField() : ""}${settingFields()}</details>` : ""}
-         ${note(game.blocker?.(room) ?? "", { error: true })}
+         </div>${game.setup?.render(room) ?? ""}
+         ${game.bots || game.settings ? `<details class="panel more-options" data-keep="options"><summary>${esc(t("net.options"))}</summary>${game.bots ? levelField() : ""}${settingFields()}</details>` : ""}
+         ${note(problem(), { error: true })}
          <button class="btn btn--primary btn--block btn--lg" data-do="start"${canStart() ? "" : " disabled"}>${esc(t("net.start"))}</button>`
       : `</div><p class="note"><i class="spinner"></i>${esc(t("net.wait"))}</p>`;
     return `<section class="lobby">
@@ -141,7 +143,10 @@ export function onlineScreen(game) {
 
   function draw() {
     if (!root || play) return;
-    root.innerHTML = { idle: idleMarkup, opening: openingMarkup, open: openMarkup }[phase]();
+    const typed = $("[name=player]", root)?.value;
+    rerender(root, { idle: idleMarkup, opening: openingMarkup, open: openMarkup }[phase]());
+    const field = $("[name=player]", root);
+    if (typed && field) field.value = typed; // اسم كُتب ولم يُحفظ بعد
   }
 
   /* ===== الانتقالات ===== */
@@ -153,6 +158,7 @@ export function onlineScreen(game) {
     guest?.leave();
     room = guest = null;
     players = [];
+    isPlaying = false;
     error = reason;
     phase = "idle";
     draw();
@@ -206,12 +212,13 @@ export function onlineScreen(game) {
     if (message.t === "lobby") {
       players = Array.isArray(message.players) ? message.players.filter((player) => player?.name) : [];
       session = String(message.session ?? "");
-      if (!message.playing) stopPlaying();
+      isPlaying = Boolean(message.playing);
+      if (!isPlaying) stopPlaying();
       if (play) play.redraw();
       else draw();
     } else if (message.t === "react") {
       play?.react?.(message.id, message.index);
-    } else {
+    } else if (isPlaying) {
       if (!play) startPlaying();
       play.message(message);
     }
@@ -324,17 +331,29 @@ export function onlineScreen(game) {
 
   const roomUrl = () => roomLink(game.id, code);
 
+  /* أزرار لوحة اللعبة الخاصة (أدوار المافيا مثلًا) تعيد الرسم بعد كل تغيير */
+  const setupActions = Object.fromEntries(
+    Object.entries(game.setup?.actions ?? {}).map(([name, run]) => [
+      name,
+      (...args) => {
+        run(...args);
+        draw();
+      },
+    ]),
+  );
+
   const actions = {
+    ...setupActions,
     solo,
     host,
     leave: () => reset(),
     bots(count) {
       store.set(`${game.id}Bots`, Number(count));
-      redrawKeepingName();
+      draw();
     },
     level(level) {
       setBotLevel(Number(level));
-      redrawKeepingName();
+      draw();
     },
     copy: () => copyText(roomUrl()),
     share: () => share({ title: t(`tab.${game.id}`), text: t("net.invite", { c: code }), url: roomUrl() }),
@@ -356,15 +375,6 @@ export function onlineScreen(game) {
     },
   };
 
-  /* الرسم من جديد مع إبقاء ما كُتب ولم يُحفظ، والخيارات مفتوحة */
-  function redrawKeepingName() {
-    const typed = $("[name=player]", root)?.value;
-    const isOpen = $("details", root)?.open;
-    draw();
-    if (typed !== undefined) $("[name=player]", root).value = typed;
-    if ($("details", root)) $("details", root).open = isOpen;
-  }
-
   function mount(element) {
     root = element;
     onAction(root, actions);
@@ -376,7 +386,7 @@ export function onlineScreen(game) {
       if (play) return;
       const setting = game.settings?.().find(({ key }) => key === input.name);
       if (setting) store.set(setting.key, Number(input.value));
-      else if (game.onPanelChange?.(input)) draw();
+      else if (game.setup?.change(input)) draw();
     });
   }
 
@@ -409,6 +419,7 @@ export function onlineScreen(game) {
       return true;
     },
     isBusy: () => phase !== "idle",
+    quit: askToLeave,
   };
 
   async function askToLeave() {

@@ -26,6 +26,18 @@ export function onAction(root, actions) {
   });
 }
 
+/** يعيد رسم الحاوية ويُبقي التركيز في مكانه، وأقسام [data-keep] التي فتحها المستخدم مفتوحة. */
+export function rerender(root, html) {
+  const opened = $$("details[open][data-keep]", root).map((el) => el.dataset.keep);
+  const active = root.contains(document.activeElement) ? document.activeElement : null;
+  const { name } = active ?? {};
+  const action = active?.dataset.do;
+  root.innerHTML = html;
+  for (const el of $$("details[data-keep]", root)) el.open ||= opened.includes(el.dataset.keep);
+  const selector = name ? `[name="${CSS.escape(name)}"]` : action ? `[data-do="${CSS.escape(action)}"]` : "";
+  if (selector) $(selector, root)?.focus({ preventScroll: true });
+}
+
 export const prefersCalm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** صورة بتحميل كسول وهيكل مؤقت حتى تكتمل. */

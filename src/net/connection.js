@@ -42,7 +42,7 @@ export function openConnection(prefix, on) {
     closed = true;
     clearTimeout(slowTimer);
     stopWaking();
-    if (opened) keepAwake(false);
+    if (opened) keepAwake(false, "room");
     listeners.forEach((listener) => listener.close());
   };
 
@@ -51,7 +51,7 @@ export function openConnection(prefix, on) {
     if (!directDown || relayState === "ready") {
       opened = true;
       clearTimeout(slowTimer);
-      keepAwake(true); // الشاشة تبقى مضاءة ما دامت الغرفة مفتوحة
+      keepAwake(true, "room"); // الشاشة تبقى مضاءة ما دامت الغرفة مفتوحة
       on.open(code);
     } else if (relayState === "failed") {
       close();
@@ -98,7 +98,8 @@ export function openConnection(prefix, on) {
         },
         link: on.link,
         taken() {
-          if (++attempts > MAX_CODE_ATTEMPTS || opened) return failed();
+          /* البديل انطلق بالرمز نفسه: لا نغيّره، ونكتفي بالبديل */
+          if (++attempts > MAX_CODE_ATTEMPTS || opened || relayState !== "idle") return failed();
           code = newCode();
           startDirect();
         },
@@ -196,7 +197,7 @@ export function dialConnection(id, hello, on) {
     stopWaking();
     dropLink();
     if (joined) {
-      keepAwake(false);
+      keepAwake(false, "room");
       on.retrying(false);
     }
     return true;
@@ -232,7 +233,7 @@ export function dialConnection(id, hello, on) {
       retries = 0;
       if (joined) on.retrying(false);
       joined = true;
-      keepAwake(true);
+      keepAwake(true, "room");
       on.joined(message);
     } else if (joined) on.message(message);
   }

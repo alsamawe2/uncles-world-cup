@@ -3,10 +3,11 @@
 const MAX_TEXT = 500;
 const MAX_DEPTH = 7;
 const MAX_ITEMS = 400;
+/* رموز التحكم، ورموز قلب اتجاه النص (تُستعمل لانتحال الأسماء)، وأقواس HTML */
 // eslint-disable-next-line no-control-regex -- حذف رموز التحكم هو المطلوب هنا
-const UNSAFE = /[\u0000-\u001f\u007f<>"'`]/g;
+const UNSAFE = /[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069<>]/g;
 
-/** نص قصير بلا رموز تحكم أو علامات HTML. */
+/** نص قصير بلا رموز خفية أو أقواس HTML. */
 export const cleanText = (text, max = MAX_TEXT) =>
   String(text ?? "")
     .slice(0, MAX_TEXT)

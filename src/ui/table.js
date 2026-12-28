@@ -44,7 +44,7 @@ export function createTable(root, { layout, playerOf, react }) {
         <div class="table__over panel hide" dir="auto" role="status"></div>
       </div>
       <div class="table__dock"><div class="table__me"></div><p class="table__tip" aria-live="polite"></p>
-        <button class="icon-btn" data-do="reactions" aria-label="${esc(t("tb.react"))}" aria-expanded="false">${icon("chat")}</button></div>
+        <button class="icon-btn" data-do="reactions" aria-expanded="false">${icon("chat")}</button></div>
       <div class="reactions panel hide"></div>
       <div class="table__actions"></div>
       <div class="table__hand" dir="ltr"></div>
@@ -154,6 +154,7 @@ export function createTable(root, { layout, playerOf, react }) {
       ids = view.ids;
       me = Math.max(0, view.me);
       const focused = el.contains(document.activeElement) ? document.activeElement.dataset.do : undefined;
+      $("[data-do=reactions]", el).setAttribute("aria-label", t("tb.react"));
       const seats = ids.map((_, i) => (me + 1 + i) % ids.length).filter((seat) => seat !== me);
       part("info").innerHTML = parts.info ?? "";
       part("seats").innerHTML = seats.map((seat) => seatMarkup(seat, view, parts)).join("");

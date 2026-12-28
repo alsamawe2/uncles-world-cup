@@ -16,12 +16,18 @@ export const pace = (ms) => ms * speed;
 
 export const vibrate = (pattern) => navigator.vibrate?.(pattern);
 
-/* إبقاء الشاشة مضاءة أثناء غرفة مفتوحة أو ليل المافيا */
+/* إبقاء الشاشة مضاءة ما دام أحد يحتاجها: "room" غرفة مفتوحة، "mafia" جولة مافيا */
 let lock = null;
-let wanted = false;
+const reasons = new Set();
 
-export async function keepAwake(on) {
-  wanted = Boolean(on);
+export async function keepAwake(on, reason) {
+  if (on) reasons.add(reason);
+  else reasons.delete(reason);
+  await updateLock();
+}
+
+async function updateLock() {
+  const wanted = reasons.size > 0;
   try {
     if (wanted && !lock && "wakeLock" in navigator) {
       lock = await navigator.wakeLock.request("screen");
@@ -38,5 +44,5 @@ export async function keepAwake(on) {
 
 /* المتصفح يُسقط القفل عند الخروج من الصفحة، فنطلبه من جديد عند العودة */
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && wanted && !lock) keepAwake(true);
+  if (!document.hidden) updateLock();
 });
