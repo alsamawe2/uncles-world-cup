@@ -1,0 +1,11 @@
+Supabase project elhychzjuquxlcuboxzp: applied migrations (SQL bodies are NOT in the repo; export them from the Supabase dashboard if needed)
+20261221140855 social_core
+20261221140917 social_fix1
+20261221141930 social_private_helpers
+20261221142442 social_delete_account_avatar_check
+20261221142947 social_realtime_members_cleanup
+20261222101836 invites_allow_new_games
+20261223010841 invites_rate_limit_and_hardening
+20261223020016 invites_allow_tarneeb
+20261223144245 invites_allow_trix
+20261223164004 weekly_board_and_progress
