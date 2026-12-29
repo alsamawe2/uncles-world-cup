@@ -27,15 +27,25 @@ function onScreen() {
 
 async function until(what, check) {
   for (const end = Date.now() + WAIT_MS; Date.now() < end; await sleep(1000)) {
-    const found = check();
-    if (found) return found;
+    try {
+      const found = check();
+      if (found) return found;
+    } catch {
+      /* الشاشة تتحرك أو النظام مشغول: نحاول من جديد */
+    }
   }
   const seen = onScreen().map(({ text }) => text);
   throw new Error(`${what}\nعلى الشاشة: ${seen.join(" | ") || "لا شيء"}`);
 }
 
+/** ينتظر النص، ويفضّل الزر الذي هذا اسمه على جملة تذكره. */
 const see = (key) =>
-  until(`لم يظهر «${texts[key]}»`, () => onScreen().find(({ text }) => text.includes(texts[key])));
+  until(`لم يظهر «${texts[key]}»`, () => {
+    const nodes = onScreen();
+    return (
+      nodes.find(({ text }) => text === texts[key]) ?? nodes.find(({ text }) => text.includes(texts[key]))
+    );
+  });
 
 const isOpen = () => /ResumedActivity.*/.exec(shell("dumpsys", "activity", "activities"))?.[0].includes(APP);
 
