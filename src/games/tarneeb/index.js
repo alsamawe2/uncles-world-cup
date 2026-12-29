@@ -42,7 +42,11 @@ function createView({ act, current }) {
     }
     const waiting = view.phase === "trump" && !isMine(view);
     const text =
-      view.last?.kind === "redeal" ? t("tar.redeal") : waiting ? t("tar.picking", { n: view.names[view.turn] }) : "";
+      view.last?.kind === "redeal"
+        ? t("tar.redeal")
+        : waiting
+          ? t("tar.picking", { n: view.names[view.turn] })
+          : "";
     return `<p class="table__hint" dir="auto">${esc(text)}</p>`;
   }
 
@@ -51,7 +55,9 @@ function createView({ act, current }) {
     if (view.complete || !isMine(view)) return esc(t("dom.waitFor", { n: view.names[view.turn] ?? "" }));
     if (view.phase === "bid") return esc(t("tar.bid"));
     if (view.phase === "trump") return esc(t("tar.pick"));
-    return legal(view).length < view.hand.length ? withSuit("tar.follow", suitOf(view.trick[0].card)) : esc(t("tar.play"));
+    return legal(view).length < view.hand.length
+      ? withSuit("tar.follow", suitOf(view.trick[0].card))
+      : esc(t("tar.play"));
   }
 
   function actionButtons(view) {
@@ -60,7 +66,10 @@ function createView({ act, current }) {
       const minimum = view.high ? view.high.bid + 1 : MIN_BID;
       const bids = range(MAX_BID - MIN_BID + 1).map((i) => MIN_BID + i);
       return `<div class="bids">${bids
-        .map((bid) => `<button class="chip" data-do="bid:${bid}"${bid < minimum ? " disabled" : ""}>${bid}</button>`)
+        .map(
+          (bid) =>
+            `<button class="chip" data-do="bid:${bid}"${bid < minimum ? " disabled" : ""}>${bid}</button>`,
+        )
         .join("")}<button class="btn" data-do="bid:0">${esc(t("tar.pass"))}</button></div>`;
     }
     if (view.phase !== "trump") return "";

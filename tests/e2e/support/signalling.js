@@ -24,7 +24,8 @@ export class Signalling {
     if (type === "CANDIDATE" && this.blocksDirect) return;
     const target = this.#peers.get(dst);
     if (target) target.send(JSON.stringify({ type, src, dst, payload }));
-    else if (type === "OFFER") this.#peers.get(src).send(JSON.stringify({ type: "EXPIRE", src: dst, dst: src }));
+    else if (type === "OFFER")
+      this.#peers.get(src).send(JSON.stringify({ type: "EXPIRE", src: dst, dst: src }));
   }
 
   /** يقطع اتصال الأجهزة بخادم التعارف (الاتصال بين اللاعبين يبقى). */

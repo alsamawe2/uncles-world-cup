@@ -13,7 +13,8 @@ export const createMatch = (names, roles) => ({
 });
 
 export const livingSeats = (match) => range(match.players.length).filter((seat) => match.players[seat].alive);
-export const livingMafia = (match) => livingSeats(match).filter((seat) => match.players[seat].team === "m").length;
+export const livingMafia = (match) =>
+  livingSeats(match).filter((seat) => match.players[seat].team === "m").length;
 
 export function startNight(match) {
   match.night++;
@@ -25,7 +26,9 @@ export function startNight(match) {
  * @returns {{group: string, kind: string, roles: string[]}[]}
  */
 export function nightSteps(match) {
-  const present = ROLES.filter((role) => role.group && match.players.some((player) => player.role === role.id));
+  const present = ROLES.filter(
+    (role) => role.group && match.players.some((player) => player.role === role.id),
+  );
   const groups = [...new Set(present.map((role) => role.group))];
   return groups.map((group) => {
     const members = present.filter((role) => role.group === group);
@@ -77,7 +80,8 @@ export function nightVictims(match) {
 /** اللاعبان اللذان يشك بهما المتّهم، ولا يُعلَنان إن مات في الليلة نفسها. */
 export function announcedSuspects(match, victims) {
   const entry = Object.entries(match.picks.suspect ?? {}).find(
-    ([actor, targets]) => targets.length === 2 && match.players[actor].alive && !victims.includes(Number(actor)),
+    ([actor, targets]) =>
+      targets.length === 2 && match.players[actor].alive && !victims.includes(Number(actor)),
   );
   return entry ? entry[1] : null;
 }

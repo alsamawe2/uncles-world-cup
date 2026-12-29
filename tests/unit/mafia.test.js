@@ -42,7 +42,11 @@ test("مشاكل الإعداد تُكشف", () => {
   assert.equal(setupProblem(none, 6), "mafia.noMafia");
   assert.equal(setupProblem({ ...none, mafia: 3 }, 6), "mafia.tooManyM");
   assert.equal(setupProblem({ ...none, mafia: 1, doctor: 3 }, 3), "mafia.tooMany");
-  assert.deepEqual(teamSizes({ ...none, mafia: 1, joker: 1, doctor: 1 }, 8), { mafia: 2, city: 6, citizens: 5 });
+  assert.deepEqual(teamSizes({ ...none, mafia: 1, joker: 1, doctor: 1 }, 8), {
+    mafia: 2,
+    city: 6,
+    citizens: 5,
+  });
 });
 
 test("خطوات الليل بالترتيب، والميت يُنادى أيضًا", () => {

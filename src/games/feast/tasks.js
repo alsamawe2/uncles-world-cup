@@ -45,7 +45,10 @@ function fresh(box, { win, miss }, item) {
   const pieces = shuffle(Array.from({ length: 12 }, (_, i) => i < 5));
   let left = pieces.filter(Boolean).length;
   box.innerHTML = `<div class="task__grid">${pieces
-    .map((good) => `<button type="button" data-fresh="${good}"${good ? "" : ' class="is-wilted"'}>${art(item)}</button>`)
+    .map(
+      (good) =>
+        `<button type="button" data-fresh="${good}"${good ? "" : ' class="is-wilted"'}>${art(item)}</button>`,
+    )
     .join("")}</div>`;
   delegate(box, "click", "[data-fresh]", (button) => {
     if (button.dataset.fresh !== "true") return miss();
@@ -73,7 +76,8 @@ function pour(box, { win, miss }) {
     level = 0;
     isPouring = true;
   });
-  for (const type of ["pointerup", "pointercancel", "pointerleave"]) button.addEventListener(type, stopPouring);
+  for (const type of ["pointerup", "pointercancel", "pointerleave"])
+    button.addEventListener(type, stopPouring);
   button.addEventListener("keydown", (event) => {
     if (event.code === "Space" && !event.repeat) [level, isPouring] = [0, true];
   });
@@ -92,7 +96,10 @@ function memo(box, { win, miss }) {
   let step = -1; // -1 أثناء العرض
   let timer = 0;
   box.innerHTML = `<div class="task__order"></div><div class="task__grid task__grid--six">${choices
-    .map((item) => `<button type="button" data-item="${item}" aria-label="${esc(t(`azm.i.${item}`))}">${art(item)}</button>`)
+    .map(
+      (item) =>
+        `<button type="button" data-item="${item}" aria-label="${esc(t(`azm.i.${item}`))}">${art(item)}</button>`,
+    )
     .join("")}</div>`;
   const display = $(".task__order", box);
   const setEnabled = (on) => $$("[data-item]", box).forEach((button) => (button.disabled = !on));

@@ -20,4 +20,7 @@ export const gameById = (id) => GAMES.find((game) => game.id === id);
 export const isOnlineGame = (id) => gameById(id)?.group === "online";
 
 /** الألعاب التي تُفتح لها غرفة ويمكن الدعوة إليها. */
-export const ROOM_GAMES = ["mafia", ...GAMES.filter((game) => game.group === "online").map((game) => game.id)];
+export const ROOM_GAMES = [
+  "mafia",
+  ...GAMES.filter((game) => game.group === "online").map((game) => game.id),
+];

@@ -5,7 +5,7 @@ import { createRoom, expectPlayers, inviteLink, playUntilResult, text } from "./
 const TABLES = ["dom", "kon", "tar", "trx"];
 
 for (const game of TABLES) {
-  test(`${game}: a full round against bots`, async ({ device }) => {
+  test(`${game}: جولة كاملة ضد الروبوت`, async ({ device }) => {
     test.slow();
     const page = await device({ name: "علي", path: `?fast#${game}` });
     await page.click(`[data-screen="${game}"] [data-do=solo]`);
@@ -16,7 +16,7 @@ for (const game of TABLES) {
     await expect(page.locator(".table__over")).toBeHidden();
   });
 
-  test(`${game}: two phones and bots play a round`, async ({ device }) => {
+  test(`${game}: جولة كاملة بين هاتفين`, async ({ device }) => {
     test.slow();
     const host = await device({ name: "علي", path: `?fast#${game}` });
     const code = await createRoom(host, game);
@@ -34,7 +34,7 @@ for (const game of TABLES) {
   });
 }
 
-test("quiz room: everyone answers, and all see the same ranking", async ({ device }) => {
+test("غرفة المسابقة: السؤال نفسه والترتيب نفسه عند الكل", async ({ device }) => {
   const host = await device({ name: "علي", path: "?fast#qz" });
   const code = await createRoom(host, "qz");
   const guest = await device({ name: "محمد", path: inviteLink("qz", code, "&fast") });
@@ -49,7 +49,7 @@ test("quiz room: everyone answers, and all see the same ranking", async ({ devic
   expect(await names(guest)).toEqual(await names(host));
 });
 
-test("feast: phones see the same map and the same end", async ({ device }) => {
+test("ليلة العزيمة: الخريطة والنهاية نفسها عند الكل", async ({ device }) => {
   test.slow();
   const host = await device({ name: "علي", path: "?fast#azm" });
   const code = await createRoom(host, "azm");
@@ -60,10 +60,12 @@ test("feast: phones see the same map and the same end", async ({ device }) => {
   await expect(guest.locator("canvas")).toBeVisible();
   await expect(guest.locator(".feast__needs li")).not.toHaveCount(0);
   await expect(host.locator(".feast__over h2")).toBeVisible({ timeout: 60_000 });
-  await expect(guest.locator(".feast__over h2")).toHaveText(await host.locator(".feast__over h2").innerText());
+  await expect(guest.locator(".feast__over h2")).toHaveText(
+    await host.locator(".feast__over h2").innerText(),
+  );
 });
 
-test("a player who loses the connection returns to the same seat", async ({ device }) => {
+test("لاعب حدّث صفحته يعود لمقعده وأوراقه", async ({ device }) => {
   const host = await device({ name: "علي", path: "?fast#dom" });
   const code = await createRoom(host, "dom");
   const guest = await device({ name: "محمد", path: inviteLink("dom", code, "&fast") });
@@ -77,7 +79,7 @@ test("a player who loses the connection returns to the same seat", async ({ devi
   await expect(host.locator(".seat.is-away")).toHaveCount(0);
 });
 
-test("same names are told apart, a removed player cannot return, closing tells everyone", async ({ device }) => {
+test("الاسم المكرر يُميّز، والمطرود لا يعود، والإغلاق يصل للكل", async ({ device }) => {
   const host = await device({ name: "علي", path: "#dom" });
   const code = await createRoom(host, "dom");
   const first = await device({ name: "محمد", path: inviteLink("dom", code) });
@@ -98,7 +100,7 @@ test("same names are told apart, a removed player cannot return, closing tells e
   await expect(second.locator(".note--error")).toBeVisible();
 });
 
-test("a wrong code, a full room, and a game that already started", async ({ device }) => {
+test("رمز خاطئ، وغرفة ممتلئة، ولعبة بدأت", async ({ device }) => {
   const host = await device({ name: "علي", path: "?fast#tar" });
   const code = await createRoom(host, "tar");
   for (let i = 0; i < 3; i++) await host.click("[data-do=add-bot]");
@@ -114,7 +116,7 @@ test("a wrong code, a full room, and a game that already started", async ({ devi
   await expect(late.locator(".note--error")).toHaveText(text("net.started"));
 });
 
-test("leaving a game asks first, and the home screen offers the way back", async ({ device }) => {
+test("الخروج من لعبة جارية يسأل أولًا، والرئيسية تعرض العودة إليها", async ({ device }) => {
   const page = await device({ name: "علي", path: "?fast#dom" });
   await page.click("[data-do=solo]");
   await expect(page.locator(".tiles .domino")).toHaveCount(7);
@@ -132,7 +134,7 @@ test("leaving a game asks first, and the home screen offers the way back", async
   await expect(page.locator("[data-do=solo]")).toBeVisible();
 });
 
-test("reactions reach every phone", async ({ device }) => {
+test("التفاعلات تصل لكل الهواتف", async ({ device }) => {
   const host = await device({ name: "علي", path: "?fast#dom" });
   const code = await createRoom(host, "dom");
   const guest = await device({ name: "محمد", path: inviteLink("dom", code, "&fast") });

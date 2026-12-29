@@ -13,7 +13,11 @@ const CORS = {
 const DAY_MS = 86_400_000;
 
 const token = (user) =>
-  ["header", JSON.stringify({ sub: user, role: "authenticated", exp: Math.floor(Date.now() / 1000) + 3600 }), "signature"]
+  [
+    "header",
+    JSON.stringify({ sub: user, role: "authenticated", exp: Math.floor(Date.now() / 1000) + 3600 }),
+    "signature",
+  ]
     .map((part) => Buffer.from(part).toString("base64url"))
     .join(".");
 
@@ -23,7 +27,14 @@ export const sessionOf = (user) => ({
   token_type: "bearer",
   expires_in: 3600,
   expires_at: Math.floor(Date.now() / 1000) + 3600,
-  user: { id: user, aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01T00:00:00Z" },
+  user: {
+    id: user,
+    aud: "authenticated",
+    role: "authenticated",
+    app_metadata: {},
+    user_metadata: {},
+    created_at: "2026-01-01T00:00:00Z",
+  },
 });
 
 /** خطأ برسالة كما ترميه دوال قاعدة البيانات (raise exception). */
@@ -59,14 +70,16 @@ export class Cloud {
     if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers: CORS });
     const url = new URL(request.url());
     const user = JSON.parse(
-      Buffer.from((request.headers().authorization ?? "").split(".")[1] ?? "", "base64url").toString() || "{}",
+      Buffer.from((request.headers().authorization ?? "").split(".")[1] ?? "", "base64url").toString() ||
+        "{}",
     ).sub;
     const reply = (json, status = 200) => route.fulfill({ status, json, headers: CORS });
     const [, api, , name, rpc] = url.pathname.split("/");
     try {
       if (api === "auth") return await this.#auth(reply, name, request);
       if (api === "storage") return await reply({ Key: "avatars", Id: "1" });
-      if (name === "rpc") return await reply((await this.#rpc[rpc](user, request.postDataJSON() ?? {})) ?? null);
+      if (name === "rpc")
+        return await reply((await this.#rpc[rpc](user, request.postDataJSON() ?? {})) ?? null);
       return await reply(this.#table(user, name, request, url.searchParams));
     } catch (error) {
       if (!(error instanceof RpcError)) throw error;
@@ -85,7 +98,9 @@ export class Cloud {
   }
 
   #clansOf(user) {
-    const mine = this.tables.members.filter((member) => member.user_id === user).map((member) => member.clan_id);
+    const mine = this.tables.members
+      .filter((member) => member.user_id === user)
+      .map((member) => member.clan_id);
     return this.tables.clans.filter((clan) => mine.includes(clan.id));
   }
 
@@ -95,7 +110,9 @@ export class Cloud {
     const people = [
       user,
       ...this.#friendsOf(user).flatMap(({ a, b }) => [a, b]),
-      ...this.tables.members.filter((member) => clans.includes(member.clan_id)).map((member) => member.user_id),
+      ...this.tables.members
+        .filter((member) => clans.includes(member.clan_id))
+        .map((member) => member.user_id),
     ];
     return new Set(people);
   }
@@ -103,7 +120,10 @@ export class Cloud {
   #table(user, name, request, query) {
     const { tables } = this;
     if (request.method() === "PATCH") {
-      Object.assign(tables[name].find((row) => row.id === user), request.postDataJSON());
+      Object.assign(
+        tables[name].find((row) => row.id === user),
+        request.postDataJSON(),
+      );
       return [];
     }
     if (request.method() === "POST") return this.#insert(user, name, request.postDataJSON());
@@ -115,8 +135,10 @@ export class Cloud {
         clan_members: tables.members.filter((member) => member.clan_id === clan.id),
       }));
     }
-    if (name === "progress") return tables.progress.filter((row) => `eq.${row.user_id}` === query.get("user_id"));
-    if (name === "invites") return tables.invites.filter((row) => row.from_user !== user && this.#canSeeInvite(row, user));
+    if (name === "progress")
+      return tables.progress.filter((row) => `eq.${row.user_id}` === query.get("user_id"));
+    if (name === "invites")
+      return tables.invites.filter((row) => row.from_user !== user && this.#canSeeInvite(row, user));
     throw new Error(`Unexpected table ${name}`);
   }
 
@@ -167,12 +189,19 @@ export class Cloud {
       this.#changed("friendships", user, u);
     },
     friend_remove: (user, { u }) => {
-      this.tables.friendships = this.tables.friendships.filter(({ a, b }) => !([a, b].includes(u) && [a, b].includes(user)));
+      this.tables.friendships = this.tables.friendships.filter(
+        ({ a, b }) => !([a, b].includes(u) && [a, b].includes(user)),
+      );
       this.#changed("friendships", user, u);
     },
     clan_create: (user, { n }) => {
       if (this.#clansOf(user).length >= 3) throw new RpcError("limit");
-      const clan = { id: `clan-${++this.#ids}`, name: n, code: `CLAN${10 + this.#ids}`.slice(0, 6), owner: user };
+      const clan = {
+        id: `clan-${++this.#ids}`,
+        name: n,
+        code: `CLAN${10 + this.#ids}`.slice(0, 6),
+        owner: user,
+      };
       this.tables.clans.push(clan);
       this.tables.members.push({ clan_id: clan.id, user_id: user });
       return clan.id;
@@ -196,7 +225,9 @@ export class Cloud {
     },
     board: (user) => {
       const people = this.#visible(user);
-      const recent = this.tables.results.filter((row) => people.has(row.user) && Date.now() - row.at < 7 * DAY_MS);
+      const recent = this.tables.results.filter(
+        (row) => people.has(row.user) && Date.now() - row.at < 7 * DAY_MS,
+      );
       return [...new Set(recent.map((row) => row.user))].map((id) => {
         const rows = recent.filter((row) => row.user === id);
         const wins = rows.filter((row) => row.win).length;

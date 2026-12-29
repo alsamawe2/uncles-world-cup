@@ -12,7 +12,9 @@
   background: var(--plain);
   font-weight: 600;
   text-align: center;
-  transition: scale 0.12s, opacity 0.15s;
+  transition:
+    scale 0.12s,
+    opacity 0.15s;
 }
 .btn:active:not(:disabled) {
   scale: 0.97;

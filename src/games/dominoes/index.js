@@ -43,7 +43,12 @@ function createView({ act, redraw, current }) {
     const { unit, spots } = layoutChain(chain, width, height);
     center.innerHTML = `<div class="chain" style="--unit:${unit}px">${spots
       .map(({ tile, left, top, vertical }, i) => {
-        const side = i === 0 && sides.includes("left") ? "left" : i === chain.length - 1 && sides.includes("right") ? "right" : "";
+        const side =
+          i === 0 && sides.includes("left")
+            ? "left"
+            : i === chain.length - 1 && sides.includes("right")
+              ? "right"
+              : "";
         return tileMarkup(tile, {
           className: cls(vertical && "is-vertical", side && "is-target"),
           action: side && `side:${side}`,
@@ -115,7 +120,11 @@ function createView({ act, redraw, current }) {
             const playable = mine && sidesFor(tile, view.chain).length > 0;
             return tileMarkup(tile, {
               action: `tile:${tile[0]}-${tile[1]}`,
-              className: cls("is-vertical", mine && (playable ? "is-playable" : "is-blocked"), same(tile, selected) && "is-selected"),
+              className: cls(
+                "is-vertical",
+                mine && (playable ? "is-playable" : "is-blocked"),
+                same(tile, selected) && "is-selected",
+              ),
             });
           })
           .join("")}</div>`,

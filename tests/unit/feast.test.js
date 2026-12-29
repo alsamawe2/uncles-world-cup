@@ -75,7 +75,8 @@ test("رشّة الملح تترك أثرًا فيه الفاعل، والمجل
 
   act(state, (crasher + 1) % 5, { k: "bell" }, 6000);
   assert.equal(state.phase, "meeting");
-  for (let seat = 0; seat < 5; seat++) act(state, seat, { k: "vote", target: seat === crasher ? "skip" : crasher }, 6100);
+  for (let seat = 0; seat < 5; seat++)
+    act(state, seat, { k: "vote", target: seat === crasher ? "skip" : crasher }, 6100);
   act(state, 0, { k: "vote", target: 1 }, 6100);
   tick(state, 7400);
   assert.equal(state.phase, "outcome");

@@ -74,6 +74,7 @@ export function startRouter(config, first, intent) {
   /* رابط يفتح لعبة مباشرة: نضع الرئيسية قبلها، فالرجوع لا يُخرج من التطبيق وسط اللعب.
      عند تحديث الصفحة تكون الخطوتان محفوظتين من قبل. */
   if (first === HOME || history.state?.screen !== first) history.replaceState(null, "", pathOnly());
-  if (first !== HOME && history.state?.screen !== first) history.pushState({ screen: first }, "", `#${first}`);
+  if (first !== HOME && history.state?.screen !== first)
+    history.pushState({ screen: first }, "", `#${first}`);
   display(first, intent);
 }

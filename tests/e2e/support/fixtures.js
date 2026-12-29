@@ -23,14 +23,19 @@ export const test = base.extend({
   cloud: async ({}, use) => use(new Cloud()),
 
   /**
-   * device({name, path, lang, theme, user, storage, context}) ← صفحة جاهزة.
+   * device({name, path, lang, theme, user, storage, init}) ← صفحة جاهزة، وأي خيار آخر يذهب للمتصفح.
    * path: ما بعد عنوان الموقع، مثل "?fast#dom". user: معرّف حساب مسجّل دخوله مسبقًا.
+   * init: دالة تعمل داخل الصفحة قبل كود التطبيق.
    */
   device: async ({ browser, site, cloud }, use) => {
     const contexts = [];
     const problems = [];
-    await use(async ({ name = "", path = "", lang, theme, user, storage = {}, ...options } = {}) => {
-      const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, ...options });
+    await use(async ({ name = "", path = "", lang, theme, user, storage = {}, init, ...options } = {}) => {
+      const context = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        hasTouch: true,
+        ...options,
+      });
       contexts.push(context);
       await cloud.attach(context);
       const saved = {
@@ -47,6 +52,7 @@ export const test = base.extend({
         sessionStorage.prepared = "1";
         for (const [key, value] of Object.entries(entries)) localStorage.setItem(key, JSON.stringify(value));
       }, saved);
+      if (init) await context.addInitScript(init);
       const page = await context.newPage();
       const report = (text) => problems.push(`${name || "device"}: ${text}`);
       page.on("pageerror", (error) => report(error.stack));

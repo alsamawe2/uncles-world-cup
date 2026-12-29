@@ -68,12 +68,23 @@ const shared = {
 };
 
 async function bundleStyles(path) {
-  const { outputFiles } = await build({ ...shared, entryPoints: [path], external: ["fonts/*"], write: false });
+  const { outputFiles } = await build({
+    ...shared,
+    entryPoints: [path],
+    external: ["fonts/*"],
+    write: false,
+  });
   return outputFiles[0].text.trim();
 }
 
 async function bundleScript(path, define = {}) {
-  const { outputFiles } = await build({ ...shared, entryPoints: [path], format: "iife", define, write: false });
+  const { outputFiles } = await build({
+    ...shared,
+    entryPoints: [path],
+    format: "iife",
+    define,
+    write: false,
+  });
   return outputFiles[0].text.trim();
 }
 
@@ -98,7 +109,8 @@ async function bundleApp(define) {
   const strings = paths.find((path) => outputs[path].entryPoint === `src/i18n/${PRERENDERED}.json`);
   const needed = new Set([main, strings]);
   for (const path of needed) {
-    for (const { path: next, kind } of outputs[path].imports) if (kind === "import-statement") needed.add(next);
+    for (const { path: next, kind } of outputs[path].imports)
+      if (kind === "import-statement") needed.add(next);
   }
   needed.delete(main);
   const local = (path) => path.slice(OUT.length + 1);
@@ -153,8 +165,8 @@ async function writeIndex({ main, preload }) {
     csp: policy(sha256(boot, "base64")),
     site: SITE,
     preload: preload.map((path) => `<link rel="modulepreload" href="${path}">`).join("\n"),
-    boot,
-    styles: await bundleStyles("src/styles/app.css"),
+    boot: `<script>${boot}</script>`,
+    styles: `<style>${await bundleStyles("src/styles/app.css")}</style>`,
     main,
     sprite: (await symbols("src/icons", "i")) + (await symbols("src/art/home", "a")),
     icon,
@@ -176,7 +188,7 @@ async function writePrivacy() {
     ({ names, author, license }) => `<li>${esc(names.en)}: ${esc(author)} (${esc(license)})</li>`,
   );
   const page = fill(await read("src/privacy.html"), {
-    styles: await bundleStyles("src/styles/privacy.css"),
+    styles: `<style>${await bundleStyles("src/styles/privacy.css")}</style>`,
     sections: sections.join("\n"),
     credits: credits.join("\n"),
   });

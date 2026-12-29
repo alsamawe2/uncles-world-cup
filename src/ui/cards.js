@@ -43,7 +43,8 @@ export function playingCard(card, { action = "", className = "", attributes = ""
     : `<span class="${classes}" ${attributes}>${face}</span>`;
 }
 
-export const cardBack = (className = "") => `<span class="${cls("playing-card playing-card--back", className)}"></span>`;
+export const cardBack = (className = "") =>
+  `<span class="${cls("playing-card playing-card--back", className)}"></span>`;
 
 const ONE_ROW = 9;
 

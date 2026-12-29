@@ -23,7 +23,10 @@ body {
   padding: 20px;
   color: var(--ink);
   background: var(--paper);
-  font: 16px/1.75 Rubik, Tahoma, sans-serif;
+  font:
+    16px/1.75 Rubik,
+    Tahoma,
+    sans-serif;
   overflow-wrap: anywhere;
 }
 article + article {
@@ -33,7 +36,11 @@ article + article {
 }
 h1 {
   color: var(--brand);
-  font: 400 1.7rem/1.35 Lalezar, Rubik, Tahoma, sans-serif;
+  font:
+    400 1.7rem/1.35 Lalezar,
+    Rubik,
+    Tahoma,
+    sans-serif;
 }
 h2 {
   margin: 1.4em 0 0.2em;

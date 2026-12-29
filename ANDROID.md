@@ -3,11 +3,14 @@
 يُبنى تلقائيًا عبر GitHub Actions (`.github/workflows/android.yml`) عند كل دمج في `main` باستخدام Capacitor.
 
 ## التحميل
+
 صفحة **Releases ← android-latest**:
+
 - `uncles-world-cup.apk` للتثبيت المباشر على الهاتف (نسخة release). مع أسرار التوقيع أدناه يتحدّث فوق النسخة السابقة؛ وبدونها يوقَّع بمفتاح مؤقت ويجب حذف القديم أولًا.
 - `uncles-world-cup.aab` للنشر في Google Play (يلزم توقيعه بمفتاحك، انظر أدناه).
 
 ## مفتاح التوقيع والنشر في Google Play
+
 1. أنشئ حساب مطوّر في Google Play Console (رسم تسجيل لمرة واحدة 25$).
 2. أنشئ مفتاح الرفع **مرة واحدة** واحتفظ به نسخة احتياطية (إن ضاع تتعقّد الأمور):
    `keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000`

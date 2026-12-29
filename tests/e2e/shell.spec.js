@@ -4,7 +4,23 @@ import { expect, test } from "./support/fixtures.js";
 
 const KEYS = Object.keys(JSON.parse(readFileSync("src/i18n/ar.json", "utf8")));
 
-const SCREENS = ["home", "quiz", "guess", "said", "pic", "salfa", "mafia", "qz", "azm", "dom", "kon", "tar", "trx", "acct", "privacy"];
+const SCREENS = [
+  "home",
+  "quiz",
+  "guess",
+  "said",
+  "pic",
+  "salfa",
+  "mafia",
+  "qz",
+  "azm",
+  "dom",
+  "kon",
+  "tar",
+  "trx",
+  "acct",
+  "privacy",
+];
 const SIZES = [
   { width: 320, height: 568 },
   { width: 390, height: 844 },
@@ -13,26 +29,31 @@ const SIZES = [
 
 /** يفحص الشاشة الظاهرة: لا تمرير أفقي، لا مفاتيح ترجمة خام، لا أيقونة مفقودة، وأزرار تُلمس بسهولة. */
 const inspect = (page) =>
-  page.evaluate((keys) => {
-    const isShown = (el) => el.checkVisibility();
-    const problems = [];
-    if (document.documentElement.scrollWidth > innerWidth) problems.push("horizontal scroll");
-    const words = document.body.innerText.split(/\s+/);
-    const raw = words.find((word) => keys.includes(word) || ["undefined", "null", "NaN"].includes(word));
-    if (raw) problems.push(`raw text ${raw}`);
-    for (const use of document.querySelectorAll("use")) {
-      const id = use.getAttribute("href");
-      if (!document.querySelector(id)) problems.push(`missing icon ${id}`);
-    }
-    for (const button of document.querySelectorAll("button:not(.link-btn), .select, .input")) {
-      const { width, height } = button.getBoundingClientRect();
-      if (isShown(button) && (height < 34 || width < 34)) problems.push(`small target ${button.className} ${width}x${height}`);
-    }
-    for (const button of document.querySelectorAll("button")) {
-      if (isShown(button) && !button.innerText.trim() && !button.ariaLabel) problems.push(`unnamed button ${button.outerHTML.slice(0, 80)}`);
-    }
-    return [...new Set(problems)];
-  }, KEYS.filter((key) => key.includes(".")));
+  page.evaluate(
+    (keys) => {
+      const isShown = (el) => el.checkVisibility();
+      const problems = [];
+      if (document.documentElement.scrollWidth > innerWidth) problems.push("horizontal scroll");
+      const words = document.body.innerText.split(/\s+/);
+      const raw = words.find((word) => keys.includes(word) || ["undefined", "null", "NaN"].includes(word));
+      if (raw) problems.push(`raw text ${raw}`);
+      for (const use of document.querySelectorAll("use")) {
+        const id = use.getAttribute("href");
+        if (!document.querySelector(id)) problems.push(`missing icon ${id}`);
+      }
+      for (const button of document.querySelectorAll("button:not(.link-btn), .select, .input")) {
+        const { width, height } = button.getBoundingClientRect();
+        if (isShown(button) && (height < 34 || width < 34))
+          problems.push(`small target ${button.className} ${width}x${height}`);
+      }
+      for (const button of document.querySelectorAll("button")) {
+        if (isShown(button) && !button.innerText.trim() && !button.ariaLabel)
+          problems.push(`unnamed button ${button.outerHTML.slice(0, 80)}`);
+      }
+      return [...new Set(problems)];
+    },
+    KEYS.filter((key) => key.includes(".")),
+  );
 
 const openScreen = async (page, id) => {
   await page.evaluate((hash) => (location.hash = hash), id === "home" ? "" : id);
@@ -41,7 +62,7 @@ const openScreen = async (page, id) => {
 };
 
 for (const lang of ["ar", "en", "es"]) {
-  test(`every screen is sound in ${lang}`, async ({ device }) => {
+  test(`كل الشاشات سليمة بكل المقاسات (${lang})`, async ({ device }) => {
     const page = await device({ lang });
     await expect(page.locator("html")).toHaveAttribute("dir", lang === "ar" ? "rtl" : "ltr");
     for (const size of SIZES) {
@@ -56,7 +77,7 @@ for (const lang of ["ar", "en", "es"]) {
 }
 
 for (const theme of ["light", "dark"]) {
-  test(`text is readable in the ${theme} theme`, async ({ device }) => {
+  test(`النص مقروء على خلفيته (${theme})`, async ({ device }) => {
     const page = await device({ theme });
     const low = await page.evaluate(() => {
       const styles = getComputedStyle(document.documentElement);
@@ -93,7 +114,7 @@ for (const theme of ["light", "dark"]) {
   });
 }
 
-test("settings change the language and the theme, and are kept", async ({ device }) => {
+test("اللغة والمظهر يتغيران من الإعدادات ويُحفظان", async ({ device }) => {
   const page = await device();
   await page.click("[data-settings]");
   await page.selectOption("[data-setting=lang]", "en");
@@ -108,7 +129,7 @@ test("settings change the language and the theme, and are kept", async ({ device
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
-test("the back button closes a sheet, then the game, then nothing is left open", async ({ device }) => {
+test("زر الرجوع يغلق النافذة ثم اللعبة", async ({ device }) => {
   const page = await device();
   await page.click("[data-go=kon]");
   await page.click("[data-help]");
@@ -124,7 +145,7 @@ test("the back button closes a sheet, then the game, then nothing is left open",
   await expect(page.locator("[data-screen=home]")).toBeVisible();
 });
 
-test("a link straight into a game goes back to the home screen", async ({ device }) => {
+test("رابط يفتح لعبة مباشرة: الرجوع منه إلى الرئيسية", async ({ device }) => {
   const page = await device({ path: "#dom" });
   await expect(page.locator("[data-screen=dom]")).toBeVisible();
   await page.reload();
@@ -133,7 +154,7 @@ test("a link straight into a game goes back to the home screen", async ({ device
   await expect(page.locator("[data-screen=home]")).toBeVisible();
 });
 
-test("the level bar opens the achievements", async ({ device }) => {
+test("شريط المستوى يفتح الإنجازات", async ({ device }) => {
   const page = await device();
   await page.click("[data-level]");
   await expect(page.locator(".sheet .level-head")).toBeVisible();

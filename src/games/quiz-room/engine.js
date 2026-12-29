@@ -4,7 +4,7 @@ import { randomInt, range, shuffle } from "../../core/random.js";
 
 export const CHOICES = 4;
 const RIGHT = 0; // الخيار 0 في بنك الأسئلة هو الصحيح دائمًا، والترتيب المعروض عشوائي
-const REVEAL_MS = 4500;
+export const REVEAL_SECONDS = 4.5; // يقرأ الجميع الجواب ومن اختار ماذا
 const SPEED_BONUS = 100;
 const BOT_MIN_MS = 1800;
 const BOT_ACCURACY = [82, 60, 42]; // نسبة صواب الروبوت حسب الصعوبة
@@ -15,15 +15,17 @@ const BOT_LEVEL_BONUS = [-25, 0, 14];
  * @param {{name: string, bot: boolean}[]} options.players
  * @param {{index: number, difficulty: number}[]} options.questions
  * @param {number} options.seconds وقت كل سؤال
+ * @param {number} options.revealSeconds وقت عرض الجواب
  * @param {number} options.botLevel 0..2
  */
-export function createQuiz({ players, questions, seconds, botLevel }, now) {
+export function createQuiz({ players, questions, seconds, revealSeconds = REVEAL_SECONDS, botLevel }, now) {
   const state = {
     names: players.map((player) => player.name),
     bots: players.map((player) => player.bot),
     botLevel,
     questions,
     total: seconds * 1000,
+    revealing: revealSeconds * 1000,
     scores: players.map(() => 0),
     current: -1,
   };
@@ -37,7 +39,8 @@ function askNext(state, now) {
     state.phase = "end";
     return;
   }
-  const accuracy = BOT_ACCURACY[state.questions[state.current].difficulty - 1] + BOT_LEVEL_BONUS[state.botLevel];
+  const accuracy =
+    BOT_ACCURACY[state.questions[state.current].difficulty - 1] + BOT_LEVEL_BONUS[state.botLevel];
   state.phase = "question";
   state.order = shuffle(range(CHOICES)); // order[مكان الخيار على الشاشة] = رقمه في البنك
   state.answers = state.names.map(() => null); // { choice, left }
@@ -45,7 +48,10 @@ function askNext(state, now) {
   state.until = now + state.total;
   state.plans = state.bots.map((bot) =>
     bot
-      ? { at: now + BOT_MIN_MS + randomInt(Math.max(1000, Math.floor(state.total * 0.6))), right: randomInt(100) < accuracy }
+      ? {
+          at: now + BOT_MIN_MS + randomInt(Math.max(1000, Math.floor(state.total * 0.6))),
+          right: randomInt(100) < accuracy,
+        }
       : null,
   );
 }
@@ -59,13 +65,14 @@ function reveal(state, now) {
   );
   state.gains.forEach((gain, seat) => (state.scores[seat] += gain));
   state.phase = "reveal";
-  state.until = now + REVEAL_MS;
+  state.until = now + state.revealing;
 }
 
 /** يسجّل جواب لاعب. question يمنع احتساب جواب متأخر لسؤال سابق. */
 export function answer(state, seat, { choice, question }, now) {
   const valid = Number.isInteger(choice) && choice >= 0 && choice < CHOICES;
-  if (state.phase !== "question" || question !== state.current || state.answers[seat] !== null || !valid) return false;
+  if (state.phase !== "question" || question !== state.current || state.answers[seat] !== null || !valid)
+    return false;
   state.answers[seat] = { choice, left: Math.max(0, state.until - now) };
   return true;
 }

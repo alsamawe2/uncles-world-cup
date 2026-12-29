@@ -14,7 +14,15 @@ import { createDirector } from "./director.js";
 import { createPlayerPanel, roleFace } from "./player.js";
 import { dealRoles } from "./roles.js";
 import { createMatch } from "./rules.js";
-import { changeVoice, countsFor, problemFor, roleActions, rolesPanel, voiceActions, voicePanel } from "./setup.js";
+import {
+  changeVoice,
+  countsFor,
+  problemFor,
+  roleActions,
+  rolesPanel,
+  voiceActions,
+  voicePanel,
+} from "./setup.js";
 
 const MIN_PLAYERS = 3;
 const MAX_PLAYERS = 40;
@@ -30,12 +38,15 @@ const picksOnPhones = () => hostPlays() || store.get(PICK_ON_PHONES, true);
 const seated = (room) => (hostPlays() ? room.players : room.players.slice(1));
 
 const roomSetup = {
-  render: (room) => `<section class="panel"><header class="panel__head"><h2>${esc(t("mafia.roles"))}</h2></header>
+  render: (
+    room,
+  ) => `<section class="panel"><header class="panel__head"><h2>${esc(t("mafia.roles"))}</h2></header>
       ${rolesPanel(seated(room).length)}
       <div class="group">${switchField(HOST_PLAYS, t("room.hostPlays"), hostPlays())}
         ${switchField(PICK_ON_PHONES, t("picks.opt"), picksOnPhones(), { disabled: hostPlays() })}</div>
     </section>${voicePanel()}`,
-  problem: (room) => (seated(room).length < MIN_PLAYERS ? t("room.waiting") : problemFor(seated(room).length)),
+  problem: (room) =>
+    seated(room).length < MIN_PLAYERS ? t("room.waiting") : problemFor(seated(room).length),
   actions: { ...roleActions, ...voiceActions },
   change(input) {
     if ([HOST_PLAYS, PICK_ON_PHONES].includes(input.name)) {
@@ -62,7 +73,9 @@ function playInRoom({ root, room, act }) {
     );
     /* لاعب انقطع ثم عاد يستلم آخر حالة، لأن الغرفة تحفظها له */
     const sync = () =>
-      members.forEach((player, seat) => room.send(player, { t: "card", ...director.viewOf(seat) }, { keep: "card" }));
+      members.forEach((player, seat) =>
+        room.send(player, { t: "card", ...director.viewOf(seat) }, { keep: "card" }),
+      );
     director = createDirector($("[data-director]", root), {
       match,
       lead: picksOnPhones() ? "phones" : "manual",
@@ -237,7 +250,9 @@ function mount(element) {
     }
   });
   /* قائمة أصوات الجهاز تصل متأخرة */
-  watchVoices(() => $$("details[data-keep=voice]", root).forEach((el) => el.open || (el.outerHTML = voicePanel())));
+  watchVoices(() =>
+    $$("details[data-keep=voice]", root).forEach((el) => el.open || (el.outerHTML = voicePanel())),
+  );
 }
 
 export default {

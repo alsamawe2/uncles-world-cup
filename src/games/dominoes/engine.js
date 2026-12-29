@@ -73,7 +73,8 @@ export function nextRound(state) {
 
 /* الفائز يأخذ مجموع نقاط أحجار الباقين. تعادل عند الانسداد = لا فائز. */
 function finish(state, winner, reason) {
-  const points = winner === null ? 0 : state.hands.reduce((sum, h, i) => sum + (i === winner ? 0 : handPips(h)), 0);
+  const points =
+    winner === null ? 0 : state.hands.reduce((sum, h, i) => sum + (i === winner ? 0 : handPips(h)), 0);
   if (winner !== null) {
     state.scores[winner] += points;
     state.winner = winner;

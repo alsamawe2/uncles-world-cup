@@ -12,7 +12,7 @@ const addPlayer = async (page, name) => {
   await expect(page.locator(".players__list")).toContainText(name);
 };
 
-test("quiz: reveal the answer and give the points, shared by every game", async ({ device }) => {
+test("المسابقة: كشف الجواب ومنح النقاط، واللوحة نفسها في كل الألعاب", async ({ device }) => {
   const page = await device({ path: "#quiz" });
   await addPlayer(page, "علي");
   await addPlayer(page, "محمد");
@@ -32,7 +32,7 @@ test("quiz: reveal the answer and give the points, shared by every game", async 
   await expect(page.locator(".players__list li b").first()).toHaveText("0");
 });
 
-test("quiz: timed choices mark the right answer, and time runs out", async ({ device }) => {
+test("المسابقة: اختيارات ووقت، والجواب الصحيح يظهر عند انتهائه", async ({ device }) => {
   const page = await device({ path: "#quiz" });
   await page.click("[data-do='mode:opt']");
   await page.click("[data-do=next]");
@@ -46,7 +46,7 @@ test("quiz: timed choices mark the right answer, and time runs out", async ({ de
   await expect(page.locator(".stage__answer")).toContainText("انتهى الوقت");
 });
 
-test("quiz: a category gives only its own questions, and nothing repeats", async ({ device }) => {
+test("المسابقة: التصنيف يعطي أسئلته فقط وبلا تكرار", async ({ device }) => {
   const page = await device({ path: "#quiz", lang: "en" });
   await page.click("[data-do='category:0']");
   const name = await page.locator("[data-do='category:0']").innerText();
@@ -61,7 +61,7 @@ test("quiz: a category gives only its own questions, and nothing repeats", async
   await expect(page.locator("[data-meta] span")).toContainText(String(left - 12));
 });
 
-test("guess: fewer clues give more points; twenty questions keeps a log", async ({ device }) => {
+test("خمّن الشخصية: التلميحات، و20 سؤال بسجل الأسئلة", async ({ device }) => {
   const page = await device({ path: "#guess" });
   await addPlayer(page, "علي");
   await page.click("[data-do=character]");
@@ -85,7 +85,7 @@ test("guess: fewer clues give more points; twenty questions keeps a log", async 
   await expect(page.locator("[name=secret]")).toBeVisible();
 });
 
-test("who said it, and complete the verse", async ({ device }) => {
+test("من القائل، وأكمل البيت", async ({ device }) => {
   const page = await device({ path: "#said" });
   for (const mode of ["who", "verse"]) {
     await page.click(`[data-do='mode:${mode}']`);
@@ -96,7 +96,7 @@ test("who said it, and complete the verse", async ({ device }) => {
   }
 });
 
-test("photo: world figures, and the user's own pictures", async ({ device }) => {
+test("من الصورة: المشاهير، وصور المستخدم", async ({ device }) => {
   const page = await device({ path: "#pic" });
   await page.click("[data-do=next]");
   await expect(page.locator(".stage__photo")).toHaveJSProperty("complete", true);
@@ -117,7 +117,7 @@ test("photo: world figures, and the user's own pictures", async ({ device }) => 
   await expect(page.locator(".photo-list")).toHaveCount(0);
 });
 
-test("outsider: everyone sees the same topic except one", async ({ device }) => {
+test("برّه السالفة: الكل يرى الموضوع نفسه إلا واحدًا", async ({ device }) => {
   const page = await device({ path: "#salfa" });
   for (let i = 0; i < 4; i++) await page.click("[data-do='players:-1']");
   await page.fill("textarea", "علي\nمحمد\nسجاد\nحسن");

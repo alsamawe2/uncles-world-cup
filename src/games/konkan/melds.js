@@ -63,7 +63,8 @@ export function extendMeld(meld, cards) {
 /* كل المجموعات الممكنة من اليد (بجوكر واحد كحد أقصى في كل مجموعة) */
 function possibleMelds(hand) {
   const [joker] = hand.filter(isJoker);
-  const find = (suit, rank) => hand.find((card) => !isJoker(card) && suitOf(card) === suit && rankOf(card) === rank);
+  const find = (suit, rank) =>
+    hand.find((card) => !isJoker(card) && suitOf(card) === suit && rankOf(card) === rank);
   const melds = new Map();
   const add = (cards) => {
     const key = [...cards].sort((a, b) => a - b).join();

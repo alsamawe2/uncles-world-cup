@@ -60,7 +60,14 @@ document.body.append(bar);
 on("lang", drawBar);
 
 /** صف جديد في جدول الدعوات. */
-export async function receiveInvite({ id, from_user: sender, clan_id: clanId, game, code, created_at: sentAt }) {
+export async function receiveInvite({
+  id,
+  from_user: sender,
+  clan_id: clanId,
+  game,
+  code,
+  created_at: sentAt,
+}) {
   const isKnown = account.invites.some((invite) => invite.id === id);
   if (isKnown || !account.user || sender === account.user.id) return;
   if (!ROOM_GAMES.includes(game) || !CODE.test(code) || Date.now() - Date.parse(sentAt) > VALID_MS) return;
@@ -109,7 +116,11 @@ async function send(game, code, targets) {
 export function openInvite(game, code) {
   const people = [
     ...account.clans.map(({ id, name }) => ({ target: `c:${id}`, label: name, icon: "users" })),
-    ...account.friends.map((friend) => ({ target: `u:${friend.id}`, label: friend.name, online: isOnline(friend) })),
+    ...account.friends.map((friend) => ({
+      target: `u:${friend.id}`,
+      label: friend.name,
+      online: isOnline(friend),
+    })),
   ];
   const el = openSheet(
     t("acc.inviteTo", { g: t(`tab.${game}`) }),

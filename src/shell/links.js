@@ -16,7 +16,10 @@ export function readLink() {
   if (params.has("clan")) return { screen: "acct", intent: { clan: params.get("clan") } };
   if (params.has("code")) return { screen: "acct", intent: {} };
   if (params.has("error")) {
-    return { screen: "acct", intent: { signInError: params.get("error_description") ?? params.get("error") } };
+    return {
+      screen: "acct",
+      intent: { signInError: params.get("error_description") ?? params.get("error") },
+    };
   }
   const id = location.hash.slice(1);
   return { screen: hasScreen(id) ? id : HOME, intent: {} };

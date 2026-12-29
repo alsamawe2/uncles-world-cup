@@ -32,7 +32,9 @@ async function load() {
   const [figures, suggestions] = await Promise.all([loadFigures(), loadSuggestedQuestions()]);
   const clues = language() === "ar" ? await loadClues() : { characters: [], names: figures.map(figureName) };
   /* الصورة تظهر مع الاسم بأي لغة كُتب */
-  const photos = new Map(figures.flatMap((figure) => Object.values(figure.names).map((n) => [n, figure.src])));
+  const photos = new Map(
+    figures.flatMap((figure) => Object.values(figure.names).map((n) => [n, figure.src])),
+  );
   content = { ...clues, suggestions, photos };
 }
 
@@ -79,7 +81,8 @@ function questionsView() {
   const full = log.length >= MAX_QUESTIONS;
   return `${stage({
     label: full || finished ? t("g20.over") : t("g20.cnt", { a: log.length + 1 }),
-    body: finished || peeking ? `<div class="stage__answer">${portrait(secret)}</div>` : icon("lock", "i--xl"),
+    body:
+      finished || peeking ? `<div class="stage__answer">${portrait(secret)}</div>` : icon("lock", "i--xl"),
   })}
     ${finished ? "" : `<button class="link-btn link-btn--center" data-do="peek">${esc(t(peeking ? "g20.unpeek" : "g20.peek"))}</button>`}
     ${
@@ -102,7 +105,10 @@ function questionsView() {
       log.length
         ? `<ol class="panel qa-log" reversed>${[...log]
             .reverse()
-            .map(({ question, answer }) => `<li><span>${esc(question)}</span><b data-answer="${answer}">${esc(t(ANSWERS[answer]))}</b></li>`)
+            .map(
+              ({ question, answer }) =>
+                `<li><span>${esc(question)}</span><b data-answer="${answer}">${esc(t(ANSWERS[answer]))}</b></li>`,
+            )
             .join("")}</ol>`
         : ""
     }`;
@@ -156,7 +162,13 @@ const actions = {
   },
   start() {
     const secret = $("[name=secret]", root).value.trim();
-    Object.assign(state, { secret, log: [], peeking: false, finished: false, warning: secret ? "" : t("g20.warn") });
+    Object.assign(state, {
+      secret,
+      log: [],
+      peeking: false,
+      finished: false,
+      warning: secret ? "" : t("g20.warn"),
+    });
     clearOffer();
     draw();
   },

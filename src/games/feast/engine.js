@@ -33,7 +33,9 @@ const sum = (amounts) => ITEMS.reduce((total, item) => total + amounts[item], 0)
 export const filled = (state) => sum(state.got);
 /** ما زال مطلوبًا ولا يحمله أحد. */
 export const missing = (state, item) =>
-  state.need[item] - state.got[item] - state.hands.filter((held, seat) => held === item && state.present[seat]).length;
+  state.need[item] -
+  state.got[item] -
+  state.hands.filter((held, seat) => held === item && state.present[seat]).length;
 
 const announce = (state, kind, details) => {
   state.news = { id: (state.news?.id ?? 0) + 1, kind, ...details };
@@ -149,7 +151,9 @@ const cooking = {
 
 const talking = {
   chat(state, seat, { text }) {
-    const line = String(text ?? "").trim().slice(0, CHAT_LENGTH);
+    const line = String(text ?? "")
+      .trim()
+      .slice(0, CHAT_LENGTH);
     if (line) say(state, seat, line);
   },
   vote(state, seat, { target }, now) {
@@ -242,7 +246,8 @@ function cook(state, now, seconds) {
   state.darkWait = state.darkWait.map((wait) => Math.max(0, wait - seconds));
   state.nearPot = state.nearPot.filter(({ at }) => now - at < TRAIL_MS);
   for (const seat of seats(state)) {
-    if (state.present[seat] && isNear(state.positions[seat], POT, REACH_BELL)) state.nearPot.push({ at: now, seat });
+    if (state.present[seat] && isNear(state.positions[seat], POT, REACH_BELL))
+      state.nearPot.push({ at: now, seat });
   }
   const due = state.pendingSalt.filter(({ at }) => now >= at);
   state.pendingSalt = state.pendingSalt.filter(({ at }) => now < at);
@@ -292,7 +297,9 @@ export function view(state, seat) {
           }
         : null,
     outcome:
-      state.phase === "outcome" ? { seat: outcome.seat, wasCrasher: outcome.wasCrasher, left: outcome.left } : null,
+      state.phase === "outcome"
+        ? { seat: outcome.seat, wasCrasher: outcome.wasCrasher, left: outcome.left }
+        : null,
     end: state.end,
   };
 }

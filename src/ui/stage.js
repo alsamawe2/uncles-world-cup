@@ -9,7 +9,12 @@ const pips = (level) =>
 /**
  * @param {{label?: string, level?: number, body: string, answer?: string}} card body و answer بصيغة HTML
  */
-export const stage = ({ label = "", level = 0, body, answer = "" }) => `<section class="stage" aria-live="polite">
+export const stage = ({
+  label = "",
+  level = 0,
+  body,
+  answer = "",
+}) => `<section class="stage" aria-live="polite">
     <header class="stage__head"><span>${esc(label)}</span>${level ? pips(level) : ""}</header>
     <div class="stage__body">${body}</div>
     ${answer ? `<div class="stage__answer">${answer}</div>` : ""}

@@ -45,6 +45,7 @@ async function start() {
   startSound();
   startAccount();
   startUpdates();
+  if (isNative) startBackButton();
   (window.requestIdleCallback ?? setTimeout)(warmUp);
 }
 
@@ -59,6 +60,12 @@ function startBar() {
     button.innerHTML = me ? avatar({ name: me.name, url: me.avatar }) : icon("user");
     button.classList.toggle("has-dot", incoming.length > 0);
   });
+}
+
+/* زر الرجوع في أندرويد: خطوة للخلف داخل التطبيق، ومن الرئيسية إلى شاشة الهاتف */
+function startBackButton() {
+  const app = plugin("App");
+  app?.addListener("backButton", ({ canGoBack }) => (canGoBack ? history.back() : app.minimizeApp()));
 }
 
 /* كود الحساب يُحمَّل لمن سجّل دخوله فقط */

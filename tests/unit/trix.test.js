@@ -56,7 +56,8 @@ test("مباريات كاملة: القوانين ومجموع النقاط وق
       const illegal = state.hands[seat].find((card) => !legal.includes(card));
       if (illegal !== undefined) assert.equal(act(state, seat, { k: "play", card: illegal }), false);
       assert.equal(act(state, seat, { k: "pass" }), false, "الباص تلقائي فقط");
-      const moved = seat % 2 ? act(state, seat, { k: "play", card: pick(legal) }) : botMove(state, seat, false);
+      const moved =
+        seat % 2 ? act(state, seat, { k: "play", card: pick(legal) }) : botMove(state, seat, false);
       assert.ok(moved, "حركة مرفوضة");
     }
   }

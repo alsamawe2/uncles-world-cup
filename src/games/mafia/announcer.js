@@ -59,7 +59,10 @@ export function createAnnouncer({ onText, onCountdown }) {
       const id = ++current;
       paused = skipped = false;
       try {
-        await script({ say: (text) => say(id, text), wait: (seconds, options) => wait(id, seconds, options) });
+        await script({
+          say: (text) => say(id, text),
+          wait: (seconds, options) => wait(id, seconds, options),
+        });
       } catch (error) {
         if (!(error instanceof Cancelled)) throw error;
       }

@@ -53,7 +53,8 @@ export function botMove(state, seat, careless) {
   if (groups) return act(state, seat, { k: "down", groups });
   if (opened) {
     const card = requiredFits ? required : hand.find((own) => meldFor(state.melds, own));
-    if (card !== undefined) return act(state, seat, { k: "add", meld: meldFor(state.melds, card).id, cards: [card] });
+    if (card !== undefined)
+      return act(state, seat, { k: "add", meld: meldFor(state.melds, card).id, cards: [card] });
   }
   if (required !== null) return state.laid ? autoMove(state, seat) : act(state, seat, { k: "untake" });
   return act(state, seat, { k: "discard", card: leastUseful(hand) });

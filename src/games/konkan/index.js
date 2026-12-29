@@ -107,17 +107,25 @@ function createView({ act, redraw, current }) {
     if (cards.length >= 3) list.push(button("group", "kon.group", { primary: !staged.length }));
     if (staged.length) {
       const ready = staged.every(toMeld) && (view.opened[view.me] || stagedValue() >= engine.OPENING_POINTS);
-      list.push(button("down", "kon.down", { primary: true, disabled: !ready }), button("unstage", "kon.unstage"));
+      list.push(
+        button("down", "kon.down", { primary: true, disabled: !ready }),
+        button("unstage", "kon.unstage"),
+      );
     } else if (cards.length < 3) {
       const blocked = cards.length !== 1 || cards[0] === view.required;
-      list.push(button("discard", "kon.throw", { primary: true, disabled: blocked }), button("hint", "kon.hint"));
+      list.push(
+        button("discard", "kon.throw", { primary: true, disabled: blocked }),
+        button("hint", "kon.hint"),
+      );
     }
     if (view.required !== null && !view.laid) list.push(button("untake", "kon.untake"));
     return `<div class="btn-row">${list.join("")}${sort}</div>`;
   }
 
   function result({ over, names, scores, me }) {
-    const rows = names.map((name, seat) => ({ name, seat, score: scores[seat] })).sort((a, b) => a.score - b.score);
+    const rows = names
+      .map((name, seat) => ({ name, seat, score: scores[seat] }))
+      .sort((a, b) => a.score - b.score);
     return {
       title: t("kon.won", { n: names[over.winner] }),
       next: "dom.nextRound",

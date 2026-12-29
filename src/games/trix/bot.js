@@ -40,7 +40,9 @@ function expectedPoints(hand) {
       ? 32 - low(HEARTS) * 6
       : 10;
   const queensRisk = sum(
-    SUITS.map((suit) => (suits[suit].includes(QUEEN) ? 22 - low(suit) * 5 : high(suit) ? 12 - low(suit) * 3 : 1)),
+    SUITS.map((suit) =>
+      suits[suit].includes(QUEEN) ? 22 - low(suit) * 5 : high(suit) ? 12 - low(suit) * 3 : 1,
+    ),
   );
   const diamondsRisk = high(DIAMONDS) * 26 + suits[DIAMONDS].length * 3 - low(DIAMONDS) * 8 + 8;
   const rowValue = (power) => {
@@ -128,5 +130,8 @@ function chooseCard(state, seat) {
 
 export function botMove(state, seat, careless) {
   if (state.phase === "pick") return act(state, seat, { k: "pick", contract: chooseContract(state, seat) });
-  return act(state, seat, { k: "play", card: careless ? pick(legalCards(state, seat)) : chooseCard(state, seat) });
+  return act(state, seat, {
+    k: "play",
+    card: careless ? pick(legalCards(state, seat)) : chooseCard(state, seat),
+  });
 }

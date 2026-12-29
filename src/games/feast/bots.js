@@ -34,7 +34,8 @@ export function createBots(count, previous = [], now = 0, meetingSeconds = 0) {
       spoke: false,
       voteAt: now + 5000 + randomInt(Math.max(3000, meetingSeconds * 450)),
       suspect(others) {
-        for (const other of others) suspicion.set(other, (suspicion.get(other) ?? 0) + 0.3 + 1 / (others.length + 1));
+        for (const other of others)
+          suspicion.set(other, (suspicion.get(other) ?? 0) + 0.3 + 1 / (others.length + 1));
       },
     };
   });
@@ -57,7 +58,10 @@ const aroundPot = () => {
 
 const isCrasher = (state, seat) => state.crashers.includes(seat);
 const isWanted = (state, item) =>
-  state.need[item] - state.got[item] - state.hands.filter((held, seat) => held === item && state.present[seat]).length > 0;
+  state.need[item] -
+    state.got[item] -
+    state.hands.filter((held, seat) => held === item && state.present[seat]).length >
+  0;
 
 /* أقرب روبوت طبّاخ للمولّدة هو من يصلحها */
 function isNearestToGenerator(state, seat) {
@@ -71,7 +75,8 @@ function isNearestToGenerator(state, seat) {
 
 function chooseGoal(state, seat) {
   const crasher = isCrasher(state, seat);
-  if (state.dark && !crasher && isNearestToGenerator(state, seat)) return { kind: "generator", at: GENERATOR.stand };
+  if (state.dark && !crasher && isNearestToGenerator(state, seat))
+    return { kind: "generator", at: GENERATOR.stand };
   if (state.hands[seat]) return { kind: "pot", at: aroundPot() };
   const hasFood = ITEMS.some((item) => state.got[item] > 0);
   if (crasher && state.saltWait[seat] <= 0 && hasFood && oneIn(2)) return { kind: "lurk", at: aroundPot() };
@@ -157,9 +162,14 @@ export function voteBots(state, now, { say, castVote }) {
       bot.spoke = true;
       const framed = crasher && state.trails.length && innocents.length && oneIn(2) ? pick(innocents) : null;
       const accused = crasher ? framed : suspect;
-      say(state, seat, accused === null ? { key: pick(LINES) } : { key: "azm.b.list", name: state.names[accused] });
+      say(
+        state,
+        seat,
+        accused === null ? { key: pick(LINES) } : { key: "azm.b.list", name: state.names[accused] },
+      );
     }
-    if (now >= bot.voteAt) castVote(state, seat, crasher ? followCrowd(state, innocents) : (suspect ?? "skip"), now);
+    if (now >= bot.voteAt)
+      castVote(state, seat, crasher ? followCrowd(state, innocents) : (suspect ?? "skip"), now);
   });
 }
 

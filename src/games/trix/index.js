@@ -41,7 +41,8 @@ function createView({ act, current }) {
   function rows(view) {
     return `<div class="rows">${ROW_ORDER.map((suit) => {
       const row = view.rows[suit];
-      if (!Array.isArray(row)) return `<div class="rows__suit"><span class="rows__empty">${suitIcon(suit)}</span></div>`;
+      if (!Array.isArray(row))
+        return `<div class="rows__suit"><span class="rows__empty">${suitIcon(suit)}</span></div>`;
       const low = Math.max(2, row[0]);
       const high = Math.min(ACE_HIGH, row[1]);
       return `<div class="rows__suit">${range(Math.max(0, high - low + 1))
@@ -76,7 +77,9 @@ function createView({ act, current }) {
 
   const contractButtons = (view) =>
     `<div class="contracts">${CONTRACT_LIST.map(
-      (contract) => `<button class="contract" data-do="pick:${contract}"${view.used[view.me].includes(contract) ? " disabled" : ""}>
+      (
+        contract,
+      ) => `<button class="contract" data-do="pick:${contract}"${view.used[view.me].includes(contract) ? " disabled" : ""}>
         ${icon(CONTRACT_ICONS[contract])}<b>${esc(contractName(contract))}</b><small>${esc(t(`trx.i${contract}`))}</small></button>`,
     ).join("")}</div>`;
 
@@ -93,7 +96,9 @@ function createView({ act, current }) {
       .map((name, seat) => ({ name, seat, points: over.points[seat], score: scores[seat] }))
       .sort((a, b) => b.score - a.score);
     return {
-      title: over.match ? t("trx.won", { n: rowsByScore[0].name }) : t("trx.done", { g: contractName(over.contract) }),
+      title: over.match
+        ? t("trx.won", { n: rowsByScore[0].name })
+        : t("trx.done", { g: contractName(over.contract) }),
       next: over.match ? "dom.newMatch" : "dom.nextRound",
       body: `<ul class="tally">${rowsByScore
         .map(

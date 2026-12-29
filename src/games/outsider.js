@@ -29,7 +29,10 @@ const setupView = () => `<section class="panel">
       ${selectField(
         "topic",
         t("salfa.cat"),
-        [{ value: RANDOM, label: t("salfa.random") }, ...topics.map((topic, i) => ({ value: i, label: topic.name }))],
+        [
+          { value: RANDOM, label: t("salfa.random") },
+          ...topics.map((topic, i) => ({ value: i, label: topic.name })),
+        ],
         setup.topic,
       )}
       ${switchField("hint", t("salfa.hint"), setup.hint)}
@@ -55,7 +58,10 @@ const doneView = () => `<section class="panel panel--center">
         ? `<div class="group"><div class="field"><span>${esc(t("salfa.topicC", { c: topicName() }))}</span><b>${esc(topicItem())}</b></div>
         ${game.cards
           .filter((card) => card.outsider)
-          .map((card) => `<div class="field"><span>${esc(t("salfa.outLabel"))}</span><b>${esc(card.name)}</b></div>`)
+          .map(
+            (card) =>
+              `<div class="field"><span>${esc(t("salfa.outLabel"))}</span><b>${esc(card.name)}</b></div>`,
+          )
           .join("")}</div>`
         : ""
     }

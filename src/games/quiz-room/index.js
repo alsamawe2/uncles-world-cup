@@ -9,7 +9,7 @@ import { joinNames, language, signed, t } from "../../i18n/index.js";
 import { onlineScreen } from "../../ui/lobby.js";
 import { recordRound, xpLine } from "../../ui/progress.js";
 import { botLevel } from "../bots.js";
-import { answer, CHOICES, createQuiz, tick, view as viewOf } from "./engine.js";
+import { answer, CHOICES, createQuiz, REVEAL_SECONDS, tick, view as viewOf } from "./engine.js";
 
 const LETTERS = ["A", "B", "C", "D"];
 const TICK_MS = 200;
@@ -29,7 +29,9 @@ let categories = []; // أسماء التصنيفات باللغة الحالي�
 function drawQuestions(questions) {
   const category = setting(CATEGORY);
   const count = setting(COUNT);
-  const pool = questions.flatMap((question, i) => (category === ALL || question.category === category ? [i] : []));
+  const pool = questions.flatMap((question, i) =>
+    category === ALL || question.category === category ? [i] : [],
+  );
   const used = new Set(store.get(USED_KEY, []));
   let fresh = shuffle(pool.filter((i) => !used.has(i)));
   if (fresh.length < count) {
@@ -63,7 +65,13 @@ function hostQuiz(room) {
     if (timer === null) return; // أُغلقت الغرفة أثناء التحميل
     round++;
     state = createQuiz(
-      { players: room.players, questions: drawQuestions(questions), seconds: pace(setting(SECONDS)), botLevel: botLevel() },
+      {
+        players: room.players,
+        questions: drawQuestions(questions),
+        seconds: pace(setting(SECONDS)),
+        revealSeconds: pace(REVEAL_SECONDS),
+        botLevel: botLevel(),
+      },
       Date.now(),
     );
     clearInterval(timer);
@@ -91,7 +99,7 @@ function hostQuiz(room) {
 }
 
 /* ===== العرض ===== */
-function play({ root, room, act, isSolo, session, code, playerOf }) {
+function play({ root, room, act, isSolo, session, code }) {
   const host = room && hostQuiz(room);
   let view = null;
   let quiz = null;
@@ -107,15 +115,22 @@ function play({ root, room, act, isSolo, session, code, playerOf }) {
     return quiz;
   }
 
-  const ranked = () => view.names.map((name, seat) => ({ name, seat, score: view.scores[seat] })).sort((a, b) => b.score - a.score);
+  const ranked = () =>
+    view.names
+      .map((name, seat) => ({ name, seat, score: view.scores[seat] }))
+      .sort((a, b) => b.score - a.score);
 
-  const board = () => `<ol class="players__list ranking">${ranked()
-    .map(
-      ({ name, seat, score }, rank) => `<li${seat === view.me ? ' class="is-me"' : ""}><span class="players__rank">${rank + 1}</span>
+  const board = () =>
+    `<ol class="players__list ranking">${ranked()
+      .map(
+        (
+          { name, seat, score },
+          rank,
+        ) => `<li${seat === view.me ? ' class="is-me"' : ""}><span class="players__rank">${rank + 1}</span>
         <span class="players__name" dir="auto">${esc(name)}${view.phase === "question" && view.answered[seat] ? icon("check") : ""}</span>
         ${view.gains?.[seat] ? `<em>${signed(view.gains[seat], "+")}</em>` : ""}<b>${score}</b></li>`,
-    )
-    .join("")}</ol>`;
+      )
+      .join("")}</ol>`;
 
   function endMarkup() {
     const top = Math.max(...view.scores);
@@ -141,7 +156,9 @@ function play({ root, room, act, isSolo, session, code, playerOf }) {
     const revealed = view.phase === "reveal";
     const original = view.order[choice];
     const pickers = revealed ? view.names.filter((_, seat) => view.choices[seat] === choice) : [];
-    const state = revealed ? cls(original === 0 && "is-right", original !== 0 && view.mine === choice && "is-wrong") : "";
+    const state = revealed
+      ? cls(original === 0 && "is-right", original !== 0 && view.mine === choice && "is-wrong")
+      : "";
     return `<button class="${cls("option", state)}" data-do="answer:${choice}" aria-pressed="${view.mine === choice}"${revealed || view.mine !== null ? " disabled" : ""}>
         <b>${LETTERS[choice]}</b><span>${esc(texts[original])}${pickers.length ? `<small>${esc(joinNames(pickers))}</small>` : ""}</span></button>`;
   }
@@ -161,7 +178,10 @@ function play({ root, room, act, isSolo, session, code, playerOf }) {
     const bar = $(".meter--time i", root);
     if (!bar || view.phase !== "question") return;
     const left = Math.max(0, deadline - Date.now());
-    bar.animate([{ width: `${(left / view.total) * 100}%` }, { width: "0%" }], { duration: left, fill: "forwards" });
+    bar.animate([{ width: `${(left / view.total) * 100}%` }, { width: "0%" }], {
+      duration: left,
+      fill: "forwards",
+    });
   }
 
   async function redraw() {
@@ -220,7 +240,10 @@ const screen = onlineScreen({
     { ...SECONDS, options: asOptions([10, 15, 20, 30]) },
     {
       ...CATEGORY,
-      options: [{ value: ALL, label: t("quiz.all") }, ...categories.map((name, value) => ({ value, label: name }))],
+      options: [
+        { value: ALL, label: t("quiz.all") },
+        ...categories.map((name, value) => ({ value, label: name })),
+      ],
     },
   ],
   play,

@@ -73,7 +73,10 @@ export const tableGame = (game) => (context) => {
       room,
       engine: game.engine,
       botMove: game.botMove,
-      state: game.engine.createGame({ names: room.players.map((player) => player.name), ...game.matchOptions?.() }),
+      state: game.engine.createGame({
+        names: room.players.map((player) => player.name),
+        ...game.matchOptions?.(),
+      }),
       turnMs: game.turnMs,
     });
 

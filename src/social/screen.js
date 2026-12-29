@@ -63,7 +63,11 @@ const invitesMarkup = () =>
   account.invites.length
     ? `<section class="panel"><h2 class="panel__title">${esc(t("acc.invites"))}</h2><ul class="roster">${account.invites
         .map(
-          ({ id, from, game }) => `<li>${avatar({ name: from?.name, url: from?.avatar })}<b dir="auto">${esc(from?.name ?? "?")}</b>
+          ({
+            id,
+            from,
+            game,
+          }) => `<li>${avatar({ name: from?.name, url: from?.avatar })}<b dir="auto">${esc(from?.name ?? "?")}</b>
           <small>${esc(t(`tab.${game}`))}</small><button class="btn btn--primary btn--sm" data-do="accept:${id}">${esc(t("acc.joinNow"))}</button></li>`,
         )
         .join("")}</ul></section>`
@@ -76,7 +80,9 @@ const button = (action, label, className = "") =>
   `<button class="btn btn--sm ${className}" data-do="${esc(action)}">${esc(t(label))}</button>`;
 
 const people = (title, list, row) =>
-  list.length ? `<h3 class="panel__subtitle">${esc(t(title))}</h3><ul class="roster">${list.map(row).join("")}</ul>` : "";
+  list.length
+    ? `<h3 class="panel__subtitle">${esc(t(title))}</h3><ul class="roster">${list.map(row).join("")}</ul>`
+    : "";
 
 const codeForm = (form, placeholder, label) => `<form class="inline-form" data-form="${form}">
     <input class="input input--code" name="code" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" dir="ltr" placeholder="${esc(t(placeholder))}" aria-label="${esc(t(placeholder))}">
@@ -137,7 +143,10 @@ function weekTab() {
         rows.length
           ? `<ol class="players__list ranking">${rows
               .map(
-                ({ who, xp, wins, plays }, rank) => `<li${who.id === account.user.id ? ' class="is-me"' : ""}><span class="players__rank">${rank + 1}</span>
+                (
+                  { who, xp, wins, plays },
+                  rank,
+                ) => `<li${who.id === account.user.id ? ' class="is-me"' : ""}><span class="players__rank">${rank + 1}</span>
               ${avatar({ name: who.name, url: who.avatar })}<span class="players__name" dir="auto">${esc(who.name)}<small>${esc(t("acc.wl", { w: wins, p: plays }))}</small></span><b dir="ltr">${xp} XP</b></li>`,
               )
               .join("")}</ol>`
@@ -160,7 +169,8 @@ const signedInMarkup = () => `${profileMarkup(account.me)}${invitesMarkup()}
 
 function draw() {
   if (!root) return;
-  if (account.user && !account.me) root.innerHTML = account.isOffline ? offlineMarkup() : '<i class="spinner"></i>';
+  if (account.user && !account.me)
+    root.innerHTML = account.isOffline ? offlineMarkup() : '<i class="spinner"></i>';
   else rerender(root, account.me ? signedInMarkup() : signedOutMarkup());
 }
 
@@ -181,7 +191,8 @@ async function attempt(task, done) {
 }
 
 const confirmThen = async (title, text, run) => {
-  if (await confirmSheet({ title: t(title), text: t(text), ok: t(title), danger: true })) await attempt(run());
+  if (await confirmSheet({ title: t(title), text: t(text), ok: t(title), danger: true }))
+    await attempt(run());
 };
 
 function openTab(id) {

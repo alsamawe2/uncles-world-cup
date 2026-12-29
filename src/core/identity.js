@@ -7,7 +7,8 @@ const SIGNED_IN_KEY = "sbOn";
 
 const account = { name: "", avatar: "" };
 
-export const setAccountIdentity = ({ name = "", avatar = "" } = {}) => Object.assign(account, { name, avatar });
+export const setAccountIdentity = ({ name = "", avatar = "" } = {}) =>
+  Object.assign(account, { name, avatar });
 
 export const isSignedIn = () => Boolean(account.name);
 export const playerName = () => store.get(NAME_KEY, "") || account.name;

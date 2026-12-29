@@ -11,6 +11,7 @@ import {
   sidesFor,
   view,
 } from "../../src/games/dominoes/engine.js";
+import { layoutChain } from "../../src/games/dominoes/layout.js";
 
 const names = (count) => ["a", "b", "c", "d"].slice(0, count);
 const allTiles = (state) => [...state.hands.flat(), ...state.stock, ...state.chain];
@@ -41,7 +42,10 @@ for (const count of [2, 3, 4]) {
         else assert.ok(state.hands.every((hand) => !canPlay(hand, state.chain)));
         if (winner === null) assert.deepEqual(state.scores, before);
         else {
-          const others = state.hands.reduce((sum, hand, seat) => sum + (seat === winner ? 0 : handPips(hand)), 0);
+          const others = state.hands.reduce(
+            (sum, hand, seat) => sum + (seat === winner ? 0 : handPips(hand)),
+            0,
+          );
           assert.equal(points, others);
           assert.equal(state.scores[winner], before[winner] + points);
         }
@@ -80,7 +84,16 @@ test("المنظر لا يكشف أحجار الآخرين", () => {
 
 test("الأطراف المتاحة", () => {
   assert.deepEqual(sidesFor([1, 2], []), ["left"]);
-  assert.deepEqual(sidesFor([1, 2], [[1, 5], [5, 2]]), ["left", "right"]);
+  assert.deepEqual(
+    sidesFor(
+      [1, 2],
+      [
+        [1, 5],
+        [5, 2],
+      ],
+    ),
+    ["left", "right"],
+  );
   assert.deepEqual(sidesFor([3, 3], [[1, 5]]), []);
 });
 
@@ -96,4 +109,40 @@ test("الروبوت أقوى من اللعب التلقائي", () => {
     if (state.over.winner === 0) wins++;
   }
   assert.ok(wins > 60, `فاز ${wins} من 120`);
+});
+
+/* سلسلة صحيحة من عدد معين من الأحجار */
+function chainOf(length) {
+  const state = createGame({ names: names(2), target: 101 });
+  while (state.chain.length < length) {
+    if (state.over) nextRound(state);
+    assert.ok(botMove(state, state.turn, false));
+  }
+  return state.chain.slice(0, length);
+}
+
+test("السلسلة مهما طالت تبقى داخل اللوح بلا تداخل", () => {
+  for (const [width, height] of [
+    [288, 150],
+    [358, 260],
+    [760, 300],
+  ]) {
+    for (const length of [1, 2, 7, 14, 20]) {
+      const { unit, spots } = layoutChain(chainOf(length), width, height);
+      assert.equal(spots.length, length);
+      const cells = new Set();
+      for (const { left, top, vertical } of spots) {
+        const [w, h] = vertical ? [unit, 2 * unit] : [2 * unit, unit];
+        assert.ok(left >= -0.5 && left + w <= width + 0.5, `خارج العرض ${width}: ${left}`);
+        assert.ok(top >= -0.5 && top + h <= height + 0.5, `خارج الارتفاع ${height}: ${top}`);
+        for (let x = 0.25; x < w / unit; x += 0.5) {
+          for (let y = 0.25; y < h / unit; y += 0.5) {
+            const cell = [Math.round((left / unit + x) * 100), Math.round((top / unit + y) * 100)].join();
+            assert.ok(!cells.has(cell), "حجران فوق بعض");
+            cells.add(cell);
+          }
+        }
+      }
+    }
+  }
 });

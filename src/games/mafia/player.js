@@ -16,7 +16,9 @@ export function roleFace(id, mates = []) {
     picture: icon(roleIcon(roleById(id).id), "i--xl"),
     title: roleName(roleById(id).id),
     subtitle: t(`mafia.team.${team}`),
-    text: [t(`role.desc.${id}`), mates.length ? t("mafia.mates", { n: joinNames(mates) }) : ""].filter(Boolean).join(" "),
+    text: [t(`role.desc.${id}`), mates.length ? t("mafia.mates", { n: joinNames(mates) }) : ""]
+      .filter(Boolean)
+      .join(" "),
     tone: TONES[team],
   });
 }
@@ -31,7 +33,9 @@ export function createPlayerPanel(root, { pick }) {
 
   const banner = () => {
     const text = state.alive ? PHASE_TEXT[state.phase] : "join.dead";
-    return text ? `<p class="${cls("phase", `phase--${state.alive ? state.phase : "dead"}`)}" role="status">${esc(t(text))}</p>` : "";
+    return text
+      ? `<p class="${cls("phase", `phase--${state.alive ? state.phase : "dead"}`)}" role="status">${esc(t(text))}</p>`
+      : "";
   };
 
   function actionPanel() {
@@ -42,20 +46,22 @@ export function createPlayerPanel(root, { pick }) {
     return `<section class="panel"><h3>${esc(t(`act.${act.kind}`))}</h3>
         <div class="chips">${act.targets
           .map(
-            ({ seat, name, votes }) => `<button class="chip" data-do="target:${seat}" aria-pressed="${chosen.includes(seat)}">${esc(name)}${
-              votes ? `<b>${votes}</b>` : ""
-            }</button>`,
+            ({ seat, name, votes }) =>
+              `<button class="chip" data-do="target:${seat}" aria-pressed="${chosen.includes(seat)}">${esc(name)}${
+                votes ? `<b>${votes}</b>` : ""
+              }</button>`,
           )
           .join("")}
         ${act.needed === 1 ? `<button class="chip" data-do="target:" aria-pressed="${act.pick !== null && !chosen.length}">${esc(t("act.skip"))}</button>` : ""}</div>
         ${act.pick ? `<p class="note" role="status">${esc(t("act.sent", { n: names.length ? joinNames(names) : t("act.skipped") }))}</p>` : ""}</section>`;
   }
 
-  const card = () => `<button class="secret secret--button" data-do="card" aria-expanded="${isOpen}">${
-    isOpen
-      ? `${roleFace(state.role, state.mates)}<small>${esc(t("join.tapHide"))}</small>`
-      : `<span class="secret__card secret__card--back">${art("mafia", "art--xl")}<b>${esc(t("join.tap"))}</b></span>`
-  }</button>`;
+  const card = () =>
+    `<button class="secret secret--button" data-do="card" aria-expanded="${isOpen}">${
+      isOpen
+        ? `${roleFace(state.role, state.mates)}<small>${esc(t("join.tapHide"))}</small>`
+        : `<span class="secret__card secret__card--back">${art("mafia", "art--xl")}<b>${esc(t("join.tap"))}</b></span>`
+    }</button>`;
 
   function draw() {
     if (!state) return;

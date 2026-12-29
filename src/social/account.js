@@ -98,7 +98,11 @@ function listen(client) {
   const table = (name, event, fn) => ["postgres_changes", { event, schema: "public", table: name }, fn];
   return client
     .channel(`uwc-${account.user.id}`)
-    .on(...table("invites", "INSERT", ({ new: invite }) => import("./invites.js").then((m) => m.receiveInvite(invite))))
+    .on(
+      ...table("invites", "INSERT", ({ new: invite }) =>
+        import("./invites.js").then((m) => m.receiveInvite(invite)),
+      ),
+    )
     .on(...table("friendships", "*", refresh))
     .on(...table("clan_members", "*", refresh))
     .subscribe();
@@ -167,7 +171,11 @@ async function load() {
   if (account.user?.id !== user.id) return;
 
   const people = Object.fromEntries(profiles.data.map((person) => [person.id, person]));
-  const pick = (rows, side) => rows.map((row) => people[side(row)]).filter(Boolean).sort(onlineFirst);
+  const pick = (rows, side) =>
+    rows
+      .map((row) => people[side(row)])
+      .filter(Boolean)
+      .sort(onlineFirst);
   const pending = friendships.data.filter((row) => row.status === "pending");
   loadedAt = Date.now();
   account.isOffline = false;
@@ -177,8 +185,14 @@ async function load() {
     friendships.data.filter((row) => row.status === "accepted"),
     (row) => (row.a === user.id ? row.b : row.a),
   );
-  account.incoming = pick(pending.filter((row) => row.b === user.id), (row) => row.a);
-  account.outgoing = pick(pending.filter((row) => row.a === user.id), (row) => row.b);
+  account.incoming = pick(
+    pending.filter((row) => row.b === user.id),
+    (row) => row.a,
+  );
+  account.outgoing = pick(
+    pending.filter((row) => row.a === user.id),
+    (row) => row.b,
+  );
   account.clans = clans.data
     .map(({ id, name, code, owner, clan_members: members }) => ({
       id,
@@ -246,11 +260,13 @@ export async function requestFriend(text) {
   return result;
 }
 
-const thenRefresh = (rpc, toArgs) => async (...args) => {
-  const result = await callRpc(rpc, toArgs(...args));
-  await refresh();
-  return result;
-};
+const thenRefresh =
+  (rpc, toArgs) =>
+  async (...args) => {
+    const result = await callRpc(rpc, toArgs(...args));
+    await refresh();
+    return result;
+  };
 
 export const acceptFriend = thenRefresh("friend_accept", (u) => ({ u }));
 export const removeFriend = thenRefresh("friend_remove", (u) => ({ u }));

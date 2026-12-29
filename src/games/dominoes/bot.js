@@ -10,7 +10,9 @@ function endsAfter([a, b], side, ends) {
 
 function scoreOf(tile, side, hand, ends) {
   const [left, right] = endsAfter(tile, side, ends);
-  const stillPlayable = hand.filter((own) => own !== tile && (own.includes(left) || own.includes(right))).length;
+  const stillPlayable = hand.filter(
+    (own) => own !== tile && (own.includes(left) || own.includes(right)),
+  ).length;
   return pips(tile) * 2 + (tile[0] === tile[1] ? 3 : 0) + stillPlayable * 2 + Math.random();
 }
 

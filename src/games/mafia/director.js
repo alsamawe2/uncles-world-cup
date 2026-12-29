@@ -126,7 +126,8 @@ export function createDirector(root, { match, lead, autoDawn, showRoles, onChang
   }
 
   /* صاحب الدور الميت يُنادى أيضًا، وبمدة مختلفة قليلًا كي لا يُعرف من طول الانتظار */
-  const stepSeconds = ({ actors }) => voiceSettings.wait * (lead !== "device" || actors.length ? 1 : 0.5 + Math.random() * 0.4);
+  const stepSeconds = ({ actors }) =>
+    voiceSettings.wait * (lead !== "device" || actors.length ? 1 : 0.5 + Math.random() * 0.4);
 
   function runNight() {
     startNight(match);
@@ -184,12 +185,16 @@ export function createDirector(root, { match, lead, autoDawn, showRoles, onChang
   }
 
   const withRole = (seat) =>
-    voiceSettings.reveal ? t("say.wasRole", { n: nameOf(seat), r: roleName(players[seat].role) }) : nameOf(seat);
+    voiceSettings.reveal
+      ? t("say.wasRole", { n: nameOf(seat), r: roleName(players[seat].role) })
+      : nameOf(seat);
 
   function announceVictims(victims) {
     const suspects = announcedSuspects(match, victims);
     victims.forEach((seat) => (players[seat].alive = false));
-    const lines = victims.length ? [t("say.died", { names: joinNames(victims.map(withRole)) })] : [t("say.nobody")];
+    const lines = victims.length
+      ? [t("say.died", { names: joinNames(victims.map(withRole)) })]
+      : [t("say.nobody")];
     if (suspects) lines.push(t("say.suspects", { a: nameOf(suspects[0]), b: nameOf(suspects[1]) }));
     announce([t(victims.length ? "say.news" : "say.goodMorning"), ...lines], winnerOf(match), startDay);
   }
@@ -211,10 +216,11 @@ export function createDirector(root, { match, lead, autoDawn, showRoles, onChang
     return perform(({ say }) => say(t("say.discuss")), startDay);
   }
 
-  const nightfall = () => perform(async ({ say }) => {
-    await say(t("say.dayEnd"));
-    runNight();
-  }, runNight);
+  const nightfall = () =>
+    perform(async ({ say }) => {
+      await say(t("say.dayEnd"));
+      runNight();
+    }, runNight);
 
   function confirmVote() {
     const { vote } = state;
@@ -239,17 +245,25 @@ export function createDirector(root, { match, lead, autoDawn, showRoles, onChang
     chime(winner === "city" ? "day" : "alert");
     keepAwake(false, "mafia");
     setPhase("end");
-    return perform(({ say }) => say(endingLine()), () => setPhase("end"));
+    return perform(
+      ({ say }) => say(endingLine()),
+      () => setPhase("end"),
+    );
   }
 
   /* ===== العرض ===== */
 
-  const rolesList = () => `<ol class="group">${players
-    .map(
-      ({ name, role, alive }) => `<li class="${cls("field", !alive && "is-out")}"><span dir="auto">${esc(name)}</span>
+  const rolesList = () =>
+    `<ol class="group">${players
+      .map(
+        ({
+          name,
+          role,
+          alive,
+        }) => `<li class="${cls("field", !alive && "is-out")}"><span dir="auto">${esc(name)}</span>
         <b class="role" data-team="${roleById(role).team}">${icon(roleIcon(role))}${esc(roleName(role))}</b></li>`,
-    )
-    .join("")}</ol>`;
+      )
+      .join("")}</ol>`;
 
   const score = () => {
     const mafia = livingMafia(match);
@@ -293,7 +307,10 @@ export function createDirector(root, { match, lead, autoDawn, showRoles, onChang
       return pick === undefined ? t("picks.wait") : pick.length ? namesOf(pick) : t("act.skipped");
     };
     return `<div class="panel"><h3>${esc(t("picks.h"))}</h3><div class="group">${step.actors
-      .map((actor) => `<div class="field"><span dir="auto">${esc(nameOf(actor))}</span><b>${esc(pickText(actor))}</b></div>`)
+      .map(
+        (actor) =>
+          `<div class="field"><span dir="auto">${esc(nameOf(actor))}</span><b>${esc(pickText(actor))}</b></div>`,
+      )
       .join("")}</div></div>`;
   }
 
@@ -315,16 +332,21 @@ export function createDirector(root, { match, lead, autoDawn, showRoles, onChang
       <header class="panel__head"><h2>${esc(t("n.morning"))}</h2></header>${score()}
       <p class="panel__text">${esc(t("n.pickDead"))}</p>
       ${hasPicks(match) ? note(t(isMafiaTied(match) ? "picks.tie" : "picks.fill")) : ""}
-      <div class="chips">${livingSeats(match).map((seat) => seatChip("dead", seat, state.dead.has(seat))).join("")}</div>
+      <div class="chips">${livingSeats(match)
+        .map((seat) => seatChip("dead", seat, state.dead.has(seat)))
+        .join("")}</div>
       <button class="btn btn--primary btn--block btn--lg" data-do="announce">${esc(t("n.announce"))}</button></section>`;
 
   function dayMarkup() {
     const { vote } = state;
     const hasMayor = livingSeats(match).some((seat) => players[seat].role === "mayor");
-    const confirm = vote === NOBODY ? t("n.confirmTie") : vote === null ? "" : t("n.confirmOut", { n: nameOf(vote) });
+    const confirm =
+      vote === NOBODY ? t("n.confirmTie") : vote === null ? "" : t("n.confirmOut", { n: nameOf(vote) });
     return `<section class="panel"><header class="panel__head"><h2>${esc(t("n.discuss"))}</h2></header>${score()}
       <p class="panel__text">${esc(t("n.pickOut"))}</p>${hasMayor ? note(t("n.mayorNote")) : ""}
-      <div class="chips">${livingSeats(match).map((seat) => seatChip("vote", seat, vote === seat)).join("")}
+      <div class="chips">${livingSeats(match)
+        .map((seat) => seatChip("vote", seat, vote === seat))
+        .join("")}
         <button class="chip" data-do="vote:${NOBODY}" aria-pressed="${vote === NOBODY}">${esc(t("n.tie"))}</button></div>
       ${confirm ? `<button class="btn btn--primary btn--block btn--lg" data-do="confirm-vote">${esc(confirm)}</button>` : ""}</section>`;
   }
@@ -333,7 +355,8 @@ export function createDirector(root, { match, lead, autoDawn, showRoles, onChang
       <section class="panel">${rolesList()}
       <button class="btn btn--primary btn--block" data-do="exit">${esc(t("n.newGame"))}</button></section>`;
 
-  const failedMarkup = () => `<section class="panel panel--center">${icon("mic", "i--xl")}<h2>${esc(t("n.err"))}</h2>
+  const failedMarkup =
+    () => `<section class="panel panel--center">${icon("mic", "i--xl")}<h2>${esc(t("n.err"))}</h2>
       <p class="panel__text">${esc(t("n.errSub"))}</p>
       <div class="btn-row"><button class="btn btn--quiet" data-do="stop">${esc(t("n.stop"))}</button>
       <button class="btn btn--primary" data-do="resume">${esc(t("n.resumeGame"))}</button></div></section>`;
@@ -435,14 +458,19 @@ export function createDirector(root, { match, lead, autoDawn, showRoles, onChang
       const kind = roleById(role).acts;
       const pick = kind && state.phase === "night" ? pickOf(match, kind, seat) : undefined;
       const isAwake = lead === "phones" && alive && Boolean(step?.actors.includes(seat));
-      const mates = players.filter((player, other) => player.team === "m" && other !== seat).map(({ name }) => name);
+      const mates = players
+        .filter((player, other) => player.team === "m" && other !== seat)
+        .map(({ name }) => name);
       return {
         phase: state.phase === "dawn" ? "morning" : state.phase,
         role,
         alive,
         mates: team === "m" ? mates : [],
         winner: state.winner,
-        ending: state.phase === "end" && state.winner === "jester" ? players.find((p) => p.role === "jester")?.name : "",
+        ending:
+          state.phase === "end" && state.winner === "jester"
+            ? players.find((p) => p.role === "jester")?.name
+            : "",
         act: isAwake
           ? {
               kind,
@@ -453,7 +481,9 @@ export function createDirector(root, { match, lead, autoDawn, showRoles, onChang
                 name: nameOf(other),
                 votes:
                   kind === "kill"
-                    ? step.actors.filter((actor) => actor !== seat && pickOf(match, kind, actor)?.includes(other)).length
+                    ? step.actors.filter(
+                        (actor) => actor !== seat && pickOf(match, kind, actor)?.includes(other),
+                      ).length
                     : 0,
               })),
             }

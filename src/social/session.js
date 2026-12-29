@@ -36,7 +36,8 @@ export async function finishAppSignIn(url) {
     .catch(() => {}); // أُغلق من قبل
   const params = new URL(url.replace(APP_CALLBACK, "https://app/auth")).searchParams;
   const code = params.get("code");
-  if (!code) throw new AccountError(signInProblem(params.get("error_description") ?? params.get("error") ?? ""));
+  if (!code)
+    throw new AccountError(signInProblem(params.get("error_description") ?? params.get("error") ?? ""));
   const { error } = await (await getClient()).auth.exchangeCodeForSession(code);
   if (error) throw new AccountError("acc.errLogin");
 }

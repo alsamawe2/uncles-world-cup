@@ -73,7 +73,9 @@ export function createControls(canvas) {
       if (stick) {
         const [dx, dy] = [stick.to.x - stick.from.x, stick.to.y - stick.from.y];
         const pull = Math.hypot(dx, dy);
-        return pull > DEAD_ZONE ? { x: dx / Math.max(pull, FULL_PULL), y: dy / Math.max(pull, FULL_PULL) } : { x: 0, y: 0 };
+        return pull > DEAD_ZONE
+          ? { x: dx / Math.max(pull, FULL_PULL), y: dy / Math.max(pull, FULL_PULL) }
+          : { x: 0, y: 0 };
       }
       let [x, y] = [0, 0];
       for (const code of pressed) {

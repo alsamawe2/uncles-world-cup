@@ -93,6 +93,10 @@ function chooseCard(state, seat) {
 
 export function botMove(state, seat, careless) {
   if (state.phase === "bid") return act(state, seat, { k: "bid", bid: chooseBid(state, seat) });
-  if (state.phase === "trump") return act(state, seat, { k: "trump", suit: bestTrump(state.hands[seat]).suit });
-  return act(state, seat, { k: "play", card: careless ? pick(legalCards(state, seat)) : chooseCard(state, seat) });
+  if (state.phase === "trump")
+    return act(state, seat, { k: "trump", suit: bestTrump(state.hands[seat]).suit });
+  return act(state, seat, {
+    k: "play",
+    card: careless ? pick(legalCards(state, seat)) : chooseCard(state, seat),
+  });
 }

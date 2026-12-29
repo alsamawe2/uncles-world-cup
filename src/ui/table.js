@@ -13,8 +13,7 @@ export const REACTIONS = EMOJI.length + PHRASES;
 const BUBBLE_MS = 2600;
 const CONFETTI = ["#c2322f", "#fbfcfa", "#8fd6b4", "#5aa9c9", "#e58a7b"];
 
-const reactionText = (index) =>
-  index < EMOJI.length ? EMOJI[index] : t(`tb.r${index - EMOJI.length}`);
+const reactionText = (index) => (index < EMOJI.length ? EMOJI[index] : t(`tb.r${index - EMOJI.length}`));
 
 /* الدور يمشي إلى يمين اللاعب كما في لعب الورق عندنا */
 const PLACES = { 2: ["me", "top"], 3: ["me", "right", "left"], 4: ["me", "right", "top", "left"] };
@@ -68,7 +67,9 @@ export function createTable(root, { layout, playerOf, react }) {
     const mark = badge?.(seat) ?? "";
     return `<div class="${cls("seat", isTurn && "is-turn", view.away.includes(seat) && "is-away")}" data-seat="${seat}" data-place="${placeOf(seat)}"${team ? ` data-team="${team(seat)}"` : ""}>
         <span class="seat__photo">${avatar({ ...player, name })}${isTurn ? turnRing(view.clock) : ""}${
-          mine || !view.counts ? "" : `<em class="seat__count" title="${esc(t("tb.cards", { n: view.counts[seat] }))}">${view.counts[seat]}</em>`
+          mine || !view.counts
+            ? ""
+            : `<em class="seat__count" title="${esc(t("tb.cards", { n: view.counts[seat] }))}">${view.counts[seat]}</em>`
         }</span>
         <span class="seat__text"><b class="seat__name" dir="auto">${esc(name)}</b>${score ? `<small>${signed(score(seat))}</small>` : ""}</span>
         ${mark === "" ? "" : `<span class="seat__badge">${mark}</span>`}
@@ -103,7 +104,10 @@ export function createTable(root, { layout, playerOf, react }) {
     ghost.style.top = `${start.y - board.top}px`;
     el.append(ghost);
     ghost.animate(
-      [{ translate: "0 0" }, { translate: `${end.x - start.x}px ${end.y - start.y}px`, scale: 0.6, opacity: 0.3 }],
+      [
+        { translate: "0 0" },
+        { translate: `${end.x - start.x}px ${end.y - start.y}px`, scale: 0.6, opacity: 0.3 },
+      ],
       { duration: 380, easing: "ease-in-out" },
     ).onfinish = () => ghost.remove();
   }
@@ -206,7 +210,12 @@ export function createTable(root, { layout, playerOf, react }) {
               opacity: 0.7,
             },
           ],
-          { duration: 1500 + Math.random() * 1300, delay: Math.random() * 300, easing: "ease-in", fill: "backwards" },
+          {
+            duration: 1500 + Math.random() * 1300,
+            delay: Math.random() * 300,
+            easing: "ease-in",
+            fill: "backwards",
+          },
         ).onfinish = () => piece.remove();
       }
     },

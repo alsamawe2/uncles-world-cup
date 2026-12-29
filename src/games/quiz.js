@@ -122,7 +122,9 @@ function answerLine(question) {
   if (state.mode === "host") return esc(question.answer);
   const verdict = state.late ? "quiz.time" : state.choice === question.answer ? "quiz.right" : "quiz.wrong";
   return esc(
-    state.choice === question.answer ? t(verdict) : `${t(verdict)}. ${t("quiz.ansIs", { a: question.answer })}`,
+    state.choice === question.answer
+      ? t(verdict)
+      : `${t(verdict)}. ${t("quiz.ansIs", { a: question.answer })}`,
   );
 }
 
@@ -159,7 +161,8 @@ function draw() {
       ${waiting && state.mode === "host" ? `<button class="btn btn--quiet" data-do="reveal">${esc(t("quiz.reveal"))}</button>` : ""}
       <button class="btn btn--primary" data-do="next">${esc(t(state.current === null ? "quiz.new" : "quiz.next"))}</button>
     </div>`;
-  root.querySelector("[data-meta]").innerHTML = `<span>${esc(t("quiz.left", { n: remaining(state.category).length }))}</span>
+  root.querySelector("[data-meta]").innerHTML =
+    `<span>${esc(t("quiz.left", { n: remaining(state.category).length }))}</span>
     <button class="link-btn" data-do="reset">${esc(t("quiz.reset"))}</button>`;
 }
 

@@ -1,6 +1,6 @@
 /* شاشة الألعاب الأونلاين: ضد الروبوت، أو إنشاء غرفة، أو الانضمام برمز، ثم قائمة اللاعبين، ثم اللعب.
    كل لعبة تمرّر تعريفها إلى onlineScreen وتعيد شاشة بالواجهة المعتادة {render, enter, leave, back}. */
-import { emit } from "../core/bus.js";
+import { emit, on } from "../core/bus.js";
 import { $, art, delegate, esc, icon, onAction, rerender } from "../core/dom.js";
 import { isSignedIn, playerAvatar, playerName, rememberName } from "../core/identity.js";
 import { randomHex } from "../core/random.js";
@@ -62,7 +62,8 @@ export function onlineScreen(game) {
 
   /* ===== الرسم ===== */
 
-  const nameField = () => `<label class="field field--name">${avatar({ name: playerName(), url: playerAvatar() })}
+  const nameField =
+    () => `<label class="field field--name">${avatar({ name: playerName(), url: playerAvatar() })}
       <input class="input" name="player" maxlength="${NAME_LENGTH}" autocomplete="nickname" placeholder="${esc(t("net.name"))}" aria-label="${esc(t("net.name"))}" value="${esc(playerName().slice(0, NAME_LENGTH))}"></label>`;
 
   const savedValue = ({ key, fallback }) => store.get(key, fallback);
@@ -144,10 +145,10 @@ export function onlineScreen(game) {
 
   function draw() {
     if (!root || play) return;
-    const typed = $("[name=player]", root)?.value;
+    const before = $("[name=player]", root);
     rerender(root, { idle: idleMarkup, opening: openingMarkup, open: openMarkup }[phase]());
     const field = $("[name=player]", root);
-    if (typed && field) field.value = typed; // اسم كُتب ولم يُحفظ بعد
+    if (field && before && before.value !== before.defaultValue) field.value = before.value; // اسم كُتب ولم يُحفظ بعد
   }
 
   /* ===== الانتقالات ===== */
@@ -372,7 +373,10 @@ export function onlineScreen(game) {
     },
     kick: (id) => room.kick(Number(id)),
     "add-bot"() {
-      const [name] = botNames(1, room.players.map((player) => player.name));
+      const [name] = botNames(
+        1,
+        room.players.map((player) => player.name),
+      );
       if (name && !isFull()) room.addBot(name);
     },
     start() {
@@ -390,12 +394,14 @@ export function onlineScreen(game) {
       event.preventDefault();
       join(form.elements.code.value);
     });
+    delegate(root, "input", "[name=code]", (input) => (code = input.value));
     delegate(root, "change", "select, input", (input) => {
       if (play) return;
       const setting = game.settings?.().find(({ key }) => key === input.name);
       if (setting) store.set(setting.key, Number(input.value));
       else if (game.setup?.change(input)) draw();
     });
+    on("account", draw); // الحساب يصل بعد فتح الشاشة: اسمه وصورته وزر دعوة الأصدقاء
   }
 
   return {
@@ -416,7 +422,7 @@ export function onlineScreen(game) {
         if (phase === "open" && room) return emit("room:open", { game: game.id, code });
         if (phase !== "idle") reset();
         host();
-      }
+      } else if (phase === "idle") draw(); // الاسم قد يكون تغيّر في لعبة أخرى أو في الحساب
     },
     /** زر الرجوع: يؤكد قبل مغادرة لعبة جارية أو إغلاق غرفة، ثم يعود لبداية الشاشة. */
     back() {

@@ -14,7 +14,9 @@ const SETTINGS = {
 };
 
 const chosenOptions = () =>
-  Object.fromEntries(Object.entries(SETTINGS).map(([name, { key, fallback }]) => [name, store.get(key, fallback)]));
+  Object.fromEntries(
+    Object.entries(SETTINGS).map(([name, { key, fallback }]) => [name, store.get(key, fallback)]),
+  );
 
 function play({ root, room, act, isSolo }) {
   const host = room && hostFeast(room, chosenOptions);

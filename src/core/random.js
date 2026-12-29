@@ -23,5 +23,7 @@ export const pick = (list) => list[randomInt(list.length)];
 export const range = (n) => [...Array(n).keys()];
 
 export function randomHex(bytes) {
-  return [...crypto.getRandomValues(new Uint8Array(bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return [...crypto.getRandomValues(new Uint8Array(bytes))]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
 }

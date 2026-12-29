@@ -9,7 +9,10 @@ const names = (count) => ["a", "b", "c", "d"].slice(0, count);
 const JOKER = 104;
 const ace = (suit) => suit * 13;
 const total = (state) =>
-  state.hands.flat().length + state.deck.length + state.pile.length + state.melds.flatMap((m) => m.cards).length;
+  state.hands.flat().length +
+  state.deck.length +
+  state.pile.length +
+  state.melds.flatMap((m) => m.cards).length;
 
 test("التحقق من المجموعات", () => {
   const sevens = [cardOf(SPADES, 7), cardOf(HEARTS, 7), cardOf(CLUBS, 7)];
@@ -21,7 +24,11 @@ test("التحقق من المجموعات", () => {
   const run = [3, 4, 5].map((power) => cardOf(DIAMONDS, power));
   assert.deepEqual([toMeld(run).kind, toMeld(run).value], ["run", 12]);
   assert.equal(toMeld([ace(SPADES), cardOf(SPADES, 2), cardOf(SPADES, 3)]).value, 6, "الآص قبل 2 = 1");
-  assert.equal(toMeld([cardOf(SPADES, 12), cardOf(SPADES, 13), ace(SPADES)]).value, 31, "الآص بعد الشايب = 11");
+  assert.equal(
+    toMeld([cardOf(SPADES, 12), cardOf(SPADES, 13), ace(SPADES)]).value,
+    31,
+    "الآص بعد الشايب = 11",
+  );
   assert.equal(toMeld([cardOf(SPADES, 13), ace(SPADES), cardOf(SPADES, 2)]), null, "لا دوران حول الآص");
   assert.equal(toMeld([cardOf(SPADES, 5), JOKER, cardOf(SPADES, 7)]).cards[1], JOKER, "الجوكر يسد الفراغ");
   assert.equal(toMeld([cardOf(SPADES, 5), cardOf(SPADES, 8), JOKER]), null);

@@ -44,7 +44,9 @@ export const isWalkable = (x, y) =>
   y >= BODY &&
   x <= WIDTH - BODY &&
   y <= HEIGHT - BODY &&
-  !SOLID.some(([left, top, w, h]) => x > left - BODY && x < left + w + BODY && y > top - BODY && y < top + h + BODY);
+  !SOLID.some(
+    ([left, top, w, h]) => x > left - BODY && x < left + w + BODY && y > top - BODY && y < top + h + BODY,
+  );
 
 /** أماكن البداية: دائرة حول القدر. */
 export function spawnPoint(index, count) {
@@ -88,7 +90,8 @@ function cellAt(point) {
 function isClear(from, to) {
   const steps = Math.ceil(distance(from, to) / 8);
   for (let i = 1; i < steps; i++) {
-    if (!isWalkable(from.x + ((to.x - from.x) * i) / steps, from.y + ((to.y - from.y) * i) / steps)) return false;
+    if (!isWalkable(from.x + ((to.x - from.x) * i) / steps, from.y + ((to.y - from.y) * i) / steps))
+      return false;
   }
   return true;
 }
@@ -122,7 +125,7 @@ export function findPath(from, to) {
 
   const path = [];
   let current = from;
-  for (let i = 0; i < points.length; ) {
+  for (let i = 0; i < points.length;) {
     let last = i;
     while (last + 1 < points.length && isClear(current, points[last + 1])) last++;
     current = points[last];

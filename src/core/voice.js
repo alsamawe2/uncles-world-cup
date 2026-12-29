@@ -14,7 +14,15 @@ const LOCALES = { ar: "ar-SA", en: "en-US", es: "es-ES" };
 const speech = window.speechSynthesis;
 const nativeSpeech = plugin("TextToSpeech");
 
-const defaults = { v: SETTINGS_VERSION, on: true, voices: {}, rate: 0.95, pitch: 0.8, wait: 10, reveal: true };
+const defaults = {
+  v: SETTINGS_VERSION,
+  on: true,
+  voices: {},
+  rate: 0.95,
+  pitch: 0.8,
+  wait: 10,
+  reveal: true,
+};
 const saved = store.get(STORAGE_KEY, {});
 export const voiceSettings = {
   ...defaults,
@@ -155,10 +163,23 @@ export function pauseSpeaking(paused) {
 
 /* ===== الأجراس ===== [التردد، البداية، المدة] */
 const CHIMES = {
-  night: [[392, 0, 0.35], [330, 0.3, 0.35], [262, 0.6, 0.6]],
-  day: [[262, 0, 0.3], [330, 0.25, 0.3], [392, 0.5, 0.3], [523, 0.75, 0.6]],
+  night: [
+    [392, 0, 0.35],
+    [330, 0.3, 0.35],
+    [262, 0.6, 0.6],
+  ],
+  day: [
+    [262, 0, 0.3],
+    [330, 0.25, 0.3],
+    [392, 0.5, 0.3],
+    [523, 0.75, 0.6],
+  ],
   tick: [[880, 0, 0.08]],
-  alert: [[220, 0, 0.25], [220, 0.3, 0.25], [165, 0.6, 0.5]],
+  alert: [
+    [220, 0, 0.25],
+    [220, 0.3, 0.25],
+    [165, 0.6, 0.5],
+  ],
 };
 
 export function chime(kind) {

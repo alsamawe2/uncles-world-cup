@@ -16,8 +16,7 @@ let ducked = false;
 let fadeTimer = 0;
 let gapTimer = 0;
 
-const targetVolume = () =>
-  soundSettings.music ? (0.06 + 0.5 * soundSettings.vol) * (ducked ? 0.25 : 1) : 0;
+const targetVolume = () => (soundSettings.music ? (0.06 + 0.5 * soundSettings.vol) * (ducked ? 0.25 : 1) : 0);
 
 function fadeTo(volume, ms, done) {
   clearInterval(fadeTimer);

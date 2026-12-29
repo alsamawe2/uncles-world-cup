@@ -44,7 +44,10 @@ export class Realtime {
         topics.delete(topic);
         reply();
       } else if (event === "phx_join") {
-        const changes = (payload.config.postgres_changes ?? []).map((change, id) => ({ ...change, id: id + 1 }));
+        const changes = (payload.config.postgres_changes ?? []).map((change, id) => ({
+          ...change,
+          id: id + 1,
+        }));
         topics.set(topic, { joinRef, changes, user: userOf(payload.access_token ?? "") });
         reply({ postgres_changes: changes });
       } else if (event === "broadcast" && topics.has(topic)) {
@@ -65,7 +68,15 @@ export class Realtime {
   /** تغيّر صف بجدول: يصل لمن يحق له رؤيته ويستمع له. */
   change(table, type, record, isVisibleTo) {
     const columns = Object.keys(record).map((name) => ({ name, type: "text" }));
-    const data = { schema: "public", table, type, record, columns, commit_timestamp: new Date().toISOString(), errors: null };
+    const data = {
+      schema: "public",
+      table,
+      type,
+      record,
+      columns,
+      commit_timestamp: new Date().toISOString(),
+      errors: null,
+    };
     for (const [socket, topics] of this.#sockets) {
       for (const [topic, { user, changes }] of topics) {
         const ids = changes

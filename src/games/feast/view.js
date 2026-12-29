@@ -67,7 +67,8 @@ export function createFeastView(root, { act, isHost, onEnd }) {
 
   const isIn = () => view.me >= 0 && view.present[view.me];
   const filled = () =>
-    ITEMS.reduce((sum, item) => sum + view.got[item], 0) / ITEMS.reduce((sum, item) => sum + view.need[item], 0);
+    ITEMS.reduce((sum, item) => sum + view.got[item], 0) /
+    ITEMS.reduce((sum, item) => sum + view.need[item], 0);
 
   /* ===== الحركة ===== */
 
@@ -103,7 +104,8 @@ export function createFeastView(root, { act, isHost, onEnd }) {
     if (!x && !y) return;
     const next = { x: own.x + x * WALK_SPEED * seconds, y: own.y + y * WALK_SPEED * seconds };
     if (isWalkable(next.x, next.y)) Object.assign(own, next);
-    else if (isWalkable(next.x, own.y)) own.x = next.x; // ينزلق بمحاذاة الجدار
+    else if (isWalkable(next.x, own.y))
+      own.x = next.x; // ينزلق بمحاذاة الجدار
     else if (isWalkable(own.x, next.y)) own.y = next.y;
   }
 
@@ -177,7 +179,11 @@ export function createFeastView(root, { act, isHost, onEnd }) {
     main.classList.toggle("hide", !active);
     main.disabled = !action;
     const kind = action?.kind ?? (view.hands[view.me] ? "drop" : "take");
-    const picture = action?.item ? art(action.item) : kind === "drop" && view.hands[view.me] ? art(view.hands[view.me]) : "";
+    const picture = action?.item
+      ? art(action.item)
+      : kind === "drop" && view.hands[view.me]
+        ? art(view.hands[view.me])
+        : "";
     const label = t(`azm.${kind}`);
     write(main, `${picture}${esc(label)}`);
     button("bell").classList.toggle("hide", !(active && atPot && view.bells > 0));
@@ -210,7 +216,9 @@ export function createFeastView(root, { act, isHost, onEnd }) {
     write(
       part("needs"),
       `<ul>${ITEMS.map(
-        (item) => `<li class="${cls(view.got[item] >= view.need[item] && "is-done")}" aria-label="${esc(t(`azm.i.${item}`))}">
+        (
+          item,
+        ) => `<li class="${cls(view.got[item] >= view.need[item] && "is-done")}" aria-label="${esc(t(`azm.i.${item}`))}">
             ${art(item)}<b dir="ltr">${view.got[item]}/${view.need[item]}</b></li>`,
       ).join("")}</ul>${view.crasher && isIn() ? `<small>${esc(t("azm.badTip"))}</small>` : ""}`,
     );
@@ -250,11 +258,12 @@ export function createFeastView(root, { act, isHost, onEnd }) {
 
   const person = (seat) => `<b class="person" style="--tone:${seatColor(seat)}">${esc(view.names[seat])}</b>`;
 
-  const trailList = () => `<h3>${esc(t("azm.trail"))}</h3>${
-    view.trails.length
-      ? `<ol class="trails">${view.trails.map((trail) => `<li>${trail.map(person).join("")}</li>`).join("")}</ol>`
-      : `<p class="note">${esc(t("azm.noTrail"))}</p>`
-  }`;
+  const trailList = () =>
+    `<h3>${esc(t("azm.trail"))}</h3>${
+      view.trails.length
+        ? `<ol class="trails">${view.trails.map((trail) => `<li>${trail.map(person).join("")}</li>`).join("")}</ol>`
+        : `<p class="note">${esc(t("azm.noTrail"))}</p>`
+    }`;
 
   function openMeeting() {
     choice = null;

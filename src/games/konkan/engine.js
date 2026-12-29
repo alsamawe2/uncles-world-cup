@@ -52,7 +52,9 @@ export const nextRound = deal;
 function finish(state, winner) {
   state.hands.forEach((hand, seat) => {
     if (seat === winner) return;
-    state.scores[seat] += state.opened[seat] ? hand.reduce((sum, card) => sum + cardPoints(card), 0) : NEVER_OPENED;
+    state.scores[seat] += state.opened[seat]
+      ? hand.reduce((sum, card) => sum + cardPoints(card), 0)
+      : NEVER_OPENED;
   });
   state.over = { winner };
 }
@@ -126,7 +128,8 @@ const actions = {
     const total = melds.reduce((sum, meld) => sum + meld.value, 0);
     if (!state.opened[seat] && total < OPENING_POINTS) return false;
     groups.flat().forEach((card) => removeCard(hand, card));
-    for (const { kind, cards } of melds) state.melds.push({ id: state.nextMeldId++, owner: seat, kind, cards });
+    for (const { kind, cards } of melds)
+      state.melds.push({ id: state.nextMeldId++, owner: seat, kind, cards });
     state.opened[seat] = true;
     state.laid += melds.length;
     return afterLaying(state, seat, "down");

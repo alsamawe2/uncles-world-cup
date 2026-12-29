@@ -30,7 +30,9 @@ const body = () => `
   <div class="group">
     <label class="field"><span>${esc(t("set.lang"))}</span>
       <select class="select" data-setting="lang">${Object.entries(LANGUAGES)
-        .map(([id, { name }]) => `<option value="${id}"${id === language() ? " selected" : ""}>${name}</option>`)
+        .map(
+          ([id, { name }]) => `<option value="${id}"${id === language() ? " selected" : ""}>${name}</option>`,
+        )
         .join("")}</select></label>
     <div class="field field--stack"><span>${esc(t("set.theme"))}</span>
       ${segmented(
