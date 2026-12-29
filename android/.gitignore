@@ -1,0 +1,15 @@
+# نواتج البناء
+.gradle/
+build/
+*.apk
+*.aab
+
+# إعدادات محلية
+.idea/
+*.iml
+local.properties
+
+# يولّدها npx cap sync android
+app/src/main/assets/
+capacitor-cordova-android-plugins/
+app/src/main/res/xml/config.xml

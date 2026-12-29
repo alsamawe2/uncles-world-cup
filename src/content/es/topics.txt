@@ -1,0 +1,12 @@
+Lugares|farmacia|hotel|gasolinera|biblioteca|barbería|panadería|juzgado|museo|cárcel|baños públicos|centro comercial|gimnasio|cementerio|circo|cueva|barco
+Comida y dulces|estofado|cordero asado|falafel|encurtidos|croquetas de carne|sopa de lentejas|okra|maqluba|kunafa|rosquillas|helado|hamburguesa|fideos|huevos fritos|ensalada|palomitas
+Frutas y verduras|sandía|granada|dátiles|naranja|plátano|higo|uvas|albaricoque|pepino|tomate|berenjena|cebolla|patata|ajo|zanahoria|limón
+Animales|búfalo|gallo|loro|mono|lobo|conejo|tortuga|serpiente|oso|tigre|murciélago|escorpión|abeja|pulpo|pavo real|búho
+Oficios|panadero|fontanero|electricista|pescador|enfermero|juez|periodista|sastre|cartero|guardia|presentador|payaso|astronauta|carnicero|traductor|dentista
+Juegos y deportes|backgammon|mheibes|golf|esquí|kárate|ciclismo|gimnasia|bolos|tira y afloja|escondite|piedra papel o tijera|halterofilia|buceo|remo|lotería|tenis de mesa
+En casa|nevera|lavadora|aire acondicionado|climatizador|alfombra|espejo|almohada|escoba|tetera|sartén|mando a distancia|cargador|cortina|vela|escalera|puerta
+Transporte|minibús|motocarro|tren|avión|barco|motocicleta|autobús|ambulancia|camión|helicóptero|lancha|carro de caballos|metro|taxi|cohete|globo
+Ocasiones|boda|Eid|cumpleaños|graduación|compromiso|Ramadán|Día de la Madre|Año Nuevo|examen final|primer día de clase|viaje familiar|final del Mundial|entrevista de trabajo|mudanza|nacimiento de un bebé|cena con invitados
+Ciudades y países|Solimania|Samarra|Nasiriya|Beirut|Amán|La Meca|Doha|Teherán|Nueva York|Roma|Moscú|Madrid|India|Marruecos|Brasil|Australia
+Tecnología e internet|wifi|WhatsApp|YouTube|contraseña|selfi|inteligencia artificial|portátil|auriculares|PlayStation|cámara de seguridad|reloj inteligente|mapas|directo|impresora|batería|emoji
+Naturaleza y tiempo|lluvia|tormenta de arena|arcoíris|volcán|terremoto|nieve|cascada|desierto|palmera|nube|relámpago|mar|isla|eclipse solar|bosque|niebla

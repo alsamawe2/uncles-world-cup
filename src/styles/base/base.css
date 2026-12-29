@@ -1,0 +1,212 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--felt);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--view);
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  color: var(--text);
+  font: 400 15px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+
+/* نقشة النجمة الثمانية على اللباد */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.05;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.4'%3E%3Cpath d='M36 8l8.2 8.2h11.6v11.6L64 36l-8.2 8.2v11.6H44.2L36 64l-8.2-8.2H16.2V44.2L8 36l8.2-8.2V16.2h11.6zM36 0v8M36 64v8M0 36h8M64 36h8M16.2 16.2L0 0M55.8 16.2L72 0M16.2 55.8L0 72M55.8 55.8L72 72M36 22l14 14-14 14-14-14z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* الرئيسية مرسومة مسبقًا بالعربية: تُخفى إن كان المطلوب لغة أو شاشة أخرى، وتظهر وحدها إن تعطّل التحميل */
+.is-loading body {
+  visibility: hidden;
+  animation: appear 0s 6s forwards;
+}
+@keyframes appear {
+  to {
+    visibility: visible;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+h2,
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+b,
+strong {
+  font-weight: 600;
+}
+small {
+  font-size: 0.8rem;
+}
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+button,
+input,
+select,
+textarea {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+button:disabled {
+  cursor: default;
+}
+a {
+  color: inherit;
+}
+summary {
+  cursor: pointer;
+}
+[dir="ltr"] {
+  unicode-bidi: isolate;
+}
+/* اسم بلغة غير لغة الواجهة: يُقرأ باتجاهه ويبقى بمحاذاة بقية السطور */
+[dir="auto"] {
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+#sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.i {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.i--xl {
+  width: 56px;
+  height: 56px;
+  stroke-width: 1.5;
+}
+.art {
+  flex: none;
+  width: 1.7em;
+  height: 1.7em;
+}
+.art--xl {
+  width: 84px;
+  height: 84px;
+}
+/* الرسمات بحبر داكن، فتحتها بطاقة فاتحة أينما كان الورق غامقًا */
+[data-theme="dark"] :is(.panel, .stage, .room-bar, .game-picker, .secret__card--face) .art {
+  border-radius: 24%;
+  background: #f1f4f1;
+}
+[data-theme="dark"] :is(.panel, .stage, .secret__card--face) .art--xl {
+  padding: 9px;
+}
+[data-theme="dark"] :is(.room-bar, .game-picker) .art {
+  padding: 4px;
+}
+
+.hide,
+[hidden] {
+  display: none !important;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.spinner {
+  display: inline-block;
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+  border: 2.5px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* مكان الصورة حتى تكتمل */
+.skeleton {
+  background: var(--paper-2);
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+  .skeleton {
+    animation: none;
+  }
+}

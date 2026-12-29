@@ -1,111 +1,129 @@
-name: Build Android (APK + AAB)
+# اسم هذا الملف ثابت: رقم النسخة (versionCode) هو رقم تشغيله، ولو تغيّر الاسم رجع الرقم إلى 1 ورفض أندرويد التحديث
+name: Android
 
 on:
   push:
-    branches: ["main"]
-    paths-ignore: ["**.md", "CREDITS.md"]
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "supabase/**", "tests/**"]
+  pull_request:
+    paths: ["android/**", "capacitor.config.json", "package*.json", ".github/workflows/android.yml"]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: android
+  group: android-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.check.outputs.version }}
     steps:
       - uses: actions/checkout@v7
-
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
 
-      - name: Install dependencies
-        run: npm ci --no-audit --no-fund
-
-      - name: Prepare web assets
-        run: npm test && npm run www
-
-      - name: Add Android platform
-        run: npx cap add android
-
-      - name: Generate icons
-        run: npx @capacitor/assets generate --android --assetPath assets
-
-      - name: Sync and harden manifest
+      - name: Compare the Gradle wrapper with the official one
+        working-directory: android/gradle/wrapper
         run: |
-          npx cap sync android
-          M=android/app/src/main/AndroidManifest.xml
-          sed -i 's/android:allowBackup="true"/android:allowBackup="false"/' "$M"
-          grep -q usesCleartextTraffic "$M" || sed -i 's/<application/<application android:usesCleartextTraffic="false"/' "$M"
-          # رجوع تسجيل الدخول بحساب Google من المتصفح إلى التطبيق: com.unclesworldcup.app://auth
-          grep -q 'android:scheme="com.unclesworldcup.app"' "$M" || sed -i '0,/<\/activity>/s##    <intent-filter>\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="com.unclesworldcup.app" android:host="auth" />\n            </intent-filter>\n        </activity>#' "$M"
-          grep -q android.permission.VIBRATE "$M" || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' "$M"
-          cat "$M"
-          B=android/app/build.gradle
-          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" "$B"
-          sed -i "s/versionName \"[^\"]*\"/versionName \"1.4.${{ github.run_number }}\"/" "$B"
+          version=$(sed -nE 's/^distributionUrl=.*gradle-([0-9.]+)-bin\.zip$/\1/p' gradle-wrapper.properties)
+          sum=$(curl -fsSL "https://services.gradle.org/distributions/gradle-$version-wrapper.jar.sha256")
+          echo "$sum  gradle-wrapper.jar" | sha256sum --check
 
-      - name: Build release APK
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npx cap sync android
+
+      # بأسرار التوقيع: المفتاح الدائم، فيتحدّث التطبيق فوق القديم، ومعه ملف AAB لمتجر Google Play.
+      # بدونها: مفتاح مؤقت لهذا البناء وحده، ويلزم حذف النسخة السابقة قبل التثبيت.
+      - name: Build and sign
         working-directory: android
-        run: ./gradlew --no-daemon assembleRelease
-
-      - name: Build release AAB (Google Play)
-        if: env.HAS_KEYSTORE == 'true'
-        working-directory: android
-        run: ./gradlew --no-daemon bundleRelease
-
-      # التوقيع بالمفتاح الدائم من أسرار المستودع، فيتحدّث التطبيق فوق القديم.
-      # بدون الأسرار: مفتاح مؤقت لهذا البناء فقط (يجب حذف النسخة السابقة قبل التثبيت).
-      - name: Sign
         env:
-          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
-          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEYSTORE: ${{ runner.temp }}/release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_BUILD_NUMBER: ${{ github.run_number }}
         run: |
-          mkdir out
-          KS="$RUNNER_TEMP/upload.jks"
-          if [ "$HAS_KEYSTORE" = "true" ]; then
-            echo "$KS_B64" | base64 -d > "$KS"
+          mkdir ../out
+          trap 'rm -f "$ANDROID_KEYSTORE"' EXIT
+          if [ -n "$KEYSTORE_B64" ]; then
+            base64 -d <<< "$KEYSTORE_B64" > "$ANDROID_KEYSTORE"
+            ./gradlew --no-daemon assembleRelease bundleRelease
+            cp app/build/outputs/bundle/release/app-release.aab ../out/uncles-world-cup.aab
           else
-            KS_PASS=$(openssl rand -hex 16); KS_ALIAS=temp; echo "::add-mask::$KS_PASS"
-            keytool -genkeypair -keystore "$KS" -storepass "$KS_PASS" -alias temp -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=temporary"
-            echo "::warning::No signing secrets: this APK uses a temporary key and cannot update an installed copy."
+            echo "::warning::No signing secrets: this APK has a temporary key and cannot update an installed copy."
+            ANDROID_KEYSTORE_PASSWORD=$(openssl rand -hex 16)
+            export ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD" ANDROID_KEY_ALIAS=temporary
+            keytool -genkeypair -keystore "$ANDROID_KEYSTORE" -storepass:env ANDROID_KEYSTORE_PASSWORD \
+              -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 -dname CN=temporary
+            ./gradlew --no-daemon assembleRelease
           fi
-          export KS_PASS KEY_PASS="${KEY_PASS:-$KS_PASS}"
-          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          "$BT/zipalign" -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/a.apk"
-          "$BT/apksigner" sign --ks "$KS" --ks-key-alias "$KS_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
-            --out out/uncles-world-cup.apk "$RUNNER_TEMP/a.apk"
-          "$BT/apksigner" verify --print-certs out/uncles-world-cup.apk
-          if [ "$HAS_KEYSTORE" = "true" ]; then
-            cp android/app/build/outputs/bundle/release/app-release.aab out/uncles-world-cup.aab
-            jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore "$KS" -storepass:env KS_PASS -keypass:env KEY_PASS \
-              out/uncles-world-cup.aab "$KS_ALIAS"
-          fi
-          rm -f "$KS" "$RUNNER_TEMP/a.apk"; ls -la out
+          cp app/build/outputs/apk/release/app-release.apk ../out/uncles-world-cup.apk
+
+      - name: Check the APK
+        id: check
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/zipalign" -c -P 16 4 out/uncles-world-cup.apk
+          "$tools/apksigner" verify --print-certs out/uncles-world-cup.apk
+          "$tools/aapt2" dump badging out/uncles-world-cup.apk > badging.txt
+          size=$(du -h out/uncles-world-cup.apk | cut -f1)
+          name=$(sed -nE "s/^package:.*versionCode='([^']*)' versionName='([^']*)'.*/\2 (\1)/p" badging.txt)
+          sdk=$(sed -nE "s/^(minSdkVersion|targetSdkVersion):'([^']*)'.*/\2/p" badging.txt | paste -sd- -)
+          permissions=$(sed -nE "s/^uses-permission: name='([^']*)'.*/\1/p" badging.txt | sed 's/.*\.//' | paste -sd' ' -)
+          echo "::notice title=Android $name::$size, SDK $sdk, permissions: $permissions"
+          echo "version=${name%% *}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v7
         with:
-          name: android-build
-          path: out/*
+          name: android
+          path: out
+          if-no-files-found: error
 
-      - name: Publish to the "android-latest" release
-        env:
-          GH_TOKEN: ${{ github.token }}
+  # ينشر من main وحده، وصلاحية الكتابة لهذه المهمة فقط
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: android-latest
+      TITLE: Android ${{ needs.build.outputs.version }} (${{ github.run_number }})
+      NOTES: |
+        `uncles-world-cup.apk` للتثبيت المباشر على هاتف أندرويد 8 أو أحدث.
+        ملف `uncles-world-cup.aab` لمتجر Google Play، ويظهر عند ضبط أسرار التوقيع فقط (docs/ANDROID.md).
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: android
+          path: out
+      # تبديل الملفات داخل الإصدار نفسه، فلا ينقطع رابط التحميل بين نسخة وأخرى
+      - name: Update the release
         run: |
-          gh release delete android-latest --yes --cleanup-tag || true
-          gh release create android-latest out/* --title "Android build ${{ github.run_number }}" \
-            --notes "APK for direct install. The Google Play AAB is attached only when the upload-key secrets are configured." --prerelease
+          if gh release view "$TAG" > /dev/null; then
+            gh release upload "$TAG" out/* --clobber
+            for asset in $(gh release view "$TAG" --json assets --jq '.assets[].name'); do
+              [ -e "out/$asset" ] || gh release delete-asset "$TAG" "$asset" --yes
+            done
+            gh api --silent -X PATCH "repos/$GH_REPO/git/refs/tags/$TAG" -f sha="$GITHUB_SHA" -F force=true
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+          else
+            gh release create "$TAG" out/* --target "$GITHUB_SHA" --title "$TITLE" --notes "$NOTES" --prerelease
+          fi

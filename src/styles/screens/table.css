@@ -1,0 +1,750 @@
+/* الطاولة المشتركة: معلومات، مقاعد، وسط، مقعدي، أزرار، ويدي. تملأ ارتفاع الشاشة بلا تمرير */
+body:has(.is-playing:not(.hide)) .app-foot {
+  display: none;
+}
+body:has(.is-playing:not(.hide)) .app-bar {
+  min-height: 52px;
+}
+/* الإشعارات فوق الطاولة، لا فوق ورق اللاعب */
+body:has(.is-playing:not(.hide)) .toast {
+  inset-block: calc(62px + env(safe-area-inset-top)) auto;
+}
+body:has(.is-playing:not(.hide) .table) {
+  --page: 800px;
+}
+main:has(.is-playing:not(.hide) .table) {
+  padding: 0 10px 8px;
+}
+
+.table {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  height: var(--under-bar);
+  min-height: 480px;
+}
+.table__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 12px;
+  min-height: 26px;
+  padding: 0 4px;
+  color: var(--on-felt-soft);
+  font-size: 0.85rem;
+}
+.table__info > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.table__info b {
+  color: var(--on-felt);
+}
+
+.table__board {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: 20px;
+  background: var(--felt-deep);
+}
+/* خط الحافة ونجمة الوسط، مثل طاولات الورق */
+.table__board::before,
+.table__board::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.table__board::after {
+  inset: 0;
+  width: min(62%, 260px);
+  aspect-ratio: 1;
+  margin: auto;
+  border: 0;
+  opacity: 0.07;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23fff'%3E%3Cpath d='M36 4l9.4 9.4h13.2v13.2L68 36l-9.4 9.4v13.2H45.4L36 68l-9.4-9.4H13.4V45.4L4 36l9.4-9.4V13.4h13.2z'/%3E%3Cpath d='M36 11l7.3 7.3h10.4v10.4L61 36l-7.3 7.3v10.4H43.3L36 61l-7.3-7.3H18.3V43.3L11 36l7.3-7.3V18.3h10.4z'/%3E%3Cpath d='M36 24l12 12-12 12-12-12z'/%3E%3C/g%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.table__center {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.table__hint {
+  max-width: 260px;
+  color: var(--on-felt-soft);
+  text-align: center;
+}
+.table__over {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: min(380px, 100% - 16px);
+  height: fit-content;
+  max-height: calc(100% - 12px);
+  margin: auto;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.45);
+  overflow-y: auto;
+  text-align: center;
+}
+.table__over h2 {
+  font: 400 1.35rem/1.35 var(--font-title);
+}
+.table__xp {
+  color: var(--brand-ink);
+  font-weight: 600;
+  text-align: center;
+}
+
+.table__dock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+}
+.table__me {
+  flex: none;
+  max-width: 45%;
+}
+.table__tip {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  text-align: center;
+}
+.table__tip .suit {
+  display: inline-block;
+  padding: 1px;
+  border-radius: 4px;
+  background: var(--card);
+  vertical-align: -0.28em;
+}
+.table__tip .suit:not(.is-red) {
+  color: var(--card-ink);
+}
+.table__actions:empty {
+  display: none;
+}
+.table__actions .btn-row {
+  gap: 8px;
+}
+.table__actions .btn {
+  font-size: 0.93rem;
+}
+.table__hand {
+  padding-top: 10px;
+}
+
+/* ===== المقاعد ===== */
+.table__seats {
+  display: flex;
+  justify-content: space-around;
+  gap: 6px;
+  padding: 8px 8px 0;
+}
+.seat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.seat__photo {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 3px;
+}
+.seat__photo .avatar {
+  width: 100%;
+  height: 100%;
+}
+.seat__photo .avatar--bot {
+  color: #cfe3d9;
+  background: #245843;
+}
+.seat__ring {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  rotate: -90deg;
+}
+.seat__ring circle {
+  stroke-dasharray: 100;
+}
+.seat__ring.is-timed circle {
+  animation: turn var(--total) linear var(--passed) forwards;
+}
+@keyframes turn {
+  70% {
+    stroke: var(--mint);
+  }
+  to {
+    stroke: #ff6b57;
+    stroke-dashoffset: 100;
+  }
+}
+.seat__count {
+  position: absolute;
+  inset-block-end: -3px;
+  inset-inline-end: -5px;
+  min-width: 19px;
+  padding: 0 4px;
+  border-radius: 6px;
+  color: var(--card-ink);
+  background: var(--card);
+  font-size: 0.74rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 19px;
+  text-align: center;
+}
+.seat__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.seat__name {
+  overflow: hidden;
+  font-size: 0.84rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.seat__text small {
+  color: var(--on-felt-soft);
+}
+.seat__badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  min-height: 22px;
+  padding: 0 6px;
+  border-radius: 7px;
+  color: var(--card-ink);
+  background: var(--card);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.seat.is-away {
+  opacity: 0.5;
+}
+.seat[data-team="0"] .seat__photo .avatar {
+  outline: 2px solid #5fb793;
+}
+.seat[data-team="1"] .seat__photo .avatar {
+  outline: 2px solid #d8756d;
+}
+.seat[data-team].is-turn .seat__photo .avatar {
+  outline: 0;
+}
+
+/* كل لاعب بمكانه حول الطاولة */
+[data-layout="cross"] .table__seats {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  pointer-events: none;
+}
+[data-layout="cross"] .table__board .seat {
+  position: absolute;
+  flex-direction: column;
+  gap: 2px;
+  width: 78px;
+  text-align: center;
+}
+[data-layout="cross"] .table__board .seat__text {
+  max-width: 100%;
+}
+[data-layout="cross"] .seat[data-place="top"] {
+  top: 8px;
+  left: calc(50% - 39px);
+}
+[data-layout="cross"] .seat[data-place="left"] {
+  top: 50%;
+  left: 4px;
+  translate: 0 -50%;
+}
+[data-layout="cross"] .seat[data-place="right"] {
+  top: 50%;
+  right: 4px;
+  translate: 0 -50%;
+}
+[data-layout="cross"] .table__center {
+  margin: 74px 0 0;
+}
+/* صفوف التركس تحتاج العرض كله: اللاعبان على الجانبين يصعدان للأعلى */
+[data-layout="cross"] .table__board:has(.rows) .seat:is([data-place="left"], [data-place="right"]) {
+  top: 8px;
+  translate: none;
+}
+.table__board:has(.rows) .table__center {
+  margin-top: 100px;
+}
+
+/* ===== التفاعلات ===== */
+.reactions {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 4;
+  gap: 8px;
+  padding: 12px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.45);
+}
+.reactions__emoji {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.6rem;
+}
+.reactions__emoji button {
+  flex: 1;
+  height: 44px;
+}
+.reactions__phrases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.reactions__phrases button {
+  min-height: 38px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: var(--paper-2);
+  font-size: 0.88rem;
+}
+.bubble {
+  position: absolute;
+  z-index: 5;
+  max-width: 170px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  color: var(--card-ink);
+  background: var(--card);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.4);
+  font-size: 0.93rem;
+  font-weight: 500;
+  translate: 24px -50%;
+  animation: pop 0.2s ease-out;
+}
+.bubble[data-side="left"] {
+  translate: calc(-100% - 24px) -50%;
+}
+.bubble--emoji {
+  padding: 2px 8px;
+  font-size: 1.7rem;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+.ghost {
+  position: absolute;
+  z-index: 4;
+  margin: -24px 0 0 -17px;
+  pointer-events: none;
+}
+.confetti {
+  position: absolute;
+  top: 0;
+  z-index: 5;
+  width: 8px;
+  height: 13px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* ===== نهاية الجولة ===== */
+.tally li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  text-align: start;
+}
+.tally li + li {
+  border-top: 1px solid var(--line);
+}
+.tally b {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+}
+.tally strong {
+  min-width: 2.2em;
+  text-align: end;
+}
+.tally span {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+.tally .is-me b {
+  font-weight: 600;
+}
+
+/* ===== الطرنيب ===== */
+.score {
+  gap: 6px !important;
+}
+.score b {
+  font-size: 1.05rem;
+}
+.score::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: #5fb793;
+}
+.score[data-team="1"]::before {
+  background: #d8756d;
+}
+.table__info .suit {
+  padding: 1px;
+  border-radius: 4px;
+  background: var(--card);
+}
+.table__info .suit:not(.is-red) {
+  color: var(--card-ink);
+}
+.trump {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 104px;
+  border-radius: 10px;
+  color: var(--card-ink);
+  background: var(--card);
+  font-size: 2.2rem;
+}
+.bids {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+.bids .chip {
+  justify-content: center;
+  min-width: 42px;
+  min-height: 42px;
+  border-radius: 11px;
+  color: var(--card-ink);
+  background: var(--card);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.bids .chip--suit {
+  min-width: 62px;
+  min-height: 52px;
+  font-size: 1.35rem;
+}
+.bids .btn {
+  min-height: 42px;
+}
+
+/* ===== التركس ===== */
+.contracts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+  gap: 7px;
+}
+.contract {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 11px;
+  color: var(--card-ink);
+  background: var(--card);
+  text-align: start;
+}
+.contract .i {
+  grid-row: span 2;
+  color: var(--card-red);
+}
+.contract b {
+  font-size: 0.93rem;
+  line-height: 1.3;
+}
+.contract small {
+  color: #55635b;
+  font-size: 0.72rem;
+}
+.contract:disabled {
+  opacity: 0.4;
+}
+.rows {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 0 12px;
+}
+.rows__suit {
+  --w: clamp(34px, 9.4vw, 52px);
+  position: relative;
+  height: calc(var(--w) * 1.44);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.05);
+}
+.rows__suit .playing-card {
+  --w: inherit;
+  position: absolute;
+  top: 0;
+  left: calc((100% - var(--w)) / 12 * var(--slot));
+}
+.rows__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgb(255 255 255 / 0.45);
+  font-size: 1.2rem;
+}
+.rows__empty .is-red {
+  color: #e58a7b;
+}
+
+/* ===== الكونكان ===== */
+.konkan {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  align-self: stretch;
+  min-height: 0;
+  padding: 10px 10px 8px;
+}
+.piles {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.piles .playing-card {
+  --w: 54px;
+}
+.pile {
+  position: relative;
+}
+.pile > b {
+  position: absolute;
+  inset: 0;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+  padding: 1px 7px;
+  border-radius: 8px;
+  color: var(--card-ink);
+  background: var(--card);
+  font-size: 0.85rem;
+}
+.piles .is-playable,
+.piles button.playing-card {
+  outline: 3px solid var(--mint);
+  outline-offset: 1px;
+  border-radius: 7px;
+}
+.melds {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.melds > .table__hint {
+  margin: 24px auto;
+}
+.melds__owner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.melds__owner + .melds__owner {
+  margin-top: 8px;
+}
+.melds__owner > small {
+  width: 100%;
+  color: var(--on-felt-soft);
+}
+.meld {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 0.09);
+}
+.meld .playing-card + .playing-card {
+  margin-left: -9px;
+}
+.meld.is-playable {
+  outline: 2px solid var(--mint);
+}
+.staged {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.staged .meld {
+  align-items: center;
+}
+.staged .meld > b {
+  min-width: 28px;
+  font-size: 0.85rem;
+}
+.staged .is-invalid {
+  background: var(--red);
+}
+.staged small {
+  width: 100%;
+  color: var(--on-felt-soft);
+  text-align: center;
+}
+
+/* ===== الدومينو ===== */
+.domino {
+  --unit: 22px;
+  --d: radial-gradient(circle closest-side, currentColor 76%, transparent 84%);
+  display: inline-flex;
+  width: calc(var(--unit) * 2 - 1px);
+  height: calc(var(--unit) - 1px);
+  border-radius: calc(var(--unit) * 0.17);
+  color: var(--card-ink);
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 1px 2px rgb(0 0 0 / 0.4);
+}
+.domino i {
+  flex: 1;
+  padding: calc(var(--unit) * 0.14);
+  background-origin: content-box;
+  background-clip: content-box;
+  background-repeat: no-repeat;
+  background-size: 32% 32%;
+}
+.domino i + i {
+  box-shadow: -1px 0 var(--card-line);
+}
+.domino.is-vertical {
+  flex-direction: column;
+  width: calc(var(--unit) - 1px);
+  height: calc(var(--unit) * 2 - 1px);
+}
+.is-vertical i + i {
+  box-shadow: 0 -1px var(--card-line);
+}
+.domino [data-pips="1"] {
+  background-image: var(--d);
+  background-position: center;
+}
+.domino [data-pips="2"] {
+  background-image: var(--d), var(--d);
+  background-position:
+    0 0,
+    100% 100%;
+}
+.domino [data-pips="3"] {
+  background-image: var(--d), var(--d), var(--d);
+  background-position:
+    0 0,
+    center,
+    100% 100%;
+}
+.domino [data-pips="4"] {
+  background-image: var(--d), var(--d), var(--d), var(--d);
+  background-position:
+    0 0,
+    100% 0,
+    0 100%,
+    100% 100%;
+}
+.domino [data-pips="5"] {
+  background-image: var(--d), var(--d), var(--d), var(--d), var(--d);
+  background-position:
+    0 0,
+    100% 0,
+    0 100%,
+    100% 100%,
+    center;
+}
+.domino [data-pips="6"] {
+  background-image: var(--d), var(--d), var(--d), var(--d), var(--d), var(--d);
+  background-position:
+    0 0,
+    50% 0,
+    100% 0,
+    0 100%,
+    50% 100%,
+    100% 100%;
+}
+.is-vertical [data-pips="6"] {
+  background-position:
+    0 0,
+    0 50%,
+    0 100%,
+    100% 0,
+    100% 50%,
+    100% 100%;
+}
+.chain {
+  position: absolute;
+  inset: 0;
+}
+.chain .domino {
+  --unit: inherit;
+  position: absolute;
+}
+.chain .is-target {
+  outline: 3px solid var(--mint);
+  z-index: 1;
+}
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+.tiles .domino {
+  --unit: clamp(30px, 9.6vw, 42px);
+  transition: translate 0.14s;
+}
+.tiles .is-playable {
+  translate: 0 -4px;
+  outline: 2.5px solid var(--mint);
+}
+.tiles .is-blocked {
+  filter: brightness(0.62);
+}
+.tiles .is-selected {
+  translate: 0 -11px;
+}
+.tally__tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: flex-end;
+}
+.tally__tiles .domino {
+  --unit: 13px;
+}

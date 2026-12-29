@@ -1,0 +1,151 @@
+/* ورق اللعب */
+.playing-card {
+  --w: 56px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--w);
+  aspect-ratio: 5 / 7.2;
+  border-radius: calc(var(--w) * 0.12);
+  color: var(--card-ink);
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--card-line),
+    0 1px 3px rgb(0 0 0 / 0.35);
+  font-size: calc(var(--w) * 0.34);
+  line-height: 1;
+}
+.playing-card.is-red,
+.suit.is-red {
+  color: var(--card-red);
+}
+.playing-card__index {
+  position: absolute;
+  top: calc(var(--w) * 0.09);
+  left: calc(var(--w) * 0.09);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--w) * 0.03);
+  min-width: calc(var(--w) * 0.24);
+}
+.playing-card__index b {
+  font-weight: 600;
+  letter-spacing: -0.06em;
+}
+.playing-card__index .i {
+  width: 0.72em;
+  height: 0.72em;
+}
+.playing-card__art {
+  position: absolute;
+  right: 9%;
+  bottom: 8%;
+  width: 46%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.playing-card.is-court .playing-card__art {
+  right: 3%;
+  bottom: 4%;
+  width: 72%;
+}
+
+.playing-card--sm {
+  --w: 34px;
+  font-size: 15px;
+}
+.playing-card--sm .playing-card__art {
+  display: none;
+}
+.playing-card--sm .playing-card__index {
+  inset: 0;
+  justify-content: center;
+  gap: 2px;
+}
+.playing-card--sm .playing-card__index .i {
+  width: 14px;
+  height: 14px;
+}
+
+.playing-card--back {
+  background:
+    radial-gradient(circle at 50% 50%, #fbfcfa 0 11%, transparent 12%) center / 26% 18%,
+    #7d2224;
+  box-shadow:
+    inset 0 0 0 calc(var(--w) * 0.06) #fbfcfa,
+    inset 0 0 0 calc(var(--w) * 0.06 + 1px) var(--card-line),
+    0 1px 3px rgb(0 0 0 / 0.35);
+}
+.playing-card--empty {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.28);
+}
+
+/* اليد: الأوراق تتراكب بالقدر الذي يسعها في الصف */
+.hand {
+  --w: clamp(46px, 15.2vw, 68px);
+}
+.hand__row {
+  display: flex;
+  justify-content: center;
+}
+.hand__row + .hand__row {
+  margin-top: calc(var(--w) * -0.42);
+}
+.hand .playing-card {
+  --w: inherit;
+  transition: translate 0.14s;
+}
+.hand__row .playing-card + .playing-card {
+  margin-left: min(3px, (100% - var(--w)) / (var(--count) - 1) - var(--w));
+}
+.hand .is-blocked {
+  filter: brightness(0.72);
+}
+.hand .is-playable {
+  translate: 0 -5px;
+}
+.hand .is-selected {
+  translate: 0 -13px;
+  box-shadow:
+    inset 0 0 0 2.5px #1f8a5d,
+    0 3px 6px rgb(0 0 0 / 0.35);
+}
+.hand .is-staged {
+  opacity: 0.35;
+}
+.hand .is-required {
+  box-shadow:
+    inset 0 0 0 2.5px var(--red),
+    0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+/* اللمّة: كل ورقة جهة صاحبها */
+.trick {
+  position: absolute;
+  inset: 0;
+}
+.trick .playing-card {
+  --w: clamp(56px, 18vw, 84px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: calc(var(--w) * -0.72) 0 0 calc(var(--w) * -0.5);
+}
+.trick [data-place="me"] {
+  transform: translateY(58%);
+}
+.trick [data-place="top"] {
+  transform: translateY(-58%);
+}
+.trick [data-place="right"] {
+  transform: translateX(88%) rotate(4deg);
+}
+.trick [data-place="left"] {
+  transform: translateX(-88%) rotate(-4deg);
+}
+.trick .is-winner {
+  z-index: 1;
+  box-shadow: 0 0 0 3px var(--mint);
+}

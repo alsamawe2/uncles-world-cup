@@ -1,0 +1,107 @@
+/* الهوية: طاولة لعب خضراء، والألعاب واللوحات ورق أبيض فوقها.
+   كل لون في التطبيق من هنا. --surface-* تتبدّل داخل اللوحات، فالزر نفسه يصلح على اللباد وعلى الورق. */
+:root {
+  color-scheme: light;
+
+  --felt: #0e4632;
+  --felt-deep: #0a3626;
+  --on-felt: #fff;
+  --on-felt-soft: #b4d3c5;
+  --mint: #8fd6b4;
+
+  --paper: #fbfcfa;
+  --paper-2: #eef2ee;
+  --ink: #17251f;
+  --ink-soft: #55635b;
+  --line: #d9e0da;
+
+  --brand: #0e5c3f;
+  --brand-ink: #0e5c3f;
+  --brand-tint: #e0eee6;
+  --red: #c2322f;
+  --red-ink: #b22a27;
+  --red-tint: #f9e4e2;
+  --off: #b3bcb6;
+
+  --card: #fdfdfb;
+  --card-ink: #17251f;
+  --card-red: #c2322f;
+  --card-line: #cfd6d0;
+
+  --radius: 14px;
+  --radius-s: 10px;
+  --shadow: 0 1px 0 rgb(0 0 0 / 0.22), 0 5px 14px rgb(0 0 0 / 0.2);
+  --bar: 60px;
+  --view: 100vh;
+  --under-bar: calc(var(--view) - var(--bar) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  --gap: 12px;
+
+  --font: Rubik, "Segoe UI", Tahoma, sans-serif;
+  --font-title: Lalezar, Rubik, Tahoma, sans-serif;
+
+  /* على اللباد */
+  --text: var(--on-felt);
+  --text-soft: var(--on-felt-soft);
+  --primary: var(--paper);
+  --on-primary: var(--brand-ink);
+  --plain: rgb(255 255 255 / 0.12);
+  --on-plain: #fff;
+  --plain-line: transparent;
+  --underline: rgb(255 255 255 / 0.4);
+  --focus: var(--mint);
+}
+
+/* ارتفاع الشاشة بلا شريط المتصفح، حيث يعرفه المتصفح */
+@supports (height: 100dvh) {
+  :root {
+    --view: 100dvh;
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --felt: #0a2a1f;
+  --felt-deep: #071d15;
+  --on-felt-soft: #a3c2b4;
+
+  --paper: #182721;
+  --paper-2: #22342c;
+  --ink: #e9f0ec;
+  --ink-soft: #a0b2a9;
+  --line: #32453c;
+
+  --brand: #1f7a54;
+  --brand-ink: #6fd3a5;
+  --brand-tint: #1b3a2c;
+  --red: #c9433e;
+  --red-ink: #ff948c;
+  --red-tint: #40201f;
+  --off: #54665d;
+
+  --card: #f1f4f1;
+  --card-line: #b9c3bc;
+
+  --primary: var(--brand);
+  --on-primary: #fff;
+}
+
+/* داخل الورق */
+.panel,
+.sheet__box,
+.stage,
+.update-bar,
+.room-bar,
+.invite-bar {
+  --text: var(--ink);
+  --text-soft: var(--ink-soft);
+  --primary: var(--brand);
+  --on-primary: #fff;
+  --plain: var(--paper-2);
+  --on-plain: var(--ink);
+  --plain-line: var(--line);
+  --underline: var(--off);
+  --focus: var(--brand-ink);
+  color: var(--text);
+  background: var(--paper);
+}

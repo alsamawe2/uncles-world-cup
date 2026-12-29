@@ -1,22 +1,41 @@
 {
   "name": "uncles-world-cup",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Uncles World Cup - party games (Quiz, Guess, Mafia...) packaged as an Android app with Capacitor",
+  "type": "module",
+  "description": "كأس العالم للعمام: ألعاب جماعية بالعربي والإنجليزي والإسباني، موقع PWA وتطبيق أندرويد",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "www": "node tools/build.mjs",
-    "test": "node tests/check.mjs",
-    "e2e": "node tests/e2e.cjs"
+    "dev": "node tools/server.mjs",
+    "build": "node tools/build.mjs",
+    "icons": "node tools/icons.mjs",
+    "lint": "eslint . && prettier --check .",
+    "format": "eslint --fix . && prettier --write .",
+    "test": "node --test tests/unit/*.test.js",
+    "e2e": "npm run build && playwright test"
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "^9.0.0",
     "@capacitor/android": "^9.1.1",
-    "@capacitor/app": "^9.0.2",
-    "@capacitor/browser": "^9.0.2",
-    "@capacitor/core": "^9.1.1"
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/browser": "^9.0.3",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/share": "^9.0.3",
+    "@supabase/realtime-js": "^2.121.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "peerjs": "^1.5.5",
+    "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {
-    "@capacitor/assets": "^4.0.0",
-    "@capacitor/cli": "^9.1.1"
+    "@capacitor/cli": "^9.1.1",
+    "@electric-sql/pglite": "^0.6.4",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
   }
 }

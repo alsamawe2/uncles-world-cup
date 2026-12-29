@@ -1,0 +1,20 @@
+¿Está vivo?
+¿Es un hombre?
+¿Es una mujer?
+¿Es árabe?
+¿Es iraquí?
+¿Es de Oriente Medio?
+¿Es europeo?
+¿Es estadounidense?
+¿Es futbolista?
+¿Es deportista?
+¿Es poeta o escritor?
+¿Es cantante o músico?
+¿Es actor?
+¿Es pintor o escultor?
+¿Es científico o inventor?
+¿Es político o líder?
+¿Vivió antes del siglo XX?
+¿Es un personaje de dibujos animados?
+¿Es famoso en todo el mundo?
+¿Sigue vivo hoy?

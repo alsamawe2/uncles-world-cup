@@ -1,0 +1,5 @@
+{
+  "printWidth": 110,
+  "endOfLine": "lf",
+  "overrides": [{ "files": "*.md", "options": { "proseWrap": "preserve" } }]
+}

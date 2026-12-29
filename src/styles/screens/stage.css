@@ -1,0 +1,367 @@
+/* ألعاب الجهاز الواحد: الورقة الكبيرة، الخيارات، سؤال النقطة، ولوحة اللاعبين */
+.screen > div:not([class]),
+[data-view],
+[data-local],
+[data-director],
+[data-card] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.screen > * + * {
+  margin-top: var(--gap);
+}
+.screen > div:empty {
+  display: none;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+  padding: 16px 20px 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  pointer-events: none;
+}
+.stage__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 1.4em;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+.stage__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+.stage__body > .i--xl {
+  color: var(--ink-soft);
+}
+.stage__text {
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+}
+.stage__text--long {
+  font-size: 1.1rem;
+}
+.stage__hint {
+  max-width: 300px;
+  color: var(--text-soft);
+  text-align: center;
+  text-wrap: balance;
+}
+.stage__answer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  color: var(--brand-ink);
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+}
+.stage__body .stage__answer {
+  padding: 0;
+  border: 0;
+}
+.stage .meter {
+  align-self: stretch;
+}
+.stage__photo,
+.portrait {
+  border-radius: 12px;
+  object-fit: cover;
+}
+.stage__photo {
+  width: min(256px, 72vw);
+  height: auto;
+  aspect-ratio: 1;
+}
+.portrait {
+  width: 150px;
+  height: 150px;
+}
+
+.pips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pips i {
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--red-ink);
+  border-radius: 50%;
+}
+.pips .on {
+  background: var(--red-ink);
+}
+
+/* عدّاد السؤال يتحرك دائمًا: هو معلومة لا زينة */
+.meter--time i {
+  width: 100%;
+  background: var(--red);
+  animation: drain linear forwards;
+}
+@keyframes drain {
+  to {
+    width: 0;
+  }
+}
+
+.options {
+  display: grid;
+  align-self: stretch;
+  gap: 8px;
+}
+.option {
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--paper-2);
+  font-weight: 500;
+}
+.option.is-right {
+  border-color: transparent;
+  color: #fff;
+  background: var(--brand);
+}
+.option.is-wrong {
+  border-color: transparent;
+  color: #fff;
+  background: var(--red);
+}
+
+.clues {
+  display: grid;
+  align-self: stretch;
+  gap: 10px;
+  counter-reset: clue;
+}
+.clues li {
+  display: flex;
+  gap: 10px;
+  font-size: 1.05rem;
+  counter-increment: clue;
+}
+.clues li::before {
+  content: counter(clue);
+  flex: none;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 7px;
+  color: var(--brand-ink);
+  background: var(--brand-tint);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.75;
+  text-align: center;
+}
+.clues li:last-child {
+  font-weight: 500;
+}
+
+.qa-log {
+  gap: 0;
+  padding-block: 6px;
+}
+.qa-log li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+.qa-log li + li {
+  border-top: 1px solid var(--line);
+}
+.qa-log [data-answer="y"] {
+  color: var(--brand-ink);
+}
+.qa-log [data-answer="n"] {
+  color: var(--red-ink);
+}
+
+.photo-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+.photo-list li + li {
+  border-top: 1px solid var(--line);
+}
+.photo-list img {
+  border-radius: 9px;
+  object-fit: cover;
+}
+.photo-list span {
+  flex: 1;
+  min-width: 0;
+}
+
+.award__title {
+  margin-bottom: 9px;
+  font-weight: 600;
+  text-align: center;
+}
+.award__note {
+  text-align: center;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+div.meta[data-meta] {
+  flex-direction: row;
+}
+
+.players__list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+}
+.players__list li + li {
+  border-top: 1px solid var(--line);
+}
+.players__rank {
+  flex: none;
+  width: 1.3em;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  text-align: center;
+}
+.players__name {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+}
+.players__name .i {
+  display: inline-block;
+  margin-inline-start: 6px;
+  color: var(--brand-ink);
+  vertical-align: -0.2em;
+}
+.players__name small {
+  display: block;
+  color: var(--text-soft);
+  line-height: 1.3;
+}
+.players__list em {
+  color: var(--brand-ink);
+  font-size: 0.88rem;
+  font-style: normal;
+  font-weight: 600;
+}
+.players__list .is-me .players__name {
+  font-weight: 600;
+}
+.ranking li {
+  gap: 10px;
+  padding-block: 7px;
+}
+.ranking .is-me {
+  margin-inline: -8px;
+  padding-inline: 8px;
+  border-radius: 9px;
+  background: var(--brand-tint);
+}
+.ranking li:has(+ .is-me),
+.ranking .is-me + li {
+  border-color: transparent;
+}
+
+/* غرفة المسابقة */
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.options-grid .option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 62px;
+  padding: 8px 10px;
+  border-color: transparent;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  text-align: start;
+}
+.options-grid .option span {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+.options-grid .option small {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+}
+.options-grid .option b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  color: var(--ink-soft);
+  background: var(--paper-2);
+  font-size: 0.85rem;
+}
+.options-grid .option[aria-pressed="true"]:not(.is-right, .is-wrong) {
+  outline: 3px solid var(--mint);
+}
+.options-grid .is-right {
+  background: #1f8a5d;
+}
+.options-grid .is-wrong {
+  background: var(--red);
+}
+.play > .meter {
+  background: var(--felt-deep);
+}
+.play > .meter--time i {
+  background: var(--mint);
+}
+.play > .stage {
+  min-height: 150px;
+}
+.play > .ranking {
+  padding: 4px 16px;
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--paper);
+  --text-soft: var(--ink-soft);
+}
+.play {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
