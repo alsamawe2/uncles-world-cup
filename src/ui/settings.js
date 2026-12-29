@@ -8,7 +8,7 @@ import { segmented, switchField } from "./controls.js";
 import { openSheet } from "./sheet.js";
 
 const THEME_ICON = { auto: "auto", light: "sun", dark: "moon" };
-const THEME_COLOR = { light: "#0e4632", dark: "#0a2219" };
+const THEME_COLOR = { light: "#0e4632", dark: "#0a2a1f" };
 
 export function applyTheme() {
   const theme = isDark() ? "dark" : "light";

@@ -37,7 +37,8 @@ async function cacheFirst(request, name) {
 
 addEventListener("install", (event) => event.waitUntil(install()));
 addEventListener("activate", (event) => event.waitUntil(activate()));
-addEventListener("message", ({ data }) => data === "skip-waiting" && skipWaiting());
+/* الكلمة نفسها منذ أول نسخة: صفحة قديمة مفتوحة تفعّل بها النسخة الجديدة */
+addEventListener("message", ({ data }) => data === "skip" && skipWaiting());
 
 addEventListener("fetch", (event) => {
   const { request } = event;

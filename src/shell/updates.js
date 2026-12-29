@@ -17,7 +17,7 @@ const canReload = () => currentScreen() === HOME && !openRooms().length;
 
 function activate(worker) {
   isReplacing = true;
-  worker.postMessage("skip-waiting");
+  worker.postMessage("skip");
   /* متصفح لم يبدّل النسخة (تبويب آخر مشغول): نلغي العامل القديم ونفتح النسخة الجديدة من الشبكة */
   setTimeout(async () => {
     if (worker.state !== "installed") return;

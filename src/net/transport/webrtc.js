@@ -1,23 +1,9 @@
 /* المسار الأول: اتصال مباشر بين الأجهزة (WebRTC). خادم PeerJS العام يعرّف الجهازين ببعضهما فقط. */
-import { isLocalDev } from "../../core/platform.js";
-
-const ICE_SERVERS = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }];
+const PEER_OPTIONS = {
+  debug: 0,
+  config: { iceServers: [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }] },
+};
 const MAX_RECONNECT_MS = 15000;
-
-function peerOptions() {
-  const options = { debug: 0, config: { iceServers: ICE_SERVERS } };
-  /* للاختبار المحلي فقط: ?peerhost=&peerport= يوجّهان إلى خادم وسيط على الجهاز نفسه */
-  const query = new URLSearchParams(isLocalDev ? location.search : "");
-  if (query.get("peerhost")) {
-    Object.assign(options, {
-      host: query.get("peerhost"),
-      port: Number(query.get("peerport")),
-      path: "/",
-      secure: false,
-    });
-  }
-  return options;
-}
 
 /** يلفّ اتصال PeerJS بالواجهة المشتركة: { kind, isOpen, send, close, onMessage, onClose }. */
 function wrap(connection) {
@@ -49,7 +35,7 @@ function wrap(connection) {
  */
 export async function listen(id, on) {
   const { Peer } = await import("peerjs");
-  const peer = new Peer(id, peerOptions());
+  const peer = new Peer(id, PEER_OPTIONS);
   let ready = false;
   let closed = false;
   let attempts = 0;
@@ -108,7 +94,7 @@ export async function listen(id, on) {
  */
 export async function dial(id, on) {
   const { Peer } = await import("peerjs");
-  const peer = new Peer(peerOptions());
+  const peer = new Peer(PEER_OPTIONS);
   let settled = false;
   const fail = (reason) => {
     if (settled) return;

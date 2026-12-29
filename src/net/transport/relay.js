@@ -3,7 +3,6 @@
 
    التعارف: اللاعب يطرق «باب» الغرفة بمعرّف قناته ومفتاحه العام ← المنظّم يدخل القناة ويرد بمفتاحه. */
 import { SUPABASE_KEY, SUPABASE_URL } from "../../core/config.js";
-import { isLocalDev } from "../../core/platform.js";
 import { randomHex } from "../../core/random.js";
 import { createKeyPair, createSecureChannel } from "./crypto.js";
 
@@ -19,9 +18,7 @@ const seatTopic = (id, seat) => `room:${id}:${seat}`;
 
 async function connect() {
   const { RealtimeClient } = await import("@supabase/realtime-js");
-  /* للاختبار المحلي فقط: ?relay=ws://… يوجّه إلى خادم بث على الجهاز نفسه */
-  const local = isLocalDev && new URLSearchParams(location.search).get("relay");
-  return new RealtimeClient(local || `${SUPABASE_URL}/realtime/v1`, { params: { apikey: SUPABASE_KEY } });
+  return new RealtimeClient(`${SUPABASE_URL}/realtime/v1`, { params: { apikey: SUPABASE_KEY } });
 }
 
 const channelOf = (client, topic) =>
