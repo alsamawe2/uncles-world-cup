@@ -285,27 +285,27 @@
 5|3|What is the capital of Ukraine?|Kyiv|Nairobi|Ulaanbaatar|Dakar
 5|3|What is the capital of Georgia?|Tbilisi|Addis Ababa|Hanoi|Kabul
 5|3|What is the capital of Mongolia?|Ulaanbaatar|Budapest|Reykjavik|Tbilisi
-5|1|In which country is the city of Dubai?|United Arab Emirates|Italy|Australia|Syria
-5|1|In which country is the city of New York?|United States|Syria|Australia|Italy
-5|1|In which country is the city of Alexandria?|Egypt|Morocco|United Arab Emirates|Italy
-5|1|In which country is the city of Milan?|Italy|United Arab Emirates|Syria|Australia
-5|2|In which country is the city of Marrakesh?|Morocco|Canada|India|Germany
-5|2|In which country is the city of Aleppo?|Syria|Germany|Australia|Japan
-5|2|In which country is the city of Munich?|Germany|Canada|Morocco|Australia
-5|2|In which country is the city of Mumbai?|India|Canada|China|Japan
-5|2|In which country is the city of Shanghai?|China|Morocco|India|Canada
-5|2|In which country is the city of Melbourne?|Australia|India|Iran|Canada
-5|2|In which country is the city of Osaka?|Japan|Germany|Syria|India
-5|2|In which country is the city of Geneva?|Switzerland|Australia|Canada|Germany
-5|2|In which country is the city of Toronto?|Canada|Morocco|Australia|Japan
-5|2|In which country is the city of Isfahan?|Iran|China|Germany|Switzerland
-5|3|In which country is the city of Cape Town?|South Africa|Algeria|Poland|Belgium
-5|3|In which country is the city of Lahore?|Pakistan|Poland|South Africa|Tunisia
-5|3|In which country is the city of Sfax?|Tunisia|Poland|India|Netherlands
-5|3|In which country is the city of Oran?|Algeria|Belgium|Poland|South Africa
-5|3|In which country is the city of Antwerp?|Belgium|Pakistan|Poland|Algeria
-5|3|In which country is the city of Rotterdam?|Netherlands|Tunisia|Poland|South Africa
-5|3|In which country is the city of Kraków?|Poland|Pakistan|South Africa|Algeria
+5|1|In which country is Dubai?|United Arab Emirates|Italy|Australia|Syria
+5|1|In which country is New York?|United States|Syria|Australia|Italy
+5|1|In which country is Alexandria?|Egypt|Morocco|United Arab Emirates|Italy
+5|1|In which country is Milan?|Italy|United Arab Emirates|Syria|Australia
+5|2|In which country is Marrakesh?|Morocco|Canada|India|Germany
+5|2|In which country is Aleppo?|Syria|Germany|Australia|Japan
+5|2|In which country is Munich?|Germany|Canada|Morocco|Australia
+5|2|In which country is Mumbai?|India|Canada|China|Japan
+5|2|In which country is Shanghai?|China|Morocco|India|Canada
+5|2|In which country is Melbourne?|Australia|India|Iran|Canada
+5|2|In which country is Osaka?|Japan|Germany|Syria|India
+5|2|In which country is Geneva?|Switzerland|Australia|Canada|Germany
+5|2|In which country is Toronto?|Canada|Morocco|Australia|Japan
+5|2|In which country is Isfahan?|Iran|China|Germany|Switzerland
+5|3|In which country is Cape Town?|South Africa|Algeria|Poland|Belgium
+5|3|In which country is Lahore?|Pakistan|Poland|South Africa|Tunisia
+5|3|In which country is Sfax?|Tunisia|Poland|India|Netherlands
+5|3|In which country is Oran?|Algeria|Belgium|Poland|South Africa
+5|3|In which country is Antwerp?|Belgium|Pakistan|Poland|Algeria
+5|3|In which country is Rotterdam?|Netherlands|Tunisia|Poland|South Africa
+5|3|In which country is Kraków?|Poland|Pakistan|South Africa|Algeria
 5|1|What is the currency of Japan?|Yen|Dirham|Yuan|Ruble
 5|1|What is the currency of the United Kingdom?|Pound sterling|Yuan|Rupee|Real
 5|2|What is the currency of India?|Rupee|Real|Pound sterling|Dirham
@@ -335,24 +335,24 @@
 0|3|In which year was the Chernobyl disaster?|1986|2001|1994|2006
 0|3|In which year was the United Nations founded?|1945|1939|1948|1925
 0|3|In which year did India become independent?|1947|1943|1937|1927
-0|1|Which country was Gamal Abdel Nasser a leader of?|Egypt|France|South Africa|Cuba
-0|1|Which country was Napoleon Bonaparte a leader of?|France|Italy|Egypt|South Africa
-0|1|Which country was George Washington a leader of?|United States|China|Cuba|Italy
-0|1|Which country was Nelson Mandela a leader of?|South Africa|France|Spain|Tunisia
-0|2|Which country was Winston Churchill a leader of?|United Kingdom|China|Tunisia|Spain
-0|2|Which country was Mao Zedong a leader of?|China|United Kingdom|Tunisia|Spain
-0|2|Which country was Fidel Castro a leader of?|Cuba|Italy|China|United States
-0|2|Which country was Jawaharlal Nehru a leader of?|India|Spain|China|Italy
-0|2|Which country was Mussolini a leader of?|Italy|China|Vietnam|India
-0|2|Which country was Francisco Franco a leader of?|Spain|India|Cuba|Tunisia
-0|2|Which country was Habib Bourguiba a leader of?|Tunisia|Cuba|India|Ethiopia
-0|3|Which country was Ho Chi Minh a leader of?|Vietnam|Pakistan|China|Ethiopia
-0|3|Which country was Sukarno a leader of?|Indonesia|Yugoslavia|Vietnam|Ethiopia
-0|3|Which country was Tito a leader of?|Yugoslavia|Algeria|Germany|Spain
-0|3|Which country was Haile Selassie a leader of?|Ethiopia|Germany|Indonesia|Vietnam
-0|3|Which country was Ahmed Ben Bella a leader of?|Algeria|Vietnam|Germany|Indonesia
-0|3|Which country was Bismarck a leader of?|Germany|Pakistan|Ethiopia|Vietnam
-0|3|Which country was Muhammad Ali Jinnah a leader of?|Pakistan|Germany|Indonesia|Algeria
+0|1|Which country did Gamal Abdel Nasser lead?|Egypt|France|South Africa|Cuba
+0|1|Which country did Napoleon Bonaparte lead?|France|Italy|Egypt|South Africa
+0|1|Which country did George Washington lead?|United States|China|Cuba|Italy
+0|1|Which country did Nelson Mandela lead?|South Africa|France|Spain|Tunisia
+0|2|Which country did Winston Churchill lead?|United Kingdom|China|Tunisia|Spain
+0|2|Which country did Mao Zedong lead?|China|United Kingdom|Tunisia|Spain
+0|2|Which country did Fidel Castro lead?|Cuba|Italy|China|United States
+0|2|Which country did Jawaharlal Nehru lead?|India|Spain|China|Italy
+0|2|Which country did Mussolini lead?|Italy|China|Vietnam|India
+0|2|Which country did Francisco Franco lead?|Spain|India|Cuba|Tunisia
+0|2|Which country did Habib Bourguiba lead?|Tunisia|Cuba|India|Ethiopia
+0|3|Which country did Ho Chi Minh lead?|Vietnam|Pakistan|China|Ethiopia
+0|3|Which country did Sukarno lead?|Indonesia|Yugoslavia|Vietnam|Ethiopia
+0|3|Which country did Tito lead?|Yugoslavia|Algeria|Germany|Spain
+0|3|Which country did Haile Selassie lead?|Ethiopia|Germany|Indonesia|Vietnam
+0|3|Which country did Ahmed Ben Bella lead?|Algeria|Vietnam|Germany|Indonesia
+0|3|Which country did Bismarck lead?|Germany|Pakistan|Ethiopia|Vietnam
+0|3|Which country did Muhammad Ali Jinnah lead?|Pakistan|Germany|Indonesia|Algeria
 0|1|Who was the first person to walk on the Moon?|Neil Armstrong|Mehmed II|Mahatma Gandhi|Khalid ibn al-Walid
 0|1|Who recaptured Jerusalem in 1187?|Saladin|Khalid ibn al-Walid|Mehmed II|Neil Armstrong
 0|1|Who founded the Mongol Empire?|Genghis Khan|Neil Armstrong|Saladin|Mahatma Gandhi
@@ -362,7 +362,7 @@
 0|2|Who commanded the Muslims at Yarmouk?|Khalid ibn al-Walid|Mahatma Gandhi|Abraham Lincoln|Tutankhamun
 0|2|Who led India's non-violent resistance?|Mahatma Gandhi|Mehmed II|Alexander the Great|Khalid ibn al-Walid
 0|2|Who issued the US Emancipation Proclamation in 1863?|Abraham Lincoln|Abd al-Malik ibn Marwan|Alexander the Great|Mehmed II
-0|3|Who set out leading the first voyage around the world?|Ferdinand Magellan|Khalid ibn al-Walid|Tutankhamun|Mahatma Gandhi
+0|3|Which explorer set out in 1519 on the first voyage around the world?|Ferdinand Magellan|Khalid ibn al-Walid|Tutankhamun|Mahatma Gandhi
 0|3|Who reached India by sea in 1498?|Vasco da Gama|Tutankhamun|Abd al-Malik ibn Marwan|Ferdinand Magellan
 0|3|Who was the Umayyad caliph who built the Dome of the Rock?|Abd al-Malik ibn Marwan|Vasco da Gama|Abd al-Rahman I|Tutankhamun
 0|3|Who was the pharaoh whose nearly intact tomb was found in 1922?|Tutankhamun|Mehmed II|Khalid ibn al-Walid|Abraham Lincoln
@@ -380,7 +380,7 @@
 1|2|Who wrote “The Old Man and the Sea”?|Ernest Hemingway|Ibn al-Muqaffa|Lewis Carroll|Ibn Hazm
 1|2|Who wrote “The Prophet”?|Kahlil Gibran|Ibn Hazm|Charlotte Brontë|Paulo Coelho
 1|2|Who wrote “The Days”?|Taha Hussein|Robert Louis Stevenson|Charlotte Brontë|Paulo Coelho
-1|2|Who wrote “Kalila wa-Dimna (Arabic version)”?|Ibn al-Muqaffa|Mark Twain|Paulo Coelho|Leo Tolstoy
+1|2|Who translated “Kalila wa-Dimna” into Arabic?|Ibn al-Muqaffa|Mark Twain|Paulo Coelho|Leo Tolstoy
 1|2|Who wrote “The Adventures of Tom Sawyer”?|Mark Twain|Herman Melville|Gabriel García Márquez|Oscar Wilde
 1|2|Who wrote “Moby-Dick”?|Herman Melville|Oscar Wilde|Emily Brontë|Taha Hussein
 1|2|Who wrote “Treasure Island”?|Robert Louis Stevenson|Gabriel García Márquez|Paulo Coelho|Ibn Khaldun
@@ -390,7 +390,7 @@
 1|2|Who wrote “The Picture of Dorian Gray”?|Oscar Wilde|Herman Melville|Paulo Coelho|Kahlil Gibran
 1|2|Who wrote “Alice in Wonderland”?|Lewis Carroll|Ibn Hazm|Al-Maʿarri|Ibn Khaldun
 1|2|Who wrote “The Epistle of Forgiveness”?|Al-Maʿarri|Daniel Defoe|Ibn al-Muqaffa|Ibn Hazm
-1|2|Who wrote “The Muqaddimah”?|Ibn Khaldun|Mark Twain|Gabriel García Márquez|Lewis Carroll
+1|2|Who wrote the “Muqaddimah”?|Ibn Khaldun|Mark Twain|Gabriel García Márquez|Lewis Carroll
 1|2|Who wrote “The Ring of the Dove”?|Ibn Hazm|Lewis Carroll|Gabriel García Márquez|Charlotte Brontë
 1|3|Who wrote “The Stranger”?|Albert Camus|Machiavelli|Gustave Flaubert|Harper Lee
 1|3|Who wrote “The Divine Comedy”?|Dante Alighieri|Ahmed Saadawi|F. Scott Fitzgerald|Albert Camus
@@ -421,21 +421,21 @@
 1|3|Which country was the writer Pablo Neruda from?|Chile|Turkey|Spain|Japan
 1|3|Which country was the writer Jorge Luis Borges from?|Argentina|Norway|Greece|Peru
 1|3|Which country was the writer Rabindranath Tagore from?|India|Spain|Japan|Chile
-1|3|Which country was the writer Haruki Murakami from?|Japan|Peru|Turkey|India
+1|3|Which country is the writer Haruki Murakami from?|Japan|Peru|Turkey|India
 1|3|Which country was the writer Henrik Ibsen from?|Norway|Spain|Argentina|Turkey
 1|3|Which country was the writer Nâzım Hikmet from?|Turkey|India|Japan|Greece
 1|3|Which country was the writer Mario Vargas Llosa from?|Peru|India|Italy|Norway
 1|3|Which country was the writer Italo Calvino from?|Italy|Greece|Japan|Norway
 1|3|Which country was the writer Federico García Lorca from?|Spain|Peru|India|Greece
 1|3|Which country was the writer Nikos Kazantzakis from?|Greece|Argentina|Norway|Turkey
-1|1|In which work does the character Scheherazade appear?|One Thousand and One Nights|Hamlet|The Lord of the Rings|The Hunchback of Notre-Dame
-1|1|In which work does the character Mowgli appear?|The Jungle Book|Les Misérables|The Hunchback of Notre-Dame|Hamlet
-1|2|In which work does the character Jean Valjean appear?|Les Misérables|The Merchant of Venice|Crime and Punishment|The Lord of the Rings
-1|2|In which work does the character Frodo Baggins appear?|The Lord of the Rings|Les Misérables|The Hunchback of Notre-Dame|The Merchant of Venice
-1|2|In which work does the character Ophelia appear?|Hamlet|Les Misérables|The Lord of the Rings|The Merchant of Venice
-1|2|In which work does the character Shylock appear?|The Merchant of Venice|The Jungle Book|One Thousand and One Nights|The Lord of the Rings
-1|3|In which work does the character Quasimodo appear?|The Hunchback of Notre-Dame|One Thousand and One Nights|The Jungle Book|The Lord of the Rings
-1|3|In which work does the character Raskolnikov appear?|Crime and Punishment|The Lord of the Rings|The Jungle Book|One Thousand and One Nights
+1|1|Which literary work features the character Scheherazade?|One Thousand and One Nights|Hamlet|The Lord of the Rings|The Hunchback of Notre-Dame
+1|1|Which literary work features the character Mowgli?|The Jungle Book|Les Misérables|The Hunchback of Notre-Dame|Hamlet
+1|2|Which literary work features the character Jean Valjean?|Les Misérables|The Merchant of Venice|Crime and Punishment|The Lord of the Rings
+1|2|Which literary work features the character Frodo Baggins?|The Lord of the Rings|Les Misérables|The Hunchback of Notre-Dame|The Merchant of Venice
+1|2|Which literary work features the character Ophelia?|Hamlet|Les Misérables|The Lord of the Rings|The Merchant of Venice
+1|2|Which literary work features the character Shylock?|The Merchant of Venice|The Jungle Book|One Thousand and One Nights|The Lord of the Rings
+1|3|Which literary work features the character Quasimodo?|The Hunchback of Notre-Dame|One Thousand and One Nights|The Jungle Book|The Lord of the Rings
+1|3|Which literary work features the character Raskolnikov?|Crime and Punishment|The Lord of the Rings|The Jungle Book|One Thousand and One Nights
 2|1|In which city is the Eiffel Tower?|Paris|Agra|New York|Bilbao
 2|1|In which city is the Colosseum?|Rome|London|Istanbul|Bilbao
 2|1|In which city is Big Ben?|London|Rome|Paris|Agra
@@ -449,7 +449,7 @@
 2|2|In which city is the Umayyad Mosque with the shrine of John the Baptist?|Damascus|Moscow|Rio de Janeiro|Berlin
 2|2|In which city is Al-Azhar Mosque?|Cairo|Istanbul|Damascus|Athens
 2|2|In which city is the Hassan II Mosque?|Casablanca|Istanbul|Athens|Cairo
-2|2|In which city is the Petronas Towers?|Kuala Lumpur|Moscow|Casablanca|Cairo
+2|2|In which city are the Petronas Towers?|Kuala Lumpur|Moscow|Casablanca|Cairo
 2|2|In which city is the titanium-clad Guggenheim Museum?|Bilbao|Kuala Lumpur|Damascus|Rio de Janeiro
 2|3|In which city is Schönbrunn Palace?|Vienna|Casablanca|Amsterdam|Venice
 2|3|In which city is Charles Bridge?|Prague|Vienna|Venice|Moscow
@@ -458,7 +458,7 @@
 2|3|In which city is the mosque-cathedral with red and white arches?|Córdoba|Kyoto|Venice|Amsterdam
 2|3|In which city is Kinkaku-ji, the Golden Pavilion?|Kyoto|Berlin|Córdoba|Amsterdam
 2|3|In which city is the Doge's Palace?|Venice|Vienna|Florence|Córdoba
-2|1|Who painted “Mona Lisa”?|Leonardo da Vinci|Edvard Munch|Vincent van Gogh|Pablo Picasso
+2|1|Who painted the “Mona Lisa”?|Leonardo da Vinci|Edvard Munch|Vincent van Gogh|Pablo Picasso
 2|1|Who painted “The Starry Night”?|Vincent van Gogh|Pablo Picasso|Andy Warhol|Leonardo da Vinci
 2|2|Who painted “Guernica”?|Pablo Picasso|Hieronymus Bosch|Edward Hopper|Andy Warhol
 2|2|Who painted “The Scream”?|Edvard Munch|Andy Warhol|Georges Seurat|Raphael
@@ -466,7 +466,7 @@
 2|2|Who painted “Campbell's Soup Cans”?|Andy Warhol|Eugène Delacroix|Johannes Vermeer|Paul Cézanne
 2|2|Who painted “Liberty Leading the People”?|Eugène Delacroix|Georges Seurat|Pablo Picasso|Jacques-Louis David
 2|3|Who painted “The School of Athens”?|Raphael|Francisco Goya|Jacques-Louis David|Paul Cézanne
-2|3|Who painted “The Son of Man”?|René Magritte|Francisco Goya|Paul Cézanne|Hieronymus Bosch
+2|3|Who painted “The Son of Man”, with an apple over a man's face?|René Magritte|Francisco Goya|Paul Cézanne|Hieronymus Bosch
 2|3|Who painted “The Third of May 1808”?|Francisco Goya|Hieronymus Bosch|René Magritte|Raphael
 2|3|Who painted “The Garden of Earthly Delights”?|Hieronymus Bosch|Raphael|Georges Seurat|Francisco Goya
 2|3|Who painted “Nighthawks”?|Edward Hopper|Paul Cézanne|Grant Wood|Jacques-Louis David
@@ -487,29 +487,29 @@
 2|3|Which country was the artist Katsushika Hokusai from?|Japan|Egypt|Italy|Colombia
 2|3|Which country was the artist Fernando Botero from?|Colombia|Belgium|Egypt|Japan
 2|3|Which country was the artist Albrecht Dürer from?|Germany|Egypt|Belgium|Austria
-2|3|Which country was the artist Mahmoud Mokhtar (Egypt's Awakening) from?|Egypt|Austria|Colombia|Japan
-2|1|In which country is the Pyramids of Giza?|Egypt|Italy|Lebanon|United States
+2|3|Which country was the sculptor Mahmoud Mokhtar from?|Egypt|Austria|Colombia|Japan
+2|1|In which country are the Pyramids of Giza?|Egypt|Italy|Lebanon|United States
 2|1|In which country is the Leaning Tower of Pisa?|Italy|Egypt|Yemen|China
 2|2|In which country is Angkor Wat?|Cambodia|Germany|Indonesia|Lebanon
 2|2|In which country is Stonehenge?|United Kingdom|Cambodia|China|Mexico
 2|2|In which country is the Forbidden City?|China|Cambodia|Chile|United States
 2|2|In which country is Mount Rushmore?|United States|Yemen|Lebanon|United Kingdom
-2|2|In which country is the temples of Baalbek?|Lebanon|Cambodia|United Kingdom|Germany
-2|3|In which country is the moai statues?|Chile|Lebanon|Ethiopia|Indonesia
+2|2|In which country are the temples of Baalbek?|Lebanon|Cambodia|United Kingdom|Germany
+2|3|In which country are the moai statues?|Chile|Lebanon|Ethiopia|Indonesia
 2|3|In which country is Chichén Itzá?|Mexico|Chile|Ethiopia|United Kingdom
 2|3|In which country is Borobudur?|Indonesia|Chile|Mexico|Ethiopia
 2|3|In which country is the mud-brick city of Shibam?|Yemen|Chile|Mexico|Germany
 2|3|In which country is Persepolis?|Iran|Germany|Lebanon|Indonesia
 2|3|In which country is Neuschwanstein Castle?|Germany|Iran|Chile|Mexico
-2|3|In which country is the rock-hewn churches of Lalibela?|Ethiopia|Chile|Cambodia|Germany
-3|1|Who directed “Titanic (1997)”?|James Cameron|Steven Spielberg|Ridley Scott|George Lucas
+2|3|In which country are the rock-hewn churches of Lalibela?|Ethiopia|Chile|Cambodia|Germany
+3|1|Who directed “Titanic” (1997)?|James Cameron|Steven Spielberg|Ridley Scott|George Lucas
 3|2|Who directed “The Godfather”?|Francis Ford Coppola|Charlie Chaplin|Youssef Chahine|Christopher Nolan
 3|2|Who directed “Pulp Fiction”?|Quentin Tarantino|George Lucas|Hayao Miyazaki|Christopher Nolan
-3|2|Who directed “Star Wars (1977)”?|George Lucas|Ridley Scott|Quentin Tarantino|Peter Jackson
-3|2|Who directed “The Lord of the Rings trilogy”?|Peter Jackson|Steven Spielberg|George Lucas|Quentin Tarantino
+3|2|Who directed “Star Wars” (1977)?|George Lucas|Ridley Scott|Quentin Tarantino|Peter Jackson
+3|2|Who directed the “Lord of the Rings” trilogy?|Peter Jackson|Steven Spielberg|George Lucas|Quentin Tarantino
 3|2|Who directed “The Dark Knight”?|Christopher Nolan|George Lucas|Steven Spielberg|Peter Jackson
 3|2|Who directed “Schindler's List”?|Steven Spielberg|Peter Jackson|Hayao Miyazaki|Youssef Chahine
-3|2|Who directed “Gladiator (2000)”?|Ridley Scott|Steven Spielberg|Charlie Chaplin|Quentin Tarantino
+3|2|Who directed “Gladiator” (2000)?|Ridley Scott|Steven Spielberg|Charlie Chaplin|Quentin Tarantino
 3|2|Who directed “Spirited Away”?|Hayao Miyazaki|Charlie Chaplin|Youssef Chahine|Steven Spielberg
 3|2|Who directed “City Lights”?|Charlie Chaplin|Youssef Chahine|Peter Jackson|Quentin Tarantino
 3|2|Who directed “Cairo Station”?|Youssef Chahine|Ridley Scott|Francis Ford Coppola|Quentin Tarantino
@@ -520,50 +520,50 @@
 3|3|Who directed “The Good, the Bad and the Ugly”?|Sergio Leone|Orson Welles|Martin Scorsese|Roman Polanski
 3|3|Who directed “La Dolce Vita”?|Federico Fellini|David Fincher|Stanley Kubrick|Roman Polanski
 3|3|Who directed “Lawrence of Arabia”?|David Lean|Martin Scorsese|Orson Welles|Sergio Leone
-3|3|Who directed “The Pianist (2002)”?|Roman Polanski|Bong Joon-ho|Orson Welles|Stanley Kubrick
+3|3|Who directed “The Pianist” (2002)?|Roman Polanski|Bong Joon-ho|Orson Welles|Stanley Kubrick
 3|3|Who directed “Pan's Labyrinth”?|Guillermo del Toro|David Lean|Bong Joon-ho|David Fincher
 3|3|Who directed “Se7en”?|David Fincher|Nadine Labaki|Martin Scorsese|Shadi Abdel Salam
 3|3|Who directed “Capernaum”?|Nadine Labaki|Roman Polanski|Stanley Kubrick|Martin Scorsese
 3|3|Who directed “The Night of Counting the Years”?|Shadi Abdel Salam|Martin Scorsese|Nadine Labaki|Orson Welles
 3|1|Who stars in “Iron Man”?|Robert Downey Jr.|Antonio Banderas|Leonardo DiCaprio|Joaquin Phoenix
 3|1|Who stars in “Mr. Bean”?|Rowan Atkinson|Harrison Ford|Joaquin Phoenix|Robert Downey Jr.
-3|2|Who stars in “Titanic (as Jack)”?|Leonardo DiCaprio|Antonio Banderas|Arnold Schwarzenegger|Keanu Reeves
-3|2|Who stars in “The Matrix (as Neo)”?|Keanu Reeves|Will Smith|Bruce Willis|Benedict Cumberbatch
+3|2|Who played Jack in “Titanic”?|Leonardo DiCaprio|Antonio Banderas|Arnold Schwarzenegger|Keanu Reeves
+3|2|Who played Neo in “The Matrix”?|Keanu Reeves|Will Smith|Bruce Willis|Benedict Cumberbatch
 3|2|Who stars in “Rocky”?|Sylvester Stallone|Will Smith|Jim Carrey|Benedict Cumberbatch
 3|2|Who stars in “The Terminator”?|Arnold Schwarzenegger|Bruce Willis|Benedict Cumberbatch|Will Smith
 3|2|Who stars in “Die Hard”?|Bruce Willis|Arnold Schwarzenegger|Sylvester Stallone|Jim Carrey
-3|2|Who stars in “The Mask of Zorro (1998)”?|Antonio Banderas|Bruce Willis|Will Smith|Sylvester Stallone
-3|2|Who stars in “The Mask (1994)”?|Jim Carrey|Cillian Murphy|Sylvester Stallone|Leonardo DiCaprio
+3|2|Who stars in “The Mask of Zorro” (1998)?|Antonio Banderas|Bruce Willis|Will Smith|Sylvester Stallone
+3|2|Who stars in “The Mask” (1994)?|Jim Carrey|Cillian Murphy|Sylvester Stallone|Leonardo DiCaprio
 3|2|Who stars in “The Pursuit of Happyness”?|Will Smith|Joaquin Phoenix|Arnold Schwarzenegger|Cillian Murphy
-3|2|Who stars in “Indiana Jones”?|Harrison Ford|Leonardo DiCaprio|Keanu Reeves|Will Smith
-3|2|Who stars in “Joker (2019)”?|Joaquin Phoenix|Cillian Murphy|Jim Carrey|Sylvester Stallone
+3|2|Who stars in the “Indiana Jones” films?|Harrison Ford|Leonardo DiCaprio|Keanu Reeves|Will Smith
+3|2|Who stars in “Joker” (2019)?|Joaquin Phoenix|Cillian Murphy|Jim Carrey|Sylvester Stallone
 3|2|Who stars in “Peaky Blinders”?|Cillian Murphy|Joaquin Phoenix|Sylvester Stallone|Benedict Cumberbatch
-3|2|Who stars in “Sherlock (BBC series)”?|Benedict Cumberbatch|Arnold Schwarzenegger|Cillian Murphy|Will Smith
+3|2|Who stars in the BBC series “Sherlock”?|Benedict Cumberbatch|Arnold Schwarzenegger|Cillian Murphy|Will Smith
 3|3|Who stars in “Logan”?|Hugh Jackman|Anthony Hopkins|Omar Sharif|Benedict Cumberbatch
-3|3|Who stars in “The Silence of the Lambs (as Hannibal)”?|Anthony Hopkins|Mel Gibson|Hugh Jackman|Omar Sharif
-3|3|Who stars in “The Shining (as Jack Torrance)”?|Jack Nicholson|Al Pacino|Marlon Brando|Hugh Jackman
-3|3|Who stars in “The Godfather (as Vito Corleone)”?|Marlon Brando|Jack Nicholson|Al Pacino|Omar Sharif
-3|3|Who stars in “Scarface (as Tony Montana)”?|Al Pacino|Omar Sharif|Benedict Cumberbatch|Jack Nicholson
+3|3|Who played Hannibal Lecter in “The Silence of the Lambs”?|Anthony Hopkins|Mel Gibson|Hugh Jackman|Omar Sharif
+3|3|Who played Jack Torrance in “The Shining”?|Jack Nicholson|Al Pacino|Marlon Brando|Hugh Jackman
+3|3|Who played Vito Corleone in “The Godfather” (1972)?|Marlon Brando|Jack Nicholson|Al Pacino|Omar Sharif
+3|3|Who played Tony Montana in “Scarface”?|Al Pacino|Omar Sharif|Benedict Cumberbatch|Jack Nicholson
 3|3|Who stars in “Braveheart”?|Mel Gibson|Jack Nicholson|Al Pacino|Hugh Jackman
 3|3|Who stars in “Doctor Zhivago”?|Omar Sharif|Marlon Brando|Hugh Jackman|Jack Nicholson
 3|3|Who stars in “The Imitation Game”?|Benedict Cumberbatch|Al Pacino|Jack Nicholson|Marlon Brando
 3|1|In which film or series does Simba appear?|The Lion King|Stranger Things|Finding Nemo|One Piece
 3|1|In which film or series does Nemo appear?|Finding Nemo|Stranger Things|Frozen|Game of Thrones
 3|1|In which film or series does Elsa appear?|Frozen|Cars|Finding Nemo|Shrek
-3|1|In which film or series does the talking Donkey appear?|Shrek|The Lion King|Finding Nemo|Death Note
+3|1|In which film or series does the talking donkey appear?|Shrek|The Lion King|Finding Nemo|Death Note
 3|1|In which film or series does Darth Vader appear?|Star Wars|Finding Nemo|Coco|Stranger Things
 3|1|In which film or series does the Demogorgon appear?|Stranger Things|Coco|Frozen|Game of Thrones
 3|2|In which film or series does Lightning McQueen appear?|Cars|Dragon Ball|The Big Bang Theory|Attack on Titan
-3|2|In which film or series does Miguel and his guitar appear?|Coco|The Big Bang Theory|Attack on Titan|Game of Thrones
+3|2|In which film or series does Miguel, the boy with the guitar, appear?|Coco|The Big Bang Theory|Attack on Titan|Game of Thrones
 3|2|In which film or series does Jon Snow appear?|Game of Thrones|Coco|One Piece|Money Heist
-3|2|In which film or series does Berlin, the red-suited robber appear?|Money Heist|Coco|Cars|One Piece
+3|2|In which film or series does Berlin, the robber in red overalls, appear?|Money Heist|Coco|Cars|One Piece
 3|2|In which film or series does Sheldon Cooper appear?|The Big Bang Theory|Game of Thrones|One Piece|Attack on Titan
-3|2|In which film or series does Ross and Rachel appear?|Friends|Attack on Titan|Dragon Ball|Coco
-3|2|In which film or series does Luffy with the straw hat appear?|One Piece|Money Heist|Dragon Ball|Coco
+3|2|In which film or series do Ross and Rachel appear?|Friends|Attack on Titan|Dragon Ball|Coco
+3|2|In which film or series does Luffy, the boy in the straw hat, appear?|One Piece|Money Heist|Dragon Ball|Coco
 3|2|In which film or series does Eren Yeager appear?|Attack on Titan|Dragon Ball|Death Note|The Big Bang Theory
 3|2|In which film or series does Goku appear?|Dragon Ball|Death Note|The Big Bang Theory|Game of Thrones
 3|2|In which film or series does Detective L appear?|Death Note|Friends|The Big Bang Theory|Money Heist
-3|3|In which film or series does HAL 9000 appear?|2001: A Space Odyssey|Alien|The Shawshank Redemption|Fight Club
+3|3|In which film or series does the computer HAL 9000 appear?|2001: A Space Odyssey|Alien|The Shawshank Redemption|Fight Club
 3|3|In which film or series does Tyler Durden appear?|Fight Club|The Shawshank Redemption|2001: A Space Odyssey|Mad Men
 3|3|In which film or series does Andy Dufresne appear?|The Shawshank Redemption|Mad Men|2001: A Space Odyssey|No Country for Old Men
 3|3|In which film or series does Don Draper appear?|Mad Men|Dragon Ball|2001: A Space Odyssey|No Country for Old Men
@@ -573,19 +573,19 @@
 4|1|Who sang “Despacito”?|Luis Fonsi|Dua Lipa|Amr Diab|PSY
 4|1|Who sang “Waka Waka”?|Shakira|Adele|Luis Fonsi|Amr Diab
 4|1|Who sang “Nour El Ain”?|Amr Diab|PSY|Billie Eilish|Adele
-4|1|Who sang “Hello (2015)”?|Adele|Luis Fonsi|PSY|Shakira
+4|1|Who sang “Hello” (2015)?|Adele|Luis Fonsi|PSY|Shakira
 4|1|Who sang “Gangnam Style”?|PSY|Michael Jackson|Shakira|The Weeknd
 4|2|Who sang “Zidini Ishqan”?|Kadim Al Sahir|Celine Dion|Adele|Ed Sheeran
 4|2|Who sang “Alf Leila wa Leila”?|Umm Kulthum|Fairuz|Nazem al-Ghazali|Billie Eilish
 4|2|Who sang “Zahrat al-Mada'en”?|Fairuz|Adele|The Weeknd|Abdel Halim Hafez
 4|2|Who sang “Qariat al-Fingan”?|Abdel Halim Hafez|Fairuz|Eminem|Ed Sheeran
-4|2|Who sang “Fog il-Nakhal (classic version)”?|Nazem al-Ghazali|Ed Sheeran|Rihanna|Dua Lipa
+4|2|Who sang the classic version of “Fog il-Nakhal”?|Nazem al-Ghazali|Ed Sheeran|Rihanna|Dua Lipa
 4|2|Who sang “Didi”?|Khaled|Adele|Ed Sheeran|Fairuz
 4|2|Who sang “Shape of You”?|Ed Sheeran|Adele|Kadim Al Sahir|Eminem
 4|2|Who sang “Lose Yourself”?|Eminem|Billie Eilish|Abdel Halim Hafez|Dua Lipa
 4|2|Who sang “Rolling in the Deep”?|Adele|Billie Eilish|Ed Sheeran|Khaled
 4|2|Who sang “Blinding Lights”?|The Weeknd|Nazem al-Ghazali|Whitney Houston|Kadim Al Sahir
-4|2|Who sang “I Will Always Love You (in The Bodyguard)”?|Whitney Houston|Umm Kulthum|Rihanna|Billie Eilish
+4|2|Who sang “I Will Always Love You” in “The Bodyguard”?|Whitney Houston|Umm Kulthum|Rihanna|Billie Eilish
 4|2|Who sang “My Heart Will Go On”?|Celine Dion|Eminem|Ed Sheeran|Nazem al-Ghazali
 4|2|Who sang “Bad Guy”?|Billie Eilish|The Weeknd|Fairuz|Ed Sheeran
 4|2|Who sang “Umbrella”?|Rihanna|Fairuz|Whitney Houston|Kadim Al Sahir
@@ -611,34 +611,34 @@
 4|3|Which band recorded “Sweet Child O' Mine”?|Guns N' Roses|Linkin Park|ABBA|Queen
 4|1|Which country is the singer Shakira from?|Colombia|Spain|Argentina|Egypt
 4|1|Which country is the singer Fairuz from?|Lebanon|Australia|Colombia|Egypt
-4|1|Which country is the singer Umm Kulthum from?|Egypt|Brazil|Australia|Lebanon
+4|1|Which country was the singer Umm Kulthum from?|Egypt|Brazil|Australia|Lebanon
 4|2|Which country is the band ABBA from?|Sweden|Syria|Iraq|Australia
 4|2|Which country is the singer Khaled from?|Algeria|Spain|Brazil|Australia
 4|2|Which country is flamenco music from?|Spain|Algeria|Brazil|Syria
 4|2|Which country is tango from?|Argentina|Syria|Sweden|Australia
 4|2|Which country is samba from?|Brazil|Algeria|Syria|Spain
 4|2|Which country is the singer Kadim Al Sahir from?|Iraq|Argentina|Algeria|Syria
-4|2|Which country is the singer Sabah Fakhri from?|Syria|Iraq|Sweden|Brazil
-4|2|Which country is the band AC-DC from?|Australia|Brazil|Algeria|Iraq
+4|2|Which country was the singer Sabah Fakhri from?|Syria|Iraq|Sweden|Brazil
+4|2|Which country is the band AC/DC from?|Australia|Brazil|Algeria|Iraq
 4|3|Which country is the band Rammstein from?|Germany|Japan|Ireland|India
 4|3|Which country is the singer Björk from?|Iceland|Canada|Finland|India
 4|3|Which country is the band U2 from?|Ireland|Canada|Hungary|Japan
 4|3|Which country is the singer Celine Dion from?|Canada|Germany|Hungary|Iceland
-4|3|Which country is the composer Béla Bartók from?|Hungary|Finland|India|Germany
-4|3|Which country is the composer Sibelius from?|Finland|Iceland|Hungary|India
+4|3|Which country was the composer Béla Bartók from?|Hungary|Finland|India|Germany
+4|3|Which country was the composer Sibelius from?|Finland|Iceland|Hungary|India
 4|3|Which country is the sitar from?|India|Iceland|Germany|Canada
 4|3|Which country is the koto from?|Japan|Ireland|Canada|Hungary
 4|2|Who composed “The Four Seasons”?|Vivaldi|Mozart|Debussy|Ravel
-4|2|Who composed “The Magic Flute”?|Mozart|Tchaikovsky|Rossini|Ravel
-4|2|Who composed “Symphony No. 9 “Ode to Joy””?|Beethoven|Handel|Vivaldi|Tchaikovsky
-4|2|Who composed “The Nutcracker”?|Tchaikovsky|Mozart|Rimsky-Korsakov|Vivaldi
-4|3|Who composed “Scheherazade”?|Rimsky-Korsakov|Mozart|Handel|Rossini
-4|3|Who composed “The Barber of Seville”?|Rossini|Wagner|Rimsky-Korsakov|Puccini
-4|3|Who composed “Boléro”?|Ravel|Handel|Debussy|Rimsky-Korsakov
-4|3|Who composed “the Hallelujah chorus (Messiah)”?|Handel|Mozart|Puccini|Rimsky-Korsakov
+4|2|Who composed the opera “The Magic Flute”?|Mozart|Tchaikovsky|Rossini|Ravel
+4|2|Who composed the Ninth Symphony, with its “Ode to Joy”?|Beethoven|Handel|Vivaldi|Tchaikovsky
+4|2|Who composed the ballet “The Nutcracker”?|Tchaikovsky|Mozart|Rimsky-Korsakov|Vivaldi
+4|3|Who composed the symphonic suite “Scheherazade”?|Rimsky-Korsakov|Mozart|Handel|Rossini
+4|3|Who composed the opera “The Barber of Seville”?|Rossini|Wagner|Rimsky-Korsakov|Puccini
+4|3|Who composed the orchestral piece “Boléro”?|Ravel|Handel|Debussy|Rimsky-Korsakov
+4|3|Who composed the “Hallelujah” chorus from “Messiah”?|Handel|Mozart|Puccini|Rimsky-Korsakov
 4|3|Who composed “Ride of the Valkyries”?|Wagner|Handel|Rossini|Ravel
-4|3|Who composed “Clair de lune”?|Debussy|Rimsky-Korsakov|Rossini|Handel
-4|3|Who composed “Madama Butterfly”?|Puccini|Wagner|Debussy|Ravel
+4|3|Who composed “Clair de lune” for piano?|Debussy|Rimsky-Korsakov|Rossini|Handel
+4|3|Who composed the opera “Madama Butterfly”?|Puccini|Wagner|Debussy|Ravel
 4|3|Who composed “Rondo alla Turca”?|Mozart|Debussy|Rimsky-Korsakov|Rossini
 6|1|Which country is Lionel Messi from?|Argentina|Sweden|Brazil|France
 6|1|Which country is Mohamed Salah from?|Egypt|Algeria|Argentina|Brazil
@@ -657,37 +657,37 @@
 6|2|Which country is Michael Schumacher from?|Germany|Netherlands|Jamaica|Belgium
 6|2|Which country is Kevin De Bruyne from?|Belgium|Poland|Iraq|Jamaica
 6|2|Which country is Son Heung-min from?|South Korea|Serbia|Liberia|Cameroon
-6|2|Which country is Luis Suárez (ex-Barcelona striker) from?|Uruguay|Sweden|Jamaica|Netherlands
-6|2|Which country is Johan Cruyff from?|Netherlands|Ivory Coast|Jamaica|South Korea
+6|2|Which country is Luis Suárez, the former Barcelona striker, from?|Uruguay|Sweden|Jamaica|Netherlands
+6|2|Which country was Johan Cruyff from?|Netherlands|Ivory Coast|Jamaica|South Korea
 6|2|Which country is George Weah from?|Liberia|Germany|Poland|Sweden
 6|2|Which country is Samuel Eto'o from?|Cameroon|Ivory Coast|South Korea|Algeria
 6|2|Which country is Didier Drogba from?|Ivory Coast|Belgium|Sweden|Croatia
 6|3|Which country is Sadio Mané from?|Senegal|Tunisia|China|Iran
 6|3|Which country is Ali Daei from?|Iran|China|Romania|Tunisia
 6|3|Which country is Majed Abdullah from?|Saudi Arabia|Bulgaria|China|Romania
-6|3|Which country is Ferenc Puskás from?|Hungary|China|Romania|Tunisia
+6|3|Which country was Ferenc Puskás from?|Hungary|China|Romania|Tunisia
 6|3|Which country is Yao Ming from?|China|Iran|Senegal|Tunisia
 6|3|Which country is Hristo Stoichkov from?|Bulgaria|Hungary|Saudi Arabia|Tunisia
 6|3|Which country is Gheorghe Hagi from?|Romania|Bulgaria|Tunisia|Saudi Arabia
 6|3|Which country is Ons Jabeur from?|Tunisia|Bulgaria|Senegal|Hungary
-6|1|In which sport is Muhammad Ali famous?|Boxing|Golf|Mixed martial arts|Chess
-6|1|In which sport is Michael Jordan famous?|Basketball|Formula 1|Athletics|Chess
-6|1|In which sport is Usain Bolt famous?|Athletics|Golf|Gymnastics|Boxing
-6|1|In which sport is Tiger Woods famous?|Golf|Gymnastics|Mixed martial arts|Basketball
-6|2|In which sport is Lewis Hamilton famous?|Formula 1|Basketball|Tennis|Gymnastics
-6|2|In which sport is Serena Williams famous?|Tennis|Gymnastics|Formula 1|Basketball
-6|2|In which sport is Garry Kasparov famous?|Chess|Gymnastics|Ice hockey|American football
-6|2|In which sport is Simone Biles famous?|Gymnastics|Basketball|Formula 1|Tennis
-6|2|In which sport is Khabib Nurmagomedov famous?|Mixed martial arts|Gymnastics|Motorcycle racing|Formula 1
-6|2|In which sport is Kobe Bryant famous?|Basketball|Mixed martial arts|Formula 1|Chess
-6|2|In which sport is Tom Brady famous?|American football|Basketball|Mixed martial arts|Formula 1
-6|3|In which sport is Tony Hawk famous?|Skateboarding|Weightlifting|Surfing|American football
-6|3|In which sport is Valentino Rossi famous?|Motorcycle racing|Cycling|Snooker|Surfing
-6|3|In which sport is Lance Armstrong famous?|Cycling|Ice hockey|Surfing|Motorcycle racing
-6|3|In which sport is Naim Süleymanoğlu famous?|Weightlifting|Motorcycle racing|Cycling|Skateboarding
-6|3|In which sport is Ronnie O'Sullivan famous?|Snooker|Ice hockey|Cycling|Skateboarding
-6|3|In which sport is Wayne Gretzky famous?|Ice hockey|Skateboarding|Cycling|Basketball
-6|3|In which sport is Kelly Slater famous?|Surfing|Gymnastics|Motorcycle racing|Skateboarding
+6|1|Which sport is Muhammad Ali famous for?|Boxing|Golf|Mixed martial arts|Chess
+6|1|Which sport is Michael Jordan famous for?|Basketball|Formula 1|Athletics|Chess
+6|1|Which sport is Usain Bolt famous for?|Athletics|Golf|Gymnastics|Boxing
+6|1|Which sport is Tiger Woods famous for?|Golf|Gymnastics|Mixed martial arts|Basketball
+6|2|Which sport is Lewis Hamilton famous for?|Formula 1|Basketball|Tennis|Gymnastics
+6|2|Which sport is Serena Williams famous for?|Tennis|Gymnastics|Formula 1|Basketball
+6|2|Which sport is Garry Kasparov famous for?|Chess|Gymnastics|Ice hockey|American football
+6|2|Which sport is Simone Biles famous for?|Gymnastics|Basketball|Formula 1|Tennis
+6|2|Which sport is Khabib Nurmagomedov famous for?|Mixed martial arts|Gymnastics|Motorcycle racing|Formula 1
+6|2|Which sport is Kobe Bryant famous for?|Basketball|Mixed martial arts|Formula 1|Chess
+6|2|Which sport is Tom Brady famous for?|American football|Basketball|Mixed martial arts|Formula 1
+6|3|Which sport is Tony Hawk famous for?|Skateboarding|Weightlifting|Surfing|American football
+6|3|Which sport is Valentino Rossi famous for?|Motorcycle racing|Cycling|Snooker|Surfing
+6|3|Which sport is Lance Armstrong famous for?|Cycling|Ice hockey|Surfing|Motorcycle racing
+6|3|Which sport is Naim Süleymanoğlu famous for?|Weightlifting|Motorcycle racing|Cycling|Skateboarding
+6|3|Which sport is Ronnie O'Sullivan famous for?|Snooker|Ice hockey|Cycling|Skateboarding
+6|3|Which sport is Wayne Gretzky famous for?|Ice hockey|Skateboarding|Cycling|Basketball
+6|3|Which sport is Kelly Slater famous for?|Surfing|Gymnastics|Motorcycle racing|Skateboarding
 6|1|Who won the men's World Cup in 2022?|Argentina|Brazil|Uruguay|England
 6|1|Who won the men's World Cup in 2018?|France|Brazil|Spain|Argentina
 6|2|Who won the men's World Cup in 2014?|Germany|England|Brazil|Spain
@@ -699,12 +699,12 @@
 6|3|Who won the men's World Cup in 1950?|Uruguay|Germany|France|Argentina
 6|3|Who won the men's World Cup in 1982?|Italy|Uruguay|Brazil|Spain
 6|3|Who won the men's World Cup in 1998?|France|Italy|England|Uruguay
-6|1|In which city does Real Madrid play?|Madrid|Buenos Aires|Lisbon|London
+6|1|In which city is the Santiago Bernabéu stadium?|Madrid|Buenos Aires|Lisbon|London
 6|2|In which city does Juventus play?|Turin|Munich|Madrid|Cairo
 6|2|In which city does Inter play?|Milan|Buenos Aires|Turin|Madrid
 6|2|In which city does Arsenal play?|London|Cairo|Munich|Madrid
 6|2|In which city does FC Bayern play?|Munich|Madrid|Turin|Cairo
-6|2|In which city does Egypt's Al Ahly and Zamalek play?|Cairo|Madrid|Milan|Munich
+6|2|In which city do Egypt's Al Ahly and Zamalek play?|Cairo|Madrid|Milan|Munich
 6|3|In which city does Ajax play?|Amsterdam|Glasgow|Lisbon|Buenos Aires
 6|3|In which city does Benfica play?|Lisbon|Milan|Buenos Aires|London
 6|3|In which city does Celtic play?|Glasgow|Buenos Aires|Milan|Cairo
@@ -737,21 +737,21 @@
 7|3|What is the unit of inductance?|Henry|Farad|Pascal|Tesla
 7|3|What is the unit of electric charge?|Coulomb|Watt|Farad|Henry
 7|3|What is the unit of magnetic flux density?|Tesla|Volt|Pascal|Henry
-7|1|Who is behind the theory of relativity?|Albert Einstein|Edward Jenner|Isaac Newton|Al-Khwarizmi
-7|1|Who is behind the law of universal gravitation?|Isaac Newton|Al-Khwarizmi|Alfred Nobel|Albert Einstein
-7|2|Who is behind the discovery of penicillin?|Alexander Fleming|Avicenna|Al-Khwarizmi|Ibn al-Nafis
-7|2|Who is behind the periodic table?|Dmitri Mendeleev|Edward Jenner|Al-Khwarizmi|Avicenna
-7|2|Who is behind The Canon of Medicine?|Avicenna|Ibn al-Haytham (Alhazen)|Alfred Nobel|Dmitri Mendeleev
-7|2|Who is behind the Book of Optics?|Ibn al-Haytham (Alhazen)|Edward Jenner|Al-Khwarizmi|Alfred Nobel
-7|2|Who is behind the founding book on algebra (al-Jabr)?|Al-Khwarizmi|Dmitri Mendeleev|Copernicus|Alfred Nobel
-7|2|Who is behind the first smallpox vaccine?|Edward Jenner|Avicenna|Gregor Mendel|Al-Khwarizmi
-7|2|Who is behind the invention of dynamite?|Alfred Nobel|Ibn al-Haytham (Alhazen)|Al-Khwarizmi|Edward Jenner
-7|3|Who is behind the laws of heredity from pea plants?|Gregor Mendel|Alessandro Volta|Ibn al-Nafis|Wilhelm Röntgen
-7|3|Who is behind the three laws of planetary motion?|Johannes Kepler|Wilhelm Röntgen|Ibn al-Nafis|Dmitri Mendeleev
-7|3|Who is behind the discovery of X-rays?|Wilhelm Röntgen|Avicenna|Ibn al-Nafis|Johannes Kepler
-7|3|Who is behind the discovery of pulmonary circulation?|Ibn al-Nafis|Dmitri Mendeleev|Wilhelm Röntgen|Johannes Kepler
-7|3|Who is behind the 1543 heliocentric model?|Copernicus|Ibn al-Nafis|Wilhelm Röntgen|Gregor Mendel
-7|3|Who is behind the first electric battery (pile)?|Alessandro Volta|Alexander Fleming|Johannes Kepler|Ibn al-Nafis
+7|1|Who developed the theory of relativity?|Albert Einstein|Edward Jenner|Isaac Newton|Al-Khwarizmi
+7|1|Who formulated the law of universal gravitation?|Isaac Newton|Al-Khwarizmi|Alfred Nobel|Albert Einstein
+7|2|Who discovered penicillin?|Alexander Fleming|Avicenna|Al-Khwarizmi|Ibn al-Nafis
+7|2|Who created the periodic table of elements?|Dmitri Mendeleev|Edward Jenner|Al-Khwarizmi|Avicenna
+7|2|Who wrote “The Canon of Medicine”?|Avicenna|Ibn al-Haytham (Alhazen)|Alfred Nobel|Dmitri Mendeleev
+7|2|Who wrote the “Book of Optics”?|Ibn al-Haytham (Alhazen)|Edward Jenner|Al-Khwarizmi|Alfred Nobel
+7|2|Who wrote “al-Jabr”, the book that gave algebra its name?|Al-Khwarizmi|Dmitri Mendeleev|Copernicus|Alfred Nobel
+7|2|Who developed the first smallpox vaccine?|Edward Jenner|Avicenna|Gregor Mendel|Al-Khwarizmi
+7|2|Who invented dynamite?|Alfred Nobel|Ibn al-Haytham (Alhazen)|Al-Khwarizmi|Edward Jenner
+7|3|Who worked out the laws of heredity by growing pea plants?|Gregor Mendel|Alessandro Volta|Ibn al-Nafis|Wilhelm Röntgen
+7|3|Who formulated the three laws of planetary motion?|Johannes Kepler|Wilhelm Röntgen|Ibn al-Nafis|Dmitri Mendeleev
+7|3|Who discovered X-rays?|Wilhelm Röntgen|Avicenna|Ibn al-Nafis|Johannes Kepler
+7|3|Who first described the pulmonary circulation?|Ibn al-Nafis|Dmitri Mendeleev|Wilhelm Röntgen|Johannes Kepler
+7|3|Who published the heliocentric model in 1543?|Copernicus|Ibn al-Nafis|Wilhelm Röntgen|Gregor Mendel
+7|3|Who invented the first electric battery?|Alessandro Volta|Alexander Fleming|Johannes Kepler|Ibn al-Nafis
 7|1|Which planet is the largest in the solar system?|Jupiter|Neptune|Uranus|Mars
 7|1|Which planet is called the Red Planet?|Mars|Jupiter|Mercury|Saturn
 7|1|Which planet is famous for its bright rings?|Saturn|Jupiter|Mercury|Uranus
@@ -802,7 +802,7 @@
 8|1|In which Iraqi city is the Imam Hussein Shrine?|Karbala|Sulaymaniyah|Kufa|Samarra
 8|1|In which Iraqi city is the Freedom Monument?|Baghdad|Sulaymaniyah|Mosul|Basra
 8|2|In which Iraqi city is the spiral Malwiya minaret?|Samarra|Mosul|Kufa|Basra
-8|2|In which Iraqi city is the Great Mosque of al-Nuri and its leaning minaret?|Mosul|Sulaymaniyah|Karbala|Kufa
+8|2|In which Iraqi city is the Great Mosque of al-Nuri, with its leaning minaret?|Mosul|Sulaymaniyah|Karbala|Kufa
 8|2|In which Iraqi city is the statue of al-Sayyab on the Shatt al-Arab?|Basra|Samarra|Sulaymaniyah|Baghdad
 8|3|In which Iraqi city is the al-Sahla Mosque?|Kufa|Karbala|Basra|Sulaymaniyah
 8|3|In which Iraqi city is the Amna Suraka museum?|Sulaymaniyah|Karbala|Baghdad|Mosul
@@ -844,16 +844,16 @@
 9|3|What is 13 × 7?|91|90|101|94
 9|3|What is the square root of 196?|14|24|17|19
 9|3|What is 5 factorial (5!)?|120|130|125|110
-9|1|Who founded or created Facebook?|Mark Zuckerberg|Dennis Ritchie|Linus Torvalds|Steve Jobs
-9|2|Who founded or created Apple (with Steve Wozniak)?|Steve Jobs|Tim Berners-Lee|Guido van Rossum|Mark Zuckerberg
-9|2|Who founded or created SpaceX?|Elon Musk|Jack Ma|Mark Zuckerberg|Guido van Rossum
-9|2|Who founded or created Alibaba?|Jack Ma|Jimmy Wales|Steve Jobs|Elon Musk
-9|3|Who founded or created Telegram?|Pavel Durov|Jimmy Wales|Guido van Rossum|Dennis Ritchie
-9|3|Who founded or created Wikipedia (with Larry Sanger)?|Jimmy Wales|Steve Jobs|Dennis Ritchie|Pavel Durov
-9|3|Who founded or created the Linux kernel?|Linus Torvalds|Tim Berners-Lee|Steve Jobs|Guido van Rossum
-9|3|Who founded or created the Python language?|Guido van Rossum|Jack Ma|Elon Musk|Jimmy Wales
-9|3|Who founded or created the World Wide Web?|Tim Berners-Lee|Steve Jobs|Dennis Ritchie|Pavel Durov
-9|3|Who founded or created the C language?|Dennis Ritchie|Elon Musk|Linus Torvalds|Jimmy Wales
+9|1|Who founded Facebook?|Mark Zuckerberg|Dennis Ritchie|Linus Torvalds|Steve Jobs
+9|2|Who founded Apple with Steve Wozniak?|Steve Jobs|Tim Berners-Lee|Guido van Rossum|Mark Zuckerberg
+9|2|Who founded SpaceX?|Elon Musk|Jack Ma|Mark Zuckerberg|Guido van Rossum
+9|2|Who founded Alibaba?|Jack Ma|Jimmy Wales|Steve Jobs|Elon Musk
+9|3|Who founded Telegram?|Pavel Durov|Jimmy Wales|Guido van Rossum|Dennis Ritchie
+9|3|Who founded Wikipedia with Larry Sanger?|Jimmy Wales|Steve Jobs|Dennis Ritchie|Pavel Durov
+9|3|Who created the Linux kernel?|Linus Torvalds|Tim Berners-Lee|Steve Jobs|Guido van Rossum
+9|3|Who created the Python programming language?|Guido van Rossum|Jack Ma|Elon Musk|Jimmy Wales
+9|3|Who invented the World Wide Web?|Tim Berners-Lee|Steve Jobs|Dennis Ritchie|Pavel Durov
+9|3|Who created the C programming language?|Dennis Ritchie|Elon Musk|Linus Torvalds|Jimmy Wales
 9|1|What is a young cat called?|Kitten|Chick|Tadpole|Puppy
 9|1|What is a young dog called?|Puppy|Kitten|Lamb|Foal
 9|2|What is a young horse called?|Foal|Kitten|Calf|Chick
