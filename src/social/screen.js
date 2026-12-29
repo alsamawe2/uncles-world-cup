@@ -66,9 +66,10 @@ const invitesMarkup = () =>
           ({
             id,
             from,
+            clan,
             game,
           }) => `<li>${avatar({ name: from?.name, url: from?.avatar })}<b dir="auto">${esc(from?.name ?? "?")}</b>
-          <small>${esc(t(`tab.${game}`))}</small><button class="btn btn--primary btn--sm" data-do="accept:${id}">${esc(t("acc.joinNow"))}</button></li>`,
+          <small>${esc([t(`tab.${game}`), clan?.name].filter(Boolean).join(" · "))}</small><button class="btn btn--primary btn--sm" data-do="accept:${id}">${esc(t("acc.joinNow"))}</button></li>`,
         )
         .join("")}</ul></section>`
     : "";
@@ -147,7 +148,7 @@ function weekTab() {
                   { who, xp, wins, plays },
                   rank,
                 ) => `<li${who.id === account.user.id ? ' class="is-me"' : ""}><span class="players__rank">${rank + 1}</span>
-              ${avatar({ name: who.name, url: who.avatar })}<span class="players__name" dir="auto">${esc(who.name)}<small>${esc(t("acc.wl", { w: wins, p: plays }))}</small></span><b dir="ltr">${xp} XP</b></li>`,
+              ${avatar({ name: who.name, url: who.avatar })}<span class="players__name"><bdi>${esc(who.name)}</bdi><small>${esc(t("acc.wl", { w: wins, p: plays }))}</small></span><b dir="ltr">${xp} XP</b></li>`,
               )
               .join("")}</ol>`
           : note(t(account.board ? "acc.weekNone" : "ui.loading"))

@@ -1,5 +1,5 @@
 /* ألعاب الجهاز الواحد: الورقة الكبيرة، الخيارات، سؤال النقطة، ولوحة اللاعبين */
-.screen > div,
+.screen > div:not([class]),
 [data-view],
 [data-local],
 [data-director],
@@ -281,6 +281,10 @@ div.meta[data-meta] {
 }
 .players__list .is-me .players__name {
   font-weight: 600;
+}
+.ranking li {
+  gap: 10px;
+  padding-block: 7px;
 }
 .ranking .is-me {
   margin-inline: -8px;

@@ -122,6 +122,7 @@ details.panel > .field + .field {
 }
 
 .roster li {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -138,11 +139,11 @@ details.panel > .field + .field {
 .roster small {
   color: var(--text-soft);
 }
+/* على طرف صورة اللاعب */
 .roster .online {
-  order: -1;
-  margin-inline: -20px -2px;
-  align-self: flex-end;
-  margin-bottom: 7px;
+  position: absolute;
+  inset-inline-start: 25px;
+  bottom: 6px;
 }
 .is-away .avatar,
 .is-away > b {
@@ -160,8 +161,8 @@ details.panel > .field + .field {
 
 .game-picker {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-  gap: 9px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
 }
 .game-picker button {
   display: flex;

@@ -1,5 +1,6 @@
 /* التنقل بين الشاشات. كل شاشة لها رابط (#quiz) وخطوة واحدة في سجل المتصفح،
    فزر رجوع الجهاز يتراجع خطوة داخل اللعبة، ثم يعود للرئيسية، ثم يخرج من التطبيق. */
+import { emit } from "./bus.js";
 
 export const HOME = "home";
 
@@ -27,6 +28,7 @@ function display(id, intent = {}) {
   const previous = current;
   current = id;
   options.show(id, previous, intent);
+  emit("screen", id);
 }
 
 const fromHash = () => {

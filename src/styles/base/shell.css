@@ -26,6 +26,9 @@ body {
   font-size: 1.35rem;
   line-height: 1.05;
 }
+[data-at="home"] .app-bar__title:lang(es) {
+  font-size: clamp(1rem, 4.4vw, 1.35rem);
+}
 .app-bar__logo {
   display: grid;
   flex: none;

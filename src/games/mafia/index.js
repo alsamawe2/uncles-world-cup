@@ -1,5 +1,6 @@
 /* المافيا: جهاز واحد يُمرَّر بين اللاعبين، أو غرفة يرى فيها كل لاعب بطاقته على موبايله.
    في الحالتين مدير الجولة (director.js) يقود الليل والنهار على جهاز المنظّم. */
+import { on } from "../../core/bus.js";
 import { $, $$, esc, onAction, rerender, show } from "../../core/dom.js";
 import { vibrate } from "../../core/platform.js";
 import { range } from "../../core/random.js";
@@ -38,10 +39,7 @@ const picksOnPhones = () => hostPlays() || store.get(PICK_ON_PHONES, true);
 const seated = (room) => (hostPlays() ? room.players : room.players.slice(1));
 
 const roomSetup = {
-  render: (
-    room,
-  ) => `<section class="panel"><header class="panel__head"><h2>${esc(t("mafia.roles"))}</h2></header>
-      ${rolesPanel(seated(room).length)}
+  render: (room) => `<section class="panel">${rolesPanel(seated(room).length)}
       <div class="group">${switchField(HOST_PLAYS, t("room.hostPlays"), hostPlays())}
         ${switchField(PICK_ON_PHONES, t("picks.opt"), picksOnPhones(), { disabled: hostPlays() })}</div>
     </section>${voicePanel()}`,
@@ -143,7 +141,7 @@ function drawSetup() {
 }
 
 function drawLocal() {
-  show(box("mode"), !game && !room.isBusy());
+  drawMode();
   if (!game) return drawSetup();
   const { match, index, open, director } = game;
   if (director) return director.draw();
@@ -167,6 +165,7 @@ function deal() {
 
 function finishDealing() {
   const container = document.createElement("div");
+  container.dataset.director = "";
   box("local").replaceChildren(container);
   const isLeader = store.get(DEVICE_LEADS, true);
   game.director = createDirector(container, {
@@ -223,6 +222,7 @@ function drawMode() {
     ],
     mode,
   );
+  show(box("mode"), !game && !room.isBusy());
   show(box("local"), mode === "local");
   show(box("room"), mode === "room");
 }
@@ -249,6 +249,7 @@ function mount(element) {
       drawRoles();
     }
   });
+  on("room:change", drawMode); // لا تبديل بين الوضعين وسط غرفة مفتوحة
   /* قائمة أصوات الجهاز تصل متأخرة */
   watchVoices(() =>
     $$("details[data-keep=voice]", root).forEach((el) => el.open || (el.outerHTML = voicePanel())),
@@ -258,7 +259,6 @@ function mount(element) {
 export default {
   render(element) {
     if (!root) mount(element);
-    drawMode();
     drawLocal();
     room.render(box("room"));
   },

@@ -41,7 +41,7 @@ test("الأصدقاء: طلب، وقبول من الهاتف الثاني، ث�
   await ali.click("[data-do='play:u:mhd']");
   await ali.click("[data-do='game:dom']");
   await expectPlayers(ali, "dom", 1);
-  await mhd.click(".invite-bar [data-do^='accept:']");
+  await mhd.click("[data-screen=acct] [data-do^='accept:']");
   await expectPlayers(ali, "dom", 2);
   await expectPlayers(mhd, "dom", 2);
   await expect(ali.locator("[data-screen=dom] .roster")).toContainText("محمد");
@@ -59,6 +59,7 @@ test("الكلان: إنشاء، وانضمام برابط، ودعوة الأع
   const mhd = await device({ user: "mhd", path: `?clan=${code}#acct` });
   await expect(mhd.locator("details summary")).toContainText("عمام الحي");
   await expect(ali.locator("details .roster li")).toHaveCount(2);
+  await mhd.click("[data-home]");
   await ali.click("[data-do^='play:c:']");
   await ali.click("[data-do='game:mafia']");
   await expect(mhd.locator(".invite-bar")).toContainText("عمام الحي");

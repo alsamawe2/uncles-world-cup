@@ -1,9 +1,9 @@
-/* دعوات اللعب: استقبالها بشريط فوق الشاشة، وإرسالها من غرفة مفتوحة أو ببدء لعبة مع صديق أو كلان.
+/* دعوات اللعب: استقبالها بشريط أعلى الشاشة، وإرسالها من غرفة مفتوحة أو ببدء لعبة مع صديق أو كلان.
    هدف الدعوة نص واحد: "u:معرّف" لصديق أو "c:معرّف" لكلان. */
 import { emit, on } from "../core/bus.js";
 import { $, $$, art, esc, icon, onAction } from "../core/dom.js";
 import { vibrate } from "../core/platform.js";
-import { go } from "../core/router.js";
+import { currentScreen, go, HOME } from "../core/router.js";
 import { ROOM_GAMES } from "../games/registry.js";
 import { t } from "../i18n/index.js";
 import { avatar } from "../ui/avatar.js";
@@ -15,7 +15,7 @@ import { getClient } from "./client.js";
 
 const VALID_MS = 5 * 60_000; // أقدم من هذا: الغرفة غالبًا انتهت
 const RECENT_MS = 3 * 60_000;
-const BAR_MS = 90_000;
+const BAR_MS = 30_000; // مدته فوق لعبة مفتوحة
 const START_MS = 60_000;
 const KEPT = 5;
 const CODE = /^[A-Z0-9]{4,8}$/;
@@ -32,14 +32,16 @@ let hideTimer = 0;
 
 function drawBar() {
   const [invite] = account.invites;
-  const isFresh = invite && Date.now() - invite.at < BAR_MS;
-  bar.classList.toggle("hide", !isFresh);
-  if (!isFresh) return;
+  const screen = currentScreen();
+  const duration = { [HOME]: VALID_MS, acct: 0 }[screen] ?? BAR_MS; // شاشة الحساب فيها قائمة الدعوات
+  const left = invite ? invite.at + duration - Date.now() : 0;
+  clearTimeout(hideTimer);
+  bar.classList.toggle("hide", left <= 0);
+  if (left <= 0) return;
   bar.innerHTML = `${avatar({ name: invite.from?.name, url: invite.from?.avatar })}<span>${esc(inviteText(invite))}</span>
     <button class="btn btn--primary btn--sm" data-do="accept:${invite.id}">${esc(t("acc.joinNow"))}</button>
     <button class="icon-btn icon-btn--sm" data-do="dismiss:${invite.id}" aria-label="${esc(t("ui.close"))}">${icon("close")}</button>`;
-  clearTimeout(hideTimer);
-  hideTimer = setTimeout(drawBar, BAR_MS);
+  hideTimer = setTimeout(drawBar, left);
 }
 
 function dropInvite(id) {
@@ -56,8 +58,9 @@ export function acceptInvite(id) {
 }
 
 onAction(bar, { accept: acceptInvite, dismiss: dropInvite });
-document.body.append(bar);
+$("main").before(bar);
 on("lang", drawBar);
+on("screen", drawBar);
 
 /** صف جديد في جدول الدعوات. */
 export async function receiveInvite({

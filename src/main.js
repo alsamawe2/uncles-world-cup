@@ -6,7 +6,7 @@ import { isNative, plugin } from "./core/platform.js";
 import { currentScreen, go, goHome, startRouter } from "./core/router.js";
 import { startSound } from "./core/sound.js";
 import { language, savedLanguage, setLanguage, t } from "./i18n/index.js";
-import { drawRooms, startHome } from "./shell/home.js";
+import { startHome } from "./shell/home.js";
 import { readLink } from "./shell/links.js";
 import { hasScreen, openRooms, showScreen, stepBack, warmUp } from "./shell/screens.js";
 import { startUpdates } from "./shell/updates.js";
@@ -32,10 +32,7 @@ async function start() {
   startRouter(
     {
       has: hasScreen,
-      show(...change) {
-        showScreen(...change);
-        drawRooms();
-      },
+      show: showScreen,
       stepBack,
     },
     screen,

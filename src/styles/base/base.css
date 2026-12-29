@@ -107,6 +107,11 @@ summary {
 [dir="ltr"] {
   unicode-bidi: isolate;
 }
+/* اسم بلغة غير لغة الواجهة: يُقرأ باتجاهه ويبقى بمحاذاة بقية السطور */
+[dir="auto"] {
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+}
 
 :focus-visible {
   outline: 2.5px solid var(--focus);
@@ -142,6 +147,17 @@ summary {
 .art--xl {
   width: 84px;
   height: 84px;
+}
+/* الرسمات بحبر داكن، فتحتها بطاقة فاتحة أينما كان الورق غامقًا */
+[data-theme="dark"] :is(.panel, .stage, .room-bar, .game-picker, .secret__card--face) .art {
+  border-radius: 24%;
+  background: #f1f4f1;
+}
+[data-theme="dark"] :is(.panel, .stage, .secret__card--face) .art--xl {
+  padding: 9px;
+}
+[data-theme="dark"] :is(.room-bar, .game-picker) .art {
+  padding: 4px;
 }
 
 .hide,

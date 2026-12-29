@@ -21,6 +21,7 @@
   --red: #c2322f;
   --red-ink: #b22a27;
   --red-tint: #f9e4e2;
+  --off: #b3bcb6;
 
   --card: #fdfdfb;
   --card-ink: #17251f;
@@ -44,6 +45,7 @@
   --plain: rgb(255 255 255 / 0.12);
   --on-plain: #fff;
   --plain-line: transparent;
+  --underline: rgb(255 255 255 / 0.4);
   --focus: var(--mint);
 }
 
@@ -66,6 +68,7 @@
   --red: #c9433e;
   --red-ink: #ff948c;
   --red-tint: #40201f;
+  --off: #54665d;
 
   --card: #f1f4f1;
   --card-line: #b9c3bc;
@@ -88,6 +91,7 @@
   --plain: var(--paper-2);
   --on-plain: var(--ink);
   --plain-line: var(--line);
+  --underline: var(--off);
   --focus: var(--brand-ink);
   color: var(--text);
   background: var(--paper);

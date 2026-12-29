@@ -1,5 +1,6 @@
 /* ناقل أحداث داخلي يفصل الوحدات عن بعضها.
-   الأحداث: "lang" تغيّرت اللغة · "round" انتهت جولة {game, win, solo, kaboot}
+   الأحداث: "lang" تغيّرت اللغة · "screen" انتقل المستخدم إلى شاشة (معرّفها)
+   "round" انتهت جولة {game, win, solo, kaboot}
    "room:open" فُتحت غرفة {game, code} · "room:change" دخل اللاعب غرفة أو غادرها
    "stats" تغيّر المستوى · "account" تغيّر الحساب أو بياناته */
 const target = new EventTarget();

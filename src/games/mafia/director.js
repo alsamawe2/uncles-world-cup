@@ -104,7 +104,7 @@ export function createDirector(root, { match, lead, autoDawn, showRoles, onChang
 
   const wakeLine = ({ group, roles }) =>
     group === "mafia"
-      ? capitalize(t("say.wakeMafia", { who: joinNames(roles.map((id) => t(`who.${id}`))) }))
+      ? t("say.wakeMafia", { who: capitalize(joinNames(roles.map((id) => t(`who.${id}`)))) })
       : t(`say.wake.${group}`);
   const sleepLine = ({ group }) => t(group === "mafia" ? "say.sleepMafia" : `say.sleep.${group}`);
 

@@ -40,7 +40,7 @@ export function createTable(root, { layout, playerOf, react }) {
       <div class="table__board" dir="ltr">
         <div class="table__seats"></div>
         <div class="table__center"></div>
-        <div class="table__over panel hide" dir="auto" role="status"></div>
+        <div class="table__over panel hide" role="status"></div>
       </div>
       <div class="table__dock"><div class="table__me"></div><p class="table__tip" aria-live="polite"></p>
         <button class="icon-btn" data-do="reactions" aria-expanded="false">${icon("chat")}</button></div>

@@ -127,7 +127,7 @@ function play({ root, room, act, isSolo, session, code }) {
           { name, seat, score },
           rank,
         ) => `<li${seat === view.me ? ' class="is-me"' : ""}><span class="players__rank">${rank + 1}</span>
-        <span class="players__name" dir="auto">${esc(name)}${view.phase === "question" && view.answered[seat] ? icon("check") : ""}</span>
+        <span class="players__name"><bdi>${esc(name)}</bdi>${view.phase === "question" && view.answered[seat] ? icon("check") : ""}</span>
         ${view.gains?.[seat] ? `<em>${signed(view.gains[seat], "+")}</em>` : ""}<b>${score}</b></li>`,
       )
       .join("")}</ol>`;

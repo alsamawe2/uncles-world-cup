@@ -32,7 +32,7 @@ export function createPlayerPanel(root, { pick }) {
   let isOpen = false;
 
   const banner = () => {
-    const text = state.alive ? PHASE_TEXT[state.phase] : "join.dead";
+    const text = !state.alive ? "join.dead" : state.act ? "join.turn" : PHASE_TEXT[state.phase];
     return text
       ? `<p class="${cls("phase", `phase--${state.alive ? state.phase : "dead"}`)}" role="status">${esc(t(text))}</p>`
       : "";

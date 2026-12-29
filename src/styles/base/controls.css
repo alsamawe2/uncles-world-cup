@@ -82,7 +82,7 @@
   padding: 6px 2px;
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-color: var(--underline);
   text-underline-offset: 3px;
 }
 .link-btn--center {
@@ -277,7 +277,7 @@ textarea.input {
   width: 44px;
   height: 26px;
   border-radius: 13px;
-  background: color-mix(in srgb, var(--ink-soft) 45%, transparent);
+  background: var(--off);
   cursor: pointer;
   appearance: none;
   transition: background 0.18s;
@@ -309,7 +309,7 @@ textarea.input {
 .range {
   width: 46%;
   height: 26px;
-  accent-color: var(--brand);
+  accent-color: var(--brand-ink);
 }
 
 .stepper {

@@ -12,7 +12,7 @@ const games = $("[data-games]", root);
 const rooms = $("[data-rooms]", root);
 
 /** غرفة تركها اللاعب مفتوحة: يعود إليها أو يغادرها. */
-export function drawRooms() {
+function drawRooms() {
   if (currentScreen() !== HOME) return;
   rooms.innerHTML = openRooms()
     .map(
@@ -37,6 +37,7 @@ export function startHome(prerenderedLanguage) {
         ?.quit(),
   });
   on("stats", drawLevel);
+  on("screen", drawRooms);
   on("room:change", drawRooms);
   on("lang", () => {
     drawGames();

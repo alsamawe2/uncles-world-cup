@@ -22,20 +22,30 @@ export const problemFor = (count) => {
   return problem ? t(problem) : "";
 };
 
-const roleLabel = (id, label) => `<span class="role">${icon(roleIcon(id))}${esc(label)}</span>`;
+const roleLabel = ({ id }, count = 1) =>
+  `<span class="role">${icon(roleIcon(id))}${esc(t(`role.${id}`))}${count > 1 ? ` <b>${count}</b>` : ""}</span>`;
 
-/** قائمة الأدوار. playersField: سطر عدد اللاعبين في وضع الجهاز الواحد. */
+/** ملخّص الأدوار، ويُفتح لتعديل أعدادها. playersField: سطر عدد اللاعبين في وضع الجهاز الواحد. */
 export function rolesPanel(count, playersField = "") {
   players = count;
   const counts = countsFor(count);
   const { mafia, city, citizens } = teamSizes(counts, count);
-  return `<div class="group">${playersField}${ROLES.map(
-    ({ id, team }) =>
-      `<div class="field" data-team="${team}">${roleLabel(id, t(`role.${id}`))}${stepper(`role:${id}`, counts[id], t(`role.${id}`))}</div>`,
-  ).join("")}
-      <div class="field" data-team="c">${roleLabel(CITIZEN.id, t("mafia.good"))}<b>${Math.max(0, citizens)}</b></div></div>
-    <div class="meta"><span>${esc(t("mafia.sum", { m: mafia, c: city }))}</span>
-      ${custom ? `<button class="link-btn" data-do="suggest">${esc(t("mafia.suggest"))}</button>` : ""}</div>`;
+  const chosen = [...ROLES.filter(({ id }) => counts[id]), CITIZEN];
+  const countOf = ({ id }) => counts[id] ?? citizens;
+  return `<div class="group">${playersField}
+    <details class="roles more-options" data-keep="roles">
+      <summary><span class="roles__title">${esc(t("mafia.roles"))}</span>
+        <span class="roles__chosen">${chosen
+          .filter((role) => countOf(role) > 0)
+          .map((role) => `<span data-team="${role.team}">${roleLabel(role, countOf(role))}</span>`)
+          .join("")}</span></summary>
+      ${ROLES.map(
+        (role) =>
+          `<div class="field" data-team="${role.team}">${roleLabel(role)}${stepper(`role:${role.id}`, counts[role.id], t(`role.${role.id}`))}</div>`,
+      ).join("")}
+      <div class="field"><span>${esc(t("mafia.sum", { m: mafia, c: city }))}</span>
+        ${custom ? `<button class="link-btn" data-do="suggest">${esc(t("mafia.suggest"))}</button>` : ""}</div>
+    </details></div>`;
 }
 
 export const roleActions = {

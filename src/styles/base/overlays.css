@@ -46,6 +46,9 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+.sheet__body > * {
+  flex-shrink: 0; /* المحتوى الطويل يُمرَّر، ولا ينضغط */
+}
 .sheet__subtitle {
   margin-top: 4px;
 }
@@ -142,7 +145,7 @@
 }
 .badges {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 .badges li {
@@ -209,6 +212,15 @@
   inset-block-start: calc(10px + env(safe-area-inset-top));
   width: auto;
   padding: 8px 12px;
+}
+/* بالرئيسية سطر من الصفحة، فلا يغطي شيئًا */
+[data-at="home"] .invite-bar {
+  position: static;
+  flex: none;
+  width: calc(100% - 32px);
+  max-width: calc(var(--page) - 32px);
+  margin-block: 4px 6px;
+  box-shadow: var(--shadow);
 }
 .update-bar span,
 .invite-bar > span:not(.avatar) {
