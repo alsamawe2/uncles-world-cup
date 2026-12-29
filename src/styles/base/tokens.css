@@ -32,6 +32,8 @@
   --radius-s: 10px;
   --shadow: 0 1px 0 rgb(0 0 0 / 0.22), 0 5px 14px rgb(0 0 0 / 0.2);
   --bar: 60px;
+  --view: 100vh;
+  --under-bar: calc(var(--view) - var(--bar) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   --gap: 12px;
 
   --font: Rubik, "Segoe UI", Tahoma, sans-serif;
@@ -47,6 +49,13 @@
   --plain-line: transparent;
   --underline: rgb(255 255 255 / 0.4);
   --focus: var(--mint);
+}
+
+/* ارتفاع الشاشة بلا شريط المتصفح، حيث يعرفه المتصفح */
+@supports (height: 100dvh) {
+  :root {
+    --view: 100dvh;
+  }
 }
 
 [data-theme="dark"] {
