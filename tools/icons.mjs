@@ -142,7 +142,7 @@ await writeFile("public/favicon.svg", svg(CUP_ALONE, { size: 64, scale: 0.78, ra
 await writeFile(`${RES}/ic_launcher_foreground.xml`, vector(EMBLEM, 0.15));
 await writeFile(`${RES}/ic_launcher_monochrome.xml`, vector(MONOCHROME, 0.8));
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 const page = await browser.newPage();
 async function shoot(path, markup, width, height = width) {
   await page.setViewportSize({ width, height });

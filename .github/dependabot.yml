@@ -18,3 +18,4 @@ updates:
         patterns: ["@capacitor*"]
       tools:
         dependency-type: development
+        exclude-patterns: ["@capacitor*"]

@@ -12,6 +12,7 @@ export default defineConfig({
     actionTimeout: 15_000,
     trace: "retain-on-failure",
     launchOptions: {
+      executablePath: process.env.CHROMIUM_PATH, // متصفح مثبّت مسبقًا بدل متصفح Playwright
       /* اتصال WebRTC حقيقي بين متصفحات على نفس الجهاز */
       args: ["--allow-loopback-in-peer-connection", "--disable-features=WebRtcHideLocalIpsWithMdns"],
     },
