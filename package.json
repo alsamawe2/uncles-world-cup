@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "node tools/server.mjs",
     "build": "node tools/build.mjs",
+    "icons": "node tools/icons.mjs",
     "lint": "eslint . && prettier --check .",
     "format": "eslint --fix . && prettier --write .",
     "test": "node --test tests/unit/*.test.js",
@@ -21,13 +22,13 @@
     "@capacitor/app": "^9.0.3",
     "@capacitor/browser": "^9.0.3",
     "@capacitor/core": "^9.1.1",
+    "@capacitor/share": "^9.0.3",
     "@supabase/realtime-js": "^2.121.0",
     "@supabase/supabase-js": "^2.121.0",
     "peerjs": "^1.5.5",
     "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {
-    "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^9.1.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.63.0",

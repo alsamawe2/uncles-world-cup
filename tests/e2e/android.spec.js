@@ -1,5 +1,6 @@
-/* ما يختلف داخل تطبيق أندرويد: زر الرجوع، الدخول عبر المتصفح، والنطق بإضافة النظام */
+/* ما يختلف داخل تطبيق أندرويد: زر الرجوع، المشاركة، الدخول عبر المتصفح، والنطق بإضافة النظام */
 import { expect, test } from "./support/fixtures.js";
+import { createRoom } from "./support/rooms.js";
 
 /** جسر Capacitor وهمي: يسجّل ما يُطلب من النظام في window.calls. */
 function fakeCapacitor() {
@@ -23,6 +24,7 @@ function fakeCapacitor() {
     Plugins: {
       App: plugin("App", { addListener: (event, fn) => void (listeners[event] = fn) }),
       Browser: plugin("Browser"),
+      Share: plugin("Share"),
       TextToSpeech: plugin("TextToSpeech", {
         getSupportedVoices: () => ({
           voices: [
@@ -51,6 +53,14 @@ test("زر الرجوع خطوة للخلف، ومن الرئيسية يخرج �
   expect(await callsTo(page, "App.minimizeApp")).toHaveLength(0);
   await page.evaluate(() => window.fire("backButton", { canGoBack: false }));
   expect(await callsTo(page, "App.minimizeApp")).toHaveLength(1);
+});
+
+test("مشاركة الغرفة ترسل رابط الموقع إلى نافذة النظام", async ({ device }) => {
+  const page = await device({ init: fakeCapacitor, path: "#dom" });
+  const code = await createRoom(page, "dom");
+  await page.click("[data-screen=dom] [data-do=share]");
+  const [{ url }] = await callsTo(page, "Share.share");
+  expect(url).toBe(`https://alsamawe2.github.io/uncles-world-cup/?g=dom&room=${code}#dom`);
 });
 
 test("الدخول يفتح المتصفح ثم يعود للتطبيق", async ({ device, cloud }) => {

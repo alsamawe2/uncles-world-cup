@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="felt">#0E4632</color>
+    <!-- ألوان نوافذ النظام، مثل قائمة الاختيار -->
+    <color name="colorPrimary">#0E5C3F</color>
+    <color name="colorPrimaryDark">#0E4632</color>
+    <color name="colorAccent">#1F7A54</color>
+</resources>

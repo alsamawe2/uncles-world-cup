@@ -22,7 +22,8 @@ const SUPABASE = "elhychzjuquxlcuboxzp.supabase.co";
 const PRERENDERED = "ar";
 const TARGET = ["chrome105", "safari16", "firefox112"];
 /* لا تلزم للعب بلا إنترنت: الموسيقى تُبث، وصور الشخصيات تُحفظ بالتدريج، والبقية للمتاجر والمشاركة */
-const NOT_PRECACHED = /^(audio|img)\/|^(sw\.js|privacy\.html|og\.png|icon-512\.png|icon-maskable-512\.png)$/;
+const NOT_PRECACHED =
+  /^(audio|img)\/|^(sw\.js|privacy\.html|unsupported\.html|og\.png|icon-512\.png|icon-maskable-512\.png)$/;
 
 const read = (path) => readFile(path, "utf8");
 const sha256 = (data, encoding) => createHash("sha256").update(data).digest(encoding);

@@ -1,12 +1,16 @@
 /* مشاركة رابط الغرفة: نسخ، مشاركة النظام، رمز QR */
 import { delegate, esc } from "../core/dom.js";
+import { plugin } from "../core/platform.js";
 import { t } from "../i18n/index.js";
 import { toast } from "./feedback.js";
 import { openSheet } from "./sheet.js";
 
-export const canShare = () => typeof navigator.share === "function";
+/* متصفح أندرويد الداخلي بلا navigator.share، فالتطبيق يستعمل إضافة النظام */
+const sharer = plugin("Share") ?? navigator;
 
-export const share = (data) => navigator.share(data).catch(() => {}); // إلغاء المستخدم ليس خطأ
+export const canShare = () => typeof sharer.share === "function";
+
+export const share = (data) => sharer.share({ ...data, dialogTitle: data.title }).catch(() => {}); // إلغاء المستخدم ليس خطأ
 
 export async function copyText(text) {
   try {

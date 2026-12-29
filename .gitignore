@@ -5,7 +5,6 @@
 *.pem
 .env
 .env.*
-android/
 local.properties
 node_modules/
 playwright-report/
