@@ -56,7 +56,7 @@ test("زر الرجوع خطوة للخلف، ومن الرئيسية يخرج �
 });
 
 test("مشاركة الغرفة ترسل رابط الموقع إلى نافذة النظام", async ({ device }) => {
-  const page = await device({ init: fakeCapacitor, path: "#dom" });
+  const page = await device({ name: "علي", init: fakeCapacitor, path: "#dom" });
   const code = await createRoom(page, "dom");
   await page.click("[data-screen=dom] [data-do=share]");
   const [{ url }] = await callsTo(page, "Share.share");
