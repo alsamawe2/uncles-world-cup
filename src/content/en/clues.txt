@@ -1,0 +1,157 @@
+gilgamesh|A king of Mesopotamia|His epic is one of the oldest stories ever written|His closest friend was Enkidu|He searched for the plant of eternal life
+nebuchadnezzarii|A king of Mesopotamia|He captured Jerusalem|He ruled Babylon at its height|He built the Ishtar Gate
+hammurabi|A king of Mesopotamia|He ruled Babylon some 3,800 years ago|His stone stele stands in the Louvre|Famous for his code of laws
+tutankhamun|A king of the ancient world|He came to the throne as a child|Howard Carter found his tomb in 1922|Famous for his golden mask
+cleopatra|A queen of the ancient world|She spoke several languages|Her story is tied to Mark Antony|The last ruler of Ptolemaic Egypt
+nefertiti|A queen of the ancient world|Her name means “the beautiful one has come”|Wife of Akhenaten|Her famous bust is in Berlin
+zenobia|A queen of the ancient world|She extended her rule as far as Egypt|She defied the Roman Empire|She ruled Palmyra
+alexanderthegreat|A commander of the ancient world|Aristotle was his teacher|He died young in Babylon|He founded a city in Egypt that bears his name
+juliuscaesar|A commander of the ancient world|He crossed the Rubicon with his army|He said “I came, I saw, I conquered”|Killed at a meeting of the Senate
+hannibal|A commander of the ancient world|One of Rome's fiercest enemies|He came from Carthage|He crossed the Alps with elephants
+archimedes|A scholar of ancient Greece|He lived in Syracuse|He discovered the law of buoyancy|He cried “Eureka!”
+pythagoras|A scholar of ancient Greece|Born on the island of Samos|He led a secretive group that revered numbers|Known for a theorem about right triangles
+socrates|A thinker of ancient Greece|He left no writings of his own|Plato was his student|He was sentenced to drink poison
+plato|A thinker of ancient Greece|He wrote in dialogues|He founded the Academy in Athens|He wrote “The Republic”
+aristotle|A thinker of ancient Greece|His father was a doctor at the Macedonian court|He taught Alexander the Great|Arabs called him the “First Teacher”
+ibnsina|A scholar of the Islamic Golden Age|Born near Bukhara|Both a physician and a philosopher|He wrote “The Canon of Medicine”
+alfarabi|A scholar of the Islamic Golden Age|He explained Aristotle and wrote about music|Nicknamed the “Second Teacher”|He wrote “The Virtuous City”
+ibnalhaytham|A scholar of the Islamic Golden Age|Born in Basra|Said to have feigned madness in Egypt|He wrote the “Book of Optics”
+muhammadibnmusaalkhwariz|A scholar of the Islamic Golden Age|He worked at Baghdad's House of Wisdom|He helped spread Hindu-Arabic numerals|He laid the foundations of algebra
+aljahiz|A writer of the Abbasid era|He lived in Basra|His nickname refers to his bulging eyes|He wrote “The Book of Animals”
+ibnbattuta|A traveller of old|Born in Tangier|He travelled for nearly thirty years|His journey is known as the “Rihla”
+marcopolo|A traveller of old|He came from Venice|He dictated his book in prison|He spent years at Kublai Khan's court in China
+christophercolumbus|A traveller of old|He came from Genoa|He sailed for the Spanish crown|He reached the Americas in 1492
+shajaraldurr|A woman from Arab history|She was once a slave|She hid her husband's death during a Crusade|She ruled Egypt for eighty days
+saladin|A Muslim commander|Born in Tikrit|He won the Battle of Hattin|He retook Jerusalem from the Crusaders in 1187
+khalidibnalwalid|A Muslim commander|At Uhud he fought on the side of Quraysh|He led the Muslims at Yarmouk|Nicknamed the “Sword of God”
+tariqibnziyad|A Muslim commander|He was governor of Tangier|He defeated King Roderic|Gibraltar is named after him
+harunalrashid|A Muslim ruler|Baghdad flourished in his time|He sent Charlemagne an elephant and a water clock|He appears in the Arabian Nights
+mehmedtheconqueror|An Ottoman sultan|He first took the throne as a boy|He moved ships overland into the Golden Horn|He took Constantinople in 1453
+suleimanthemagnificent|An Ottoman sultan|He entered Baghdad in 1534|He besieged Vienna in 1529|His wife was Hürrem, known as Roxelana
+genghiskhan|A leader from the Asian steppe|Born with the name Temüjin|He united the Mongol tribes|His grandson Hulagu took Baghdad
+napoleon|A European ruler|Born on the island of Corsica|He invaded Egypt in 1798|He lost at Waterloo
+joanofarc|A woman from European history|She lived in the 15th century|She lifted the siege of Orléans|Burned at the stake at about 19
+queenvictoria|A woman from European history|She reigned for more than 63 years|Her husband was Prince Albert|An entire British era is named after her
+elizabethii|A woman from European history|She trained as a mechanic in wartime|She sat on the throne for 70 years|She died in 2022
+dianaprincessofwales|A woman from European history|Millions watched her wedding in 1981|She campaigned against landmines|She died in a car crash in Paris
+georgewashington|A US president|He led the army of independence|His face is on the one-dollar bill|His country's first president
+abrahamlincoln|A US president|Tall and bearded|He led the country through the Civil War|Shot in a theatre
+johnfkennedy|A US president|He faced the Cuban Missile Crisis|He promised to put a man on the Moon|Killed in Dallas in 1963
+barackobama|A US president|Born in Hawaii|He won the Nobel Peace Prize in 2009|His country's first Black president
+winstonchurchill|A European leader|He won the Nobel Prize in Literature|Known for his cigar and V sign|He led Britain in World War II
+mahatmagandhi|A 20th-century leader|He studied law in London|He led the Salt March in 1930|He sought India's independence without violence
+nelsonmandela|A 20th-century leader|A lawyer and an amateur boxer|He spent 27 years in prison|South Africa's first Black president
+martinlutherkingjr|A 20th-century leader|An American minister|He won the Nobel Peace Prize in 1964|He said “I have a dream”
+cheguevara|A 20th-century leader|He studied medicine|Born in Argentina|His beret portrait is printed on T-shirts
+omarmukhtar|An Arab leader|He was a Quran teacher|Nicknamed the “Lion of the Desert”|He led Libya's resistance to the Italians
+gamalabdelnasser|An Arab leader|He was an army officer|He led the 1952 revolution|He nationalised the Suez Canal
+faisaliofiraq|An Arab leader|He took part in the Great Arab Revolt|He ruled Syria for a few months|Crowned king in Baghdad in 1921
+alberteinstein|A physicist|Born in Ulm, Germany|His Nobel was for the photoelectric effect|He gave us relativity and E=mc²
+stephenhawking|A physicist|Diagnosed with his illness at 21|He studied black holes|He wrote “A Brief History of Time”
+isaacnewton|A scientist of past centuries|He ran the Royal Mint in London|He set out three laws of motion|The apple and gravity story is about him
+galileogalilei|A scientist of past centuries|Born in Pisa|Put on trial for his views on the heavens|He saw Jupiter's moons through a telescope
+charlesdarwin|A life scientist|He once studied to become a clergyman|He sailed around the world on the Beagle|He wrote “On the Origin of Species”
+louispasteur|A life scientist|He was French|He developed a rabies vaccine|The heat treatment of milk is named after him
+alexanderfleming|A life scientist|He was Scottish|He noticed mould in a lab dish|He discovered penicillin
+mariecurie|A woman of science|Born in Warsaw|She discovered polonium and radium|She won two Nobel Prizes
+thomasedison|An inventor|Hard of hearing from a young age|He held more than a thousand patents|He invented the phonograph
+nikolatesla|An inventor|Of Serbian origin|A pioneer of alternating current|An electric car company bears his name
+alexandergrahambell|An inventor|Born in Edinburgh|He was a teacher of the deaf|He patented the telephone
+alfrednobel|An inventor|Born in Stockholm|He invented dynamite|He left his fortune to yearly prizes
+ahmedzewail|An Arab scientist|Born in Damanhur, Egypt|He worked at Caltech|He won the 1999 Nobel Prize in Chemistry
+neilarmstrong|A space traveller|He flew combat missions in Korea|Commander of Apollo 11|The first person to walk on the Moon
+yurigagarin|A space traveller|His flight lasted 108 minutes|He took off in 1961|The first human in space
+henryford|A businessman|He grew up on a farm|He used the moving assembly line|He made cars affordable
+stevejobs|A businessman|His biological father was Syrian|He bought the Pixar studio|He unveiled the first iPhone in 2007
+billgates|A businessman|He dropped out of Harvard|His foundation fights disease|He co-founded Microsoft
+elonmusk|A businessman|Born in South Africa|He bought Twitter and renamed it|He founded the rocket company SpaceX
+markzuckerberg|A businessman|He started his project in a Harvard dorm|“The Social Network” tells his story|He founded Facebook
+cristianoronaldo|A football star|Born on the island of Madeira|He started at Sporting Lisbon|He celebrates with a “Siuuu!”
+lionelmessi|A football star|Treated for growth hormone deficiency as a boy|Born in Rosario|He lifted the World Cup in Qatar in 2022
+pel|A football star|He spent most of his career at Santos|He won the World Cup at 17|He won three World Cups
+diegomaradona|A football star|He brought glory to Napoli|He scored the “Hand of God” goal|He led his team to the 1986 World Cup title
+zinedinezidane|A football star|Of Algerian descent|He scored twice in the 1998 final|Sent off for a headbutt in the 2006 final
+kylianmbapp|A football star|He grew up in Bondy, near Paris|A world champion as a teenager|He scored a hat-trick in the 2022 final
+mohamedsalah|An Arab football star|Born in the village of Nagrig|He played for Chelsea and Roma|Liverpool fans call him the “Egyptian King”
+ahmedradhi|An Arab football star|A striker for Al-Zawraa|He died in 2020|He scored Iraq's only goal at the 1986 World Cup
+younismahmoud|An Arab football star|Born in Kirkuk|He captained his national team|His header won Iraq the 2007 Asian Cup
+muhammadali|A combat sports star|He refused to fight in Vietnam|He beat Foreman in Kinshasa in 1974|He floated like a butterfly and stung like a bee
+miketyson|A combat sports star|He has kept pigeons since childhood|The youngest heavyweight champion ever|He bit Holyfield's ear in 1997
+usainbolt|A sports champion|From Jamaica|He celebrates like an archer|The fastest man over 100 metres
+michaelphelps|A sports champion|He took up his sport at seven|He won eight golds in Beijing in 2008|A swimmer with 23 Olympic golds
+rafaelnadal|A sports champion|From the island of Mallorca|He plays left-handed|He won Roland Garros 14 times
+rogerfederer|A sports champion|He is Swiss|He won 20 major titles|He won Wimbledon eight times
+serenawilliams|A women's sports champion|Coached by her father from childhood|She won 23 major singles titles|Her sister Venus is a champion too
+onsjabeur|A women's sports champion|Right-handed and known for her drop shots|She reached two Wimbledon finals|A Tunisian called the “Minister of Happiness”
+michaeljordan|A basketball star|He once left the game to play baseball|His famous number is 23|A Chicago Bulls legend with his own shoes
+michaelschumacher|A racing driver|Born in Germany|A seven-time world champion|A Ferrari legend injured while skiing in 2013
+charliechaplin|A film star|Born in London|Famous for silent films|A hat, a cane and a tiny moustache
+brucelee|A film star|Born in San Francisco, raised in Hong Kong|He created Jeet Kune Do|Star of “Enter the Dragon”
+jackiechan|A film star|He trained as a boy at a Chinese opera school|He does his own stunts|Star of “Rush Hour”
+leonardodicaprio|A film star|He campaigns for the environment|He won an Oscar for “The Revenant”|Star of “Titanic”
+adelemam|An Arab film star|He made his name in stage comedies|Star of “Terrorism and Kebab”|Nicknamed “the Leader”
+omarsharif|An Arab film star|Born in Alexandria|One of the world's best bridge players|Star of “Doctor Zhivago”
+fatenhamama|An Arab actress|She started acting as a child|She was married to Omar Sharif|The “Lady of the Arab Screen”
+marilynmonroe|An actress|Born Norma Jeane|She sang “Happy Birthday” to President Kennedy|Hollywood's blonde icon, who died in 1962
+waltdisney|A film maker|Born in Chicago|He holds the record for most Oscars|He helped create Mickey Mouse
+alfredhitchcock|A film maker|He made brief appearances in his own films|The “Master of Suspense”|He directed “Psycho” and “The Birds”
+ummkulthum|An Arab woman singer|As a girl she performed dressed as a boy|One of her songs could last an hour|The “Star of the East”
+fairuz|An Arab woman singer|Her real name is Nouhad Haddad|She sang the songs of the Rahbani Brothers|The voice of Lebanon
+kadimalsahir|An Arab singer|Born in Mosul|He set many Nizar Qabbani poems to music|Nicknamed “the Caesar”
+abdelhalimhafez|An Arab singer|Ill with bilharzia from childhood|He sang “The Coffee-Cup Reader”|The “Dark Nightingale”
+nazemalghazali|An Arab singer|He studied acting in Baghdad|His wife was the singer Salima Murad|He sang “Tal'a min Beit Abuha”
+faridalatrash|An Arab singer|Born in southern Syria|Asmahan was his sister|The “King of the Oud”
+ziryab|A musician of the Abbasid era|He left Baghdad for Córdoba|He taught fashion and table manners|Said to have added a fifth string to the oud
+beethoven|A composer|Born in Bonn|He wrote the Ninth Symphony|He went deaf but kept composing
+mozart|A composer|Born in Salzburg|He played for kings as a child|He wrote “The Magic Flute”
+michaeljackson|A world-famous singer|He started out as a child with his brothers|His album “Thriller” broke records|Famous for the moonwalk
+bobmarley|A world-famous singer|Born in Jamaica|The face of reggae|He sang “No Woman, No Cry”
+shakira|A world-famous woman singer|Her father is of Lebanese descent|Born in Colombia|She sang “Waka Waka” for the 2010 World Cup
+leonardodavinci|A painter|He wrote in mirror script|He sketched flying machines|He painted the “Mona Lisa”
+vangogh|A painter|He sold very few works in his lifetime|He cut off part of his ear|He painted “The Starry Night”
+picasso|A painter|Born in Málaga|A founder of Cubism|He painted “Guernica”
+fridakahlo|A woman artist|Badly hurt in a bus accident when young|Married to the painter Diego Rivera|A Mexican famous for her self-portraits
+zahahadid|An Arab woman artist|Born in Baghdad|The first woman to win the Pritzker Prize|The architect of Qatar's Al Janoub Stadium
+jawadsaleem|An Arab artist|A 20th-century painter and sculptor|He died before his greatest work was unveiled|He made Baghdad's Freedom Monument
+shakespeare|A writer of past centuries|Born in Stratford-upon-Avon|He wrote some 37 plays|Author of “Hamlet” and “Romeo and Juliet”
+agathachristie|A woman writer|She worked in a hospital pharmacy in wartime|She joined her archaeologist husband in Iraq|She wrote “Murder on the Orient Express”
+naguibmahfouz|An Arab writer|A civil servant for most of his life|He survived a stabbing in 1994|Author of the “Cairo Trilogy”, Nobel 1988
+tahahussein|An Arab writer|He lost his sight as a child|The “Dean of Arabic Literature”|He told his life story in “The Days”
+alialwardi|An Arab writer|Born in Kadhimiya, Baghdad|He wrote “The Sultans' Preachers”|A sociologist who studied the Iraqi personality
+ahmedshawqi|An Arab poet|Exiled to Spain|He wrote the play “Majnun Layla”|The “Prince of Poets”
+kahlilgibran|An Arab poet|Born in Bsharri, Lebanon|He lived and painted in New York|He wrote “The Prophet”
+alsayyab|An Arab poet|Born in the village of Jaykur|A pioneer of Arabic free verse|He wrote “Rain Song”
+marufalrusafi|An Arab poet|Born in Baghdad|A rival of al-Zahawi|His statue stands near Baghdad's al-Rashid Street
+nizarqabbani|An Arab poet|Born in Damascus|He served as a diplomat|Known as the “poet of women”
+mahmouddarwish|An Arab poet|Born in the village of al-Birwa|He wrote Palestine's declaration of independence|He wrote “Write down: I am an Arab”
+mutanabbi|A classical Arab poet|Born in Kufa|He praised Sayf al-Dawla in Aleppo|Baghdad's book street bears his name
+antarah|A classical Arab poet|He lived before Islam|His mother was an Abyssinian slave|A knight in love with Abla
+alkhansa|An Arab woman poet|Her name was Tumadir|She lived to embrace Islam|She mourned her brother Sakhr in verse
+sindbad|A character from old folk tales|He set out from Baghdad|He met the giant Roc|A sailor who made seven voyages
+aladdin|A character from old folk tales|A poor young man|He entered a magic cave|He found a lamp with a genie inside
+alibaba|A character from old folk tales|A poor woodcutter|Saved by the clever Morgiana|He learned the words “Open Sesame”
+juha|A character from old folk tales|His stories are funny and wise|He wears a big turban|He sometimes rides his donkey backwards
+shahrazad|A woman from old folk tales|A vizier's daughter|She married King Shahryar|She told a story every night to stay alive
+sherlockholmes|A character from novels|He plays the violin|His friend is Dr Watson|A detective who lives on Baker Street
+harrypotter|A character from novels|He slept in a cupboard under the stairs|He has a scar on his forehead|A wizard who studied at Hogwarts
+robinhood|A character from novels|A master archer|He lived in Sherwood Forest|He took from the rich to give to the poor
+donquixote|A character from novels|Reading too much cost him his sanity|His squire is Sancho|He fought windmills
+jamesbond|A character from novels|Created by Ian Fleming|He works for British intelligence|A secret agent, number 007
+dracula|A character from novels|Created by Bram Stoker|His castle is in Transylvania|A vampire who hates garlic
+tarzan|A character from novels|The son of British nobles|Raised by apes|He lives in the jungle and loves Jane
+pinocchio|A character from children's stories|Carved by Geppetto|A wooden puppet|His nose grows when he lies
+cinderella|A girl from children's stories|She lived with a cruel stepmother|Her carriage was a pumpkin|She lost her slipper at midnight
+snowwhite|A girl from children's stories|Her stepmother was jealous of her|She bit a poisoned apple|She lived with seven dwarfs
+heidi|A girl from children's stories|A little orphan|She lived with her grandfather in the Alps|Her friend is Peter the goatherd
+batman|A comic-book hero|An orphaned billionaire|Robin is his partner, the Joker his enemy|He protects Gotham by night
+superman|A comic-book hero|He works as a reporter|Kryptonite weakens him|He flies with an S on his chest
+spiderman|A comic-book hero|A student and news photographer|Raised by his aunt and uncle|He climbs walls and shoots webs
+mickeymouse|A cartoon character|First seen in 1928|White gloves and red shorts|His girlfriend is Minnie and his dog is Pluto
+spongebob|A cartoon character|He is a cook in a restaurant|His best friend is Patrick|He lives in a pineapple under the sea
+tom|A cartoon character|He almost never speaks|His traps always backfire|A cat who chases Jerry
+mario|A video game hero|A plumber with a moustache and a red cap|His brother is Luigi|He jumps to rescue Princess Peach
+conan|An anime hero|A mysterious drug turned him into a child|His bow tie changes his voice|A small boy who solves crimes
+captainmajid|An anime hero|A football saved him from an accident as a child|He dreams of winning the World Cup|He runs on a pitch that seems to have no end
+grendizer|An anime hero|It fights the forces of Vega|Piloted by Duke Fleed|A giant robot with two horns
+goku|An anime hero|Born on another planet|He collects the Dragon Balls|His hair turns golden when he powers up
+naruto|An anime hero|An orphan who dreams of leading his village|A nine-tailed fox is sealed inside him|A ninja who loves ramen

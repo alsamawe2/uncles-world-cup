@@ -6,7 +6,7 @@ import { squareJpeg } from "../core/image.js";
 import { store } from "../core/storage.js";
 import { cleanText } from "../net/guard.js";
 import { mergeAccountStats, readStats } from "../ui/progress.js";
-import { serializeStats } from "../ui/progress-rules.js";
+import { boardGame, serializeStats } from "../ui/progress-rules.js";
 import { AccountError, callRpc, getClient } from "./client.js";
 
 const ONLINE_MS = 150_000;
@@ -316,7 +316,7 @@ on("round", async ({ game, win, solo }) => {
   if (!account.user) return;
   try {
     await saveStats();
-    await callRpc("add_result", { g: game, win: Boolean(win), solo: Boolean(solo) });
+    await callRpc("add_result", { g: boardGame(game), win: Boolean(win), solo: Boolean(solo) });
     if (account.board) await loadBoard();
   } catch {
     /* بلا إنترنت: المستوى محفوظ على الجهاز ويُرفع مع الجولة القادمة */

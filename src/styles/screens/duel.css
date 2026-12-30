@@ -1,0 +1,387 @@
+/* مباراة «1 ضد 1»: السؤال يملأ ما بين شريط النتيجة والخيارات، بلا تمرير */
+body:has(.is-playing:not(.hide) .duel) {
+  --page: 560px;
+}
+main:has(.is-playing:not(.hide) .duel) {
+  padding: 0 12px 8px;
+}
+.duel,
+.side,
+.side__card,
+.duel-names {
+  display: flex;
+  flex-direction: column;
+}
+.duel {
+  gap: 10px;
+  height: var(--under-bar);
+  min-height: 420px;
+}
+.side {
+  flex: 1;
+  gap: 10px;
+  min-height: 0;
+}
+.side__card,
+.side .stage {
+  flex: 1;
+  min-height: 0;
+}
+.side__card {
+  container-type: size;
+}
+.duel-names {
+  gap: var(--gap);
+}
+.lobby > .room-bar,
+.screen > [data-group] {
+  margin: 0;
+}
+
+/* ===== الوقت: يقصر من الطرفين نحو الوسط، فيقرأه الجالسان على الجهتين ===== */
+.duel__time {
+  flex: none;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--felt-deep);
+  overflow: hidden;
+}
+.duel__time i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mint);
+  transform: scaleX(var(--left, 1));
+  transition:
+    transform 0.1s linear,
+    background 0.3s;
+}
+.duel__time.is-low i {
+  background: #ff6b57;
+}
+
+/* ===== شريط النتيجة ===== */
+.versus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--felt-deep);
+}
+.versus__player {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  line-height: 1.3;
+}
+.versus__player:last-child {
+  flex-direction: row-reverse;
+  text-align: end;
+}
+.versus__player > div {
+  min-width: 0;
+}
+.versus__photo {
+  position: relative;
+  flex: none;
+}
+.versus__photo .avatar--bot {
+  color: #cfe3d9;
+  background: #245843;
+}
+/* أجاب، أو جاهز */
+.versus__photo > .i {
+  position: absolute;
+  inset-block-end: -4px;
+  inset-inline-end: -5px;
+  width: 17px;
+  height: 17px;
+  padding: 3px;
+  border-radius: 50%;
+  color: #0a3626;
+  background: var(--mint);
+  stroke-width: 4;
+  visibility: hidden;
+}
+.is-ready .versus__photo > .i {
+  visibility: visible;
+}
+.versus__name {
+  display: block;
+  color: var(--on-felt-soft);
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.versus__score {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+.versus__player:last-child .versus__score {
+  flex-direction: row-reverse;
+}
+.versus__score b {
+  font-size: 1.15rem;
+}
+.versus__score em {
+  color: var(--mint);
+  font-size: 0.85rem;
+  font-style: normal;
+  font-weight: 600;
+}
+.versus__marks {
+  display: flex;
+  gap: 3px;
+  margin-top: 3px;
+}
+.versus__player:last-child .versus__marks {
+  justify-content: flex-end;
+}
+.versus__marks i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.18);
+}
+.versus__marks .is-right {
+  background: var(--mint);
+}
+.versus__marks .is-wrong {
+  background: #ff6b57;
+}
+.versus__count {
+  flex: none;
+  color: var(--on-felt-soft);
+  font-size: 0.85rem;
+}
+
+/* ===== السؤال: حجم الخط من ارتفاع الورقة (cqh)، فيتسع أطول سؤال على أقصر هاتف ===== */
+.side .stage {
+  padding-bottom: 14px;
+}
+.side .stage__body {
+  min-height: 0;
+  padding: 0;
+}
+.side .stage__text {
+  font-size: clamp(0.85rem, 13cqh, 1.55rem);
+  line-height: 1.45;
+}
+.side .stage__photo {
+  flex: 0 1 300px;
+  width: auto;
+  min-height: 0;
+}
+.side .stage__answer {
+  padding-top: min(8px, 3cqh);
+  font-size: clamp(0.8rem, 9cqh, 1rem);
+}
+/* أربعة تلميحات قد تصير ثمانية أسطر. --around: ما حول النص داخل الورقة */
+.side .clues {
+  gap: clamp(2px, 2cqh, 10px);
+}
+.side .clues li {
+  --around: 64px;
+  gap: 0.55em;
+  font-size: clamp(0.72rem, (100cqh - var(--around)) / 10.8, 1.2rem);
+  line-height: 1.35;
+}
+.side .clues li::before {
+  border-radius: 0.45em;
+  font-size: 0.8em;
+  line-height: 1.75;
+}
+.side .clues .is-hidden {
+  position: relative;
+}
+.side .clues .is-hidden > span {
+  visibility: hidden;
+}
+.side .clues .is-hidden::before {
+  color: var(--ink-soft);
+  background: var(--paper-2);
+}
+/* سطر باهت مكان التلميح القادم */
+.side .clues .is-hidden::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.4em;
+  inset-inline: 2.1em 25%;
+  height: 0.6em;
+  border-radius: 6px;
+  background: var(--paper-2);
+}
+
+@media (max-height: 620px) {
+  .side .stage {
+    padding-block: 10px;
+  }
+  .side .stage__head {
+    display: none;
+  }
+  .side .clues li {
+    --around: 26px;
+  }
+}
+
+/* ===== الخيارات ===== */
+.duel .option {
+  justify-content: center;
+  min-height: clamp(48px, 9vh, 76px);
+  font-size: 1.05rem;
+  text-align: center;
+}
+.is-locked .option:not([aria-pressed="true"]) {
+  opacity: 0.6;
+}
+/* صور من اختاروه على زاويته، فلا تزاحم نصه */
+.option__who {
+  position: absolute;
+  inset-block-start: -9px;
+  inset-inline-end: 8px;
+  display: flex;
+  gap: 2px;
+}
+.option__who .avatar {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--felt);
+  font-size: 0.8rem;
+}
+.side__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding-inline-start: 4px;
+  font-weight: 500;
+}
+
+/* ===== وجهًا لوجه: نصف مقلوب للجالس قبالتك ===== */
+.duel--face,
+.duel--face button {
+  touch-action: none; /* إصبعا لاعبين معًا ليسا تكبيرًا للصفحة */
+}
+.duel--face .side {
+  gap: 8px;
+}
+.duel--face .side:first-child {
+  rotate: 180deg;
+}
+.duel--face .versus {
+  padding-block: 5px;
+}
+.duel--face .versus .avatar {
+  width: 28px;
+  height: 28px;
+  font-size: 0.85rem;
+}
+.duel--face .stage {
+  padding: 10px 16px;
+}
+.duel--face .stage__head {
+  display: none;
+}
+.duel--face .stage__text {
+  font-size: clamp(0.85rem, 13cqh, 1.3rem);
+}
+.duel--face .clues li {
+  --around: 26px;
+}
+.duel--face .options-grid {
+  gap: 7px;
+}
+.duel--face .option {
+  min-height: clamp(40px, 5.8vh, 60px);
+  padding-block: 4px;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+/* هاتف قصير: الاسم والنتيجة في سطر، والمساحة للسؤال */
+@media (max-height: 760px) {
+  .duel--face .side {
+    gap: 6px;
+  }
+  .duel--face .versus {
+    padding-block: 4px;
+  }
+  .duel--face .versus__player > div {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+  .duel--face .versus__player:last-child > div {
+    flex-direction: row-reverse;
+  }
+  .duel--face .versus__marks,
+  .duel--face .versus__player:has(em) .versus__name {
+    display: none;
+  }
+  .duel--face .stage {
+    padding: 8px 14px;
+  }
+  .duel--face .option {
+    font-size: 0.93rem;
+  }
+}
+
+/* حاسوب، أو هاتف بالعرض: اللاعبان جنبًا إلى جنب بلا قلب */
+@media (hover: hover) and (pointer: fine), (orientation: landscape) and (max-height: 560px) {
+  body:has(.is-playing:not(.hide) .duel--face) {
+    --page: 1000px;
+  }
+  .duel--face {
+    display: grid;
+    grid-template: "time time" auto "first second" minmax(0, 1fr) / 1fr 1fr;
+  }
+  .duel--face .duel__time {
+    grid-area: time;
+  }
+  .duel--face .side {
+    grid-area: first;
+  }
+  .duel--face .side:first-child {
+    grid-area: second;
+    rotate: none;
+  }
+}
+/* هاتف بالعرض ضد الروبوت: السؤال بجانب خياراته */
+@media (orientation: landscape) and (max-height: 560px) {
+  .duel {
+    min-height: 250px;
+  }
+  body:has(.is-playing:not(.hide) .duel) {
+    --page: 1000px;
+  }
+  .duel:not(.duel--face) .side {
+    display: grid;
+    grid-template: "versus versus" auto "card options" minmax(0, 1fr) "card foot" auto / 1fr 1fr;
+  }
+  .duel:not(.duel--face) .versus {
+    grid-area: versus;
+    padding-block: 4px;
+  }
+  .side [data-part="card"] {
+    grid-row-end: span 2;
+  }
+  .duel:not(.duel--face) [data-part="options"] {
+    align-self: center;
+  }
+}
+
+/* ===== النهاية ===== */
+.duel-end__title {
+  font: 400 1.6rem/1.3 var(--font-title);
+}
+.panel--center > .ranking {
+  align-self: stretch;
+}

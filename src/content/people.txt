@@ -1,0 +1,162 @@
+gilgamesh|history ancient east|كلكامش|Gilgamesh|Gilgamés
+shajaraldurr|history women arab|شجرة الدر|Shajar al-Durr|
+zabba|history women arab|الزبّاء|Al-Zabba|
+arwa|history women arab|أروى الصليحية|Arwa al-Sulayhi|
+zubaida|history women arab|زبيدة|Zubaidah|
+abubakr|history arab early|أبو بكر الصديق|Abu Bakr|
+alhajjaj|history arab early|الحجاج بن يوسف الثقفي|Al-Hajjaj|
+ibnsina|history arab scholar|ابن سينا|Avicenna|Avicena
+alfarabi|history arab scholar|الفارابي|Al-Farabi|
+alrazi|history arab scholar|أبو بكر الرازي|Al-Razi|
+albiruni|history arab scholar|البيروني|Al-Biruni|
+jabir|history arab scholar|جابر بن حيان|Jabir ibn Hayyan|
+ibnjubayr|history arab explorer|ابن جبير|Ibn Jubayr|
+ibnfadlan|history arab explorer|ابن فضلان|Ibn Fadlan|
+almasudi|history arab explorer|المسعودي|Al-Masudi|
+benjaminfranklin|history america leader|بنجامين فرانكلين|Benjamin Franklin|
+malcolmx|history leader|مالكوم إكس|Malcolm X|
+farouqelbaz|science arab|فاروق الباز|Farouk El-Baz|
+mosharafa|science arab|علي مصطفى مشرفة|Ali Moustafa Mosharafa|
+abduljabbar|science arab|عبد الجبار عبد الله|Abdul Jabbar Abdullah|
+apollo13|science space|طاقم أبولو 13|The Apollo 13 crew|La tripulación del Apolo 13
+steffigraf|sport women|شتيفي غراف|Steffi Graf|
+nadiacomaneci|sport women|ناديا كومانتشي|Nadia Comăneci|
+faiqhassan|art arab|فائق حسن|Faiq Hassan|
+mohammedghani|art arab|محمد غني حكمت|Mohammed Ghani Hikmat|
+mahmoudmokhtar|art arab|محمود مختار|Mahmoud Mokhtar|
+laylaalattar|art women arab|ليلى العطار|Layla Al-Attar|
+madihaumar|art women arab|مديحة عمر|Madiha Umar|
+monasaudi|art women arab|منى السعودي|Mona Saudi|
+adele|music women singer|أديل|Adele|
+rihanna|music women singer|ريهانا|Rihanna|
+madonna|music women singer|مادونا|Madonna|
+ziryab|music arab old|زرياب|Ziryab|
+ishaqalmawsili|music arab old|إسحاق الموصلي|Ishaq al-Mawsili|
+ibrahimalmawsili|music arab old|إبراهيم الموصلي|Ibrahim al-Mawsili|
+safialdin|music arab old|صفي الدين الأرموي|Safi al-Din al-Urmawi|
+cervantes|lit early|ميغيل دي ثيربانتس|Miguel de Cervantes|
+dante|lit early|دانتي أليغييري|Dante Alighieri|
+moliere|lit early|موليير|Molière|
+goethe|lit early|غوته|Johann Wolfgang von Goethe|
+georgeorwell|lit modern|جورج أورويل|George Orwell|
+sartre|lit thinker|جان بول سارتر|Jean-Paul Sartre|
+nietzsche|lit thinker|فريدريك نيتشه|Friedrich Nietzsche|
+camus|lit thinker|ألبير كامو|Albert Camus|
+voltaire|lit thinker|فولتير|Voltaire|
+karlmarx|lit thinker|كارل ماركس|Karl Marx|
+janeausten|lit women|جين أوستن|Jane Austen|
+maryshelley|lit women|ماري شيلي|Mary Shelley|
+virginiawoolf|lit women|فيرجينيا وولف|Virginia Woolf|
+alialwardi|lit arab|علي الوردي|Ali al-Wardi|
+abbasalaqqad|lit arab|عباس محمود العقاد|Abbas el-Aqqad|
+manfaluti|lit arab|المنفلوطي|Al-Manfaluti|
+tayebsalih|lit arab|الطيب صالح|Tayeb Salih|
+ghassankanafani|lit arab|غسان كنفاني|Ghassan Kanafani|
+aljahiz|lit arab old|الجاحظ|Al-Jahiz|
+ibnalmuqaffa|lit arab old|ابن المقفع|Ibn al-Muqaffa|
+altawhidi|lit arab old|أبو حيان التوحيدي|Abu Hayyan al-Tawhidi|
+alhariri|lit arab old|الحريري|Al-Hariri of Basra|Al-Hariri de Basora
+imrualqays|lit arab poet old|امرؤ القيس|Imru al-Qais|
+antarah|lit arab poet old|عنترة بن شداد|Antarah ibn Shaddad|
+tarafa|lit arab poet old|طرفة بن العبد|Tarafa|
+zuhayr|lit arab poet old|زهير بن أبي سلمى|Zuhayr|
+amribnkulthum|lit arab poet old|عمرو بن كلثوم|Amr ibn Kulthum|
+nabigha|lit arab poet old|النابغة الذبياني|Al-Nabigha|
+alasha|lit arab poet old|الأعشى|Al-Asha|
+samawal|lit arab poet old|السموأل|Al-Samawal|
+hutaya|lit arab poet old|الحطيئة|Al-Hutaya|
+amribnmadikarib|lit arab poet old|عمرو بن معدي كرب|Amr ibn Maadi Karib|
+abualaswad|lit arab poet old|أبو الأسود الدؤلي|Abu al-Aswad al-Duali|
+malikibnalrayb|lit arab poet old|مالك بن الريب|Malik ibn al-Rayb|
+muqannaalkindi|lit arab poet old|المقنع الكندي|Al-Muqanna al-Kindi|
+qaysibnalmulawwah|lit arab poet old|قيس بن الملوّح|Qays ibn al-Mulawwah|
+jarir|lit arab poet old|جرير|Jarir|
+alfarazdaq|lit arab poet old|الفرزدق|Al-Farazdaq|
+alshafii|lit arab poet old|الإمام الشافعي|Al-Shafii|
+bashar|lit arab poet old|بشار بن برد|Bashar ibn Burd|
+abunuwas|lit arab poet old|أبو نواس|Abu Nuwas|
+abualatahiya|lit arab poet old|أبو العتاهية|Abu al-Atahiya|
+abutammam|lit arab poet old|أبو تمام|Abu Tammam|
+albuhturi|lit arab poet old|البحتري|Al-Buhturi|
+mutanabbi|lit arab poet old|المتنبي|Al-Mutanabbi|
+abufiras|lit arab poet old|أبو فراس الحمداني|Abu Firas al-Hamdani|
+almaarri|lit arab poet old|أبو العلاء المعري|Al-Maarri|
+ibnzaydun|lit arab poet old|ابن زيدون|Ibn Zaydun|
+alhallaj|lit arab poet old|الحلاج|Al-Hallaj|
+ibnalfarid|lit arab poet old|ابن الفارض|Ibn al-Farid|
+alhusri|lit arab poet old|الحصري القيرواني|Al-Husri|
+alrundi|lit arab poet old|أبو البقاء الرندي|Abu al-Baqa al-Rundi|
+ibnalkhatib|lit arab poet old|لسان الدين بن الخطيب|Ibn al-Khatib|
+alkhansa|lit women arab poet old|الخنساء|Al-Khansa|
+rabia|lit women arab poet old|رابعة العدوية|Rabia al-Adawiyya|
+layla|lit women arab poet old|ليلى الأخيلية|Layla al-Akhyaliyya|
+wallada|lit women arab poet old|ولّادة بنت المستكفي|Wallada bint al-Mustakfi|
+nazikalmalaika|lit women arab poet|نازك الملائكة|Nazik al-Malaika|
+ibrahimyaziji|lit arab poet|إبراهيم اليازجي|Ibrahim al-Yaziji|
+hafezibrahim|lit arab poet|حافظ إبراهيم|Hafez Ibrahim|
+marufalrusafi|lit arab poet|معروف الرصافي|Maruf al-Rusafi|
+alzahawi|lit arab poet|جميل صدقي الزهاوي|Jamil Sidqi al-Zahawi|
+aljawahiri|lit arab poet|محمد مهدي الجواهري|Muhammad Mahdi al-Jawahiri|
+iliaabumadi|lit arab poet|إيليا أبو ماضي|Elia Abu Madi|
+alimahmudtaha|lit arab poet|علي محمود طه|Ali Mahmoud Taha|
+ibrahimtuqan|lit arab poet|إبراهيم طوقان|Ibrahim Tuqan|
+nizarqabbani|lit arab poet|نزار قباني|Nizar Qabbani|
+mahmouddarwish|lit arab poet|محمود درويش|Mahmoud Darwish|
+amaldunqul|lit arab poet|أمل دنقل|Amal Dunqul|
+muzaffaralnawab|lit arab poet|مظفر النواب|Muzaffar al-Nawab|
+sindbad|fiction folk|السندباد|Sinbad|Simbad
+aladdin|fiction folk|علاء الدين|Aladdin|Aladino
+alibaba|fiction folk|علي بابا|Ali Baba|Alí Babá
+juha|fiction folk|جحا|Nasreddin (Juha)|Nasrudín
+shaterhassan|fiction folk|الشاطر حسن|Clever Hassan|Hassan el Listo
+alialzaybaq|fiction folk|علي الزيبق|Ali Zaybaq|
+abuzaid|fiction folk|أبو زيد الهلالي|Abu Zayd al-Hilali|
+shahrazad|fiction women folk|شهرزاد|Scheherazade|Sherezade
+morgiana|fiction women folk|مرجانة|Morgiana|
+badralbudur|fiction women folk|الأميرة بدر البدور|Princess Badroulbadour|La princesa Badrulbudur
+sitthusn|fiction women folk|ست الحسن|Sitt al-Husn|
+sherlockholmes|fiction book|شيرلوك هولمز|Sherlock Holmes|
+harrypotter|fiction book|هاري بوتر|Harry Potter|
+robinhood|fiction book|روبن هود|Robin Hood|
+donquixote|fiction book|دون كيشوت|Don Quixote|Don Quijote
+jamesbond|fiction book|جيمس بوند|James Bond|
+dracula|fiction book|دراكولا|Dracula|Drácula
+tarzan|fiction book|طرزان|Tarzan|Tarzán
+zorro|fiction book|زورو|Zorro|El Zorro
+robinsoncrusoe|fiction book|روبنسون كروزو|Robinson Crusoe|
+arsenelupin|fiction book|أرسين لوبين|Arsène Lupin|
+pinocchio|fiction tale|بينوكيو|Pinocchio|Pinocho
+peterpan|fiction tale|بيتر بان|Peter Pan|
+pussinboots|fiction tale|القط ذو الحذاء|Puss in Boots|El gato con botas
+tomthumb|fiction tale|عقلة الإصبع|Tom Thumb|Pulgarcito
+cinderella|fiction women tale|سندريلا|Cinderella|Cenicienta
+snowwhite|fiction women tale|بياض الثلج|Snow White|Blancanieves
+heidi|fiction women tale|هايدي|Heidi|
+sleepingbeauty|fiction women tale|الأميرة النائمة|Sleeping Beauty|La bella durmiente
+redridinghood|fiction women tale|ذات الرداء الأحمر|Little Red Riding Hood|Caperucita Roja
+rapunzel|fiction women tale|رابونزل|Rapunzel|
+alice|fiction women tale|أليس في بلاد العجائب|Alice in Wonderland|Alicia en el País de las Maravillas
+batman|fiction hero|باتمان|Batman|
+superman|fiction hero|سوبرمان|Superman|
+spiderman|fiction hero|سبايدرمان|Spider-Man|
+ironman|fiction hero|آيرون مان|Iron Man|
+hulk|fiction hero|هالك|Hulk|
+captainamerica|fiction hero|كابتن أمريكا|Captain America|Capitán América
+mickeymouse|fiction cartoon|ميكي ماوس|Mickey Mouse|
+spongebob|fiction cartoon|سبونج بوب|SpongeBob|Bob Esponja
+tom|fiction cartoon|توم|Tom|
+donaldduck|fiction cartoon|بطوط|Donald Duck|El pato Donald
+popeye|fiction cartoon|باباي|Popeye|
+bugsbunny|fiction cartoon|باغز باني|Bugs Bunny|
+pinkpanther|fiction cartoon|النمر الوردي|The Pink Panther|La Pantera Rosa
+mario|fiction game|ماريو|Mario|
+sonic|fiction game|سونيك|Sonic|
+pacman|fiction game|باك مان|Pac-Man|
+crash|fiction game|كراش بانديكوت|Crash Bandicoot|
+conan|fiction anime|كونان|Conan Edogawa|
+captainmajid|fiction anime|الكابتن ماجد|Tsubasa Ozora|Oliver Atom
+grendizer|fiction anime|غرندايزر|Grendizer|
+goku|fiction anime|غوكو|Goku|
+naruto|fiction anime|ناروتو|Naruto|
+luffy|fiction anime|لوفي|Luffy|
+pikachu|fiction anime|بيكاتشو|Pikachu|

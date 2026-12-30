@@ -6,12 +6,13 @@ import { isSignedIn, playerAvatar, playerName, rememberName } from "../core/iden
 import { randomHex } from "../core/random.js";
 import { setParams } from "../core/router.js";
 import { store } from "../core/storage.js";
-import { BOT_LEVELS, botLevel, botNames, setBotLevel } from "../games/bots.js";
+import { botNames, setBotLevel } from "../games/bots.js";
 import { t } from "../i18n/index.js";
 import { CODE_LENGTH, normalizeCode } from "../net/codes.js";
 import { cleanText } from "../net/guard.js";
 import { hostRoom, joinRoom, roomLink, soloRoom } from "../net/room.js";
 import { avatar } from "./avatar.js";
+import { levelField } from "./bot-level.js";
 import { note, segmented, selectField } from "./controls.js";
 import { connectionBanner } from "./feedback.js";
 import { canShare, copyText, share, showQr } from "./share.js";
@@ -71,12 +72,6 @@ export function onlineScreen(game) {
     (game.settings?.() ?? [])
       .map((setting) => selectField(setting.key, t(setting.label), setting.options, savedValue(setting)))
       .join("");
-  const levelField = () =>
-    `<div class="field field--stack"><span>${esc(t("net.lvl"))}</span>${segmented(
-      "level",
-      BOT_LEVELS.map((level) => ({ id: level, label: t(`net.lvl${level}`) })),
-      botLevel(),
-    )}</div>`;
   const botCount = () => store.get(`${game.id}Bots`, game.bots.initial);
   const botCountField = () =>
     game.bots.options.length < 2

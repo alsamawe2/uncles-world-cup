@@ -1,4 +1,4 @@
-/* محرك غرفة المسابقة (نقي، والوقت يُمرَّر إليه). السؤال نفسه للكل، والأسرع يأخذ نقاطًا أكثر:
+/* محرك المسابقة (نقي، والوقت يُمرَّر إليه)، لغرفتها ولمباراة «1 ضد 1». السؤال نفسه للكل، والأسرع يأخذ نقاطًا أكثر:
    النقاط = الصعوبة × 100 + مكافأة سرعة حتى 100. */
 import { randomInt, range, shuffle } from "../../core/random.js";
 
@@ -7,13 +7,15 @@ const RIGHT = 0; // الخيار 0 في بنك الأسئلة هو الصحيح 
 export const REVEAL_SECONDS = 4.5; // يقرأ الجميع الجواب ومن اختار ماذا
 const SPEED_BONUS = 100;
 const BOT_MIN_MS = 1800;
+const HURRY_MIN_MS = 400; // أجاب كل الناس، فلا ينتظرون الروبوت أكثر من هذا
+const HURRY_SPREAD_MS = 800;
 const BOT_ACCURACY = [82, 60, 42]; // نسبة صواب الروبوت حسب الصعوبة
 const BOT_LEVEL_BONUS = [-25, 0, 14];
 
 /**
  * @param {object} options
  * @param {{name: string, bot: boolean}[]} options.players
- * @param {{index: number, difficulty: number}[]} options.questions
+ * @param {{index: number, difficulty: number, worth?: number}[]} options.questions worth: نقاط الجواب الصحيح
  * @param {number} options.seconds وقت كل سؤال
  * @param {number} options.revealSeconds وقت عرض الجواب
  * @param {number} options.botLevel 0..2
@@ -46,21 +48,27 @@ function askNext(state, now) {
   state.answers = state.names.map(() => null); // { choice, left }
   state.gains = null;
   state.until = now + state.total;
-  state.plans = state.bots.map((bot) =>
-    bot
-      ? {
-          at: now + BOT_MIN_MS + randomInt(Math.max(1000, Math.floor(state.total * 0.6))),
-          right: randomInt(100) < accuracy,
-        }
-      : null,
-  );
+  state.plans = state.bots.map((bot) => (bot ? botPlan(state, now, randomInt(100) < accuracy) : null));
+}
+
+/* متى يجيب الروبوت وهل يصيب. left يحدد نقاط سرعته، فلا يكسب شيئًا إن استعجل من أجل الناس */
+function botPlan(state, now, right) {
+  const at = now + BOT_MIN_MS + randomInt(Math.max(1000, Math.floor(state.total * 0.6)));
+  return { at, left: Math.max(0, state.until - at), right };
+}
+
+function hurryBots(state, now) {
+  if (state.answers.some((given, seat) => !given && !state.bots[seat])) return;
+  for (const plan of state.plans) {
+    if (plan) plan.at = Math.min(plan.at, now + HURRY_MIN_MS + randomInt(HURRY_SPREAD_MS));
+  }
 }
 
 function reveal(state, now) {
-  const { difficulty } = state.questions[state.current];
+  const { difficulty, worth = difficulty * 100 } = state.questions[state.current];
   state.gains = state.answers.map((answer) =>
     answer && state.order[answer.choice] === RIGHT
-      ? difficulty * 100 + Math.round((SPEED_BONUS * answer.left) / state.total)
+      ? worth + Math.round((SPEED_BONUS * answer.left) / state.total)
       : 0,
   );
   state.gains.forEach((gain, seat) => (state.scores[seat] += gain));
@@ -74,7 +82,13 @@ export function answer(state, seat, { choice, question }, now) {
   if (state.phase !== "question" || question !== state.current || state.answers[seat] !== null || !valid)
     return false;
   state.answers[seat] = { choice, left: Math.max(0, state.until - now) };
+  if (!state.bots[seat]) hurryBots(state, now);
   return true;
+}
+
+/** ينهي عرض الجواب فورًا. لمباراة على جهاز واحد، ففي الغرفة لكل لاعب سرعة قراءته. */
+export function skip(state, now) {
+  if (state.phase === "reveal") state.until = now;
 }
 
 function playBots(state, now) {
@@ -83,7 +97,7 @@ function playBots(state, now) {
     if (!plan || state.answers[seat] || now < plan.at) return;
     const right = state.order.indexOf(RIGHT);
     const wrong = (right + 1 + randomInt(CHOICES - 1)) % CHOICES;
-    answer(state, seat, { choice: plan.right ? right : wrong, question: state.current }, now);
+    state.answers[seat] = { choice: plan.right ? right : wrong, left: plan.left };
     changed = true;
   });
   return changed;

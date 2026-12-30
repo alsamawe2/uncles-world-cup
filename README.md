@@ -7,10 +7,11 @@
 [تطبيق أندرويد](https://github.com/alsamawe2/uncles-world-cup/releases/tag/android-latest) ·
 [سجل التغييرات](CHANGELOG.md)
 
-![الرئيسية والدومينو والمافيا وليلة العزيمة](docs/screens.webp)
+![الرئيسية، ومباراة 1 ضد 1، والدومينو، والمافيا](docs/screens.webp)
 
-_Twelve party games in Arabic, English and Spanish: a mafia night with a spoken narrator, quizzes, dominoes,
-card games against friends or bots. A dependency-light PWA with end-to-end encrypted rooms and an Android app._
+_Twelve party games in Arabic, English and Spanish: a mafia night with a spoken narrator, one-on-one quizzes,
+dominoes and card games, against friends or bots. A dependency-light PWA with end-to-end encrypted rooms and an
+Android app._
 
 ## الألعاب
 
@@ -19,9 +20,11 @@ card games against friends or bots. A dependency-light PWA with end-to-end encry
 | **المسابقة**    | 1000 سؤال في 10 تصنيفات، بلا تكرار                            |
 | **خمّن الشخصية** | تلميحات متدرّجة، أو عشرون سؤالًا                                |
 | **من القائل**   | اقتباسات وأبيات شعر (بالعربية)                                |
-| **من الصورة**   | 374 شخصية عالمية، أو صور من جهازك                             |
+| **من الصورة**   | 410 شخصيات عالمية، أو صور من جهازك                            |
 | **برّه السالفة** | كلهم يعرفون الموضوع إلا واحدًا                                 |
 | **المافيا**     | مذيع صوتي يدير الليل والنهار، على جهاز واحد أو كل لاعب بجهازه |
+
+الأربع الأولى بخيارين: «1 ضد 1» وحدك ضد الروبوت أو مع صديق على الهاتف نفسه، أو «جماعي» للقعدة كلها.
 
 | كل لاعب على جهازه | اللاعبون |                                             |
 | ----------------- | -------- | ------------------------------------------- |

@@ -41,6 +41,11 @@ const files = {
     en: () => import("./en/q20.txt"),
     es: () => import("./es/q20.txt"),
   },
+  clues: {
+    ar: () => import("./ar/clues.txt"),
+    en: () => import("./en/clues.txt"),
+    es: () => import("./es/clues.txt"),
+  },
 };
 
 const read = async (kind, lang) => (await files[kind][lang]()).default;
@@ -72,55 +77,65 @@ export function loadSuggestedQuestions(lang = language()) {
   return once(`q20-${lang}`, async () => (await read("q20", lang)).trim().split("\n"));
 }
 
-/** تلميحات الشخصيات وأسماء مقترحة (بالعربية فقط). */
-export function loadClues() {
-  return once("clues", async () => {
-    const [clues, names] = await Promise.all([import("./ar/clues.txt"), import("./ar/names.txt")]);
-    return {
-      characters: rows(clues.default).map(([name, ...hints]) => ({ name, hints })),
-      names: names.default.trim().split("\n"),
-    };
-  });
-}
+/* ===== الشخصيات ===== */
 
-/** اقتباسات وأبيات شعر (بالعربية فقط). */
-export function loadQuotes() {
-  return once("quotes", async () => {
-    const [quotes, verses] = await Promise.all([import("./ar/quotes.txt"), import("./ar/verses.txt")]);
-    return {
-      quotes: rows(quotes.default).map(([text, author]) => ({ text, author })),
-      verses: rows(verses.default).map(([line, author]) => {
-        const [first, second] = line.split("*").map((half) => half.trim());
-        return { first, second, author };
-      }),
-    };
-  });
-}
+export const FIGURE_CATEGORIES = ["history", "science", "tech", "sport", "art", "cinema", "music", "lit"];
 
-export const FIGURE_CATEGORIES = [
-  "history",
-  "science",
-  "tech",
-  "sport",
-  "art",
-  "cinema",
-  "music",
-  "lit",
-  "world",
-];
+/* الوسوم من العام إلى الخاص، وأولها التصنيف. منها تُختار الخيارات المتقاربة (./decoys.js) */
+const person = ([key, tags, ar, en, es]) => ({
+  key,
+  tags: tags.split(" "),
+  names: { ar, en, es: es || en },
+});
+
+export const parsePeople = (text) => rows(text).map(person);
 
 export const parseFigures = (text) =>
-  rows(text).map(([key, category, ar, en, es, license, author]) => ({
-    key,
-    category,
-    names: { ar, en, es: es || en },
-    license,
-    author: author || "Wikimedia",
-    src: `img/figs/${key}.webp`,
-  }));
+  rows(text).map((row) => {
+    const [license, author] = row.slice(5);
+    return {
+      ...person(row),
+      license,
+      author: author || "Wikimedia",
+      src: `img/figs/${row[0]}.webp`,
+    };
+  });
 
 /** الشخصيات المصوّرة وحقوق صورها. */
 export const loadFigures = () =>
   once("figures", async () => parseFigures((await import("./figures.txt")).default));
 
-export const figureName = (figure) => figure.names[language()];
+/** كل الشخصيات بمعرّفاتها: المصوّرة، ومن يُعرف باسمه فقط. */
+export const loadPeople = () =>
+  once("people", async () => {
+    const [figures, others] = await Promise.all([loadFigures(), import("./people.txt")]);
+    return new Map([...figures, ...parsePeople(others.default)].map((entry) => [entry.key, entry]));
+  });
+
+export const nameOf = (entry) => entry.names[language()];
+
+/** شخصيات «خمّن»: [{who, hints}]، والتلميحات من الغامض إلى الواضح. */
+export function loadClues(lang = language()) {
+  return once(`clues-${lang}`, async () => {
+    const [clues, people] = await Promise.all([read("clues", lang), loadPeople()]);
+    return rows(clues).map(([key, ...hints]) => ({ who: people.get(key), hints }));
+  });
+}
+
+/** اقتباسات وأبيات شعر (بالعربية فقط). note: ملاحظة على النسبة تظهر مع الجواب. */
+export function loadQuotes() {
+  return once("quotes", async () => {
+    const [quotes, verses, people] = await Promise.all([
+      import("./ar/quotes.txt"),
+      import("./ar/verses.txt"),
+      loadPeople(),
+    ]);
+    return {
+      quotes: rows(quotes.default).map(([text, key, note]) => ({ text, who: people.get(key), note })),
+      verses: rows(verses.default).map(([line, key, note]) => {
+        const [first, second] = line.split("*");
+        return { first, second, who: people.get(key), note };
+      }),
+    };
+  });
+}

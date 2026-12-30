@@ -44,3 +44,7 @@ export const passFace = ({ face, index, total }) => `<div class="secret">
     ${face}
     <button class="btn btn--primary btn--block btn--lg" data-do="hide">${esc(t(index + 1 < total ? "pass.next" : "pass.finish"))}</button>
   </div>`;
+
+/** علامة صح على الخيار الصحيح بعد الكشف: اللون وحده لا يكفي من لا يميّز الأحمر من الأخضر. */
+export const rightMark = () =>
+  `<span class="option__mark" role="img" aria-label="${esc(t("quiz.right"))}">${icon("check")}</span>`;

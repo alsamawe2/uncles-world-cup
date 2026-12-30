@@ -1,13 +1,16 @@
-/* المسابقة (جهاز واحد): أسئلة موزّعة على التصنيفات بالتناوب، بلا تكرار حتى تنتهي الدورة.
-   «مقدّم»: الجواب مخفي حتى يُكشف. «اختيارات ووقت»: 4 خيارات و20 ثانية. النقاط = درجة الصعوبة. */
+/* المسابقة: «1 ضد 1» بأربعة خيارات، أو جماعي على جهاز واحد:
+   «مقدّم» يقرأ والجواب مخفي حتى يُكشف، و«اختيارات ووقت» 4 خيارات و20 ثانية. النقاط = درجة الصعوبة.
+   الأسئلة موزّعة على التصنيفات بالتناوب، ولا يتكرر سؤال حتى تنتهي الدورة. */
 import { loadQuiz } from "../content/index.js";
-import { esc, onAction } from "../core/dom.js";
-import { range, shuffle } from "../core/random.js";
+import { createDeck } from "../core/deck.js";
+import { cls, esc, onAction } from "../core/dom.js";
+import { shuffle } from "../core/random.js";
 import { store } from "../core/storage.js";
 import { t } from "../i18n/index.js";
 import { chip, segmented } from "../ui/controls.js";
 import { clearOffer, offerPoints } from "../ui/scoreboard.js";
-import { stage, stageIntro, stageText } from "../ui/stage.js";
+import { rightMark, stage, stageIntro, stageText } from "../ui/stage.js";
+import { withDuel } from "./duel/index.js";
 
 const SECONDS = 20;
 const ALL = -1;
@@ -16,8 +19,7 @@ const LEGACY_USED_KEY = "quizUsedV5"; // كان يحفظ نص السؤال ال�
 
 let root = null;
 let bank = null;
-let used = new Set(store.get(USED_KEY, []));
-let order = [];
+let deck = null;
 let turn = 0; // دور التصنيف التالي عند اختيار «الكل»
 let timer = 0;
 
@@ -37,21 +39,50 @@ async function migrateUsed() {
   store.remove(LEGACY_USED_KEY);
   const { questions } = await loadQuiz("ar");
   const seen = new Set(legacy);
-  questions.forEach((question, index) => seen.has(question.text) && used.add(index));
-  store.set(USED_KEY, [...used]);
+  const used = questions.flatMap((question, index) => (seen.has(question.text) ? [index] : []));
+  store.set(USED_KEY, [...new Set([...store.get(USED_KEY, []), ...used])]);
 }
 
-const remaining = (category) =>
-  order.filter((i) => !used.has(i) && (category === ALL || bank.questions[i].category === category));
+const inCategory = (category) => (i) => category === ALL || bank.questions[i].category === category;
 
-function pickNext() {
-  if (state.category !== ALL) return remaining(state.category)[0];
-  for (let n = 0; n < bank.categories.length; n++) {
-    const [index] = remaining(turn++ % bank.categories.length);
-    if (index !== undefined) return index;
+/** السؤال التالي، وعند «الكل» من تصنيف بعد تصنيف. */
+function drawQuestion(category) {
+  if (category !== ALL) return deck.next(inCategory(category));
+  const count = bank.categories.length;
+  for (let n = 0; n < count; n++) {
+    const next = turn++ % count;
+    if (deck.left(inCategory(next))) return deck.next(inCategory(next));
   }
-  return undefined;
+  return deck.next();
 }
+
+/* ===== 1 ضد 1 ===== */
+
+const packs = () => ({
+  label: t("qz.cat"),
+  fallback: ALL,
+  options: [
+    { value: ALL, label: t("quiz.all") },
+    ...bank.categories.map((name, value) => ({ value, label: name })),
+  ],
+});
+
+function deal(count, category) {
+  const chosen = new Set();
+  while (chosen.size < count) chosen.add(drawQuestion(category));
+  return [...chosen]
+    .map((i) => bank.questions[i])
+    .sort((a, b) => a.difficulty - b.difficulty)
+    .map((question) => ({
+      label: bank.categories[question.category],
+      level: question.difficulty,
+      text: question.text,
+      options: [question.answer, ...question.wrong],
+      worth: question.difficulty * 100,
+    }));
+}
+
+/* ===== جماعي ===== */
 
 const stopTimer = () => {
   clearTimeout(timer);
@@ -59,20 +90,9 @@ const stopTimer = () => {
 };
 
 function next() {
-  let message;
-  let index = pickNext();
-  if (index === undefined) {
-    /* انتهت الدورة: نعيد أسئلة التصنيف المختار فقط */
-    bank.questions.forEach((question, i) => {
-      if (state.category === ALL || question.category === state.category) used.delete(i);
-    });
-    shuffle(order);
-    index = pickNext();
-    message = t("quiz.cycle");
-  }
+  const restarted = !deck.left(inCategory(state.category));
+  const index = drawQuestion(state.category);
   const question = bank.questions[index];
-  used.add(index);
-  store.set(USED_KEY, [...used]);
   Object.assign(state, {
     current: index,
     options: shuffle([question.answer, ...question.wrong]),
@@ -82,7 +102,7 @@ function next() {
   });
   stopTimer();
   if (state.mode === "opt") timer = setTimeout(() => finish(null, true), SECONDS * 1000);
-  clearOffer(message);
+  clearOffer(restarted ? t("quiz.cycle") : "");
   draw();
 }
 
@@ -105,14 +125,9 @@ function toIdle(message) {
 function optionButtons(question) {
   return `<div class="options">${state.options
     .map((option, i) => {
-      const mark = !state.answered
-        ? ""
-        : option === question.answer
-          ? " is-right"
-          : option === state.choice
-            ? " is-wrong"
-            : "";
-      return `<button class="option${mark}" data-do="answer:${i}"${state.answered ? " disabled" : ""}>${esc(option)}</button>`;
+      const isRight = state.answered && option === question.answer;
+      const isWrong = state.answered && !isRight && option === state.choice;
+      return `<button class="${cls("option", isRight && "is-right", isWrong && "is-wrong")}" data-do="answer:${i}"${state.answered ? " disabled" : ""}>${esc(option)}${isRight ? rightMark() : ""}</button>`;
     })
     .join("")}</div>`;
 }
@@ -142,7 +157,6 @@ function questionCard() {
 }
 
 function draw() {
-  if (!bank) return;
   const waiting = state.current !== null && !state.answered;
   root.querySelector("[data-view]").innerHTML = `
     ${segmented(
@@ -162,47 +176,51 @@ function draw() {
       <button class="btn btn--primary" data-do="next">${esc(t(state.current === null ? "quiz.new" : "quiz.next"))}</button>
     </div>`;
   root.querySelector("[data-meta]").innerHTML =
-    `<span>${esc(t("quiz.left", { n: remaining(state.category).length }))}</span>
+    `<span>${esc(t("quiz.left", { n: deck.left(inCategory(state.category)) }))}</span>
     <button class="link-btn" data-do="reset">${esc(t("quiz.reset"))}</button>`;
 }
 
-function bind() {
-  onAction(root, {
-    mode(id) {
-      state.mode = id;
-      store.set("quizMode", id);
-      toIdle();
-    },
-    category(id) {
-      state.category = Number(id);
-      draw();
-    },
-    answer: (i) => finish(state.options[Number(i)]),
-    reveal: () => finish(null),
-    next,
-    reset() {
-      used = new Set();
-      store.set(USED_KEY, []);
-      turn = 0;
-      toIdle(t("quiz.resetmsg"));
-    },
-  });
-}
-
-export default {
-  hasScores: true,
-  async render(el) {
-    if (root !== el) {
-      root = el;
-      root.innerHTML = `<div data-view></div><div data-award></div><div class="meta" data-meta></div>`;
-      bind();
-      await migrateUsed();
-    }
-    bank = await loadQuiz();
-    order = shuffle(range(bank.questions.length));
+const actions = {
+  mode(id) {
+    state.mode = id;
+    store.set("quizMode", id);
     toIdle();
   },
-  leave() {
-    if (timer) toIdle(); // المؤقّت لا يكمل والشاشة مغلقة
+  category(id) {
+    state.category = Number(id);
+    draw();
+  },
+  answer: (i) => finish(state.options[Number(i)]),
+  reveal: () => finish(null),
+  next,
+  reset() {
+    deck.reset();
+    turn = 0;
+    toIdle(t("quiz.resetmsg"));
   },
 };
+
+export default withDuel({
+  id: "quiz",
+  seconds: 15,
+  async load() {
+    if (!deck) await migrateUsed();
+    bank = await loadQuiz();
+    deck ??= createDeck(bank.questions.length, USED_KEY);
+  },
+  packs,
+  deal,
+  group: {
+    render(el) {
+      if (root !== el) {
+        root = el;
+        root.innerHTML = `<div data-view></div><div data-award></div><div class="meta" data-meta></div>`;
+        onAction(root, actions);
+      }
+      toIdle();
+    },
+    leave() {
+      if (timer) toIdle(); // المؤقّت لا يكمل والشاشة مغلقة
+    },
+  },
+});

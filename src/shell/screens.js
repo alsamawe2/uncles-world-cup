@@ -5,8 +5,7 @@
      leave()         عند الانتقال منها
      back()          خطوة رجوع داخلها، وتعيد true إن عالجتها
      isBusy()        دور هذا الجهاز في غرفة مفتوحة (solo | host | guest) أو ""
-     quit()          مغادرة الغرفة بعد التأكيد
-     hasScores       تعرض لوحة نقاط الجهاز الواحد أسفلها */
+     quit()          مغادرة الغرفة بعد التأكيد */
 import { on } from "../core/bus.js";
 import { $, show } from "../core/dom.js";
 import { currentScreen, goHome, HOME } from "../core/router.js";
@@ -14,7 +13,6 @@ import { gameById, GAMES } from "../games/registry.js";
 import { language, t } from "../i18n/index.js";
 import { toast } from "../ui/feedback.js";
 import { hasHelp } from "../ui/help.js";
-import { attachScoreboard } from "../ui/scoreboard.js";
 import { closeSheet } from "../ui/sheet.js";
 
 const loaders = {
@@ -98,7 +96,6 @@ export async function showScreen(id, previous, intent) {
     const { root, screen } = await open(id);
     if (currentScreen() !== id) return; // انتقل المستخدم أثناء التحميل
     show(root);
-    if (screen.hasScores) attachScoreboard(root);
     screen.enter?.(intent);
   } catch (error) {
     if (currentScreen() !== id) return;
@@ -122,9 +119,6 @@ export const openRooms = () =>
 on("lang", () => {
   const id = currentScreen();
   drawBar(id);
-  for (const [other, { root, screen }] of ready) {
-    screen.render(root);
-    if (other === id && screen.hasScores) attachScoreboard(root);
-  }
+  for (const { root, screen } of ready.values()) screen.render(root);
   if (id !== HOME && !hasScreen(id)) closeSheet(goHome);
 });
