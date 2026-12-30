@@ -124,7 +124,9 @@ jobs:
           mkdir -p "$ANDROID_AVD_HOME"
           echo no | avdmanager create avd --name phone --package "$IMAGE" --device pixel_6
           emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
-          timeout 400 adb wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 1; done' ||
+          # الإقلاع يكتمل قبل ظهور الشاشة الرئيسية للهاتف، ومن دونها لا يجد زر الرجوع ما يعود إليه
+          timeout 400 adb wait-for-device shell \
+            'until dumpsys activity activities | grep -q "ResumedActivity.*launcher"; do sleep 1; done' ||
             { echo "::error title=Emulator::$(tail -c 1500 emulator.log | tr '\n' ' ')"; exit 1; }
       - run: node tests/android/launch.mjs out/uncles-world-cup.apk
 

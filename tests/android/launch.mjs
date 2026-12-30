@@ -47,6 +47,10 @@ const see = (key) =>
     );
   });
 
+/** ما يفعله المتصفح بعد صفحة الدخول بحساب Google: يفتح رابط التطبيق، وهنا كأن المستخدم ألغى. */
+const returnFromGoogle = () =>
+  shell("am", "start", "-a", "android.intent.action.VIEW", "-d", `'${APP}://auth?error=access_denied'`);
+
 const isOpen = () => /ResumedActivity.*/.exec(shell("dumpsys", "activity", "activities"))?.[0].includes(APP);
 
 async function play() {
@@ -61,6 +65,11 @@ async function play() {
   await see("home.local");
   back();
   await until("زر الرجوع لم يُخرج من الرئيسية", () => !isOpen());
+  returnFromGoogle(); // والتطبيق في الخلفية
+  await see("acc.errCancel");
+  shell("am", "force-stop", APP);
+  returnFromGoogle(); // وأندرويد أغلقه لضيق الذاكرة
+  await see("acc.errCancel");
 }
 
 /* في GitHub Actions تظهر النتيجة ملخصًا أعلى صفحة التشغيل */
