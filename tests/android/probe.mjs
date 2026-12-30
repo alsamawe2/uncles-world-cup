@@ -18,24 +18,29 @@ const leaves = async () => {
   const left = await until(() => !resumed().includes(APP), 9000);
   return { shown, left, before };
 };
-adb("install", "-r", process.argv[2]);
 const lines = [];
-for (let round = 1; round <= 4; round++) {
-  adb("reboot");
-  await sleep(4000);
-  adb("wait-for-device");
-  await until(() => shell("getprop", "sys.boot_completed").trim() === "1", 200000);
-  const front = resumed();
-  shell("am", "start", "-n", `${APP}/.MainActivity`);
-  const first = await leaves();
-  let line = `reboot ${round}: front before start=${front} app shown=${first.shown} back leaves=${first.left}\n${first.before}`;
-  if (!first.left) {
-    shell("input", "keyevent", "HOME");
-    const launcher = await until(() => /launcher/i.test(resumed()), 60000);
-    shell("am", "start", "-n", `${APP}/.MainActivity`);
-    const second = await leaves();
-    line += `\nafter HOME (launcher=${launcher}): app shown=${second.shown} back leaves=${second.left}\n${second.before}`;
+const step = async (fn) => { for (let i = 0; ; i++) { try { return fn(); } catch (error) { if (i > 30) throw error; await sleep(500); } } };
+try {
+  adb("install", "-r", process.argv[2]);
+  for (let round = 1; round <= 4; round++) {
+    adb("reboot");
+    await sleep(6000);
+    await step(() => adb("wait-for-device"));
+    await until(() => shell("getprop", "sys.boot_completed").trim() === "1", 200000);
+    const front = await step(resumed);
+    await step(() => shell("am", "start", "-n", `${APP}/.MainActivity`));
+    const first = await leaves();
+    let line = `reboot ${round}: front before start=${front} app shown=${first.shown} back leaves=${first.left}\n${first.before}`;
+    if (!first.left) {
+      shell("input", "keyevent", "HOME");
+      const launcher = await until(() => /launcher/i.test(resumed()), 60000);
+      shell("am", "start", "-n", `${APP}/.MainActivity`);
+      const second = await leaves();
+      line += `\nafter HOME (launcher=${launcher}): app shown=${second.shown} back leaves=${second.left}\n${second.before}`;
+    }
+    lines.push(line);
   }
-  lines.push(line);
+} catch (error) {
+  lines.push(`STOPPED: ${error.message}`);
 }
-say("notice", "Probe", lines.join("\n\n"));
+lines.forEach((line, i) => say("notice", `Probe ${i + 1}`, line));
