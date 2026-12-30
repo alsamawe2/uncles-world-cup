@@ -8,10 +8,10 @@
   flex-direction: column;
   gap: var(--gap);
 }
-.screen > * + * {
+:is(.screen, [data-group]) > * + * {
   margin-top: var(--gap);
 }
-.screen > div:empty {
+:is(.screen, [data-group]) > div:empty {
   display: none;
 }
 
@@ -58,6 +58,7 @@
   line-height: 1.6;
   text-align: center;
   text-wrap: balance;
+  white-space: pre-line; /* شطرا البيت سطران */
 }
 .stage__text--long {
   font-size: 1.1rem;
@@ -135,6 +136,7 @@
   gap: 8px;
 }
 .option {
+  position: relative;
   min-height: 46px;
   padding: 8px 14px;
   border: 1px solid var(--line);
@@ -152,6 +154,24 @@
   border-color: transparent;
   color: #fff;
   background: var(--red);
+}
+.option__mark {
+  position: absolute;
+  inset-block-start: -8px;
+  inset-inline-start: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--brand-ink);
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--brand);
+}
+.option__mark .i {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3.5;
 }
 
 .clues {
@@ -297,7 +317,7 @@ div.meta[data-meta] {
   border-color: transparent;
 }
 
-/* غرفة المسابقة */
+/* غرفة المسابقة و«1 ضد 1» */
 .options-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -314,7 +334,7 @@ div.meta[data-meta] {
   box-shadow: var(--shadow);
   text-align: start;
 }
-.options-grid .option span {
+.option__text {
   flex: 1;
   min-width: 0;
   line-height: 1.35;

@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import { ROOM_GAMES } from "../../src/games/registry.js";
-import { RANKED_GAMES } from "../../src/ui/progress-rules.js";
+import { boardGame, RANKED_GAMES } from "../../src/ui/progress-rules.js";
 
 const FOLDER = "supabase/migrations";
 
@@ -174,7 +174,7 @@ test("كل لعبة في التطبيق مسموحة في القاعدة", async
   for (const game of ROOM_GAMES) await invite(ALI, { user: MHD }, game);
   for (const game of RANKED_GAMES) {
     await db.query("update public.weekly set updated_at = now() - interval '1 minute'");
-    assert.equal(await call(ALI, "add_result", game, false, true), true, game);
+    assert.equal(await call(ALI, "add_result", boardGame(game), false, true), true, game);
   }
 });
 

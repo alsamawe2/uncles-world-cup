@@ -1,27 +1,46 @@
-/* سحب بلا تكرار: كل عنصر يظهر مرة واحدة قبل أن تبدأ دورة جديدة، مع حفظ التقدّم على الجهاز */
+/* سحب بلا تكرار: كل عنصر يظهر مرة واحدة قبل أن تبدأ دورة جديدة، مع حفظ التقدّم على الجهاز.
+   accept(i) يحصر السحب بعناصر بعينها (تصنيف مثلًا)، ودورتها تتجدد وحدها. */
 import { range, shuffle } from "./random.js";
 import { store } from "./storage.js";
 
+const any = () => true;
+
 export function createDeck(size, storageKey = "") {
   const used = new Set(storageKey ? store.get(storageKey, []).map(Number) : []);
-  let order = shuffle(range(size));
+  const order = shuffle(range(size));
 
-  const available = () => order.filter((i) => !used.has(i));
+  const fresh = (accept) => order.filter((i) => !used.has(i) && accept(i));
+  const save = () => storageKey && store.set(storageKey, [...used]);
 
-  return {
+  const deck = {
+    /** كم بقي في الدورة الحالية. */
+    left: (accept = any) => fresh(accept).length,
     /** العنصر التالي دون سحبه (للتحميل المسبق). */
-    peek: () => available()[0] ?? order[0] ?? -1,
-    next() {
-      if (!size) return -1;
-      let [index] = available();
-      if (index === undefined) {
-        used.clear();
-        order = shuffle(range(size));
-        [index] = order;
+    peek: (accept = any) => fresh(accept)[0] ?? order.find(accept) ?? -1,
+    next(accept = any) {
+      if (!fresh(accept).length) {
+        order.filter(accept).forEach((i) => used.delete(i));
+        shuffle(order);
       }
+      const [index = -1] = fresh(accept);
+      if (index < 0) return index;
       used.add(index);
-      if (storageKey) store.set(storageKey, [...used]);
+      save();
       return index;
     },
+    /** count عناصر مختلفة، أو كل الموجود إن كان أقل. */
+    draw(count, accept = any) {
+      const total = Math.min(count, order.filter(accept).length);
+      const chosen = new Set();
+      while (chosen.size < total) chosen.add(deck.next(accept));
+      chosen.forEach((i) => used.add(i)); // ما سُحب قبل بداية الدورة الجديدة يُحسب منها
+      save();
+      return [...chosen];
+    },
+    reset() {
+      used.clear();
+      save();
+    },
   };
+  return deck;
 }

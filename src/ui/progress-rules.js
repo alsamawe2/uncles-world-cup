@@ -1,7 +1,12 @@
 /* قواعد المستوى والإنجازات (نقية، بلا DOM، ومفحوصة في tests/unit/progress.test.js)
    شكل التخزين {xp, g:{لعبة:[جولات، فوز]}, cur, best, b:[إنجازات]} ثابت لأنه محفوظ في قاعدة البيانات. */
 
-export const RANKED_GAMES = ["qz", "azm", "dom", "kon", "tar", "trx"];
+const ONLINE_GAMES = ["qz", "azm", "dom", "kon", "tar", "trx"];
+/** ما تُحسب جولاته: ألعاب الغرف، ومباريات «1 ضد 1» ضد الروبوت. */
+export const RANKED_GAMES = [...ONLINE_GAMES, "quiz", "guess", "said", "pic"];
+
+/** اسم اللعبة عند الخادم. يعرف ألعاب الغرف وحدها، ومباراة «1 ضد 1» جولة أسئلة ضد الروبوت كالتي في غرفة المسابقة. */
+export const boardGame = (id) => (ONLINE_GAMES.includes(id) ? id : "qz");
 
 const XP_WIN = 30;
 const XP_PLAY = 10;
@@ -64,7 +69,7 @@ export const ACHIEVEMENTS = {
   p25: { icon: "target", earned: (stats) => totals(stats).plays >= 25 },
   p100: { icon: "hundred", earned: (stats) => totals(stats).plays >= 100 },
   w50: { icon: "crown", earned: (stats) => totals(stats).wins >= 50 },
-  all: { icon: "globe", earned: (stats) => RANKED_GAMES.every((id) => stats.games[id]?.[1] > 0) },
+  all: { icon: "globe", earned: (stats) => ONLINE_GAMES.every((id) => stats.games[id]?.[1] > 0) },
   net: { icon: "link", earned: (_, round) => Boolean(round?.win && !round.solo) },
   kab: { icon: "cards", earned: (_, round) => Boolean(round?.kaboot) },
 };

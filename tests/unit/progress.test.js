@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   applyRound,
+  boardGame,
   emptyStats,
   levelOf,
   mergeStats,
@@ -10,6 +11,7 @@ import {
   serializeStats,
   totals,
 } from "../../src/ui/progress-rules.js";
+import { GAMES } from "../../src/games/registry.js";
 
 const win = { win: true, solo: true };
 const loss = { win: false, solo: true };
@@ -38,8 +40,17 @@ test("السلسلة والإنجازات", () => {
   assert.deepEqual(applyRound(three, "dom", win).unlocked, [], "الإنجاز يُفتح مرة واحدة");
   assert.ok(applyRound(emptyStats(), "tar", { win: true, solo: false }).unlocked.includes("net"));
   assert.ok(applyRound(emptyStats(), "tar", { ...win, kaboot: true }).unlocked.includes("kab"));
-  const everything = RANKED_GAMES.reduce((stats, game) => play([win], game, stats), emptyStats());
-  assert.ok(everything.badges.includes("all"));
+});
+
+test("«كل الألعاب» لألعاب الغرف، ومباراة «1 ضد 1» تُحسب جولة ولا تُطلب له", () => {
+  const online = GAMES.filter(({ group }) => group === "online").map(({ id }) => id);
+  const duels = GAMES.filter(({ duel }) => duel).map(({ id }) => id);
+  assert.deepEqual([...RANKED_GAMES].sort(), [...online, ...duels].sort());
+  const winAll = (games) => games.reduce((stats, game) => play([win], game, stats), emptyStats());
+  assert.ok(winAll(online).badges.includes("all"));
+  assert.ok(!winAll([...duels, ...online.slice(1)]).badges.includes("all"));
+  assert.deepEqual(totals(winAll(duels)), { plays: duels.length, wins: duels.length });
+  assert.deepEqual([...online, ...duels].map(boardGame), [...online, ...duels.map(() => "qz")]);
 });
 
 test("الدمج يأخذ الأعلى، والحفظ يعود كما كان", () => {

@@ -59,9 +59,12 @@ async function play() {
   adb("logcat", "-c");
   shell("am", "start", "-W", "-n", `${APP}/.MainActivity`);
   tap(await see("tab.quiz"));
+  tap(await see("duel.groupGo"));
   tap(await see("quiz.new"));
   await see("quiz.reveal");
-  back(); // زر الهاتف يصل إلى الصفحة عبر إضافة App
+  back(); // زر الهاتف يصل إلى الصفحة عبر إضافة App: خطوة داخل اللعبة، ثم إلى الرئيسية، ثم إلى الهاتف
+  await see("duel.robot");
+  back();
   await see("home.local");
   back();
   await until("زر الرجوع لم يُخرج من الرئيسية", () => !isOpen());

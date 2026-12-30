@@ -47,7 +47,7 @@ async function register() {
   });
 }
 
-/* صور الشخصيات (374) تُحفظ بالخلفية للعب بلا إنترنت، إلا مع توفير البيانات.
+/* صور الشخصيات (410) تُحفظ بالخلفية للعب بلا إنترنت، إلا مع توفير البيانات.
    من الصفحة لا من العامل نفسه: تنزيلها داخله يؤخر تفعيل النسخة الجديدة. */
 async function cacheFigures() {
   if (!workers.controller || navigator.connection?.saveData) return;

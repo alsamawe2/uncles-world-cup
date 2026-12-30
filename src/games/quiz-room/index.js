@@ -1,13 +1,14 @@
 /* غرفة المسابقة: المنظّم يرسل رقم السؤال وترتيب الخيارات فقط، وكل جهاز يعرضه بلغته */
 import { loadQuiz } from "../../content/index.js";
+import { createDeck } from "../../core/deck.js";
 import { $, art, cls, esc, icon, onAction } from "../../core/dom.js";
 import { pace, vibrate } from "../../core/platform.js";
-import { shuffle } from "../../core/random.js";
 import { store } from "../../core/storage.js";
 import { chime } from "../../core/voice.js";
 import { joinNames, language, signed, t } from "../../i18n/index.js";
 import { onlineScreen } from "../../ui/lobby.js";
 import { recordRound, xpLine } from "../../ui/progress.js";
+import { rightMark } from "../../ui/stage.js";
 import { botLevel } from "../bots.js";
 import { answer, CHOICES, createQuiz, REVEAL_SECONDS, tick, view as viewOf } from "./engine.js";
 
@@ -28,19 +29,8 @@ let categories = []; // أسماء التصنيفات باللغة الحالي�
 /** أسئلة لم تُلعب بعد من التصنيف المختار، الأسهل أولًا. */
 function drawQuestions(questions) {
   const category = setting(CATEGORY);
-  const count = setting(COUNT);
-  const pool = questions.flatMap((question, i) =>
-    category === ALL || question.category === category ? [i] : [],
-  );
-  const used = new Set(store.get(USED_KEY, []));
-  let fresh = shuffle(pool.filter((i) => !used.has(i)));
-  if (fresh.length < count) {
-    pool.forEach((i) => used.delete(i));
-    fresh = [...fresh, ...shuffle(pool.filter((i) => !fresh.includes(i)))];
-  }
-  const chosen = fresh.slice(0, count);
-  store.set(USED_KEY, [...used, ...chosen]);
-  return chosen
+  return createDeck(questions.length, USED_KEY)
+    .draw(setting(COUNT), (i) => category === ALL || questions[i].category === category)
     .map((index) => ({ index, difficulty: questions[index].difficulty }))
     .sort((a, b) => a.difficulty - b.difficulty);
 }
@@ -156,11 +146,10 @@ function play({ root, room, act, isSolo, session, code }) {
     const revealed = view.phase === "reveal";
     const original = view.order[choice];
     const pickers = revealed ? view.names.filter((_, seat) => view.choices[seat] === choice) : [];
-    const state = revealed
-      ? cls(original === 0 && "is-right", original !== 0 && view.mine === choice && "is-wrong")
-      : "";
-    return `<button class="${cls("option", state)}" data-do="answer:${choice}" aria-pressed="${view.mine === choice}"${revealed || view.mine !== null ? " disabled" : ""}>
-        <b>${LETTERS[choice]}</b><span>${esc(texts[original])}${pickers.length ? `<small>${esc(joinNames(pickers))}</small>` : ""}</span></button>`;
+    const isRight = revealed && original === 0;
+    const isWrong = revealed && !isRight && view.mine === choice;
+    return `<button class="${cls("option", isRight && "is-right", isWrong && "is-wrong")}" data-do="answer:${choice}" aria-pressed="${view.mine === choice}"${revealed || view.mine !== null ? " disabled" : ""}>
+        <b>${LETTERS[choice]}</b><span class="option__text">${esc(texts[original])}${pickers.length ? `<small>${esc(joinNames(pickers))}</small>` : ""}</span>${isRight ? rightMark() : ""}</button>`;
   }
 
   function questionMarkup({ questions, categories: names }) {

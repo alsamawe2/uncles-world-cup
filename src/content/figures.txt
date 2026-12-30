@@ -1,374 +1,410 @@
-napoleon|history|نابليون بونابرت|Napoleon|Napoleón Bonaparte|Public domain|Jacques-Louis David
-alexanderthegreat|history|الإسكندر الأكبر|Alexander the Great|Alejandro Magno|Public domain|Unknown author
-cleopatra|history|كليوباترا|Cleopatra||Public domain|Louis le Grand
-saladin|history|صلاح الدين الأيوبي|Saladin|Saladino|CC BY-SA 2.5|Classical Numismatic Group (CNG)
-harunalrashid|history|هارون الرشيد|Harun al-Rashid|Harún al-Rashid|CC BY-SA 2.5|8/9th-century master(s)
-mehmedtheconqueror|history|محمد الفاتح|Mehmed the Conqueror|Mehmed II el Conquistador|Public domain|Gentile Bellini
-mustafakemalatatrk|history|مصطفى كمال أتاتورك|Mustafa Kemal Atatürk||Public domain|Unknown author
-abrahamlincoln|history|أبراهام لنكولن|Abraham Lincoln||Public domain|Alexander Gardner
-winstonchurchill|history|ونستون تشرشل|Winston Churchill||Public domain|Unknown author
-mahatmagandhi|history|المهاتما غاندي|Mahatma Gandhi||Public domain|Elliott & Fry
-nelsonmandela|history|نيلسون مانديلا|Nelson Mandela||CC BY-SA 2.0|Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA
-gamalabdelnasser|history|جمال عبد الناصر|Gamal Abdel Nasser||CC BY-SA 3.0|Stevan Kragujević
-omarmukhtar|history|عمر المختار|Omar Mukhtar||Public domain|Italian colonial administration of Libya
-queenvictoria|history|الملكة فيكتوريا|Queen Victoria|Reina Victoria|Public domain|Alexander Bassano
-juliuscaesar|history|يوليوس قيصر|Julius Caesar|Julio César|Public domain|Ángel M. Felicísimo
-georgewashington|history|جورج واشنطن|George Washington||Public domain|Gilbert Stuart
-martinlutherkingjr|history|مارتن لوثر كينغ|Martin Luther King Jr.||Public domain|Yoichi Okamoto
-vladimirlenin|history|فلاديمير لينين|Vladimir Lenin|Lenin|Public domain|Unknown, presumably official
-charlesdegaulle|history|شارل ديغول|Charles de Gaulle||Public domain|Office of War Information, Overseas Picture Division
-faisaliofiraq|history|الملك فيصل الأول|Faisal I of Iraq|Faisal I de Irak|Public domain|Vandyk photographic studio
-anwarsadat|history|أنور السادات|Anwar Sadat||Public domain|Unknown author
-yasserarafat|history|ياسر عرفات|Yasser Arafat||CC BY 4.0|Gideon Markowiz
-ibnsaud|history|الملك عبد العزيز آل سعود|Ibn Saud||Public domain|Saudi Press Agency
-zayedbinsultanalnahyan|history|الشيخ زايد بن سلطان|Zayed bin Sultan Al Nahyan||Public domain|National Archives of the United Arab Emirates
-husseinofjordan|history|الملك حسين بن طلال|Hussein of Jordan||Public domain|Helene C. Stikkel, US Department of Defense
-habibbourguiba|history|الحبيب بورقيبة|Habib Bourguiba||Public domain|Habib Osman
-houariboumediene|history|هواري بومدين|Houari Boumediene||Public domain|Unknown author
-hassaniiofmorocco|history|الملك الحسن الثاني|Hassan II of Morocco||CC BY 4.0|Christian Lambiotte
-muammargaddafi|history|معمر القذافي|Muammar Gaddafi||CC BY-SA 3.0|Stevan Kragujević
-saddamhussein|history|صدام حسين|Saddam Hussein||Public domain|INA (Iraqi News Agency)
-faroukofegypt|history|الملك فاروق|Farouk of Egypt||Public domain|Unknown author
-muhammadaliofegypt|history|محمد علي باشا|Muhammad Ali of Egypt||Public domain|Auguste Couder
-saadzaghloul|history|سعد زغلول|Saad Zaghloul||Public domain|W. Hanselman
-abdelkadereldjezairi|history|عبد القادر الجزائري|Abdelkader El Djezairi||Public domain|Ange Tissier
-umar|history|عمر بن الخطاب|Umar||CC BY 2.0|William Neuheisel; cropped by Fazoffic
-ibnbattuta|history|ابن بطوطة|Ibn Battuta||Public domain|Léon Benett
-ibnkhaldun|history|ابن خلدون|Ibn Khaldun||CC BY-SA 4.0|Reda Kerbush
-ibnalhaytham|history|ابن الهيثم|Ibn al-Haytham||Public domain|Adolph Boÿ, engraved by Jeremias Falck
-muhammadibnmusaalkhwariz|history|الخوارزمي|Muhammad ibn Musa al-Khwarizmi||CC0|Zarateman
-genghiskhan|history|جنكيز خان|Genghis Khan||Public domain|Unknown author
-timur|history|تيمورلنك|Timur||CC BY-SA 3.0|user:shakko
-suleimanthemagnificent|history|سليمان القانوني|Suleiman the Magnificent||Public domain|Circle of Titian
-elizabethi|history|الملكة إليزابيث الأولى|Elizabeth I||Public domain|Unidentified painter
-elizabethii|history|الملكة إليزابيث الثانية|Elizabeth II|Isabel II|Public domain|Donald McKague
-dianaprincessofwales|history|الأميرة ديانا|Diana, Princess of Wales|Diana de Gales|CC BY-SA 2.0|John Mathew Smith & www.celebrity-photos.com from Laurel Maryland, USA
-louisxiv|history|لويس الرابع عشر|Louis XIV||Public domain|Hyacinthe Rigaud
-peterthegreat|history|بطرس الأكبر|Peter the Great||Public domain|Attributed to Jean-Marc Nattier
-catherinethegreat|history|كاترين الكبرى|Catherine the Great||Public domain|After Alexander Roslin
-josephstalin|history|جوزيف ستالين|Joseph Stalin||Public domain|Franklin D. Roosevelt Library
-adolfhitler|history|أدولف هتلر|Adolf Hitler||CC BY-SA 3.0 de|Heinrich Hoffmann
-benitomussolini|history|بينيتو موسوليني|Benito Mussolini||Public domain|Unknown author
-franklindroosevelt|history|فرانكلين روزفلت|Franklin D. Roosevelt||CC BY 2.0|Leon Perskie
-theodoreroosevelt|history|ثيودور روزفلت|Theodore Roosevelt||Public domain|Adam Cuerden
-johnfkennedy|history|جون كينيدي|John F. Kennedy||Public domain|Cecil W. Stoughton
-ronaldreagan|history|رونالد ريغان|Ronald Reagan||Public domain|Michael Evans
-barackobama|history|باراك أوباما|Barack Obama||Public domain|Official White House Photo by Pete Souza
-donaldtrump|history|دونالد ترامب|Donald Trump||Public domain|Daniel Torok
-joebiden|history|جو بايدن|Joe Biden||Public domain|Adam Schultz
-billclinton|history|بيل كلينتون|Bill Clinton||Public domain|Bob McNeely, The White House
-angelamerkel|history|أنغيلا ميركل|Angela Merkel||CC BY-SA 4.0|Raimond Spekking
-vladimirputin|history|فلاديمير بوتين|Vladimir Putin|Vladímir Putin|CC BY 4.0|Kremlin.ru
-mikhailgorbachev|history|ميخائيل غورباتشوف|Mikhail Gorbachev||CC BY-SA 3.0|RIA Novosti archive, image #850809, Vladimir Vyatkin; cropped by Jbarta
-maozedong|history|ماو تسي تونغ|Mao Zedong||Public domain|Chen Zhengqing (1917–1966)
-dengxiaoping|history|دينغ شياو بينغ|Deng Xiaoping||Public domain|Unknown author
-xijinping|history|شي جين بينغ|Xi Jinping||CC BY 4.0|Simon Dawson / No 10 Downing Street
-hochiminh|history|هو تشي منه|Ho Chi Minh||Public domain|Unknown author
-fidelcastro|history|فيدل كاسترو|Fidel Castro||Public domain|René Bénard, La Presse
-cheguevara|history|تشي غيفارا|Che Guevara||Public domain|Alberto Korda, restored by Adam Cuerden
-simnbolvar|history|سيمون بوليفار|Simón Bolívar||Public domain|Luis Enrique Toro Moreno
-margaretthatcher|history|مارغريت تاتشر|Margaret Thatcher||Copyrighted free use|derivative work by Begoon
-jawaharlalnehru|history|جواهر لال نهرو|Jawaharlal Nehru||CC0|Harry Pot
-muhammadalijinnah|history|محمد علي جناح|Muhammad Ali Jinnah||Public domain|Unknown author
-desmondtutu|history|ديزموند توتو|Desmond Tutu||Public domain|Benny Gool
-haileselassie|history|هيلا سيلاسي|Haile Selassie||Public domain|Unknown author
-constantinethegreat|history|قسطنطين الأكبر|Constantine the Great||CC BY-SA 4.0|Merulana
-charlemagne|history|شارلمان|Charlemagne||Public domain|Bibliothèque nationale de France
-richardiofengland|history|ريتشارد قلب الأسد|Richard I of England||CC BY-SA 3.0|Adam Bishop
-joanofarc|history|جان دارك|Joan of Arc||Public domain|Unknown author
-christophercolumbus|history|كريستوفر كولومبوس|Christopher Columbus||Public domain|Sebastiano del Piombo
-ferdinandmagellan|history|ماجلان|Ferdinand Magellan||Public domain|Unknown author
-vascodagama|history|فاسكو دا غاما|Vasco da Gama||CC BY 3.0|Sailko
-marcopolo|history|مارکو بولو|Marco Polo||Public domain|Unknown author
-nefertiti|history|نفرتيتي|Nefertiti||CC BY-SA 3.0|Philip Pikart
-ramessesii|history|رمسيس الثاني|Ramesses II||CC BY-SA 3.0|Pbuergler
-tutankhamun|history|توت عنخ آمون|Tutankhamun||Public domain|Roland Unger
-hatshepsut|history|حتشبسوت|Hatshepsut||CC0|Metropolitan Museum of Art
-hammurabi|history|حمورابي|Hammurabi||CC BY 3.0|Mbzt
-nebuchadnezzarii|history|نبوخذ نصر الثاني|Nebuchadnezzar II||Public domain|Unknown author
-cyrusthegreat|history|قورش الكبير|Cyrus the Great||CC BY-SA 4.0|Surenae
-dariusthegreat|history|داريوس الأول|Darius the Great||Public domain|Rumlu
-hannibal|history|هانيبال|Hannibal||Public domain|Fratelli Alinari
-augustus|history|أغسطس قيصر|Augustus||CC BY-SA 4.0|Justin Benttinen
-nero|history|نيرون|Nero||Public domain|Bibi Saint-Pol
-marcusaurelius|history|ماركوس أوريليوس|Marcus Aurelius||CC BY-SA 4.0|Daniel Martin
-leonidasi|history|ليونيداس|Leonidas I||CC BY-SA 3.0|de:Benutzer:Ticinese
-zenobia|history|زنوبيا|Zenobia||CC BY-SA 2.5|CNG
-queenofsheba|history|بلقيس ملكة سبأ|Queen of Sheba||Public domain|Edward Slocombe
-tariqibnziyad|history|طارق بن زياد|Tariq ibn Ziyad||Public domain|Unknown author
-khalidibnalwalid|history|خالد بن الوليد|Khalid ibn al-Walid||CC BY-SA 3.0|Abdulhadi Najjar
-almutasim|history|المعتصم بالله|Al-Mu'tasim||CC BY 3.0|Waso99
-almamun|history|المأمون|Al-Ma'mun||CC BY-SA 3.0|Classical Numismatic Group
-abdalrahmani|history|عبد الرحمن الداخل|Abd al-Rahman I||CC BY-SA 3.0|Numismática Pliego
-abdulhamidii|history|السلطان عبد الحميد الثاني|Abdul Hamid II||Public domain|Unknown author
-ibrahimpashaofegypt|history|إبراهيم باشا|Ibrahim Pasha of Egypt||Public domain|Charles-Philippe Larivière
-ghaziofiraq|history|الملك غازي|Ghazi of Iraq||Public domain|Unknown author
-abdalkarimqasim|history|عبد الكريم قاسم|Abd al-Karim Qasim||Public domain|Unknown author
-ahmedhassanalbakr|history|أحمد حسن البكر|Ahmed Hassan al-Bakr||Public domain|Unknown author
-salmanofsaudiarabia|history|الملك سلمان بن عبد العزيز|Salman of Saudi Arabia||Public domain|Ron Przysucha / U.S. Department of State
-mohamedbinzayedalnahyan|history|محمد بن زايد|Mohamed bin Zayed Al Nahyan||CC BY 4.0|Press Service of the President of the Republic of Azerbaijan
-mohammedbinrashidalmakto|history|محمد بن راشد|Mohammed bin Rashid Al Maktoum||CC BY 4.0|President of Ukraine, president.gov.ua
-receptayyiperdoan|history|رجب طيب أردوغان|Recep Tayyip Erdoğan||CC BY 2.0|Rory Arnold
-hosnimubarak|history|حسني مبارك|Hosni Mubarak||Public domain|Unknown author
-abdelfattahelsisi|history|عبد الفتاح السيسي|Abdel Fattah el-Sisi||CC BY 4.0|Ministry of Communications and Information Technology in Egypt
-basharalassad|history|بشار الأسد|Bashar al-Assad||CC BY 4.0|khamenei.ir
-hafezalassad|history|حافظ الأسد|Hafez al-Assad||Public domain|Government of Syria
-alberteinstein|science|ألبرت أينشتاين|Albert Einstein||Public domain|Oren Jack Turner
-isaacnewton|science|إسحاق نيوتن|Isaac Newton||Public domain|Godfrey Kneller
-mariecurie|science|ماري كوري|Marie Curie||Public domain|Henri Manuel
-charlesdarwin|science|تشارلز داروين|Charles Darwin||Public domain|Henry Maull and John Fox
-nikolatesla|science|نيكولا تيسلا|Nikola Tesla||Public domain|Napoleon Sarony
-stephenhawking|science|ستيفن هوكينغ|Stephen Hawking||Public domain|NASA
-galileogalilei|science|غاليليو غاليلي|Galileo Galilei||Public domain|Justus Sustermans
-louispasteur|science|لويس باستور|Louis Pasteur||Public domain|Paul Nadar
-thomasedison|science|توماس إديسون|Thomas Edison||Public domain|Louis Bachrach, Bachrach Studios, restored by Michel Vuijlsteke
-ahmedzewail|science|أحمد زويل|Ahmed Zewail||CC BY-SA 3.0|Douglas A. Lockard
-magdiyacoub|science|مجدي يعقوب|Magdi Yacoub||CC BY-SA 3.0|Raafat
-abdussalam|science|عبد السلام عباس|Abdus Salam||CC BY-SA 3.0 nl|Molendijk, Bart / Anefo
-francisbacon|science|فرانسيس بيكون|Francis Bacon||Public domain|Paul van Somer I
-archimedes|science|أرشميدس|Archimedes||Public domain|Domenico Fetti
-pythagoras|science|فيثاغورس|Pythagoras||Public domain|Unknown author
-euclid|science|إقليدس|Euclid||Public domain|Jusepe de Ribera
-aristotle|science|أرسطو|Aristotle||Public domain|After Lysippos
-plato|science|أفلاطون|Plato||Public domain|Marie-Lan Nguyen
-socrates|science|سقراط|Socrates||Public domain|Copy of Lysippos (?)
-nicolauscopernicus|science|كوبرنيكوس|Nicolaus Copernicus||Public domain|Unknown author
-johanneskepler|science|يوهانس كيبلر|Johannes Kepler||Public domain|August Köhler
-tychobrahe|science|تيخو براهي|Tycho Brahe||Public domain|Unknown author
-alexanderfleming|science|ألكسندر فليمنغ|Alexander Fleming||Public domain|Official photographer
-edwardjenner|science|إدوارد جينر|Edward Jenner||Public domain|John Raphael Smith
-gregormendel|science|غريغور مندل|Gregor Mendel||Public domain|Unknown author
-sigmundfreud|science|سيغموند فرويد|Sigmund Freud||Public domain|Max Halberstadt
-carljung|science|كارل يونغ|Carl Jung||PDM-owner|Unbekannt
-ivanpavlov|science|إيفان بافلوف|Ivan Pavlov||Public domain|Unknown author
-dmitrimendeleev|science|دميتري مندلييف|Dmitri Mendeleev||Public domain|Unknown author
-alfrednobel|science|ألفريد نوبل|Alfred Nobel||Public domain|Unknown author
-michaelfaraday|science|مايكل فاراداي|Michael Faraday||Public domain|Unknown author
-jamesclerkmaxwell|science|جيمس ماكسويل|James Clerk Maxwell||Public domain|Unknown author
-alessandrovolta|science|ألكسندر فولتا|Alessandro Volta||Public domain|Unknown author
-jameswatt|science|جيمس وات|James Watt||Public domain|Carl Frederik von Breda
-alexandergrahambell|science|ألكسندر غراهام بيل|Alexander Graham Bell||CC0|Unknown author
-orvillewright|science|أورفيل رايت|Orville Wright||Public domain|Orville and Wilbur Wright
-guglielmomarconi|science|ماركوني|Guglielmo Marconi||Public domain|Pach Brothers
-jrobertoppenheimer|science|روبرت أوبنهايمر|J. Robert Oppenheimer||Public domain|Unknown author
-nielsbohr|science|نيلز بور|Niels Bohr||Public domain|AB Lagrelius & Westphal
-richardfeynman|science|ريتشارد فاينمان|Richard Feynman||PD-Sweden|The Nobel Foundation
-erwinschrdinger|science|إروين شرودنغر|Erwin Schrödinger||Public domain|Unknown author
-wernerheisenberg|science|فيرنر هايزنبرغ|Werner Heisenberg||CC BY-SA 3.0 de|Bundesarchiv, Bild 183-R57262
-maxplanck|science|ماكس بلانك|Max Planck||Public domain|Unknown author, credited to Transocean Berlin
-ernestrutherford|science|إرنست رذرفورد|Ernest Rutherford||Public domain|Bain News Service; restored by Bammesk
-henrycavendish|science|هنري كافنديش|Henry Cavendish||Public domain|George Wilson
-antoinelavoisier|science|أنطوان لافوازييه|Antoine Lavoisier||Public domain|Jacques-Louis David
-carllinnaeus|science|كارل لينيوس|Carl Linnaeus||Public domain|Alexander Roslin
-jeanbaptistelamarck|science|جان لامارك|Jean-Baptiste Lamarck||Public domain|Charles Thévenin
-janegoodall|science|جين غودال|Jane Goodall||Public domain|U.S. Department of State
-rachelcarson|science|رشيل كارسون|Rachel Carson||Public domain|U.S. Fish and Wildlife Service
-rosalindfranklin|science|روزاليند فرانكلين|Rosalind Franklin||CC BY-SA 4.0|MRC Laboratory of Molecular Biology
-jameswatson|science|جيمس واطسون|James Watson||Copyrighted free use|Cold Spring Harbor Laboratory; cropped by Jan Arkesteijn
-franciscrick|science|فرانسيس كريك|Francis Crick||CC BY 2.5|Marc Lieberman; cropped by Materialscientist
-adalovelace|science|أدا لافلايس|Ada Lovelace||Public domain|Antoine Claudet
-alanturing|science|آلان تورينغ|Alan Turing||Public domain|Elliott & Fry
-carlfriedrichgauss|science|كارل غاوس|Carl Friedrich Gauss||Public domain|Christian Albrecht Jensen
-leonhardeuler|science|ليونهارد أويلر|Leonhard Euler||Public domain|Jakob Emanuel Handmann
-blaisepascal|science|بليز باسكال|Blaise Pascal||Public domain|Unknown author, after a painting by François II Quesnel
-rendescartes|science|رينيه ديكارت|René Descartes||Public domain|After Frans Hals
-jeanpiaget|science|جان بياجيه|Jean Piaget||Public domain|Unknown author, University of Michigan Ensian
-carlsagan|science|كارل ساغان|Carl Sagan||Public domain|NASA/JPL
-neilarmstrong|science|نيل أرمسترونغ|Neil Armstrong||Public domain|Unknown author
-yurigagarin|science|يوري غاغارين|Yuri Gagarin||CC BY 4.0|Александр Моклецов / СовИнформБюро
-buzzaldrin|science|بوز ألدرين|Buzz Aldrin||Public domain|NASA
-valentinatereshkova|science|فالنتينا تيريشكوفا|Valentina Tereshkova||CC BY 4.0|President of the Russian Federation, kremlin.ru
-sallyride|science|سالي رايد|Sally Ride||Public domain|NASA; retouched by Coffeeandcrumbs
-elonmusk|tech|إيلون ماسك|Elon Musk||CC BY-SA 4.0|Gage Skidmore
-billgates|tech|بيل غيتس|Bill Gates||CC BY 4.0|Bogdan Hoyaux / European Union
-stevejobs|tech|ستيف جوبز|Steve Jobs||CC BY-SA 3.0|Matthew Yohe
-markzuckerberg|tech|مارك زوكربيرغ|Mark Zuckerberg||Public domain|The White House
-jeffbezos|tech|جيف بيزوس|Jeff Bezos||Public domain|SECWAR
-larrypage|tech|لاري بيج|Larry Page||CC BY-SA 3.0|Stansfield PL
-sergeybrin|tech|سيرجي برين|Sergey Brin||Public domain|The White House
-timcook|tech|تيم كوك|Tim Cook||CC BY 4.0|Dati Bendo / European Union
-satyanadella|tech|ساتيا ناديلا|Satya Nadella||CC BY-SA 4.0|Brian Smale and Microsoft
-sundarpichai|tech|سوندار بيتشاي|Sundar Pichai||CC BY 4.0|Lukasz Kobus, European Commission
-stevewozniak|tech|ستيف وزنياك|Steve Wozniak||CC BY-SA 3.0|Gage Skidmore
-timbernerslee|tech|تيم بيرنرز لي|Tim Berners-Lee||CC BY 4.0|Summit
-linustorvalds|tech|لينوس تورفالدس|Linus Torvalds||CC BY-SA 4.0|Krd; cropped by Von Sprat
-jackma|tech|جاك ما|Jack Ma||CC BY 2.0|World Economic Forum
-jackdorsey|tech|جاك دورسي|Jack Dorsey||CC BY 2.0|Mark Warner
-paveldurov|tech|بافل دوروف|Pavel Durov||CC BY-SA 4.0|NickLubushko
-samaltman|tech|سام ألتمان|Sam Altman||CC BY 4.0|Office of the Prime Minister of Japan
-jensenhuang|tech|جنسن هوانغ|Jensen Huang||CC BY-SA 4.0|Anderseidesvik
-warrenbuffett|world|وارن بافيت|Warren Buffett||Public domain|USA International Trade Administration
-henryford|tech|هنري فورد|Henry Ford||Public domain|Fred Hartsook
-waltdisney|world|والت ديزني|Walt Disney||Public domain|Boy Scouts of America
-cocochanel|world|كوكو شانيل|Coco Chanel||CC BY 4.0|Los Angeles Times
-cristianoronaldo|sport|رونالدو|Cristiano Ronaldo||CC BY-SA 4.0|Bryan Berlin
-lionelmessi|sport|ليونيل ميسي|Lionel Messi||CC BY-SA 4.0|Bryan Berlin
-neymar|sport|نيمار|Neymar||CC BY-SA 4.0|Bryan Berlin
-kylianmbapp|sport|كيليان مبابي|Kylian Mbappé||CC BY-SA 4.0|Bryan Berlin
-mohamedsalah|sport|محمد صلاح|Mohamed Salah||CC BY-SA 4.0|Bryan Berlin
-zinedinezidane|sport|زين الدين زيدان|Zinedine Zidane||CC BY 4.0|Hadi Abyar
-diegomaradona|sport|دييغو مارادونا|Diego Maradona||Public domain|Unknown author
-pel|sport|بيليه|Pelé||Public domain|Unknown author
-ronaldinho|sport|رونالدينيو|Ronaldinho||CC BY 2.0|Web Summit
-ronaldobrazilianfootball|sport|رونالدو نازاريو|Ronaldo (Brazilian footballer)||CC BY-SA 4.0|Lula Oficial
-davidbeckham|sport|ديفيد بيكهام|David Beckham||CC BY 3.0|Soccer Aid for Unicef
-johancruyff|sport|يوهان كرويف|Johan Cruyff||CC0|Rob Mieremet / Anefo
-franzbeckenbauer|sport|فرانتس بيكنباور|Franz Beckenbauer||Public domain|Panini Group
-michelplatini|sport|ميشيل بلاتيني|Michel Platini||GFDL 1.2|Chancellery of the President of the Republic of Poland
-thierryhenry|sport|تييري هنري|Thierry Henry||CC BY 2.0|Web Summit
-andrsiniesta|sport|أندريس إنييستا|Andrés Iniesta||CC BY-SA 4.0|Bryan Berlin
-sergioramos|sport|سيرجيو راموس|Sergio Ramos||CC BY 3.0|Real Madrid
-lukamodri|sport|لوكا مودريتش|Luka Modrić||CC BY-SA 4.0|Bryan Berlin
-karimbenzema|sport|كريم بنزيمة|Karim Benzema||CC BY 2.0|Chris Deahr
-robertlewandowski|sport|روبرت ليفاندوفسكي|Robert Lewandowski||CC BY-SA 4.0|Bryan Berlin
-zlatanibrahimovi|sport|زلاتان إبراهيموفيتش|Zlatan Ibrahimović||CC BY-SA 4.0|Colleen Sturtevant
-kevindebruyne|sport|كيفين دي بروين|Kevin De Bruyne||CC BY-SA 4.0|Bryan Berlin
-erlinghaaland|sport|إيرلينغ هالاند|Erling Haaland||CC BY-SA 4.0|Bryan Berlin
-harrykane|sport|هاري كين|Harry Kane||CC BY-SA 4.0|Bryan Berlin
-sadioman|sport|ساديو ماني|Sadio Mané||CC BY-SA 4.0|Bryan Berlin
-riyadmahrez|sport|رياض محرز|Riyad Mahrez||CC BY-SA 4.0|Jeanpierrekepseu
-younismahmoud|sport|يونس محمود|Younis Mahmoud||CC BY 2.0|Doha Stadium Plus Qatar
-husseinsaeed|sport|حسين سعيد|Hussein Saeed||Public domain|Hashima20, English Wikipedia
-ahmedradhi|sport|أحمد راضي|Ahmed Radhi||CC0|Alrafidain TV
-nashatakram|sport|نشأت أكرم|Nashat Akram||CC BY 2.0|Khalid Al-Muslmani
-mohamedaboutrika|sport|محمد أبو تريكة|Mohamed Aboutrika||CC BY 2.0|mustapha_ennaimi
-mahmoudelkhatib|sport|محمود الخطيب|Mahmoud El Khatib||Public domain|Unknown author
-hossamhassan|sport|حسام حسن|Hossam Hassan||CC BY 3.0|Al AHLY TV
-mustaphahadji|sport|مصطفى حجي|Mustapha Hadji||CC BY 2.0|Doha Stadium Plus Qatar
-rabahmadjer|sport|رابح ماجر|Rabah Madjer||CC BY 3.0|Algeria Press Service
-miroslavklose|sport|ميروسلاف كلوزه|Miroslav Klose||CC BY-SA 4.0|Sven Mandel
-manuelneuer|sport|مانويل نوير|Manuel Neuer||CC BY-SA 4.0|Bryan Berlin
-gianluigibuffon|sport|جانلويجي بوفون|Gianluigi Buffon||CC BY 4.0|MichaelEmilio
-ikercasillas|sport|إيكر كاسياس|Iker Casillas||CC BY 2.0|Web Summit
-paolomaldini|sport|باولو مالديني|Paolo Maldini||CC BY 3.0|GOAL TV
-andreapirlo|sport|أندريا بيرلو|Andrea Pirlo||CC BY-SA 3.0|Clément Bucco-Lechat
-robertobaggio|sport|روبرتو باجيو|Roberto Baggio||CC BY-SA 4.0|AbolfaZl0990
-alexferguson|sport|أليكس فيرغسون|Alex Ferguson||CC BY 2.0|Austin Osuide
-josmourinho|sport|جوزيه مورينيو|José Mourinho||CC BY 4.0|Zafer
-pepguardiola|sport|بيب غوارديولا|Pep Guardiola||CC BY-SA 4.0|Steffen Prößdorf
-carloancelotti|sport|كارلو أنشيلوتي|Carlo Ancelotti||CC BY-SA 4.0|Bryan Berlin
-jrgenklopp|sport|يورغن كلوب|Jürgen Klopp||CC BY-SA 4.0|Derivative work: EndzoneEnthusiast
-muhammadali|sport|محمد علي كلاي|Muhammad Ali||Public domain|Ira Rosenberg
-miketyson|sport|مايك تايسون|Mike Tyson||CC BY 2.0|Super Festivals
-floydmayweatherjr|sport|فلويد مايويذر|Floyd Mayweather Jr.||CC BY-SA 2.0|DEWALT POWER TOOLS FIGHT NIGHT CLUB 2010
-mannypacquiao|sport|مانيي باكياو|Manny Pacquiao||Public domain|Robert Oswald P. Alfiler, Philippine News Agency
-michaeljordan|sport|مايكل جوردان|Michael Jordan||Public domain|DOD photo by D. Myles Cullen
-lebronjames|sport|ليبرون جيمس|LeBron James||CC BY 2.0|Erik Drost
-kobebryant|sport|كوبي براينت|Kobe Bryant||CC BY-SA 2.0|Keith Allison
-stephencurry|sport|ستيفن كاري|Stephen Curry||CC BY-SA 4.0|Clément Bardot
-shaquilleoneal|sport|شاكيل أونيل|Shaquille O'Neal||CC BY 2.0|TechCrunch
-magicjohnson|sport|ماجيك جونسون|Magic Johnson||CC BY 2.0|Daniel Benavides
-usainbolt|sport|يوسين بولت|Usain Bolt||GFDL|Erik van Leeuwen
-michaelphelps|sport|مايكل فيلبس|Michael Phelps||CC BY 2.0|Agência Brasil Fotografias
-simonebiles|sport|سيمون بايلز|Simone Biles||CC BY-SA 4.0|Ocoudis
-rafaelnadal|sport|رافائيل نادال|Rafael Nadal||CC BY-SA 4.0|Barcex
-rogerfederer|sport|روجر فيدرر|Roger Federer||CC BY-SA 2.0|Tatiana from Moscow, Russia
-novakdjokovic|sport|نوفاك ديوكوفيتش|Novak Djokovic||CC BY-SA 4.0|Andymiah
-andymurray|sport|أندي موراي|Andy Murray||CC BY-SA 4.0|Brendan Dennis
-serenawilliams|sport|سيرينا ويليامز|Serena Williams||CC BY-SA 4.0|AndrewHenkelman
-mariasharapova|sport|ماريا شارابوفا|Maria Sharapova||CC BY 2.0|Collision Conf
-onsjabeur|sport|أنس جابر|Ons Jabeur||CC BY-SA 4.0|Hameltion
-tigerwoods|sport|تايغر وودز|Tiger Woods||Public domain|The White House
-michaelschumacher|sport|مايكل شوماخر|Michael Schumacher||CC BY 2.0|Wellington Pedro/Imprensa MG; edited by F1fans and FMSky
-ayrtonsenna|sport|أيرتون سينا|Ayrton Senna||CC BY 2.0|Instituto Ayrton Senna; edited by F1fans
-fernandoalonso|sport|فرناندو ألونسو|Fernando Alonso||CC BY-SA 2.0|United Autosports
-sebastianvettel|sport|سيباستيان فيتل|Sebastian Vettel||CC BY 4.0|Andrea Diodato
-maxverstappen|sport|ماكس فيرستابن|Max Verstappen||CC BY-SA 4.0|Steffen Prößdorf
-valentinorossi|sport|فالنتينو روسي|Valentino Rossi||CC BY-SA 4.0|Morio
-tadejpogaar|sport|تادي بوغاتشار|Tadej Pogačar||CC BY-SA 4.0|Petar Milošević
-khabibnurmagomedov|sport|حبيب نورماغوميدوف|Khabib Nurmagomedov||CC BY-SA 4.0|Airotcivss
-conormcgregor|sport|كونور ماكغريغور|Conor McGregor||Public domain|U.S. Secretary of Defense
-mohammedbinsalman|history|محمد بن سلمان|Mohammed bin Salman||CC BY-SA 4.0|وكالة الأنباء السعودية
-brucelee|cinema|بروس لي|Bruce Lee||Public domain|National General Pictures
-jackiechan|cinema|جاكي شان|Jackie Chan||CC BY-SA 4.0|Segolene Liger
-arnoldschwarzenegger|cinema|أرنولد شوارزنيغر|Arnold Schwarzenegger||CC BY-SA 4.0|Bernhard Holub
-willsmith|cinema|ويل سميث|Will Smith||CC BY 2.0|TechCrunch
-charliechaplin|cinema|شارلي شابلن|Charlie Chaplin|Charles Chaplin|Public domain|Strauss-Peyton Studio
-leonardodicaprio|cinema|ليوناردو دي كابريو|Leonardo DiCaprio||CC BY 4.0|Raph_PH
-johnnydepp|cinema|جوني ديب|Johnny Depp||CC BY-SA 3.0|Harald Krichel
-tomhanks|cinema|توم هانكس|Tom Hanks||CC BY 2.0|Raph_PH
-morganfreeman|cinema|مورغان فريمان|Morgan Freeman||Public domain|U.S. Secretary of Defense
-adelemam|cinema|عادل إمام|Adel Emam||CC BY 2.0|daly3d abd
-fatenhamama|cinema|فاتن حمامة|Faten Hamama||Public domain|Unknown author
-audreyhepburn|cinema|أودري هيبورن|Audrey Hepburn||Public domain|Bud Fraker (1916-2002)
-marilynmonroe|cinema|مارلين مونرو|Marilyn Monroe||Public domain|Bert Parry
-bradpitt|cinema|براد بيت|Brad Pitt||CC BY-SA 4.0|Harald Krichel
-angelinajolie|cinema|أنجلينا جولي|Angelina Jolie||CC BY-SA 4.0|Harald Krichel
-tomcruise|cinema|توم كروز|Tom Cruise||CC BY 4.0|Kevin Paul
-robertdeniro|cinema|روبرت دي نيرو|Robert De Niro||CC BY-SA 4.0|Harald Krichel
-alpacino|cinema|آل باتشينو|Al Pacino||CC BY-SA 4.0|Jorge Jaramillo
-marlonbrando|cinema|مارلون براندو|Marlon Brando||Public domain|Paramount Pictures
-jacknicholson|cinema|جاك نيكلسون|Jack Nicholson||CC BY-SA 3.0|Georges Biard
-denzelwashington|cinema|دينزل واشنطن|Denzel Washington||CC BY-SA 4.0|Gabriel Hutchinson
-keanureeves|cinema|كيانو ريفز|Keanu Reeves||CC BY-SA 4.0|Gabriel Hutchinson
-sylvesterstallone|cinema|سلفستر ستالون|Sylvester Stallone||Public domain|The White House
-jeanclaudevandamme|cinema|جان كلود فان دام|Jean-Claude Van Damme||Public domain|U.S. Ambassador to Belgium Bill White
-clinteastwood|cinema|كلينت إيستوود|Clint Eastwood||Public domain|Lance Cpl. Melissa I. Ugalde
-harrisonford|cinema|هاريسون فورد|Harrison Ford||CC BY 4.0|Kevin Paul
-georgeclooney|cinema|جورج كلوني|George Clooney||CC BY-SA 4.0|Bryan Berlin
-mattdamon|cinema|مات ديمون|Matt Damon||CC BY-SA 4.0|PhilipRomano
-christianbale|cinema|كريستيان بيل|Christian Bale||CC BY-SA 4.0|Harald Krichel
-heathledger|cinema|هيث ليدجر|Heath Ledger||CC BY-SA 2.0|Howie
-robertdowneyjr|cinema|روبرت داوني جونيور|Robert Downey Jr.||CC BY-SA 4.0|PhilipRomano
-chrisevansactor|cinema|كريس إيفانز|Chris Evans (actor)||CC BY-SA 4.0|Sara Komatsu
-scarlettjohansson|cinema|سكارليت جوهانسون|Scarlett Johansson||CC BY-SA 4.0|Harald Krichel
-jenniferlawrence|cinema|جينيفر لورانس|Jennifer Lawrence||CC BY 3.0|Ciné Zooms 2
-emmawatson|cinema|إيما واتسون|Emma Watson||CC BY-SA 3.0|Georges Biard
-danielradcliffe|cinema|دانيال رادكليف|Daniel Radcliffe||CC BY-SA 4.0|PhilipRomano
-merylstreep|cinema|ميريل ستريب|Meryl Streep||CC BY-SA 4.0|Lee Jeong-woo, Ministry of Culture, Sports and Tourism
-nicolekidman|cinema|نيكول كيدمان|Nicole Kidman||CC BY-SA 4.0|Martin Kraft
-katewinslet|cinema|كيت وينسلت|Kate Winslet||CC BY-SA 4.0|Colleen Sturtevant
-sandrabullock|cinema|ساندرا بولوك|Sandra Bullock||CC BY 4.0|Kevin Paul
-juliaroberts|cinema|جوليا روبرتس|Julia Roberts||CC BY-SA 4.0|Colleen Sturtevant
-stevenspielberg|cinema|ستيفن سبيلبرغ|Steven Spielberg||CC BY-SA 4.0|Martin Kraft
-christophernolan|cinema|كريستوفر نولان|Christopher Nolan||CC BY-SA 4.0|Republic of Korea
-martinscorsese|cinema|مارتن سكورسيزي|Martin Scorsese||CC BY-SA 4.0|Harald Krichel
-quentintarantino|cinema|كوينتن تارانتينو|Quentin Tarantino||CC BY-SA 3.0|Gage Skidmore
-jamescameron|cinema|جيمس كاميرون|James Cameron||CC BY 4.0|Kevin Paul
-alfredhitchcock|cinema|ألفريد هيتشكوك|Alfred Hitchcock||Public domain|Ante Brkan
-stanleykubrick|cinema|ستانلي كوبريك|Stanley Kubrick||Public domain|Columbia Pictures
-georgelucas|cinema|جورج لوكاس|George Lucas||CC BY-SA 3.0|Gage Skidmore
-timburton|cinema|تيم بيرتون|Tim Burton||CC BY-SA 4.0|Harald Krichel
-hayaomiyazaki|cinema|هاياو ميازاكي|Hayao Miyazaki||CC BY 2.0|Natasha Baucas
-youssefchahine|cinema|يوسف شاهين|Youssef Chahine||CC0|Mblegacy
-nourelsherif|cinema|نور الشريف|Nour El-Sherif||Public domain|Raafat
-mohamedhenedi|cinema|محمد هنيدي|Mohamed Henedi||CC BY 3.0|Riyadh Season
-ahmedhelmy|cinema|أحمد حلمي|Ahmed Helmy||CC BY 3.0|ElFagr News
-omarsharif|cinema|عمر الشريف|Omar Sharif||CC BY 2.0|Muhammad Mansour
-soadhosny|cinema|سعاد حسني|Soad Hosny||Public domain|Sout El Fann
-shadia|cinema|شادية|Shadia||Public domain|Unknown author
-laylamurad|cinema|ليلى مراد|Layla Murad||Public domain|Unknown author
-yousra|cinema|يسرا|Yousra||CC BY 2.0|daly3d abd
-nadiaelgendy|cinema|نادية الجندي|Nadia El Gendy||CC BY 3.0|MTV Lebanon
-elhamshahin|cinema|إلهام شاهين|Elham Shahin||CC BY 4.0|Segolene Liger
-jamalsuleiman|cinema|جمال سليمان|Jamal Suleiman||CC BY-SA 4.0|Jasmineleland
-taimhasan|cinema|تيم حسن|Taim Hasan||CC BY-SA 4.0|Vis2004
-nasseralqasabi|cinema|ناصر القصبي|Nasser Al Qasabi||CC BY 3.0|MBC1
-abdulhussainabdulredha|cinema|عبد الحسين عبد الرضا|Abdulhussain Abdulredha||CC BY 2.0|Mohammed Al-Attar
-souadabdullah|cinema|سعاد عبد الله|Souad Abdullah||CC BY 2.0|Khalid Almasoud
-monazaki|cinema|منى زكي|Mona Zaki||CC BY 3.0|Akhbar El yom TV
-hendsabry|cinema|هند صبري|Hend Sabry||CC BY-SA 4.0|Nizar Chaari
-nadinelabaki|cinema|نادين لبكي|Nadine Labaki||CC BY 4.0|Nadine Labaki
-haifawehbe|music|هيفاء وهبي|Haifa Wehbe||CC BY-SA 4.0|Sandra Nohra
-michaeljackson|music|مايكل جاكسون|Michael Jackson||Public domain|Matthew Rolston; Distributed by Epic Records
-elvispresley|music|إلفيس بريسلي|Elvis Presley||Public domain|Metro-Goldwyn-Mayer, Inc.
-ummkulthum|music|أم كلثوم|Umm Kulthum||Public domain|Production company
-fairuz|music|فيروز|Fairuz||Public domain|Unknown author, published by AP
-abdelhalimhafez|music|عبد الحليم حافظ|Abdel Halim Hafez||Public domain|Crimson2022 Alfred
-kadimalsahir|music|كاظم الساهر|Kadim Al Sahir||CC BY-SA 4.0|Khalidalbusaidi
-amrdiab|music|عمرو دياب|Amr Diab||CC BY-SA 3.0|Kareem Nour
-shakira|music|شاكيرا|Shakira||CC BY-SA 2.0|Junta de Andalucía
-beyonc|music|بيونسيه|Beyoncé||CC BY 2.0|Raph_PH
-taylorswift|music|تايلور سويفت|Taylor Swift||CC BY 3.0|iHeartRadioCA
-johnlennon|music|جون لينون|John Lennon||Public domain|Bob Gruen; Distributed by Capitol Records
-freddiemercury|music|فريدي ميركوري|Freddie Mercury||CC BY-SA 3.0|Carl Lender
-bobmarley|music|بوب مارلي|Bob Marley||Public domain|Not credited
-mohammedabdelwahab|music|محمد عبد الوهاب|Mohammed Abdel Wahab||Public domain|Unknown author
-faridalatrash|music|فريد الأطرش|Farid al-Atrash||CC BY-SA 3.0|Cyrus243
-asmahan|music|أسمهان|Asmahan||Public domain|Unknown author
-wardaaljazairia|music|وردة الجزائرية|Warda Al-Jazairia||Public domain|Saber68
-sabahsinger|music|صباح|Sabah (singer)||Public domain|Unknown author
-wadihelsafi|music|وديع الصافي|Wadih El Safi||CC BY-SA 3.0|Ayham tnnary
-melhembarakat|music|ملحم بركات|Melhem Barakat||CC BY-SA 3.0|listenarabic.com
-majidaelroumi|music|ماجدة الرومي|Majida El Roumi||CC BY 3.0|Said Abdullah Al-Obaidli
-nancyajram|music|نانسي عجرم|Nancy Ajram||CC BY 2.0|Diana Farroukh
+napoleon|history europe king|نابليون بونابرت|Napoleon|Napoleón Bonaparte|Public domain|Jacques-Louis David
+alexanderthegreat|history ancient rome|الإسكندر الأكبر|Alexander the Great|Alejandro Magno|Public domain|Unknown author
+cleopatra|history women ancient|كليوباترا|Cleopatra||Public domain|Louis le Grand
+saladin|history arab early|صلاح الدين الأيوبي|Saladin|Saladino|CC BY-SA 2.5|Classical Numismatic Group (CNG)
+harunalrashid|history arab early|هارون الرشيد|Harun al-Rashid|Harún al-Rashid|CC BY-SA 2.5|8/9th-century master(s)
+mehmedtheconqueror|history ottoman|محمد الفاتح|Mehmed the Conqueror|Mehmed II el Conquistador|Public domain|Gentile Bellini
+mustafakemalatatrk|history ottoman leader|مصطفى كمال أتاتورك|Mustafa Kemal Atatürk||Public domain|Unknown author
+abrahamlincoln|history america leader|أبراهام لنكولن|Abraham Lincoln||Public domain|Alexander Gardner
+winstonchurchill|history europe leader|ونستون تشرشل|Winston Churchill||Public domain|Unknown author
+mahatmagandhi|history leader|المهاتما غاندي|Mahatma Gandhi||Public domain|Elliott & Fry
+nelsonmandela|history leader|نيلسون مانديلا|Nelson Mandela||CC BY-SA 2.0|Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA
+gamalabdelnasser|history arab leader|جمال عبد الناصر|Gamal Abdel Nasser||CC BY-SA 3.0|Stevan Kragujević
+omarmukhtar|history arab leader|عمر المختار|Omar Mukhtar|Omar al-Mujtar|Public domain|Italian colonial administration of Libya
+queenvictoria|history women europe|الملكة فيكتوريا|Queen Victoria|Reina Victoria|Public domain|Alexander Bassano
+juliuscaesar|history ancient rome|يوليوس قيصر|Julius Caesar|Julio César|Public domain|Ángel M. Felicísimo
+georgewashington|history america leader|جورج واشنطن|George Washington||Public domain|Gilbert Stuart
+martinlutherkingjr|history leader|مارتن لوثر كينغ|Martin Luther King Jr.||Public domain|Yoichi Okamoto
+vladimirlenin|history europe leader|فلاديمير لينين|Vladimir Lenin|Lenin|Public domain|Unknown, presumably official
+charlesdegaulle|history europe leader|شارل ديغول|Charles de Gaulle||Public domain|Office of War Information, Overseas Picture Division
+faisaliofiraq|history arab leader|الملك فيصل الأول|Faisal I of Iraq|Faisal I de Irak|Public domain|Vandyk photographic studio
+anwarsadat|history arab leader|أنور السادات|Anwar Sadat||Public domain|Unknown author
+yasserarafat|history arab leader|ياسر عرفات|Yasser Arafat|Yasir Arafat|CC BY 4.0|Gideon Markowiz
+ibnsaud|history arab leader|الملك عبد العزيز آل سعود|Ibn Saud||Public domain|Saudi Press Agency
+zayedbinsultanalnahyan|history arab leader|الشيخ زايد بن سلطان|Zayed bin Sultan Al Nahyan||Public domain|National Archives of the United Arab Emirates
+husseinofjordan|history arab leader|الملك حسين بن طلال|Hussein of Jordan|Hussein de Jordania|Public domain|Helene C. Stikkel, US Department of Defense
+habibbourguiba|history arab leader|الحبيب بورقيبة|Habib Bourguiba||Public domain|Habib Osman
+houariboumediene|history arab leader|هواري بومدين|Houari Boumediene||Public domain|Unknown author
+hassaniiofmorocco|history arab leader|الملك الحسن الثاني|Hassan II of Morocco|Hasán II de Marruecos|CC BY 4.0|Christian Lambiotte
+muammargaddafi|history arab leader|معمر القذافي|Muammar Gaddafi|Muamar el Gadafi|CC BY-SA 3.0|Stevan Kragujević
+saddamhussein|history arab leader|صدام حسين|Saddam Hussein||Public domain|INA (Iraqi News Agency)
+faroukofegypt|history arab leader|الملك فاروق|Farouk of Egypt|Faruq de Egipto|Public domain|Unknown author
+muhammadaliofegypt|history ottoman leader|محمد علي باشا|Muhammad Ali of Egypt|Mehmet Alí de Egipto|Public domain|Auguste Couder
+saadzaghloul|history arab leader|سعد زغلول|Saad Zaghloul||Public domain|W. Hanselman
+abdelkadereldjezairi|history arab leader|عبد القادر الجزائري|Abdelkader El Djezairi||Public domain|Ange Tissier
+umar|history arab early|عمر بن الخطاب|Umar||CC BY 2.0|William Neuheisel; cropped by Fazoffic
+ibnbattuta|history arab explorer|ابن بطوطة|Ibn Battuta||Public domain|Léon Benett
+ibnkhaldun|history arab scholar|ابن خلدون|Ibn Khaldun|Ibn Jaldún|CC BY-SA 4.0|Reda Kerbush
+ibnalhaytham|history arab scholar|ابن الهيثم|Ibn al-Haytham||Public domain|Adolph Boÿ, engraved by Jeremias Falck
+muhammadibnmusaalkhwariz|history arab scholar|الخوارزمي|Muhammad ibn Musa al-Khwarizmi|Al-Juarismi|CC0|Zarateman
+genghiskhan|history ottoman|جنكيز خان|Genghis Khan|Gengis Kan|Public domain|Unknown author
+timur|history ottoman|تيمورلنك|Timur|Tamerlán|CC BY-SA 3.0|user:shakko
+suleimanthemagnificent|history ottoman|سليمان القانوني|Suleiman the Magnificent|Solimán el Magnífico|Public domain|Circle of Titian
+elizabethi|history women europe|الملكة إليزابيث الأولى|Elizabeth I|Isabel I de Inglaterra|Public domain|Unidentified painter
+elizabethii|history women europe|الملكة إليزابيث الثانية|Elizabeth II|Isabel II|Public domain|Donald McKague
+dianaprincessofwales|history women europe|الأميرة ديانا|Princess Diana|Diana de Gales|CC BY-SA 2.0|John Mathew Smith & www.celebrity-photos.com from Laurel Maryland, USA
+louisxiv|history europe king|لويس الرابع عشر|Louis XIV|Luis XIV|Public domain|Hyacinthe Rigaud
+peterthegreat|history europe king|بطرس الأكبر|Peter the Great|Pedro el Grande|Public domain|Attributed to Jean-Marc Nattier
+catherinethegreat|history women europe|كاترين الكبرى|Catherine the Great|Catalina la Grande|Public domain|After Alexander Roslin
+josephstalin|history europe leader|جوزيف ستالين|Joseph Stalin|Iósif Stalin|Public domain|Franklin D. Roosevelt Library
+adolfhitler|history europe leader|أدولف هتلر|Adolf Hitler||CC BY-SA 3.0 de|Heinrich Hoffmann
+benitomussolini|history europe leader|بينيتو موسوليني|Benito Mussolini||Public domain|Unknown author
+franklindroosevelt|history america leader|فرانكلين روزفلت|Franklin D. Roosevelt||CC BY 2.0|Leon Perskie
+theodoreroosevelt|history america leader|ثيودور روزفلت|Theodore Roosevelt||Public domain|Adam Cuerden
+johnfkennedy|history america leader|جون كينيدي|John F. Kennedy||Public domain|Cecil W. Stoughton
+ronaldreagan|history america leader|رونالد ريغان|Ronald Reagan||Public domain|Michael Evans
+barackobama|history america leader|باراك أوباما|Barack Obama||Public domain|Official White House Photo by Pete Souza
+donaldtrump|history america leader|دونالد ترامب|Donald Trump||Public domain|Daniel Torok
+joebiden|history america leader|جو بايدن|Joe Biden||Public domain|Adam Schultz
+billclinton|history america leader|بيل كلينتون|Bill Clinton||Public domain|Bob McNeely, The White House
+angelamerkel|history women europe|أنغيلا ميركل|Angela Merkel||CC BY-SA 4.0|Raimond Spekking
+vladimirputin|history europe leader|فلاديمير بوتين|Vladimir Putin|Vladímir Putin|CC BY 4.0|Kremlin.ru
+mikhailgorbachev|history europe leader|ميخائيل غورباتشوف|Mikhail Gorbachev|Mijaíl Gorbachov|CC BY-SA 3.0|RIA Novosti archive, image #850809, Vladimir Vyatkin; cropped by Jbarta
+maozedong|history leader|ماو تسي تونغ|Mao Zedong||Public domain|Chen Zhengqing (1917–1966)
+dengxiaoping|history leader|دينغ شياو بينغ|Deng Xiaoping||Public domain|Unknown author
+xijinping|history leader|شي جين بينغ|Xi Jinping||CC BY 4.0|Simon Dawson / No 10 Downing Street
+hochiminh|history leader|هو تشي منه|Ho Chi Minh||Public domain|Unknown author
+fidelcastro|history leader|فيدل كاسترو|Fidel Castro||Public domain|René Bénard, La Presse
+cheguevara|history leader|تشي غيفارا|Che Guevara||Public domain|Alberto Korda, restored by Adam Cuerden
+simnbolvar|history leader|سيمون بوليفار|Simón Bolívar||Public domain|Luis Enrique Toro Moreno
+margaretthatcher|history women europe|مارغريت تاتشر|Margaret Thatcher||Copyrighted free use|derivative work by Begoon
+jawaharlalnehru|history leader|جواهر لال نهرو|Jawaharlal Nehru||CC0|Harry Pot
+muhammadalijinnah|history leader|محمد علي جناح|Muhammad Ali Jinnah||Public domain|Unknown author
+desmondtutu|history leader|ديزموند توتو|Desmond Tutu||Public domain|Benny Gool
+haileselassie|history leader|هيلا سيلاسي|Haile Selassie||Public domain|Unknown author
+constantinethegreat|history ancient rome|قسطنطين الأكبر|Constantine the Great|Constantino el Grande|CC BY-SA 4.0|Merulana
+charlemagne|history europe king|شارلمان|Charlemagne|Carlomagno|Public domain|Bibliothèque nationale de France
+richardiofengland|history europe king|ريتشارد قلب الأسد|Richard I of England|Ricardo Corazón de León|CC BY-SA 3.0|Adam Bishop
+joanofarc|history women europe|جان دارك|Joan of Arc|Juana de Arco|Public domain|Unknown author
+christophercolumbus|history explorer|كريستوفر كولومبوس|Christopher Columbus|Cristóbal Colón|Public domain|Sebastiano del Piombo
+ferdinandmagellan|history explorer|ماجلان|Ferdinand Magellan|Fernando de Magallanes|Public domain|Unknown author
+vascodagama|history explorer|فاسكو دا غاما|Vasco da Gama|Vasco de Gama|CC BY 3.0|Sailko
+marcopolo|history explorer|ماركو بولو|Marco Polo||Public domain|Unknown author
+nefertiti|history women ancient|نفرتيتي|Nefertiti||CC BY-SA 3.0|Philip Pikart
+ramessesii|history ancient east|رمسيس الثاني|Ramesses II|Ramsés II|CC BY-SA 3.0|Pbuergler
+tutankhamun|history ancient east|توت عنخ آمون|Tutankhamun|Tutankamón|Public domain|Roland Unger
+hatshepsut|history women ancient|حتشبسوت|Hatshepsut||CC0|Metropolitan Museum of Art
+hammurabi|history ancient east|حمورابي|Hammurabi||CC BY 3.0|Mbzt
+nebuchadnezzarii|history ancient east|نبوخذ نصر الثاني|Nebuchadnezzar II|Nabucodonosor II|Public domain|Unknown author
+cyrusthegreat|history ancient east|قورش الكبير|Cyrus the Great|Ciro el Grande|CC BY-SA 4.0|Surenae
+dariusthegreat|history ancient east|داريوس الأول|Darius the Great|Darío el Grande|Public domain|Rumlu
+hannibal|history ancient rome|هانيبال|Hannibal|Aníbal|Public domain|Fratelli Alinari
+augustus|history ancient rome|أغسطس قيصر|Augustus|Augusto|CC BY-SA 4.0|Justin Benttinen
+nero|history ancient rome|نيرون|Nero|Nerón|Public domain|Bibi Saint-Pol
+marcusaurelius|history ancient rome|ماركوس أوريليوس|Marcus Aurelius|Marco Aurelio|CC BY-SA 4.0|Daniel Martin
+leonidasi|history ancient rome|ليونيداس|Leonidas I|Leónidas I|CC BY-SA 3.0|de:Benutzer:Ticinese
+zenobia|history women ancient|زنوبيا|Zenobia||CC BY-SA 2.5|CNG
+queenofsheba|history women ancient|بلقيس ملكة سبأ|Queen of Sheba|Reina de Saba|Public domain|Edward Slocombe
+tariqibnziyad|history arab early|طارق بن زياد|Tariq ibn Ziyad|Táriq ibn Ziyad|Public domain|Unknown author
+khalidibnalwalid|history arab early|خالد بن الوليد|Khalid ibn al-Walid||CC BY-SA 3.0|Abdulhadi Najjar
+almutasim|history arab early|المعتصم بالله|Al-Mu'tasim||CC BY 3.0|Waso99
+almamun|history arab early|المأمون|Al-Ma'mun||CC BY-SA 3.0|Classical Numismatic Group
+abdalrahmani|history arab early|عبد الرحمن الداخل|Abd al-Rahman I|Abderramán I|CC BY-SA 3.0|Numismática Pliego
+abdulhamidii|history ottoman|السلطان عبد الحميد الثاني|Abdul Hamid II||Public domain|Unknown author
+ibrahimpashaofegypt|history ottoman leader|إبراهيم باشا|Ibrahim Pasha of Egypt|Ibrahim Bajá|Public domain|Charles-Philippe Larivière
+ghaziofiraq|history arab leader|الملك غازي|Ghazi of Iraq|Ghazi de Irak|Public domain|Unknown author
+abdalkarimqasim|history arab leader|عبد الكريم قاسم|Abd al-Karim Qasim||Public domain|Unknown author
+ahmedhassanalbakr|history arab leader|أحمد حسن البكر|Ahmed Hassan al-Bakr||Public domain|Unknown author
+salmanofsaudiarabia|history arab leader|الملك سلمان بن عبد العزيز|Salman of Saudi Arabia|Salmán de Arabia Saudita|Public domain|Ron Przysucha / U.S. Department of State
+mohamedbinzayedalnahyan|history arab leader|محمد بن زايد|Mohamed bin Zayed Al Nahyan||CC BY 4.0|Press Service of the President of the Republic of Azerbaijan
+mohammedbinrashidalmakto|history arab leader|محمد بن راشد|Mohammed bin Rashid Al Maktoum||CC BY 4.0|President of Ukraine, president.gov.ua
+receptayyiperdoan|history ottoman leader|رجب طيب أردوغان|Recep Tayyip Erdoğan||CC BY 2.0|Rory Arnold
+hosnimubarak|history arab leader|حسني مبارك|Hosni Mubarak||Public domain|Unknown author
+abdelfattahelsisi|history arab leader|عبد الفتاح السيسي|Abdel Fattah el-Sisi||CC BY 4.0|Ministry of Communications and Information Technology in Egypt
+basharalassad|history arab leader|بشار الأسد|Bashar al-Assad||CC BY 4.0|khamenei.ir
+hafezalassad|history arab leader|حافظ الأسد|Hafez al-Assad||Public domain|Government of Syria
+alberteinstein|science physics|ألبرت أينشتاين|Albert Einstein||Public domain|Oren Jack Turner
+isaacnewton|science early|إسحاق نيوتن|Isaac Newton||Public domain|Godfrey Kneller
+mariecurie|science women|ماري كوري|Marie Curie||Public domain|Henri Manuel
+charlesdarwin|science life|تشارلز داروين|Charles Darwin||Public domain|Henry Maull and John Fox
+nikolatesla|science inventor|نيكولا تيسلا|Nikola Tesla||Public domain|Napoleon Sarony
+stephenhawking|science physics|ستيفن هوكينغ|Stephen Hawking||Public domain|NASA
+galileogalilei|science early|غاليليو غاليلي|Galileo Galilei||Public domain|Justus Sustermans
+louispasteur|science life|لويس باستور|Louis Pasteur||Public domain|Paul Nadar
+thomasedison|science inventor|توماس إديسون|Thomas Edison||Public domain|Louis Bachrach, Bachrach Studios, restored by Michel Vuijlsteke
+ahmedzewail|science arab|أحمد زويل|Ahmed Zewail||CC BY-SA 3.0|Douglas A. Lockard
+magdiyacoub|science arab|مجدي يعقوب|Magdi Yacoub||CC BY-SA 3.0|Raafat
+abdussalam|science physics|محمد عبد السلام|Abdus Salam||CC BY-SA 3.0 nl|Molendijk, Bart / Anefo
+francisbacon|science early|فرانسيس بيكون|Francis Bacon||Public domain|Paul van Somer I
+archimedes|science ancient|أرخميدس|Archimedes|Arquímedes|Public domain|Domenico Fetti
+pythagoras|science ancient|فيثاغورس|Pythagoras|Pitágoras|Public domain|Unknown author
+euclid|science ancient|إقليدس|Euclid|Euclides|Public domain|Jusepe de Ribera
+aristotle|science ancient|أرسطو|Aristotle|Aristóteles|Public domain|After Lysippos
+plato|science ancient|أفلاطون|Plato|Platón|Public domain|Marie-Lan Nguyen
+socrates|science ancient|سقراط|Socrates|Sócrates|Public domain|Copy of Lysippos (?)
+nicolauscopernicus|science early|كوبرنيكوس|Nicolaus Copernicus|Nicolás Copérnico|Public domain|Unknown author
+johanneskepler|science early|يوهانس كيبلر|Johannes Kepler||Public domain|August Köhler
+tychobrahe|science early|تيخو براهي|Tycho Brahe||Public domain|Unknown author
+alexanderfleming|science life|ألكسندر فليمنغ|Alexander Fleming||Public domain|Official photographer
+edwardjenner|science life|إدوارد جينر|Edward Jenner||Public domain|John Raphael Smith
+gregormendel|science life|غريغور مندل|Gregor Mendel||Public domain|Unknown author
+sigmundfreud|science life mind|سيغموند فرويد|Sigmund Freud||Public domain|Max Halberstadt
+carljung|science life mind|كارل يونغ|Carl Jung||PDM-owner|Unbekannt
+ivanpavlov|science life mind|إيفان بافلوف|Ivan Pavlov|Iván Pávlov|Public domain|Unknown author
+dmitrimendeleev|science inventor|دميتري مندلييف|Dmitri Mendeleev|Dmitri Mendeléyev|Public domain|Unknown author
+alfrednobel|science inventor|ألفريد نوبل|Alfred Nobel||Public domain|Unknown author
+michaelfaraday|science inventor|مايكل فاراداي|Michael Faraday||Public domain|Unknown author
+jamesclerkmaxwell|science inventor|جيمس ماكسويل|James Clerk Maxwell||Public domain|Unknown author
+alessandrovolta|science inventor|ألكسندر فولتا|Alessandro Volta||Public domain|Unknown author
+jameswatt|science inventor|جيمس وات|James Watt||Public domain|Carl Frederik von Breda
+alexandergrahambell|science inventor|ألكسندر غراهام بيل|Alexander Graham Bell||CC0|Unknown author
+orvillewright|science inventor|أورفيل رايت|Orville Wright||Public domain|Orville and Wilbur Wright
+guglielmomarconi|science inventor|ماركوني|Guglielmo Marconi||Public domain|Pach Brothers
+jrobertoppenheimer|science physics|روبرت أوبنهايمر|J. Robert Oppenheimer||Public domain|Unknown author
+nielsbohr|science physics|نيلز بور|Niels Bohr||Public domain|AB Lagrelius & Westphal
+richardfeynman|science physics|ريتشارد فاينمان|Richard Feynman||PD-Sweden|The Nobel Foundation
+erwinschrdinger|science physics|إروين شرودنغر|Erwin Schrödinger||Public domain|Unknown author
+wernerheisenberg|science physics|فيرنر هايزنبرغ|Werner Heisenberg||CC BY-SA 3.0 de|Bundesarchiv, Bild 183-R57262
+maxplanck|science physics|ماكس بلانك|Max Planck||Public domain|Unknown author, credited to Transocean Berlin
+ernestrutherford|science physics|إرنست رذرفورد|Ernest Rutherford||Public domain|Bain News Service; restored by Bammesk
+henrycavendish|science inventor|هنري كافنديش|Henry Cavendish||Public domain|George Wilson
+antoinelavoisier|science inventor|أنطوان لافوازييه|Antoine Lavoisier||Public domain|Jacques-Louis David
+carllinnaeus|science life|كارل لينيوس|Carl Linnaeus||Public domain|Alexander Roslin
+jeanbaptistelamarck|science life|جان لامارك|Jean-Baptiste Lamarck||Public domain|Charles Thévenin
+janegoodall|science women|جين غودال|Jane Goodall||Public domain|U.S. Department of State
+rachelcarson|science women|راشيل كارسون|Rachel Carson||Public domain|U.S. Fish and Wildlife Service
+rosalindfranklin|science women|روزاليند فرانكلين|Rosalind Franklin||CC BY-SA 4.0|MRC Laboratory of Molecular Biology
+jameswatson|science life|جيمس واطسون|James Watson||Copyrighted free use|Cold Spring Harbor Laboratory; cropped by Jan Arkesteijn
+franciscrick|science life|فرانسيس كريك|Francis Crick||CC BY 2.5|Marc Lieberman; cropped by Materialscientist
+adalovelace|science women|آدا لوفلايس|Ada Lovelace||Public domain|Antoine Claudet
+alanturing|science physics|آلان تورينغ|Alan Turing||Public domain|Elliott & Fry
+carlfriedrichgauss|science early|كارل غاوس|Carl Friedrich Gauss||Public domain|Christian Albrecht Jensen
+leonhardeuler|science early|ليونهارد أويلر|Leonhard Euler||Public domain|Jakob Emanuel Handmann
+blaisepascal|science early|بليز باسكال|Blaise Pascal||Public domain|Unknown author, after a painting by François II Quesnel
+rendescartes|science early|رينيه ديكارت|René Descartes||Public domain|After Frans Hals
+jeanpiaget|science life mind|جان بياجيه|Jean Piaget||Public domain|Unknown author, University of Michigan Ensian
+carlsagan|science physics|كارل ساغان|Carl Sagan||Public domain|NASA/JPL
+neilarmstrong|science space|نيل أرمسترونغ|Neil Armstrong||Public domain|Unknown author
+yurigagarin|science space|يوري غاغارين|Yuri Gagarin||CC BY 4.0|Александр Моклецов / СовИнформБюро
+buzzaldrin|science space|بوز ألدرين|Buzz Aldrin||Public domain|NASA
+valentinatereshkova|science women space|فالنتينا تيريشكوفا|Valentina Tereshkova||CC BY 4.0|President of the Russian Federation, kremlin.ru
+sallyride|science women space|سالي رايد|Sally Ride||Public domain|NASA; retouched by Coffeeandcrumbs
+elonmusk|tech founder|إيلون ماسك|Elon Musk||CC BY-SA 4.0|Gage Skidmore
+billgates|tech founder|بيل غيتس|Bill Gates||CC BY 4.0|Bogdan Hoyaux / European Union
+stevejobs|tech founder|ستيف جوبز|Steve Jobs||CC BY-SA 3.0|Matthew Yohe
+markzuckerberg|tech founder|مارك زوكربيرغ|Mark Zuckerberg||Public domain|The White House
+jeffbezos|tech founder|جيف بيزوس|Jeff Bezos||Public domain|SECWAR
+larrypage|tech founder|لاري بيج|Larry Page||CC BY-SA 3.0|Stansfield PL
+sergeybrin|tech founder|سيرجي برين|Sergey Brin||Public domain|The White House
+timcook|tech founder|تيم كوك|Tim Cook||CC BY 4.0|Dati Bendo / European Union
+satyanadella|tech founder asia|ساتيا ناديلا|Satya Nadella||CC BY-SA 4.0|Brian Smale and Microsoft
+sundarpichai|tech founder asia|سوندار بيتشاي|Sundar Pichai||CC BY 4.0|Lukasz Kobus, European Commission
+stevewozniak|tech founder|ستيف وزنياك|Steve Wozniak||CC BY-SA 3.0|Gage Skidmore
+timbernerslee|tech founder|تيم بيرنرز لي|Tim Berners-Lee||CC BY 4.0|Summit
+linustorvalds|tech founder|لينوس تورفالدس|Linus Torvalds||CC BY-SA 4.0|Krd; cropped by Von Sprat
+jackma|tech founder asia|جاك ما|Jack Ma||CC BY 2.0|World Economic Forum
+jackdorsey|tech founder|جاك دورسي|Jack Dorsey||CC BY 2.0|Mark Warner
+paveldurov|tech founder|بافل دوروف|Pavel Durov||CC BY-SA 4.0|NickLubushko
+samaltman|tech founder|سام ألتمان|Sam Altman||CC BY 4.0|Office of the Prime Minister of Japan
+jensenhuang|tech founder asia|جنسن هوانغ|Jensen Huang||CC BY-SA 4.0|Anderseidesvik
+warrenbuffett|tech founder|وارن بافيت|Warren Buffett||Public domain|USA International Trade Administration
+henryford|tech founder|هنري فورد|Henry Ford||Public domain|Fred Hartsook
+waltdisney|cinema director|والت ديزني|Walt Disney||Public domain|Boy Scouts of America
+cocochanel|art women modern|كوكو شانيل|Coco Chanel||CC BY 4.0|Los Angeles Times
+cristianoronaldo|sport football|كريستيانو رونالدو|Cristiano Ronaldo||CC BY-SA 4.0|Bryan Berlin
+lionelmessi|sport football|ليونيل ميسي|Lionel Messi||CC BY-SA 4.0|Bryan Berlin
+neymar|sport football|نيمار|Neymar||CC BY-SA 4.0|Bryan Berlin
+kylianmbapp|sport football|كيليان مبابي|Kylian Mbappé||CC BY-SA 4.0|Bryan Berlin
+mohamedsalah|sport arab football|محمد صلاح|Mohamed Salah||CC BY-SA 4.0|Bryan Berlin
+zinedinezidane|sport football|زين الدين زيدان|Zinedine Zidane||CC BY 4.0|Hadi Abyar
+diegomaradona|sport football|دييغو مارادونا|Diego Maradona||Public domain|Unknown author
+pel|sport football|بيليه|Pelé||Public domain|Unknown author
+ronaldinho|sport football|رونالدينيو|Ronaldinho||CC BY 2.0|Web Summit
+ronaldobrazilianfootball|sport football|رونالدو نازاريو|Ronaldo Nazário||CC BY-SA 4.0|Lula Oficial
+davidbeckham|sport football|ديفيد بيكهام|David Beckham||CC BY 3.0|Soccer Aid for Unicef
+johancruyff|sport football|يوهان كرويف|Johan Cruyff||CC0|Rob Mieremet / Anefo
+franzbeckenbauer|sport football|فرانتس بيكنباور|Franz Beckenbauer||Public domain|Panini Group
+michelplatini|sport football|ميشيل بلاتيني|Michel Platini||GFDL 1.2|Chancellery of the President of the Republic of Poland
+thierryhenry|sport football|تييري هنري|Thierry Henry||CC BY 2.0|Web Summit
+andrsiniesta|sport football|أندريس إنييستا|Andrés Iniesta||CC BY-SA 4.0|Bryan Berlin
+sergioramos|sport football|سيرجيو راموس|Sergio Ramos||CC BY 3.0|Real Madrid
+lukamodri|sport football|لوكا مودريتش|Luka Modrić||CC BY-SA 4.0|Bryan Berlin
+karimbenzema|sport football|كريم بنزيمة|Karim Benzema||CC BY 2.0|Chris Deahr
+robertlewandowski|sport football|روبرت ليفاندوفسكي|Robert Lewandowski||CC BY-SA 4.0|Bryan Berlin
+zlatanibrahimovi|sport football|زلاتان إبراهيموفيتش|Zlatan Ibrahimović||CC BY-SA 4.0|Colleen Sturtevant
+kevindebruyne|sport football|كيفين دي بروين|Kevin De Bruyne||CC BY-SA 4.0|Bryan Berlin
+erlinghaaland|sport football|إيرلينغ هالاند|Erling Haaland||CC BY-SA 4.0|Bryan Berlin
+harrykane|sport football|هاري كين|Harry Kane||CC BY-SA 4.0|Bryan Berlin
+sadioman|sport football|ساديو ماني|Sadio Mané||CC BY-SA 4.0|Bryan Berlin
+riyadmahrez|sport arab football|رياض محرز|Riyad Mahrez||CC BY-SA 4.0|Jeanpierrekepseu
+younismahmoud|sport arab football|يونس محمود|Younis Mahmoud||CC BY 2.0|Doha Stadium Plus Qatar
+husseinsaeed|sport arab football|حسين سعيد|Hussein Saeed||Public domain|Hashima20, English Wikipedia
+ahmedradhi|sport arab football|أحمد راضي|Ahmed Radhi||CC0|Alrafidain TV
+nashatakram|sport arab football|نشأت أكرم|Nashat Akram||CC BY 2.0|Khalid Al-Muslmani
+mohamedaboutrika|sport arab football|محمد أبو تريكة|Mohamed Aboutrika||CC BY 2.0|mustapha_ennaimi
+mahmoudelkhatib|sport arab football|محمود الخطيب|Mahmoud El Khatib||Public domain|Unknown author
+hossamhassan|sport arab football|حسام حسن|Hossam Hassan||CC BY 3.0|Al AHLY TV
+mustaphahadji|sport arab football|مصطفى حجي|Mustapha Hadji||CC BY 2.0|Doha Stadium Plus Qatar
+rabahmadjer|sport arab football|رابح ماجر|Rabah Madjer||CC BY 3.0|Algeria Press Service
+miroslavklose|sport football|ميروسلاف كلوزه|Miroslav Klose||CC BY-SA 4.0|Sven Mandel
+manuelneuer|sport football|مانويل نوير|Manuel Neuer||CC BY-SA 4.0|Bryan Berlin
+gianluigibuffon|sport football|جانلويجي بوفون|Gianluigi Buffon||CC BY 4.0|MichaelEmilio
+ikercasillas|sport football|إيكر كاسياس|Iker Casillas||CC BY 2.0|Web Summit
+paolomaldini|sport football|باولو مالديني|Paolo Maldini||CC BY 3.0|GOAL TV
+andreapirlo|sport football|أندريا بيرلو|Andrea Pirlo||CC BY-SA 3.0|Clément Bucco-Lechat
+robertobaggio|sport football|روبرتو باجيو|Roberto Baggio||CC BY-SA 4.0|AbolfaZl0990
+alexferguson|sport coach|أليكس فيرغسون|Alex Ferguson||CC BY 2.0|Austin Osuide
+josmourinho|sport coach|جوزيه مورينيو|José Mourinho||CC BY 4.0|Zafer
+pepguardiola|sport coach|بيب غوارديولا|Pep Guardiola||CC BY-SA 4.0|Steffen Prößdorf
+carloancelotti|sport coach|كارلو أنشيلوتي|Carlo Ancelotti||CC BY-SA 4.0|Bryan Berlin
+jrgenklopp|sport coach|يورغن كلوب|Jürgen Klopp||CC BY-SA 4.0|Derivative work: EndzoneEnthusiast
+muhammadali|sport fighter|محمد علي كلاي|Muhammad Ali||Public domain|Ira Rosenberg
+miketyson|sport fighter|مايك تايسون|Mike Tyson||CC BY 2.0|Super Festivals
+floydmayweatherjr|sport fighter|فلويد مايويذر|Floyd Mayweather Jr.||CC BY-SA 2.0|DEWALT POWER TOOLS FIGHT NIGHT CLUB 2010
+mannypacquiao|sport fighter|ماني باكياو|Manny Pacquiao||Public domain|Robert Oswald P. Alfiler, Philippine News Agency
+michaeljordan|sport basketball|مايكل جوردان|Michael Jordan||Public domain|DOD photo by D. Myles Cullen
+lebronjames|sport basketball|ليبرون جيمس|LeBron James||CC BY 2.0|Erik Drost
+kobebryant|sport basketball|كوبي براينت|Kobe Bryant||CC BY-SA 2.0|Keith Allison
+stephencurry|sport basketball|ستيفن كاري|Stephen Curry||CC BY-SA 4.0|Clément Bardot
+shaquilleoneal|sport basketball|شاكيل أونيل|Shaquille O'Neal||CC BY 2.0|TechCrunch
+magicjohnson|sport basketball|ماجيك جونسون|Magic Johnson||CC BY 2.0|Daniel Benavides
+usainbolt|sport solo|يوسين بولت|Usain Bolt||GFDL|Erik van Leeuwen
+michaelphelps|sport solo|مايكل فيلبس|Michael Phelps||CC BY 2.0|Agência Brasil Fotografias
+simonebiles|sport women|سيمون بايلز|Simone Biles||CC BY-SA 4.0|Ocoudis
+rafaelnadal|sport solo|رافائيل نادال|Rafael Nadal||CC BY-SA 4.0|Barcex
+rogerfederer|sport solo|روجر فيدرر|Roger Federer||CC BY-SA 2.0|Tatiana from Moscow, Russia
+novakdjokovic|sport solo|نوفاك ديوكوفيتش|Novak Djokovic||CC BY-SA 4.0|Andymiah
+andymurray|sport solo|أندي موراي|Andy Murray||CC BY-SA 4.0|Brendan Dennis
+serenawilliams|sport women|سيرينا ويليامز|Serena Williams||CC BY-SA 4.0|AndrewHenkelman
+mariasharapova|sport women|ماريا شارابوفا|Maria Sharapova||CC BY 2.0|Collision Conf
+onsjabeur|sport women|أنس جابر|Ons Jabeur||CC BY-SA 4.0|Hameltion
+tigerwoods|sport solo|تايغر وودز|Tiger Woods||Public domain|The White House
+michaelschumacher|sport racing|مايكل شوماخر|Michael Schumacher||CC BY 2.0|Wellington Pedro/Imprensa MG; edited by F1fans and FMSky
+ayrtonsenna|sport racing|أيرتون سينا|Ayrton Senna||CC BY 2.0|Instituto Ayrton Senna; edited by F1fans
+fernandoalonso|sport racing|فرناندو ألونسو|Fernando Alonso||CC BY-SA 2.0|United Autosports
+sebastianvettel|sport racing|سيباستيان فيتل|Sebastian Vettel||CC BY 4.0|Andrea Diodato
+maxverstappen|sport racing|ماكس فيرستابن|Max Verstappen||CC BY-SA 4.0|Steffen Prößdorf
+valentinorossi|sport racing|فالنتينو روسي|Valentino Rossi||CC BY-SA 4.0|Morio
+tadejpogaar|sport racing|تادي بوغاتشار|Tadej Pogačar||CC BY-SA 4.0|Petar Milošević
+khabibnurmagomedov|sport fighter|حبيب نورمحمدوف|Khabib Nurmagomedov||CC BY-SA 4.0|Airotcivss
+conormcgregor|sport fighter|كونور ماكغريغور|Conor McGregor||Public domain|U.S. Secretary of Defense
+mohammedbinsalman|history arab leader|محمد بن سلمان|Mohammed bin Salman||CC BY-SA 4.0|وكالة الأنباء السعودية
+brucelee|cinema actor asia|بروس لي|Bruce Lee||Public domain|National General Pictures
+jackiechan|cinema actor asia|جاكي شان|Jackie Chan||CC BY-SA 4.0|Segolene Liger
+arnoldschwarzenegger|cinema actor|أرنولد شوارزنيغر|Arnold Schwarzenegger||CC BY-SA 4.0|Bernhard Holub
+willsmith|cinema actor|ويل سميث|Will Smith||CC BY 2.0|TechCrunch
+charliechaplin|cinema actor|شارلي شابلن|Charlie Chaplin|Charles Chaplin|Public domain|Strauss-Peyton Studio
+leonardodicaprio|cinema actor|ليوناردو دي كابريو|Leonardo DiCaprio||CC BY 4.0|Raph_PH
+johnnydepp|cinema actor|جوني ديب|Johnny Depp||CC BY-SA 3.0|Harald Krichel
+tomhanks|cinema actor|توم هانكس|Tom Hanks||CC BY 2.0|Raph_PH
+morganfreeman|cinema actor|مورغان فريمان|Morgan Freeman||Public domain|U.S. Secretary of Defense
+adelemam|cinema arab actor|عادل إمام|Adel Emam||CC BY 2.0|daly3d abd
+fatenhamama|cinema arab women actor|فاتن حمامة|Faten Hamama||Public domain|Unknown author
+audreyhepburn|cinema women actor|أودري هيبورن|Audrey Hepburn||Public domain|Bud Fraker (1916-2002)
+marilynmonroe|cinema women actor|مارلين مونرو|Marilyn Monroe||Public domain|Bert Parry
+bradpitt|cinema actor|براد بيت|Brad Pitt||CC BY-SA 4.0|Harald Krichel
+angelinajolie|cinema women actor|أنجلينا جولي|Angelina Jolie||CC BY-SA 4.0|Harald Krichel
+tomcruise|cinema actor|توم كروز|Tom Cruise||CC BY 4.0|Kevin Paul
+robertdeniro|cinema actor|روبرت دي نيرو|Robert De Niro||CC BY-SA 4.0|Harald Krichel
+alpacino|cinema actor|آل باتشينو|Al Pacino||CC BY-SA 4.0|Jorge Jaramillo
+marlonbrando|cinema actor|مارلون براندو|Marlon Brando||Public domain|Paramount Pictures
+jacknicholson|cinema actor|جاك نيكلسون|Jack Nicholson||CC BY-SA 3.0|Georges Biard
+denzelwashington|cinema actor|دينزل واشنطن|Denzel Washington||CC BY-SA 4.0|Gabriel Hutchinson
+keanureeves|cinema actor|كيانو ريفز|Keanu Reeves||CC BY-SA 4.0|Gabriel Hutchinson
+sylvesterstallone|cinema actor|سلفستر ستالون|Sylvester Stallone||Public domain|The White House
+jeanclaudevandamme|cinema actor|جان كلود فان دام|Jean-Claude Van Damme||Public domain|U.S. Ambassador to Belgium Bill White
+clinteastwood|cinema actor|كلينت إيستوود|Clint Eastwood||Public domain|Lance Cpl. Melissa I. Ugalde
+harrisonford|cinema actor|هاريسون فورد|Harrison Ford||CC BY 4.0|Kevin Paul
+georgeclooney|cinema actor|جورج كلوني|George Clooney||CC BY-SA 4.0|Bryan Berlin
+mattdamon|cinema actor|مات ديمون|Matt Damon||CC BY-SA 4.0|PhilipRomano
+christianbale|cinema actor|كريستيان بيل|Christian Bale||CC BY-SA 4.0|Harald Krichel
+heathledger|cinema actor|هيث ليدجر|Heath Ledger||CC BY-SA 2.0|Howie
+robertdowneyjr|cinema actor|روبرت داوني جونيور|Robert Downey Jr.||CC BY-SA 4.0|PhilipRomano
+chrisevansactor|cinema actor|كريس إيفانز|Chris Evans||CC BY-SA 4.0|Sara Komatsu
+scarlettjohansson|cinema women actor|سكارليت جوهانسون|Scarlett Johansson||CC BY-SA 4.0|Harald Krichel
+jenniferlawrence|cinema women actor|جينيفر لورانس|Jennifer Lawrence||CC BY 3.0|Ciné Zooms 2
+emmawatson|cinema women actor|إيما واتسون|Emma Watson||CC BY-SA 3.0|Georges Biard
+danielradcliffe|cinema actor|دانيال رادكليف|Daniel Radcliffe||CC BY-SA 4.0|PhilipRomano
+merylstreep|cinema women actor|ميريل ستريب|Meryl Streep||CC BY-SA 4.0|Lee Jeong-woo, Ministry of Culture, Sports and Tourism
+nicolekidman|cinema women actor|نيكول كيدمان|Nicole Kidman||CC BY-SA 4.0|Martin Kraft
+katewinslet|cinema women actor|كيت وينسلت|Kate Winslet||CC BY-SA 4.0|Colleen Sturtevant
+sandrabullock|cinema women actor|ساندرا بولوك|Sandra Bullock||CC BY 4.0|Kevin Paul
+juliaroberts|cinema women actor|جوليا روبرتس|Julia Roberts||CC BY-SA 4.0|Colleen Sturtevant
+stevenspielberg|cinema director|ستيفن سبيلبرغ|Steven Spielberg||CC BY-SA 4.0|Martin Kraft
+christophernolan|cinema director|كريستوفر نولان|Christopher Nolan||CC BY-SA 4.0|Republic of Korea
+martinscorsese|cinema director|مارتن سكورسيزي|Martin Scorsese||CC BY-SA 4.0|Harald Krichel
+quentintarantino|cinema director|كوينتن تارانتينو|Quentin Tarantino||CC BY-SA 3.0|Gage Skidmore
+jamescameron|cinema director|جيمس كاميرون|James Cameron||CC BY 4.0|Kevin Paul
+alfredhitchcock|cinema director|ألفريد هيتشكوك|Alfred Hitchcock||Public domain|Ante Brkan
+stanleykubrick|cinema director|ستانلي كوبريك|Stanley Kubrick||Public domain|Columbia Pictures
+georgelucas|cinema director|جورج لوكاس|George Lucas||CC BY-SA 3.0|Gage Skidmore
+timburton|cinema director|تيم بيرتون|Tim Burton||CC BY-SA 4.0|Harald Krichel
+hayaomiyazaki|cinema director asia|هاياو ميازاكي|Hayao Miyazaki||CC BY 2.0|Natasha Baucas
+youssefchahine|cinema arab actor|يوسف شاهين|Youssef Chahine||CC0|Mblegacy
+nourelsherif|cinema arab actor|نور الشريف|Nour El-Sherif||Public domain|Raafat
+mohamedhenedi|cinema arab actor|محمد هنيدي|Mohamed Henedi||CC BY 3.0|Riyadh Season
+ahmedhelmy|cinema arab actor|أحمد حلمي|Ahmed Helmy||CC BY 3.0|ElFagr News
+omarsharif|cinema arab actor|عمر الشريف|Omar Sharif||CC BY 2.0|Muhammad Mansour
+soadhosny|cinema arab women actor|سعاد حسني|Soad Hosny||Public domain|Sout El Fann
+shadia|cinema arab women actor|شادية|Shadia||Public domain|Unknown author
+laylamurad|cinema arab women actor|ليلى مراد|Layla Murad||Public domain|Unknown author
+yousra|cinema arab women actor|يسرا|Yousra||CC BY 2.0|daly3d abd
+nadiaelgendy|cinema arab women actor|نادية الجندي|Nadia El Gendy||CC BY 3.0|MTV Lebanon
+elhamshahin|cinema arab women actor|إلهام شاهين|Elham Shahin||CC BY 4.0|Segolene Liger
+jamalsuleiman|cinema arab actor|جمال سليمان|Jamal Suleiman||CC BY-SA 4.0|Jasmineleland
+taimhasan|cinema arab actor|تيم حسن|Taim Hasan||CC BY-SA 4.0|Vis2004
+nasseralqasabi|cinema arab actor|ناصر القصبي|Nasser Al Qasabi||CC BY 3.0|MBC1
+abdulhussainabdulredha|cinema arab actor|عبد الحسين عبد الرضا|Abdulhussain Abdulredha||CC BY 2.0|Mohammed Al-Attar
+souadabdullah|cinema arab women actor|سعاد عبد الله|Souad Abdullah||CC BY 2.0|Khalid Almasoud
+monazaki|cinema arab women actor|منى زكي|Mona Zaki||CC BY 3.0|Akhbar El yom TV
+hendsabry|cinema arab women actor|هند صبري|Hend Sabry||CC BY-SA 4.0|Nizar Chaari
+nadinelabaki|cinema arab women actor|نادين لبكي|Nadine Labaki||CC BY 4.0|Nadine Labaki
+haifawehbe|music arab women singer|هيفاء وهبي|Haifa Wehbe||CC BY-SA 4.0|Sandra Nohra
+michaeljackson|music singer|مايكل جاكسون|Michael Jackson||Public domain|Matthew Rolston; Distributed by Epic Records
+elvispresley|music singer|إلفيس بريسلي|Elvis Presley||Public domain|Metro-Goldwyn-Mayer, Inc.
+ummkulthum|music arab women singer|أم كلثوم|Umm Kulthum||Public domain|Production company
+fairuz|music arab women singer|فيروز|Fairuz||Public domain|Unknown author, published by AP
+abdelhalimhafez|music arab singer|عبد الحليم حافظ|Abdel Halim Hafez||Public domain|Crimson2022 Alfred
+kadimalsahir|music arab singer|كاظم الساهر|Kadim Al Sahir||CC BY-SA 4.0|Khalidalbusaidi
+amrdiab|music arab singer|عمرو دياب|Amr Diab||CC BY-SA 3.0|Kareem Nour
+shakira|music women singer|شاكيرا|Shakira||CC BY-SA 2.0|Junta de Andalucía
+beyonc|music women singer|بيونسيه|Beyoncé||CC BY 2.0|Raph_PH
+taylorswift|music women singer|تايلور سويفت|Taylor Swift||CC BY 3.0|iHeartRadioCA
+johnlennon|music singer|جون لينون|John Lennon||Public domain|Bob Gruen; Distributed by Capitol Records
+freddiemercury|music singer|فريدي ميركوري|Freddie Mercury||CC BY-SA 3.0|Carl Lender
+bobmarley|music singer|بوب مارلي|Bob Marley||Public domain|Not credited
+mohammedabdelwahab|music arab singer|محمد عبد الوهاب|Mohammed Abdel Wahab||Public domain|Unknown author
+faridalatrash|music arab singer|فريد الأطرش|Farid al-Atrash||CC BY-SA 3.0|Cyrus243
+asmahan|music arab women singer|أسمهان|Asmahan||Public domain|Unknown author
+wardaaljazairia|music arab women singer|وردة الجزائرية|Warda Al-Jazairia||Public domain|Saber68
+sabahsinger|music arab women singer|صباح|Sabah||Public domain|Unknown author
+wadihelsafi|music arab singer|وديع الصافي|Wadih El Safi||CC BY-SA 3.0|Ayham tnnary
+melhembarakat|music arab singer|ملحم بركات|Melhem Barakat||CC BY-SA 3.0|listenarabic.com
+majidaelroumi|music arab women singer|ماجدة الرومي|Majida El Roumi||CC BY 3.0|Said Abdullah Al-Obaidli
+nancyajram|music arab women singer|نانسي عجرم|Nancy Ajram||CC BY 2.0|Diana Farroukh
+leonardodavinci|art painter early|ليوناردو دافنشي|Leonardo da Vinci||Public domain|Attributed to Francesco Melzi
+michelangelo|art painter early|مايكل أنجلو|Michelangelo|Miguel Ángel|Public domain|Attributed to Daniele da Volterra
+raphael|art painter early|رافاييل|Raphael|Rafael Sanzio|Public domain|Raphael
+rembrandt|art painter early|رامبرانت|Rembrandt||Public domain|Rembrandt
+claudemonet|art painter|كلود مونيه|Claude Monet||Public domain|Nadar
+vangogh|art painter|فينسنت فان غوخ|Vincent van Gogh||Public domain|Vincent van Gogh
+picasso|art painter modern|بابلو بيكاسو|Pablo Picasso||Public domain|Revista Vea y Lea
+salvadordali|art painter modern|سلفادور دالي|Salvador Dalí||Public domain|Carl Van Vechten
+andywarhol|art painter modern|آندي وارهول|Andy Warhol||Public domain|Bernard Gotfryd
+fridakahlo|art women painter|فريدا كاهلو|Frida Kahlo||Public domain|Guillermo Kahlo
+zahahadid|art women arab|زها حديد|Zaha Hadid||CC BY 2.0|Columbia GSAPP
+jawadsaleem|art arab|جواد سليم|Jawad Saleem||Public domain|Unknown author
+antonigaudi|art modern|أنطوني غاودي|Antoni Gaudí||Public domain|Pau Audouard Deglaire
+shakespeare|lit early|وليم شكسبير|William Shakespeare||Public domain|Attributed to John Taylor
+charlesdickens|lit|تشارلز ديكنز|Charles Dickens||Public domain|Jeremiah Gurney
+victorhugo|lit|فيكتور هوغو|Victor Hugo||Public domain|Étienne Carjat
+leotolstoy|lit|ليو تولستوي|Leo Tolstoy|León Tolstói|Public domain|Sergei Prokudin-Gorskii
+dostoevsky|lit|فيودور دوستويفسكي|Fyodor Dostoevsky|Fiódor Dostoyevski|Public domain|Vasily Perov
+marktwain|lit|مارك توين|Mark Twain||Public domain|A.F. Bradley, New York
+ernesthemingway|lit modern|إرنست همنغواي|Ernest Hemingway||Public domain|Lloyd Arnold
+garciamarquez|lit modern|غابرييل غارسيا ماركيز|Gabriel García Márquez||CC BY-SA 2.0|Jose Lara
+agathachristie|lit women|أغاثا كريستي|Agatha Christie||CC0|Joop van Bilsen / Anefo
+jkrowling|lit women|ج. ك. رولينغ|J. K. Rowling||CC BY 2.0|Daniel Ogren
+naguibmahfouz|lit arab|نجيب محفوظ|Naguib Mahfouz||Public domain|Unknown author
+tahahussein|lit arab|طه حسين|Taha Hussein||Public domain|Zerida at English Wikipedia
+kahlilgibran|lit arab poet|جبران خليل جبران|Kahlil Gibran|Khalil Gibran|Public domain|Unknown author
+ahmedshawqi|lit arab poet|أحمد شوقي|Ahmed Shawqi||Public domain|Unknown author
+alshabbi|lit arab poet|أبو القاسم الشابي|Abu al-Qasim al-Shabbi||Public domain|Unknown author
+alsayyab|lit arab poet|بدر شاكر السياب|Badr Shakir al-Sayyab||Public domain|Unknown author
+bach|music composer|يوهان سباستيان باخ|Johann Sebastian Bach||Public domain|Elias Gottlob Haussmann
+vivaldi|music composer|أنطونيو فيفالدي|Antonio Vivaldi||Public domain|Unidentified painter
+mozart|music composer|موزارت|Wolfgang Amadeus Mozart||Public domain|Johann Nepomuk della Croce
+beethoven|music composer|بيتهوفن|Ludwig van Beethoven||Public domain|Joseph Karl Stieler
+chopin|music composer|فريدريك شوبان|Frédéric Chopin||Public domain|Louis-Auguste Bisson
+tchaikovsky|music composer|تشايكوفسكي|Pyotr Ilyich Tchaikovsky|Piotr Chaikovski|Public domain|Émile Reutlinger
+nazemalghazali|music arab singer|ناظم الغزالي|Nazem al-Ghazali||Public domain|Unknown author

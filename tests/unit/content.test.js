@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { parseFigures } from "../../src/content/index.js";
+import { FIGURE_CATEGORIES, parseFigures, parsePeople } from "../../src/content/index.js";
 
 const LANGS = ["ar", "en", "es"];
 const FIGURES = "public/img/figs";
@@ -86,8 +86,10 @@ test("التصنيفات والمواضيع والأسئلة المقترحة م
     }
 });
 
+const figures = parseFigures(read("figures"));
+const everyone = new Map([...figures, ...parsePeople(read("people"))].map((entry) => [entry.key, entry]));
+
 test("لكل شخصية صورة وأسماء ومصوّر وترخيص، ولا صورة بلا صاحب", () => {
-  const figures = parseFigures(read("figures"));
   for (const { key, names, license, author } of figures) {
     assert.ok(existsSync(`${FIGURES}/${key}.webp`), key);
     assert.ok(names.ar && names.en && names.es, key);
@@ -96,4 +98,55 @@ test("لكل شخصية صورة وأسماء ومصوّر وترخيص، ولا
   }
   assert.equal(new Set(figures.map(({ key }) => key)).size, figures.length);
   assert.equal(readdirSync(FIGURES).length, figures.length);
+});
+
+test("الشخصيات: معرّف واحد لكل منها، وتصنيف معروف، ولا وسم مكتوب خطأ", () => {
+  assert.equal(everyone.size, lines("figures").length + lines("people").length);
+  const counts = new Map();
+  for (const { key, tags, names } of everyone.values()) {
+    assert.ok(names.ar && names.en && names.es, key);
+    assert.equal(new Set(tags).size, tags.length, `${key}: ${tags}`);
+    for (const tag of tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+  for (const { key, tags } of figures) assert.ok(FIGURE_CATEGORIES.includes(tags[0]), `${key}: ${tags[0]}`);
+  for (const [tag, count] of counts) assert.ok(count >= 4, `${tag} (${count}): وسم بلا من يشاركه`);
+  for (const category of FIGURE_CATEGORIES) {
+    const size = figures.filter(({ tags }) => tags[0] === category).length;
+    assert.ok(size >= 10, `${category}: ${size} لا تكفي مباراة`);
+  }
+});
+
+test("التلميحات: الشخصية نفسها في السطر نفسه، وأربعة لكل منها، والاسم ليس فيها", () => {
+  const clues = inAll("clues", rows);
+  const keysOf = (list) => list.map(([key]) => key);
+  assert.equal(new Set(keysOf(clues.ar)).size, clues.ar.length);
+  for (const lang of LANGS) {
+    assert.deepEqual(keysOf(clues[lang]), keysOf(clues.ar), lang);
+    for (const [key, ...hints] of clues[lang]) {
+      assert.ok(everyone.has(key), key);
+      assert.equal(new Set(hints).size, 4, `${lang} ${key}`);
+      const said = hints.join(" ").toLowerCase();
+      for (const word of everyone
+        .get(key)
+        .names[lang].toLowerCase()
+        .split(/[\s-]+/)) {
+        const alone = new RegExp(`(?<![\\p{L}])${RegExp.escape(word)}(?![\\p{L}])`, "u");
+        if (word.length > 3) assert.doesNotMatch(said, alone, `${lang} ${key}`);
+      }
+    }
+  }
+});
+
+test("الاقتباسات والأبيات: بين قوسين، ومن شطرين، ولكل منها صاحب معروف", () => {
+  const quotes = rows("ar/quotes");
+  const verses = rows("ar/verses");
+  for (const [text, key, note] of [...quotes, ...verses]) {
+    assert.ok(everyone.has(key), `${text}: ${key}`);
+    assert.notEqual(note, "", text);
+  }
+  for (const [text] of quotes) assert.match(text, /^«.+»$/);
+  for (const [line] of verses) assert.equal(line.split("*").filter(Boolean).length, 2, line);
+  for (const list of [quotes, verses]) assert.equal(new Set(list.map(([text]) => text)).size, list.length);
+  const endings = verses.map(([line]) => line.split("*")[1]);
+  assert.equal(new Set(endings).size, endings.length, "عجز مكرر يعطي خيارين صحيحين");
 });

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { answer, CHOICES, createQuiz, tick, view } from "../../src/games/quiz-room/engine.js";
+import { answer, CHOICES, createQuiz, skip, tick, view } from "../../src/games/quiz-room/engine.js";
 
 const SECOND = 1000;
 const person = (name) => ({ name, bot: false });
@@ -53,4 +53,54 @@ test("المنقطع لا يؤخر البقية، والمسابقة تنتهي 
   }
   assert.equal(view(state, 0, now).number, 11);
   assert.ok(state.scores[2] > 0, "الروبوت لم يصب أي سؤال");
+});
+
+test("للسؤال أن يحدد نقاطه بغير صعوبته", () => {
+  const state = createQuiz(
+    {
+      players: [person("a")],
+      questions: [{ index: 0, difficulty: 3, worth: 100 }],
+      seconds: 10,
+      botLevel: 1,
+    },
+    0,
+  );
+  answer(state, 0, { choice: right(state), question: 0 }, 5 * SECOND);
+  tick(state, 5 * SECOND);
+  assert.deepEqual(state.scores, [150]);
+});
+
+test("لا ننتظر الروبوت بعد أن يجيب الناس، ولا يكسب من استعجاله", () => {
+  for (let round = 0; round < 40; round++) {
+    const state = start([person("a"), robot("r")], 1);
+    answer(state, 0, { choice: 0, question: 0 }, 100);
+    tick(state, 100);
+    assert.equal(state.phase, "question", "الروبوت لا يجيب في اللحظة نفسها");
+    let now = 100;
+    while (state.phase === "question") tick(state, (now += 50));
+    assert.ok(now <= 100 + 1.3 * SECOND, `انتظرنا ${now}`);
+    assert.ok(state.gains[1] <= 100 + Math.ceil((100 * (15 - 1.8)) / 15), "نقاط سرعة لم يستحقها");
+  }
+});
+
+test("الروبوت لا يستعجل ما دام أحد لم يجب", () => {
+  for (let round = 0; round < 40; round++) {
+    const state = start([person("a"), person("b"), robot("r")], 1);
+    answer(state, 0, { choice: 0, question: 0 }, 0);
+    tick(state, 1.7 * SECOND);
+    assert.equal(state.answers[2], null);
+  }
+});
+
+test("تجاوز عرض الجواب، ولا يتجاوز سؤالًا", () => {
+  const state = start([person("a"), person("b")], 2);
+  skip(state, 0);
+  assert.equal(tick(state, 0), false);
+  for (const seat of [0, 1]) answer(state, seat, { choice: 0, question: 0 }, 0);
+  tick(state, 0);
+  assert.equal(state.phase, "reveal");
+  assert.equal(tick(state, 100), false);
+  skip(state, 100);
+  assert.equal(tick(state, 100), true);
+  assert.deepEqual([state.phase, state.current], ["question", 1]);
 });

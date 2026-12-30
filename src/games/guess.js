@@ -1,24 +1,26 @@
-/* خمّن الشخصية: «تلميحات» (عربي) و«20 سؤال» (كل اللغات) */
-import { figureName, loadClues, loadFigures, loadSuggestedQuestions } from "../content/index.js";
+/* خمّن الشخصية: «1 ضد 1» بتلميحات متتابعة، أو جماعي على جهاز واحد: «تلميحات» و«20 سؤال» */
+import { decoys } from "../content/decoys.js";
+import { loadClues, loadPeople, loadSuggestedQuestions, nameOf } from "../content/index.js";
 import { createDeck } from "../core/deck.js";
 import { $, esc, icon, onAction, picture } from "../core/dom.js";
 import { pick } from "../core/random.js";
-import { language, t } from "../i18n/index.js";
+import { t } from "../i18n/index.js";
 import { chip, note, segmented } from "../ui/controls.js";
 import { clearOffer, offerPoints } from "../ui/scoreboard.js";
 import { stage, stageIntro } from "../ui/stage.js";
+import { withDuel } from "./duel/index.js";
 
 const MAX_QUESTIONS = 20;
 const THINKER_POINTS = 3;
 const ANSWERS = { y: "common.yes", n: "common.no", x: "common.maybe" };
 
 let root = null;
-let content = null; // { characters, names, suggestions, photos }
+let content = null; // { characters: [{who, hints}], people, suggestions, photos }
 let deck = null;
 
 const state = {
   mode: "clue",
-  character: null,
+  character: -1, // رقمها، فتبقى نفسها إن تغيّرت اللغة
   hints: 0, // عدد التلميحات الظاهرة
   shown: false,
   secret: "", // شخصية «20 سؤال»
@@ -29,14 +31,32 @@ const state = {
 };
 
 async function load() {
-  const [figures, suggestions] = await Promise.all([loadFigures(), loadSuggestedQuestions()]);
-  const clues = language() === "ar" ? await loadClues() : { characters: [], names: figures.map(figureName) };
+  const [characters, people, suggestions] = await Promise.all([
+    loadClues(),
+    loadPeople(),
+    loadSuggestedQuestions(),
+  ]);
+  const everyone = [...people.values()];
   /* الصورة تظهر مع الاسم بأي لغة كُتب */
-  const photos = new Map(
-    figures.flatMap((figure) => Object.values(figure.names).map((n) => [n, figure.src])),
-  );
-  content = { ...clues, suggestions, photos };
+  const photos = new Map(everyone.flatMap(({ names, src }) => Object.values(names).map((n) => [n, src])));
+  content = { characters, people: everyone, suggestions, photos };
+  deck ??= createDeck(characters.length, "guessV3");
 }
+
+/* ===== 1 ضد 1 ===== */
+
+const deal = (count) =>
+  deck.draw(count).map((i) => {
+    const { who, hints } = content.characters[i];
+    return {
+      label: t("guess.tag"),
+      hints,
+      options: [who, ...decoys(who, content.people, nameOf)].map(nameOf),
+      portrait: who.src,
+    };
+  });
+
+/* ===== جماعي ===== */
 
 const portrait = (name) => {
   const src = content.photos.get(name);
@@ -44,11 +64,12 @@ const portrait = (name) => {
 };
 
 /** النقاط أعلى كلما كان التخمين أبكر. */
-const cluePoints = () => Math.max(1, state.character.hints.length + 1 - state.hints);
+const cluePoints = () => Math.max(1, content.characters[state.character].hints.length + 1 - state.hints);
 const questionPoints = (asked) => (asked <= 5 ? 5 : asked <= 10 ? 4 : asked <= 15 ? 3 : 2);
 
 function clueView() {
-  const { character, hints, shown } = state;
+  const { hints, shown } = state;
+  const character = content.characters[state.character];
   if (!character) {
     return `${stageIntro("guess", t("guess.sub1"))}
       <button class="btn btn--primary btn--block" data-do="character">${esc(t("guess.new"))}</button>`;
@@ -59,7 +80,7 @@ function clueView() {
       .slice(0, hints)
       .map((hint) => `<li>${esc(hint)}</li>`)
       .join("")}</ol>`,
-    answer: shown ? portrait(character.name) : "",
+    answer: shown ? portrait(nameOf(character.who)) : "",
   })}
     <div class="btn-row">
       ${!shown && hints < character.hints.length ? `<button class="btn btn--quiet" data-do="hint">${esc(t("guess.more"))}</button>` : ""}
@@ -115,19 +136,14 @@ function questionsView() {
 }
 
 function draw() {
-  const arabic = language() === "ar";
-  const mode = arabic ? state.mode : "q20";
-  $("[data-view]", root).innerHTML =
-    (arabic
-      ? segmented(
-          "mode",
-          [
-            { id: "clue", label: t("guess.clue") },
-            { id: "q20", label: t("guess.q20") },
-          ],
-          mode,
-        )
-      : "") + (mode === "clue" ? clueView() : state.secret ? questionsView() : setupView());
+  $("[data-view]", root).innerHTML = `${segmented(
+    "mode",
+    [
+      { id: "clue", label: t("guess.clue") },
+      { id: "q20", label: t("guess.q20") },
+    ],
+    state.mode,
+  )}${state.mode === "clue" ? clueView() : state.secret ? questionsView() : setupView()}`;
 }
 
 function finish(guessed) {
@@ -144,7 +160,7 @@ const actions = {
     draw();
   },
   character() {
-    Object.assign(state, { character: content.characters[deck.next()], hints: 1, shown: false });
+    Object.assign(state, { character: deck.next(), hints: 1, shown: false });
     clearOffer();
     draw();
   },
@@ -158,7 +174,7 @@ const actions = {
     draw();
   },
   random() {
-    $("[name=secret]", root).value = pick(content.names);
+    $("[name=secret]", root).value = nameOf(pick(content.characters).who);
   },
   start() {
     const secret = $("[name=secret]", root).value.trim();
@@ -197,21 +213,24 @@ const actions = {
   },
 };
 
-export default {
-  hasScores: true,
-  async render(el) {
-    await load();
-    deck ??= content.characters.length ? createDeck(content.characters.length, "guessV2") : null;
-    if (root !== el) {
-      root = el;
-      root.innerHTML = `<div data-view></div><div data-award></div>`;
-      onAction(root, actions);
-    }
-    draw();
+export default withDuel({
+  id: "guess",
+  seconds: 24,
+  load,
+  deal,
+  group: {
+    render(el) {
+      if (root !== el) {
+        root = el;
+        root.innerHTML = `<div data-view></div><div data-award></div>`;
+        onAction(root, actions);
+      }
+      draw();
+    },
+    back() {
+      if (state.mode !== "q20" || !state.secret) return false;
+      actions.again();
+      return true;
+    },
   },
-  back() {
-    if (!state.secret || (language() === "ar" && state.mode !== "q20")) return false;
-    actions.again();
-    return true;
-  },
-};
+});

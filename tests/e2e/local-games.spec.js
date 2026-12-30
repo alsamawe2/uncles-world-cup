@@ -1,10 +1,17 @@
-/* ألعاب الجهاز الواحد: جولة كاملة من كل لعبة */
+/* ألعاب الجهاز الواحد بطورها الجماعي: جولة كاملة من كل لعبة («1 ضد 1» في duel.spec.js) */
 import { expect, test } from "./support/fixtures.js";
 
 const PHOTO = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
   "base64",
 );
+
+/** يفتح اللعبة على «جماعي». */
+async function openGroup(device, options) {
+  const page = await device(options);
+  await page.click("[data-do=group]");
+  return page;
+}
 
 const addPlayer = async (page, name) => {
   await page.fill(".players input", name);
@@ -13,7 +20,7 @@ const addPlayer = async (page, name) => {
 };
 
 test("المسابقة: كشف الجواب ومنح النقاط، واللوحة نفسها في كل الألعاب", async ({ device }) => {
-  const page = await device({ path: "#quiz" });
+  const page = await openGroup(device, { path: "#quiz" });
   await addPlayer(page, "علي");
   await addPlayer(page, "محمد");
   await page.click("[data-do=next]");
@@ -27,13 +34,14 @@ test("المسابقة: كشف الجواب ومنح النقاط، واللوح
 
   await page.click("[data-home]");
   await page.click("[data-go=said]");
+  await page.click("[data-screen=said] [data-do=group]");
   await expect(page.locator(".players__list li")).toHaveCount(2);
   await page.click("[data-do=zero]");
   await expect(page.locator(".players__list li b").first()).toHaveText("0");
 });
 
 test("المسابقة: اختيارات ووقت، والجواب الصحيح يظهر عند انتهائه", async ({ device }) => {
-  const page = await device({ path: "#quiz" });
+  const page = await openGroup(device, { path: "#quiz" });
   await page.click("[data-do='mode:opt']");
   await page.click("[data-do=next]");
   await expect(page.locator(".option")).toHaveCount(4);
@@ -47,7 +55,7 @@ test("المسابقة: اختيارات ووقت، والجواب الصحيح 
 });
 
 test("المسابقة: التصنيف يعطي أسئلته فقط وبلا تكرار", async ({ device }) => {
-  const page = await device({ path: "#quiz", lang: "en" });
+  const page = await openGroup(device, { path: "#quiz", lang: "en" });
   await page.click("[data-do='category:0']");
   const name = await page.locator("[data-do='category:0']").innerText();
   const left = Number((await page.locator("[data-meta] span").innerText()).match(/\d+/)[0]);
@@ -62,7 +70,7 @@ test("المسابقة: التصنيف يعطي أسئلته فقط وبلا ت�
 });
 
 test("خمّن الشخصية: التلميحات، و20 سؤال بسجل الأسئلة", async ({ device }) => {
-  const page = await device({ path: "#guess" });
+  const page = await openGroup(device, { path: "#guess" });
   await addPlayer(page, "علي");
   await page.click("[data-do=character]");
   await expect(page.locator(".clues li")).toHaveCount(1);
@@ -86,7 +94,7 @@ test("خمّن الشخصية: التلميحات، و20 سؤال بسجل ال�
 });
 
 test("من القائل، وأكمل البيت", async ({ device }) => {
-  const page = await device({ path: "#said" });
+  const page = await openGroup(device, { path: "#said" });
   for (const mode of ["who", "verse"]) {
     await page.click(`[data-do='mode:${mode}']`);
     await page.click("[data-do=next]");
@@ -97,7 +105,7 @@ test("من القائل، وأكمل البيت", async ({ device }) => {
 });
 
 test("من الصورة: المشاهير، وصور المستخدم", async ({ device }) => {
-  const page = await device({ path: "#pic" });
+  const page = await openGroup(device, { path: "#pic" });
   await page.click("[data-do=next]");
   await expect(page.locator(".stage__photo")).toHaveJSProperty("complete", true);
   expect(await page.locator(".stage__photo").evaluate((img) => img.naturalWidth)).toBeGreaterThan(100);
@@ -112,6 +120,7 @@ test("من الصورة: المشاهير، وصور المستخدم", async ({
   await page.click("[data-do=reveal]");
   await expect(page.locator(".stage__answer")).toHaveText("عمو جاسم");
   await page.reload();
+  await page.click("[data-do=group]");
   await page.click("[data-do='mode:mine']");
   await page.click("[data-do='remove:0']");
   await expect(page.locator(".photo-list")).toHaveCount(0);

@@ -52,10 +52,10 @@ function drawAward(message = "") {
         : "";
 }
 
-/** يضع لوحة اللاعبين في نهاية الشاشة وسؤال النقطة في مكانه المخصّص داخلها. */
-export function attachScoreboard(screen) {
-  screen.querySelector("[data-award]").append(award);
-  screen.append(panel);
+/** يضع لوحة اللاعبين في نهاية الشاشة الجماعية، وسؤال النقطة في مكانه المخصّص داخلها. */
+export function attachScoreboard(root) {
+  root.querySelector("[data-award]").append(award);
+  root.append(panel);
 }
 
 /** يفتح سؤال «من أجاب؟» بعد كشف الجواب. */

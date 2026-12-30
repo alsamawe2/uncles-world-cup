@@ -1,5 +1,5 @@
 /* الخصوصية وحقوق المحتوى (تعمل بلا إنترنت) */
-import { figureName, loadFigures } from "../content/index.js";
+import { loadFigures, nameOf } from "../content/index.js";
 import { esc, pagedList } from "../core/dom.js";
 import { t } from "../i18n/index.js";
 import { privacyText } from "./privacy-text.js";
@@ -16,7 +16,7 @@ export default {
     pagedList(
       root.querySelector(".credits"),
       figures,
-      (figure) => `<li>${esc(figureName(figure))}: ${esc(figure.author)} (${esc(figure.license)})</li>`,
+      (figure) => `<li>${esc(nameOf(figure))}: ${esc(figure.author)} (${esc(figure.license)})</li>`,
       { more: t("ui.moreItems") },
     );
   },
